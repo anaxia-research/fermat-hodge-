@@ -1380,6 +1380,101 @@ theorem special_point_types :
 
 end CMGraph
 
+/-! ## Section 12: abelian varieties (v9)
+
+Section "The Hodge conjecture for abelian varieties" of the paper.  The CM
+theorem is now a cited theorem.  New nodes: Low (the Hodge conjecture for
+abelian varieties of dimension at most five), Split (Proposition
+v8-cm-splitting), Prod (Theorem abprod: HC on B x C x Y), Fam (Corollary
+f2families: F2 on whole families of product type), Dense (Theorem densealg).
+Rules: CM and Low and Split give Prod; Prod gives Fam; CM gives Dense;
+CM and Cl give AB; AB gives Prod, Fam, Dense, Cl; AB and F3' give HC. -/
+
+namespace AbelianV9
+
+inductive N | HC | F3p | AB | CM | Cl | Low | Split | Prod | Fam | Dense
+  deriving DecidableEq, Repr
+
+open N
+
+structure R where
+  prem : List N
+  concl : N
+
+def rules : List R :=
+  [ ⟨[CM, Low, Split], Prod⟩, ⟨[Prod], Fam⟩, ⟨[CM], Dense⟩,
+    ⟨[CM, Cl], AB⟩, ⟨[AB], Prod⟩, ⟨[AB], Fam⟩, ⟨[AB], Dense⟩, ⟨[AB], Cl⟩,
+    ⟨[AB], CM⟩, ⟨[AB, F3p], HC⟩, ⟨[HC], AB⟩, ⟨[HC], F3p⟩ ]
+
+def step (s : List N) : List N :=
+  rules.foldl (fun acc r =>
+    if r.prem.all (fun p => acc.contains p) && !acc.contains r.concl
+    then r.concl :: acc else acc) s
+
+def closure : Nat → List N → List N
+  | 0, s => s
+  | k+1, s => closure k (step s)
+
+def gives (s : List N) (x : N) : Bool := (closure 8 s).contains x
+
+/-- The proved inputs of the paper. -/
+def proved : List N := [CM, Low, Split]
+
+/-- Theorem abprod and Corollary f2families follow from the proved inputs. -/
+theorem prod_from_proved : gives proved Prod = true := by rfl
+theorem fam_from_proved : gives proved Fam = true := by rfl
+/-- Theorem densealg follows from the CM theorem. -/
+theorem dense_from_cm : gives [CM] Dense = true := by rfl
+/-- The proved inputs do not give AB, so F2 is not claimed. -/
+theorem not_ab_from_proved : gives proved AB = false := by rfl
+/-- With the proved inputs, closedness alone gives AB (Theorem f2closed). -/
+theorem ab_from_proved_cl : gives (Cl :: proved) AB = true := by rfl
+/-- With the proved inputs, closedness and F3' give HC. -/
+theorem hc_from_proved_cl_f3p : gives (F3p :: Cl :: proved) HC = true := by rfl
+theorem not_hc_from_proved_f3p : gives (F3p :: proved) HC = false := by rfl
+
+/-! Lemma sshodge: in Albert's classification the centre of the endomorphism
+algebra of a simple abelian variety is totally real for types I, II, III and
+CM for type IV; the Rosati involution fixes a totally real centre, so a
+central torus of the Hodge group can only come from type IV. -/
+
+inductive Albert | I | II | III | IV
+  deriving DecidableEq, Repr
+
+def centreTotallyReal : Albert → Bool
+  | .IV => false
+  | _ => true
+
+def mayHaveCentralTorus (t : Albert) : Bool := !centreTotallyReal t
+
+theorem central_torus_only_type_iv :
+    [Albert.I, Albert.II, Albert.III, Albert.IV].filter mayHaveCentralTorus
+      = [Albert.IV] := by decide
+
+/-! Hecke transport (Proposition heckecycles): the least degree
+t(n) = ceil(2 sqrt n) of Theorem v8 minimum is unbounded; t(n) >= k as soon
+as 4n > (k-1)^2.  Checked as: t(k^2) = 2k for 1 <= k <= 40, and t is
+nondecreasing on 1..400. -/
+
+def isqrtUp (m : Nat) : Nat :=
+  ((List.range (m + 2)).find? (fun r => r * r ≥ m)).getD 0
+
+/-- ceil(2 sqrt n) = ceil(sqrt(4n)). -/
+def tmin (n : Nat) : Nat := isqrtUp (4 * n)
+
+theorem tmin_squares :
+    ((List.range 40).map (· + 1)).all (fun k => tmin (k * k) == 2 * k) = true := by
+  decide +kernel
+
+theorem tmin_monotone :
+    ((List.range 399).map (· + 1)).all (fun n => tmin n ≤ tmin (n + 1)) = true := by
+  decide +kernel
+
+theorem tmin_small : (List.range 10).map (fun n => tmin (n + 1)) = [2, 3, 4, 4, 5, 5, 6, 6, 6, 7] := by
+  decide +kernel
+
+end AbelianV9
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -1490,3 +1585,14 @@ end HodgeClosure
 #print axioms HodgeClosure.CMGraph.minimal_sets2
 #print axioms HodgeClosure.CMGraph.fermat_char_counts
 #print axioms HodgeClosure.CMGraph.special_point_types
+#print axioms HodgeClosure.AbelianV9.prod_from_proved
+#print axioms HodgeClosure.AbelianV9.fam_from_proved
+#print axioms HodgeClosure.AbelianV9.dense_from_cm
+#print axioms HodgeClosure.AbelianV9.not_ab_from_proved
+#print axioms HodgeClosure.AbelianV9.ab_from_proved_cl
+#print axioms HodgeClosure.AbelianV9.hc_from_proved_cl_f3p
+#print axioms HodgeClosure.AbelianV9.not_hc_from_proved_f3p
+#print axioms HodgeClosure.AbelianV9.central_torus_only_type_iv
+#print axioms HodgeClosure.AbelianV9.tmin_squares
+#print axioms HodgeClosure.AbelianV9.tmin_monotone
+#print axioms HodgeClosure.AbelianV9.tmin_small

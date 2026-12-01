@@ -1,24 +1,206 @@
-<p align="center"><img src="assets/banner.svg" alt="Hodge Classes on K3 Powers and Sixfolds" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Hodge Classes for All Abelian Varieties" width="100%"></p>
 
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.23439577"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23439577-22d3ee?style=for-the-badge" alt="DOI"></a>
-  <img src="https://img.shields.io/badge/Lean_4-159_theorems-7c5cff?style=for-the-badge" alt="Lean 4">
-  <img src="https://img.shields.io/badge/Julia-904_checks-34d399?style=for-the-badge" alt="Julia">
-  <img src="https://img.shields.io/badge/license-MIT-f59e0b?style=for-the-badge" alt="MIT">
+  <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
+  <img src="https://img.shields.io/badge/Lean_4-159_theorems-7c5cff" alt="Lean 4: 159 theorems">
+  <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
+  <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
+  <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-**Deep Bhattacharjee** (corresponding author, head of the project), Ushashi Bhattacharya.
+# Hodge Classes for All Abelian Varieties: Lean 4 Formalization
 
-| Proved | Open |
-| :--- | :--- |
-| The Hodge conjecture on all powers of every K3 surface of Picard number at least 17 | The Hodge conjecture, hence (F2) and (F3′) |
-| The Hodge conjecture on a dense union of curves in every family of K3 surfaces of transcendental rank at least 8 with real quadratic multiplication | The very general member of these families |
-| Weil classes are algebraic on every abelian sixfold of Weil type with complex multiplication | Weil classes on the very general non-split sixfold |
-| Weil classes on a dense union of special subvarieties of every family of non-split Weil sixfolds | A decomposition of the Weil class meeting the necessary condition of the paper |
-| With the 2026 CM theorem as a cited input: (F2) is equivalent to the algebraic locus being closed in every Shimura family; the Mumford link holds at every special point; the Hodge conjecture holds for every Fermat variety | The closedness itself (the variational Hodge conjecture for abelian schemes) |
+Lean 4 formalization and machine checks for the paper
 
-| Folder | Contents | Run |
-| :--- | :--- | :--- |
-| [`lean/`](lean) | Lean 4 file, no Mathlib | `lean lean/HodgeClosure.lean` |
-| [`julia/`](julia) | 52 check programs | `julia julia/run_all.jl` |
-| [`python/`](python) | Pontryagin tower checks (one, two and three levels); the support bound, the non-split polarisation, negative degrees and the Koszul gluing; twists of slope 3/2, thickened threefolds and gluings with one common twist | `python3 python/towers.py`, `python3 python/towers3.py`, `python3 python/support.py example` (also `split32`, `nonsplit`, `glue`), `python3 python/gluing.py slope` (also `thick`, `three`, `koszul`) |
+**Hodge Classes for All Abelian Varieties**
+
+## Authors
+
+- **Deep Bhattacharjee** (corresponding author and head of the project).
+  Formerly, Electro-Gravitational Space Propulsion Laboratory (EGSPL),
+  Bhubaneswar, Odisha 751030, India; formerly, University of Calcutta (Heramba
+  Chandra College), Kolkata 700029, West Bengal, India.
+  itsdeep@live.com, d.bhattacharjee@erl-forschung.de.
+  ORCID [0000-0003-0466-750X](https://orcid.org/0000-0003-0466-750X).
+- **Ushashi Bhattacharya**. Formerly, National Taiwan University, Taipei
+  106319, Taiwan. rai.bhattacharya.in@gmail.com.
+  ORCID [0009-0002-2254-3914](https://orcid.org/0009-0002-2254-3914).
+
+## What the paper proves
+
+| Statement | Input | Status |
+|---|---|---|
+| The Hodge conjecture is equivalent to (F2) and (F3′) together, and (F2) is equivalent to (AB); the minimal sets of statements that give the conjecture are exactly {F3}, {L, M}, {L, F3′}, {V, F3′}, {F2, F3′} | none | proved (Lean Section 1) |
+| The algebraic locus of a flat Hodge class is either everything or meagre; for Weil classes it is dense | none | proved |
+| Every Hodge class on an abelian variety is algebraic on a dense set of its deformations | the CM theorem of van Hoften–Sempliner | proved (Lean Section 12) |
+| The Hodge conjecture for every Fermat variety and every product of CM curves | the CM theorem | proved |
+| The Hodge conjecture for B × C, with B of CM type and C of dimension at most five with semisimple Hodge group | the CM theorem | proved |
+| (F2) holds at every CM point and on families of product type; (F2) is equivalent to the algebraic locus being closed in every Shimura family | the CM theorem | proved (Lean Section 11) |
+| The Hodge conjecture on all powers and Hilbert schemes of every K3 surface of Picard number at least 17 | Floccari's theorem | proved |
+| The Hodge conjecture on all powers of the Fricke families, N = 5, 7; real multiplication by √6, by Q(ζ₇)⁺ and Q(ζ₉)⁺, and by every Q(√d) in transcendental rank six | none (Floccari for rank six) | proved (Lean Sections 3, 4, 8) |
+| The Hodge conjecture on a dense union of curves in every family of K3 surfaces with real multiplication of degree two | Floccari's theorem | proved |
+| Weil classes are algebraic on every abelian sixfold of Weil type with complex multiplication; the Hodge conjecture for sixfolds with complex multiplication by KL | Markman's theorem | proved |
+| Weil classes are algebraic on dense quaternionic loci of every family of non-split Weil sixfolds | none | proved |
+| The sixfold link: real multiplication of Z_K is algebraic, and the link is all or nothing; link classes and the Hodge conjecture on X_t^a × Z_{K,t}^b at every special point | the CM theorem | proved (Lean Section 9) |
+| At E₀⁶ and E₀⁸ no convolution of line bundles meets the polarised criterion, with any group | none | proved (Lean Sections 5, 6, 9) |
+| The Bhattacharjee route: a Bhattacharjee bundle at one CM point of a non-split Weil sixfold family makes the Weil classes algebraic on the whole family; orbit transport, Pontryagin towers, the support bound and the survival inequality | none | proved (Lean Sections 13 to 20) |
+
+The decisive inputs named above are published or announced theorems, cited
+in the paper. "Proved" refers to the paper; the Lean file checks the finite
+arithmetic and the propositional logic of each row, not the algebraic geometry
+(see [Scope](#scope)).
+
+**Next cases.** The Hodge conjecture for the very general abelian variety is
+equivalent to the closedness of the algebraic locus in every Shimura family,
+which is the next case of the programme. For Weil classes on the very general
+non-split Weil sixfold the next case is a Bhattacharjee bundle: a perfect
+complex of polarised shape at a CM point with Ext<sup>&lt;0</sup> = 0 and
+dim Ext² = r₀. Every explicit complex tested in the paper fails at least one of the tests, which are
+in [`python/`](python) and in Sections 14 to 20 of the Lean file.
+
+## Overview
+
+The Lean file checks, in the kernel, the finite arithmetic and propositional
+logic behind the paper: the closure graph of statements and its minimal sets,
+dimension counts of the loci on which Weil classes are algebraic, the
+polynomial identities of the Fricke and Dickson families, the intersection
+numbers and isolated-block certificates at the CM point E₀⁶, the Gram matrices,
+discriminants and Witt indices behind Floccari's theorem and the sixfold link,
+the exterior algebra on E₀⁸, the contraction ranks of Markman's route, and the
+counts and inequalities of the Bhattacharjee route.
+
+| | |
+|---|---|
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 20 sections |
+| Theorems | 159 |
+| Definitions | 256 |
+| Lines | about 2,100 |
+| Theorems audited | 297 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
+| Toolchain | Lean 4.24.0, no Mathlib |
+| Julia | 52 check programs in [`julia/`](julia) |
+| Python | 4 programs in [`python/`](python) |
+
+No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
+`@[implemented_by]` attribute. Finite enumerations are discharged by
+`decide +kernel`, so every certificate is rechecked by the kernel.
+[`Axioms.lean`](Axioms.lean) collects every theorem in the `HodgeClosure`
+namespace and fails unless each depends only on the three standard axioms; its
+output is [`axioms.txt`](axioms.txt).
+
+## Building
+
+Requirements: [elan](https://github.com/leanprover/elan). The toolchain
+(Lean 4.24.0) is pinned in [`lean-toolchain`](lean-toolchain). The project
+has no dependencies.
+
+```
+lake build
+lake env lean Axioms.lean
+```
+
+On a four-core machine `lake build` takes about 8 minutes and the audit a few
+seconds. The build finishes with no errors, and the audit prints the text of
+[`axioms.txt`](axioms.txt). The same two steps run in GitHub Actions on every
+push ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)). The file
+also checks on its own with `lean lean/HodgeClosure.lean`.
+
+The Julia checks use only the standard library:
+
+```
+julia --startup-file=no julia/run_all.jl
+```
+
+The Python checks need `numpy`, `scipy` and `networkx`; each program states its
+modes and running time in its header:
+
+```
+python3 python/towers.py
+python3 python/towers3.py
+python3 python/support.py example      # also: split32, nonsplit, glue
+python3 python/gluing.py slope         # also: thick, three, koszul
+```
+
+## Main results
+
+Each row names a section of the Lean file, the statement it checks and its
+main theorems.
+
+| Section | Statement | Lean theorems |
+|---|---|---|
+| 1. Closure graph | With the implications proved in the paper and the literature as rules, the Hodge conjecture follows from exactly the minimal sets {F3}, {L, M}, {L, F3′}, {V, F3′}, {F2, F3′}, and from no proper subset of any of them | `hc_from_f2_f3p`, `hc_from_f3`, `hc_from_l_m`, `hc_from_l_f3p`, `hc_from_v_f3p`, `not_hc_from_*`, `minimal_sets_are` |
+| 2. Dimension counts | Dimensions of the loci where Weil classes are known to be algebraic; the count 26 of the link theorem; the values r = (4 + ρ)n² − 2n | `prym_dims`, `product_locus`, `hodge_count`, `kunneth_count`, `r_values` |
+| 3. Fricke families | Discriminants, roots, Euler numbers, Picard and transcendental ranks, multiplier signs for N = 5, 7 | `fricke_disc_5`, `fricke_disc_7`, `fricke_picard`, `fricke_transcendental`, `fricke_sign_cases` |
+| 4. Dickson families | The Dickson identities of the cyclic cubic fields Q(ζ₇)⁺, Q(ζ₉)⁺ and the symplectic chain bound | `dickson7_identity`, `dickson9_identity`, `symplectic_chain_bound` |
+| 5. The CM point E₀⁶ | Intersection numbers of the curves C_ζ; the signed sum of 32 threefolds equals 32(α + ᾱ); degrees of closed chains of two and three pieces | `curve_intersections`, `weil_sum_32`, `two_step_degree`, `three_step_chains` |
+| 6. Isolated blocks at E₀⁶ | The isolated blocks of total degree two sum to 7213, 2605, 2605, 0, 0, 5325 at the six configurations (bitmask certificates) | `Isolated.iso_base35`, `Isolated.iso_familyA`, …, `Isolated.six_bundles_cycles` |
+| 7. Arithmetic | r = 57, 48, 39, 30 at n = 3; trace forms of T_d; Nikulin's conditions; cubic discriminants | `r_values_n3`, `td_trace_forms`, `nikulin_conditions`, `cubic_discriminants` |
+| 8. Floccari, Weil sixfolds, the link | Gram matrices, signatures, discriminants, Hasse invariants; 1484 of the 1980 forms have Witt index two; Hodge numbers of Z_K; Pohlmann's criterion; sextic discriminants | `rmopen_gram`, `rmopen_hasse`, `witt_count`, `zk_hodge_numbers`, `pohlmann_linear`, `sextic_discriminants` |
+| 9. E₀⁸, K3 × K3, the γ link | Ωᵐ = m!·(generator) for m ≤ 4; kernel counts 484, 3668, 1876; step excess; the invariant counts of the γ link | `omega_power`, `cupkernel_counts`, `ll_excess`, `gamma_counts`, `kummer_graph` |
+| 10. Markman's route | Contraction ranks 1, 6, 6, 1 and 1, 8, 12, 8, 1; forced dimensions are Serre-consistent only at n = 3; χ on 16Zα + 4Zβ; the acyclic collapsed configuration | `secant_ranks`, `serre_only_three`, `chi_lattice`, `collapsed_acyclic` |
+| 11. The CM theorem in the graph | With the cited CM theorem, (AB) follows from closedness, and the new minimal sets | `CMGraph.ab_from_cm_cl`, `CMGraph.minimal_sets2`, `CMGraph.fermat_char_counts` |
+| 12. Abelian varieties | Products and families from the proved nodes; density from the CM theorem; the bound t_min | `AbelianV9.prod_from_proved`, `AbelianV9.dense_from_cm`, `AbelianV9.tmin_small` |
+| 13. The Bhattacharjee route | A Bhattacharjee bundle gives the Weil classes of the sixfold family; the targets r₀ | `Bhattacharjee.w6_from_bb`, `Bhattacharjee.r_target_values` |
+| 14–16. Sink, survival, orbits | Entries into a sink of a cube; the survival inequality; orbit transport and the rank count | `SinkPiece.ch_U`, `Survival.survival_bound`, `Orbit.orbit_from_bb`, `Orbit.rank_count` |
+| 17–18. Towers and supports | Riemann–Roch on three-level Pontryagin towers; the support bound | `Towers.rr_tower_tower`, `Support.support_bound` |
+| 19–20. Non-split polarisation, negative degrees | Riemann–Roch at θ_h, h = (3,1,1,1,1,1); gluing moments; the twist of slope 3/2 is not exact; thickened threefolds | `NonSplit.rr_nonsplit`, `NonSplit.glue_chi`, `NegDeg.slope_not_exact`, `NegDeg.thick_counts` |
+
+All theorem names lie in the `HodgeClosure` namespace.
+
+## Scope
+
+Nothing in this repository formalises algebraic geometry. Hodge structures,
+algebraic cycles, derived categories, Shimura varieties and the cited
+theorems (van Hoften–Sempliner, Floccari, Markman) need machinery that no Lean
+library provides yet. The Lean file checks the finite arithmetic and the
+propositional logic that the proofs of the paper use; the Julia and Python
+programs recompute every finite quantity used in the proofs. Every proved
+statement of the paper has its proof in the paper; statements obtained by
+enumeration are marked as such there.
+
+## Layout
+
+```
+lean/
+  HodgeClosure.lean         the Lean file, Sections 1 to 20
+  lean-toolchain            toolchain for checking the file on its own
+julia/
+  run_all.jl                runs every check program
+  *.jl                      52 check programs (lattices, CM points, chains, link)
+python/
+  towers.py, towers3.py     Pontryagin towers of one, two and three levels
+  support.py                support bound, non-split polarisation, Koszul gluing
+  gluing.py                 slope 3/2 twist, thickened threefolds, common twists
+assets/banner.svg           banner
+Axioms.lean                 axiom audit and #print axioms
+axioms.txt                  output of Axioms.lean
+lakefile.toml               Lake project (library HodgeClosure, source in lean/)
+lean-toolchain              Lean 4.24.0
+.github/workflows/lean.yml  build and audit on every push
+CITATION.cff                citation metadata
+```
+
+## Acknowledgements
+
+The Bhattacharjee bundles and the Bhattacharjee route through them (the
+gauge-bundle criterion, orbit transport, Pontryagin towers, gluing along cuts,
+Hecke smearing and the reflection–doubling lift) are due to Deep Bhattacharjee.
+The project was organised in [Anaxia](https://github.com/anaxia-research/anaxia),
+the research workspace of Deep Bhattacharjee, and its construction engine
+[eBLLM](https://github.com/anaxia-research/eBLLM).
+
+## Citation
+
+```bibtex
+@misc{Bhattacharjee2026Hodge,
+  author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi},
+  title        = {Hodge Classes for All Abelian Varieties},
+  year         = {2026},
+  note         = {Preprint},
+  url          = {https://github.com/anaxia-research/fermat-hodge-}
+}
+```
+
+## Licence
+
+MIT ([`LICENSE`](LICENSE)).

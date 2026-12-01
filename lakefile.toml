@@ -1,0 +1,6 @@
+name = "HodgeClosure"
+defaultTargets = ["HodgeClosure"]
+
+[[lean_lib]]
+name = "HodgeClosure"
+srcDir = "lean"

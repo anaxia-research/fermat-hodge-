@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "Hodge Classes for Abelian Varieties: Lean 4 formalization and checks"
+title: "Hodge Classes for All Abelian Varieties: Lean 4 formalization and checks"
 url: "https://github.com/anaxia-research/fermat-hodge-"
 repository-code: "https://github.com/anaxia-research/fermat-hodge-"
 authors:
@@ -16,4 +16,4 @@ keywords:
   - "Hodge conjecture"
   - "abelian varieties"
   - "Weil classes"
-abstract: "Lean 4 formalization of the finite arithmetic and propositional logic behind the paper 'Hodge Classes for Abelian Varieties', with Python and Julia programs that recompute the finite quantities used in its proofs."
+abstract: "Lean 4 formalization of the finite arithmetic and propositional logic behind the paper 'Hodge Classes for All Abelian Varieties', with Python and Julia programs that recompute the finite quantities used in its proofs."

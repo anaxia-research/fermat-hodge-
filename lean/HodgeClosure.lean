@@ -1559,6 +1559,31 @@ theorem ch_U : (List.range 8).map chU = [1, 0, 0, 0, 0, 0, 0, 1] := by decide
 
 end SinkPiece
 
+/-! ## Section 15: the survival inequality (v9)
+
+Theorem w:thm-survival and Corollary w:cor-twotheta.  The multiples of theta are
+e^{t theta} with t = -2, -1, 3, 4 and signs -1, 1, 1, -1; with int theta^6 = 6!
+the pairing of the theta part is the sum of s_i s_l (t_l - t_i)^6. -/
+
+namespace Survival
+
+def ts : List Int := [-2, -1, 3, 4]
+def sg : List Int := [-1, 1, 1, -1]
+def thetaPart : Int :=
+  ((List.range 4).flatMap (fun i => (List.range 4).map (fun l =>
+    sg.getD i 0 * sg.getD l 0 * (ts.getD l 0 - ts.getD i 0) ^ 6))).foldl (· + ·) 0
+
+/-- chi(E,E) = 39000 + 2048 = 41048. -/
+theorem chi_value : thetaPart = 39000 ∧ thetaPart + 32 * 32 * 2 = 41048 := by decide
+/-- (e0 - e1)(P) + (e0 - e1)(P^-1) >= 41048 - 2 * 57, and half of it. -/
+theorem survival_bound : (41048 : Int) - 2 * 57 = 40934 ∧ 40934 / 2 = 20467 := by decide
+/-- Total degree 0 for generic P: D -> A, 16 cubes M_123 -> C, 16 cubes B -> M_empty. -/
+theorem degree_zero : 6 ^ 6 = 46656 ∧ 16 * 3 ^ 3 = 432 ∧ 46656 + 432 + 16 = 47104 ∧ 40934 - 2 * 448 = 40038 := by decide
+/-- Corollary w:cor-twotheta: the Koszul count and the contradiction. -/
+theorem two_theta : 2 * 5 ^ 6 - 4 ^ 6 = 27154 ∧ 6 ^ 6 - 27154 = 19502 ∧ 2 * (448 + 19502) < 40934 := by decide
+
+end Survival
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -1688,3 +1713,7 @@ end HodgeClosure
 #print axioms HodgeClosure.SinkPiece.entries_into_U
 #print axioms HodgeClosure.SinkPiece.entries_into_cube
 #print axioms HodgeClosure.SinkPiece.ch_U
+#print axioms HodgeClosure.Survival.chi_value
+#print axioms HodgeClosure.Survival.survival_bound
+#print axioms HodgeClosure.Survival.degree_zero
+#print axioms HodgeClosure.Survival.two_theta

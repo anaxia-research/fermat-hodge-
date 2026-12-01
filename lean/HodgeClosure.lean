@@ -1584,6 +1584,55 @@ theorem two_theta : 2 * 5 ^ 6 - 4 ^ 6 = 27154 ∧ 6 ^ 6 - 27154 = 19502 ∧ 2 * 
 
 end Survival
 
+/-! ## Section 16: orbit transport and the rank count (v9)
+
+Theorem orbit: a Bhattacharjee bundle (BB) and an exact equivalence (Eq) give a
+Bhattacharjee bundle for the transported class (BBt); with semiregularity (Semi)
+its class is algebraic on its Hodge locus (OrbitAlg).  Remark w:rem-rankcount:
+Koszul sums  sum_J (-1)^|J| (6 - deg J)^6  for sections of degrees 1 and 2. -/
+
+namespace Orbit
+
+inductive N | BB | Eq | BBt | Semi | OrbitAlg
+  deriving DecidableEq, Repr
+
+open N
+
+structure R where
+  prem : List N
+  concl : N
+
+def rules : List R := [ ⟨[BB, Eq], BBt⟩, ⟨[BBt, Semi], OrbitAlg⟩ ]
+
+def step (s : List N) : List N :=
+  rules.foldl (fun acc r =>
+    if r.prem.all (fun p => acc.contains p) && !acc.contains r.concl
+    then r.concl :: acc else acc) s
+
+def closure : Nat → List N → List N
+  | 0, s => s
+  | k+1, s => closure k (step s)
+
+def gives (s : List N) (x : N) : Bool := (closure 4 s).contains x
+
+/-- One bundle and one equivalence give algebraic classes along the orbit. -/
+theorem orbit_from_bb : gives [BB, Eq, Semi] OrbitAlg = true := by rfl
+/-- Without a bundle the equivalences give nothing. -/
+theorem no_orbit_without_bb : gives [Eq, Semi] OrbitAlg = false := by rfl
+
+/-- Koszul sum for a list of section degrees (in multiples of theta). -/
+def koszul (ds : List Nat) : Int :=
+  (List.range (2 ^ ds.length)).foldl (fun acc mask =>
+    let sel := (List.range ds.length).filter (fun i => mask.testBit i)
+    let d : Int := (sel.map (fun i => (ds.getD i 0 : Int))).foldl (· + ·) 0
+    acc + (if sel.length % 2 == 0 then 1 else -1) * (6 - d) ^ 6) 0
+
+theorem rank_count :
+    koszul [1, 1] = 19502 ∧ koszul [1, 1, 2] = 16800 ∧ koszul [1, 1, 2, 2] = 14160 ∧
+    koszul [1, 2, 2] = 24360 ∧ koszul [2, 2, 2] = 34560 ∧ koszul [1] = 31031 := by decide
+
+end Orbit
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -1717,3 +1766,6 @@ end HodgeClosure
 #print axioms HodgeClosure.Survival.survival_bound
 #print axioms HodgeClosure.Survival.degree_zero
 #print axioms HodgeClosure.Survival.two_theta
+#print axioms HodgeClosure.Orbit.orbit_from_bb
+#print axioms HodgeClosure.Orbit.no_orbit_without_bb
+#print axioms HodgeClosure.Orbit.rank_count

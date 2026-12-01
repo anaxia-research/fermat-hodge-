@@ -1,0 +1,78 @@
+import HodgeClosure
+import Lean
+
+/-!
+# Axiom audit
+
+`lake env lean Axioms.lean` checks every theorem whose name lies in the
+`HodgeClosure` namespace, including private and auxiliary ones. It fails if any of
+them depends on an axiom other than `propext`, `Classical.choice` and
+`Quot.sound`; this also excludes `sorryAx` and `Lean.ofReduceBool`. It then
+prints the axioms of the main results individually.
+-/
+
+open Lean Elab Command
+
+/-- Collect every theorem in the `HodgeClosure` namespace and check its axioms. -/
+elab "#audit_hodge_closure" : command => do
+  let env ← getEnv
+  let standard : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let names := env.constants.fold (init := (#[] : Array Name)) fun acc n info =>
+    match info with
+    | .thmInfo _ => if (`HodgeClosure).isPrefixOf (privateToUserName n) then acc.push n else acc
+    | _ => acc
+  if names.isEmpty then
+    throwError "no theorem in the HodgeClosure namespace"
+  let mut bad : Array MessageData := #[]
+  for n in names do
+    let axs ← collectAxioms n
+    let extra := axs.filter (fun a => !standard.contains a)
+    unless extra.isEmpty do
+      bad := bad.push m!"{n}: {extra}"
+  unless bad.isEmpty do
+    throwError m!"theorems with non-standard axioms:\n{MessageData.joinSep bad.toList "\n"}"
+  logInfo m!"{names.size} theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound."
+
+#audit_hodge_closure
+
+/-! ## Main results -/
+
+-- Section 1: the closure graph and its minimal sets
+#print axioms HodgeClosure.hc_from_f2_f3p
+#print axioms HodgeClosure.hc_from_f3
+#print axioms HodgeClosure.hc_from_l_m
+#print axioms HodgeClosure.hc_from_l_f3p
+#print axioms HodgeClosure.hc_from_v_f3p
+#print axioms HodgeClosure.minimal_sets_are
+-- Sections 3 and 4: Fricke and Dickson families
+#print axioms HodgeClosure.fricke_picard
+#print axioms HodgeClosure.fricke_sign_cases
+#print axioms HodgeClosure.dickson7_identity
+#print axioms HodgeClosure.dickson9_identity
+-- Sections 5 and 6: the point E_0^6
+#print axioms HodgeClosure.weil_sum_32
+#print axioms HodgeClosure.three_step_chains
+#print axioms HodgeClosure.Isolated.iso_base35
+-- Section 8: Floccari's theorem, Weil sixfolds and the link
+#print axioms HodgeClosure.witt_count
+#print axioms HodgeClosure.zk_hodge_numbers
+#print axioms HodgeClosure.sextic_discriminants
+-- Section 9: E_0^8 and the gamma link
+#print axioms HodgeClosure.omega_power
+#print axioms HodgeClosure.gamma_counts
+-- Section 10: Markman's route on eightfolds
+#print axioms HodgeClosure.secant_ranks
+#print axioms HodgeClosure.serre_only_three
+-- Section 11: the CM theorem in the closure graph
+#print axioms HodgeClosure.CMGraph.ab_from_cm_cl
+#print axioms HodgeClosure.CMGraph.minimal_sets2
+-- Sections 12 to 20: abelian varieties and the Bhattacharjee route
+#print axioms HodgeClosure.AbelianV9.dense_from_cm
+#print axioms HodgeClosure.AbelianV9.prod_from_proved
+#print axioms HodgeClosure.Bhattacharjee.w6_from_bb
+#print axioms HodgeClosure.Survival.survival_bound
+#print axioms HodgeClosure.Orbit.orbit_from_bb
+#print axioms HodgeClosure.Towers.rr_tower_tower
+#print axioms HodgeClosure.Support.support_bound
+#print axioms HodgeClosure.NonSplit.rr_nonsplit
+#print axioms HodgeClosure.NegDeg.slope_not_exact

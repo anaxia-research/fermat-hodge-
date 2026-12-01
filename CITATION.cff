@@ -1,11 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite the archived source and verification package when using this work."
+message: "If you use this software, please cite it as below."
 type: software
-title: "Hodge Classes on K3 Powers and Sixfolds"
-version: "5.0.0"
-date-released: "2026-11-13"
-url: "https://github.com/creelie/fermat-hodge-"
-repository-code: "https://github.com/creelie/fermat-hodge-"
+title: "Hodge Classes for All Abelian Varieties: Lean 4 formalization and checks"
+url: "https://github.com/anaxia-research/fermat-hodge-"
+repository-code: "https://github.com/anaxia-research/fermat-hodge-"
 authors:
   - family-names: Bhattacharjee
     given-names: Deep
@@ -13,6 +11,9 @@ authors:
   - family-names: Bhattacharya
     given-names: Ushashi
     orcid: "https://orcid.org/0009-0002-2254-3914"
-license: CC-BY-4.0
-abstract: "The Hodge conjecture holds on all powers of every K3 surface of Picard number at least seventeen, and Weil classes are algebraic on every abelian sixfold of Weil type with complex multiplication. The Hodge conjecture, (F2) and (F3') remain open."
-doi: "10.5281/zenodo.23439577"
+license: MIT
+keywords:
+  - "Hodge conjecture"
+  - "abelian varieties"
+  - "Weil classes"
+abstract: "Lean 4 formalization of the finite arithmetic and propositional logic behind the paper 'Hodge Classes for All Abelian Varieties', with Python and Julia programs that recompute the finite quantities used in its proofs."

@@ -63,9 +63,14 @@ by their labels in the LaTeX source.  What is checked is
              type (1,0) for the Fermat curves of degree 3 to 24
              (Corollary fermatall), and the types at a special point of
              the Shimura curve (Theorem linkallcm).
+  Sections 12-16 the gauge-bundle route, the sink lemma, the survival
+             inequality, orbit transport and the Koszul rank count.
+  Section 17 Pontryagin towers of three levels: the Ext groups of tower
+             pieces against Riemann-Roch and the page of the tower with
+             levels 1, 2, -2 (Theorem w:thm-threelevels).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
-Sections 6 and 9 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
+Sections 6, 9 and 17 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
 and integers and the omega tactic; `native_decide` is not
 used.  The block at the end prints the axioms of each one.
 -/
@@ -1633,6 +1638,115 @@ theorem rank_count :
 
 end Orbit
 
+/-! ## Section 17: Pontryagin towers of three levels (v9)
+
+Proposition w:prop-towerext and Theorem w:thm-threelevels: the Ext groups between
+tower pieces O_{Y_zeta} (x) U_t and line-bundle pieces U_s on the dual abelian
+variety at a general translation and twist, the page of the three-level tower
+with levels 1, 2, -2 by total degree (by `decide +kernel` over all 100 x 100
+pairs), its Euler characteristic 41048 = 2 * 32^2 + 39000, the bound q_0, and the
+agreement of the dimensions with Riemann-Roch on A. -/
+
+namespace Towers
+
+/-- the 32 exponent vectors z in {0,1,2,3}^3 with even sum (zeta = i^z) -/
+def Z : List (Nat × Nat × Nat) :=
+  (List.range 4).flatMap fun a => (List.range 4).flatMap fun b =>
+    (List.range 4).filterMap fun c => if (a + b + c) % 2 == 0 then some (a, b, c) else none
+
+def cz (z : Nat × Nat × Nat) : Nat := if (z.1 + z.2.1 + z.2.2) % 4 == 0 then 0 else 1
+
+/-- |i^a - i^b|^2 -/
+def sq (a b : Nat) : Nat :=
+  let d := (a + 4 - b) % 4
+  if d == 0 then 0 else if d == 2 then 4 else 2
+
+inductive Pc
+  | T (z : Nat × Nat × Nat) (t : Int)
+  | M (s : Int)
+
+def iabs (x : Int) : Nat := x.natAbs
+
+/-- generic Ext group between two pieces: (degree, dimension), or none -/
+def generic : Pc → Pc → Option (Int × Nat)
+  | .M s, .M s' =>
+      if s == s' then none
+      else some (if (s' - s) * s * s' > 0 then 0 else 6, iabs (s - s') ^ 6)
+  | .M s, .T _ t =>
+      if s == t then none
+      else some (if (t - s) * s * t > 0 then 0 else 3, 8 * iabs (s * t) ^ 3 * iabs (s - t) ^ 3)
+  | .T _ t, .M s =>
+      if s == t then none
+      else some (if (s - t) * s * t > 0 then 3 else 6, 8 * iabs (s * t) ^ 3 * iabs (s - t) ^ 3)
+  | .T z t, .T z' t' =>
+      if z.1 == z'.1 || z.2.1 == z'.2.1 || z.2.2 == z'.2.2 then none
+      else some (3, sq z.1 z'.1 * sq z.2.1 z'.2.1 * sq z.2.2 z'.2.2 * iabs (t * t') ^ 6)
+
+/-- the three-level tower of Theorem w:thm-threelevels(iv) on the dual side:
+levels 1, 2, -2 with c = 0 pieces in degrees 0, 1, 2 and c = 1 pieces one lower,
+and G_{-2}, G_{-1}, G_3, G_4 in degrees 0, 1, 1, 0 -/
+def pieces : List (Pc × Int) :=
+  ([(1, 0), (2, 1), (-2, 2)] : List (Int × Int)).flatMap (fun (t, b) =>
+    Z.map fun z => (Pc.T z t, b - (cz z : Int))) ++
+  [(Pc.M (-2), 0), (Pc.M (-1), 1), (Pc.M 3, 1), (Pc.M 4, 0)]
+
+/-- total dimension in total degree m (pairs of distinct positions) -/
+def page (m : Int) : Nat :=
+  let idx := List.range pieces.length
+  idx.foldl (fun acc a => idx.foldl (fun acc b =>
+    if a == b then acc else
+    match pieces[a]?, pieces[b]? with
+    | some (pa, sa), some (pb, sb) =>
+        match generic pa pb with
+        | some (k, v) => if k + sb - sa == m then acc + v else acc
+        | none => acc
+    | _, _ => acc) acc) 0
+
+theorem page_values :
+    ([-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8] : List Int).map page =
+      [0, 15626, 3670592, 28502282, 49455616, 49175552, 49455616, 28502282, 3670592, 15626, 0] := by
+  decide +kernel
+
+/-- Theorem w:thm-threelevels(i),(iv): the alternating sum of the page is chi(E,E) = 2 N^2 + 39000
+with N = 32 (-1 + 64 - 64) = -32, and q_0 = p_0 - p_{-1} satisfies chi <= 2 q_0 + 114. -/
+theorem page_chi :
+    (32 * (-1 + 64 - 64) : Int) = -32 ∧
+    2 * (-32 : Int) ^ 2 + 39000 = 41048 ∧
+    (-15626 + 3670592 - 28502282 + 49455616 - 49175552 + 49455616 - 28502282 + 3670592 - 15626 : Int) = 41048 ∧
+    (3670592 - 15626 : Int) = 3654966 ∧ (41048 : Int) ≤ 2 * 3654966 + 114 := by decide
+
+/-- |i^a - i^b|^2 from the Gaussian integers i^a = (re, im): the table sq is the squared distance. -/
+def gi (a : Nat) : Int × Int :=
+  match a % 4 with | 0 => (1, 0) | 1 => (0, 1) | 2 => (-1, 0) | _ => (0, -1)
+theorem sq_is_norm :
+    (List.range 4).all (fun a => (List.range 4).all (fun b =>
+      ((gi a).1 - (gi b).1) ^ 2 + ((gi a).2 - (gi b).2) ^ 2 == (sq a b : Int))) = true := by decide
+
+def grid : List Int := [-4, -3, -2, -1, 1, 2, 3, 4]
+def signed : Option (Int × Nat) → Int
+  | some (k, v) => (if k % 2 == 0 then 1 else -1) * (v : Int)
+  | none => 0
+
+/-- Proposition w:prop-towerext against Riemann-Roch on A: with the odd shift of the transform
+between a tower piece and a line bundle, chi(L^s, O_Z * L^t) = 8 s^3 t^3 (s - t)^3 and
+chi(O_Z * L^t, L^s) = 8 s^3 t^3 (s - t)^3, and chi(L^s, L^s') = (s' - s)^6, for |s|, |t| <= 4. -/
+theorem rr_line_tower :
+    grid.all (fun s => grid.all (fun t =>
+      signed (generic (.M s) (.T (0, 0, 0) t)) == -(8 * s ^ 3 * t ^ 3 * (s - t) ^ 3) &&
+      signed (generic (.T (0, 0, 0) t) (.M s)) == -(8 * s ^ 3 * t ^ 3 * (s - t) ^ 3) &&
+      signed (generic (.M s) (.M t)) == (if s == t then 0 else (t - s) ^ 6))) = true := by decide +kernel
+
+/-- chi(O_Z * L^t, O_Z' * L^t') = -(t t')^6 prod |zeta_j - zeta'_j|^2 when no coordinate agrees, for all
+pairs of the 32 threefolds and |t|, |t'| <= 2 (and the generic group vanishes otherwise). -/
+theorem rr_tower_tower :
+    Z.all (fun z => Z.all (fun z' => ([-2, -1, 1, 2] : List Int).all (fun t =>
+      ([-2, -1, 1, 2] : List Int).all (fun u =>
+        signed (generic (.T z t) (.T z' u)) ==
+          -((t * u) ^ 6 * (sq z.1 z'.1 * sq z.2.1 z'.2.1 * sq z.2.2 z'.2.2 : Nat)))))) = true := by
+  decide +kernel
+
+end Towers
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -1769,3 +1883,8 @@ end HodgeClosure
 #print axioms HodgeClosure.Orbit.orbit_from_bb
 #print axioms HodgeClosure.Orbit.no_orbit_without_bb
 #print axioms HodgeClosure.Orbit.rank_count
+#print axioms HodgeClosure.Towers.page_values
+#print axioms HodgeClosure.Towers.page_chi
+#print axioms HodgeClosure.Towers.sq_is_norm
+#print axioms HodgeClosure.Towers.rr_line_tower
+#print axioms HodgeClosure.Towers.rr_tower_tower

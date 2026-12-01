@@ -66,3 +66,23 @@ ts = (-2, -1, 3, 4); sg = (-1, 1, 1, -1)
 @assert sum(sg[i] * sg[l] * (ts[l] - ts[i])^6 for i in 1:4, l in 1:4) == 39000
 @assert 39000 + 2048 == chi && 2 * 5^6 - 4^6 == 27154 && 6^6 - 27154 == 19502 && 2 * (448 + 19502) < 41048 - 114
 println("survival checks passed")
+
+# Remark w:rem-rankcount: leading-order kernel on the D->A block, sum over J of (-1)^|J| det(6 theta - c_J),
+# for the sections s, s' (class theta), t (2 theta) and u (4 theta - m_123 of a cube with c = 1).
+hdet(H::Herm) = prod(blockdet(H, j) for j in 1:3)
+c1cube = findfirst(c -> c[2] == 1, cubes)
+m123 = pieces[findfirst(P -> P.cube == c1cube && length(P.S) == 3, pieces)].H
+cls = Dict("s" => tI(1), "sp" => tI(1), "t" => tI(2), "u" => tI(4) - m123)
+function kernel(lst)
+    K = 0
+    for mask in 0:(2^length(lst) - 1)
+        H = tI(6); r = 0
+        for i in 1:length(lst); if (mask >> (i - 1)) & 1 == 1; H = H - cls[lst[i]]; r += 1 end end
+        K += (-1)^r * hdet(H)
+    end
+    K
+end
+@assert kernel(["s", "sp"]) == 19502 && kernel(["s", "sp", "u"]) == 19044
+@assert kernel(["s", "sp", "t"]) == 16800 && kernel(["s", "sp", "t", "t"]) == 14160
+@assert kernel(["s", "t", "t"]) == 24360 && kernel(["t", "t", "t"]) == 34560
+println("rank count checks passed")

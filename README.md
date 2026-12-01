@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="On the Hodge Conjecture for Abelian Varieties" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Hodge Classes for Abelian Varieties" width="100%"></p>
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
@@ -8,11 +8,11 @@
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-# On the Hodge Conjecture for Abelian Varieties: Lean 4 Formalization
+# Hodge Classes for Abelian Varieties: Lean 4 Formalization
 
 Lean 4 formalization and machine checks for the paper
 
-**On the Hodge Conjecture for Abelian Varieties**
+**Hodge Classes for Abelian Varieties**
 
 ## Authors
 
@@ -194,7 +194,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 ```bibtex
 @misc{Bhattacharjee2026Hodge,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi},
-  title        = {On the Hodge Conjecture for Abelian Varieties},
+  title        = {Hodge Classes for Abelian Varieties},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/fermat-hodge-}

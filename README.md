@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://doi.org/10.5281/zenodo.23439577"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23439577-22d3ee?style=for-the-badge" alt="DOI"></a>
-  <img src="https://img.shields.io/badge/Lean_4-139_theorems-7c5cff?style=for-the-badge" alt="Lean 4">
+  <img src="https://img.shields.io/badge/Lean_4-159_theorems-7c5cff?style=for-the-badge" alt="Lean 4">
   <img src="https://img.shields.io/badge/Julia-904_checks-34d399?style=for-the-badge" alt="Julia">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b?style=for-the-badge" alt="MIT">
 </p>
@@ -21,4 +21,4 @@
 | :--- | :--- | :--- |
 | [`lean/`](lean) | Lean 4 file, no Mathlib | `lean lean/HodgeClosure.lean` |
 | [`julia/`](julia) | 52 check programs | `julia julia/run_all.jl` |
-| [`python/`](python) | Pontryagin tower checks (one, two and three levels) | `python3 python/towers.py`, `python3 python/towers3.py` |
+| [`python/`](python) | Pontryagin tower checks (one, two and three levels); the support bound, the non-split polarisation, negative degrees and the Koszul gluing; twists of slope 3/2, thickened threefolds and gluings with one common twist | `python3 python/towers.py`, `python3 python/towers3.py`, `python3 python/support.py example` (also `split32`, `nonsplit`, `glue`), `python3 python/gluing.py slope` (also `thick`, `three`, `koszul`) |

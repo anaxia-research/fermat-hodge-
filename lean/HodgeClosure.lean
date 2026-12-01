@@ -1747,6 +1747,219 @@ theorem rr_tower_tower :
 
 end Towers
 
+
+/-! ## Section 18: the support bound for three-level towers (v9)
+
+Proposition w:prop-support and Theorem w:thm-supporttowers(i). The differential of the harmonic
+model of Hom(E, g^*E) moves a block (a, b) only to blocks (c, e) with a path of the window graph
+from c to a and from b to e; the window graph has an edge a -> b when the Ext window of the pair
+contains a degree of total degree one. For the tower of Theorem w:thm-threelevels(iv): no edge
+enters G_4; the descendants of G_4 and the ancestors of the pieces F_{zeta,-2} with c(zeta) = 0
+carry no block of total degree one between them; the blocks of total degree two from G_4 to those
+pieces have dimension 14155776, and the whole row of G_4 in total degree three has dimension
+745472; so Ext^2(E, g^*E) has dimension at least 13410304 > 57. -/
+
+namespace Support
+open Towers
+
+/-- sign of slope(b) - slope(a) for the slopes -1/x, -1/y: the sign of (y - x) x y -/
+def lam (x y : Int) : Int := (y - x) * x * y
+
+def level : Pc → Int
+  | .T _ t => t
+  | .M s => s
+
+def dcount (z z' : Nat × Nat × Nat) : Int :=
+  (if z.1 == z'.1 then 1 else 0) + (if z.2.1 == z'.2.1 then 1 else 0) + (if z.2.2 == z'.2.2 then 1 else 0)
+
+/-- does the window of the pair (p, p') contain the Ext degree q? -/
+def inWindow (p p' : Pc) (q : Int) : Bool :=
+  let l := lam (level p) (level p')
+  match p, p' with
+  | .M _, .M _ => if l > 0 then q == 0 else if l < 0 then q == 6 else false
+  | .M _, .T _ _ => if l > 0 then q == 0 else if l < 0 then q == 3 else (0 ≤ q && q ≤ 3)
+  | .T _ _, .M _ => if l > 0 then q == 3 else if l < 0 then q == 6 else (3 ≤ q && q ≤ 6)
+  | .T z _, .T z' _ =>
+      let d := dcount z z'
+      if l > 0 then (3 - d ≤ q && q ≤ 3) else if l < 0 then (3 ≤ q && q ≤ 3 + d)
+      else (3 - d ≤ q && q ≤ 3 + d)
+
+def n : Nat := Towers.pieces.length
+
+def pc (i : Nat) : Pc × Int := Towers.pieces.getD i (Pc.M 0, 0)
+
+/-- window edge a -> b of total degree one -/
+def edge (a b : Nat) : Bool :=
+  a != b && inWindow (pc a).1 (pc b).1 (1 + (pc a).2 - (pc b).2)
+
+/-- generic block (a, b) has total degree m -/
+def blockDeg (a b : Nat) (m : Int) : Bool :=
+  a != b && match generic (pc a).1 (pc b).1 with
+    | some (k, _) => k + (pc b).2 - (pc a).2 == m
+    | none => false
+
+def blockDim (a b : Nat) (m : Int) : Nat :=
+  if a == b then 0 else match generic (pc a).1 (pc b).1 with
+    | some (k, v) => if k + (pc b).2 - (pc a).2 == m then v else 0
+    | none => 0
+
+/-- one step of closure: add every piece reached by an edge (forward) or reaching one (backward) -/
+def stepF (S : List Bool) : List Bool :=
+  (List.range n).map fun b => S.getD b false || (List.range n).any fun a => S.getD a false && edge a b
+def stepB (S : List Bool) : List Bool :=
+  (List.range n).map fun a => S.getD a false || (List.range n).any fun b => S.getD b false && edge a b
+def iter (f : List Bool → List Bool) : Nat → List Bool → List Bool
+  | 0, S => S
+  | k + 1, S => iter f k (f S)
+
+def g4 : Nat := 99
+def isY (i : Nat) : Bool :=
+  match (pc i).1 with
+  | .T z t => t == -2 && cz z == 0
+  | .M _ => false
+
+def desc : List Bool := iter stepF 8 ((List.range n).map fun i => i == g4)
+def anc : List Bool := iter stepB 8 ((List.range n).map isY)
+
+theorem g4_is_G4 : n = 100 ∧ (match (pc g4).1 with | .M s => s == 4 | _ => false) = true := by decide
+
+/-- no window edge enters G_4 -/
+theorem no_edge_into_g4 : (List.range n).all (fun a => !edge a g4) = true := by decide +kernel
+
+/-- the closures are stable after eight steps -/
+theorem desc_stable : stepF desc = desc := by decide +kernel
+theorem anc_stable : stepB anc = anc := by decide +kernel
+
+/-- no block of total degree one runs from a descendant of G_4 to an ancestor of the pieces of Y -/
+theorem nothing_precedes_y :
+    (List.range n).all (fun a => (List.range n).all (fun b =>
+      !(desc.getD a false && anc.getD b false && blockDeg a b 1))) = true := by decide +kernel
+
+theorem y_dim :
+    ((List.range n).filter isY).foldl (fun acc b => acc + blockDim g4 b 2) 0 = 14155776 := by
+  decide +kernel
+
+theorem row_three : (List.range n).foldl (fun acc b => acc + blockDim g4 b 3) 0 = 745472 := by
+  decide +kernel
+
+theorem support_bound : 14155776 - 745472 = 13410304 ∧ 57 < 13410304 ∧
+    16 * (8 * (4 * 2) ^ 3 * 6 ^ 3) = 14155776 ∧ 16 * (8 * 4 ^ 3 * 3 ^ 3) + 16 * (8 * (4 * 2) ^ 3 * 2 ^ 3) = 745472 := by
+  decide
+
+end Support
+
+
+/-! ## Section 19: the non-split polarisation theta_h, h = (3,1,1,1,1,1) (v9)
+
+Proposition w:prop-nonsplitext, Theorem w:thm-nonsplit and Proposition w:prop-koszulglue.
+With c = (2/3, 1, 1) the eigenvalues of the slope of Ext(G^h_s, F_{zeta,t}) on Y_zeta are
+lambda_1 = (2t - 3s)/(3st) and lambda_2 = lambda_3 = (t - s)/(st). The group sits in the degree
+#{j : lambda_j < 0} and has dimension 8 |st|^3 |3s - 2t| |s - t|^2; it vanishes when some lambda_j = 0.
+Riemann-Roch on A gives chi(L_h^s, O_Z * L^t) = st(6s - 4t) (st(2s - 2t))^2, and the Fourier-Mukai
+transform moves a tower piece by three, so chi = -(-1)^degree * dimension. -/
+
+namespace NonSplit
+
+/-- Riemann-Roch on A: the product over the three Weil surfaces of st(2s h h' - t(h + h')) -/
+def chiA (s t : Int) : Int := (s * t * (6 * s - 4 * t)) * (s * t * (2 * s - 2 * t)) ^ 2
+
+/-- the dimension on the dual side -/
+def dimNS (s t : Int) : Int := 8 * (s * t).natAbs ^ 3 * (3 * s - 2 * t).natAbs * (s - t).natAbs ^ 2
+
+/-- sign of lambda_1 times 3st... : lambda_1 < 0 iff (2t - 3s) s t < 0 -/
+def neg1 (s t : Int) : Bool := decide ((2 * t - 3 * s) * s * t < 0)
+def neg2 (s t : Int) : Bool := decide ((t - s) * s * t < 0)
+def degen (s t : Int) : Bool := (2 * t - 3 * s == 0) || (t - s == 0)
+def degree (s t : Int) : Nat := (if neg1 s t then 1 else 0) + (if neg2 s t then 2 else 0)
+
+def rng : List Int := [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]
+
+/-- Riemann-Roch agrees with the dual-side groups for all 0 < |s|, |t| <= 6 -/
+theorem rr_nonsplit : rng.all (fun s => rng.all (fun t =>
+    if degen s t then chiA s t == 0
+    else chiA s t == -((-1 : Int) ^ degree s t) * dimNS s t)) = true := by decide
+
+/-- in the range of Theorem w:thm-nonsplit (s in -3..4, t in +-1, +-2, +-3) the groups sit in
+degree 0 or 3 only, and vanish exactly at s = t and at (s, t) = (2, 3), (-2, -3) -/
+theorem degrees_in_range :
+    ([-3, -2, -1, 1, 2, 3, 4] : List Int).all (fun s => ([-3, -2, -1, 1, 2, 3] : List Int).all (fun t =>
+      if degen s t then (s == t) || (s == 2 && t == 3) || (s == -2 && t == -3)
+      else (degree s t == 0 || degree s t == 3))) = true := by decide +kernel
+
+/-- the first mixed degree outside the range: (s, t) = (3, 4) has its group in degree one -/
+theorem mixed_at_three_four : degree 3 4 = 1 ∧ dimNS 3 4 = 13824 := by decide
+
+/-- Theorem w:thm-nonsplit(iii): chi of the tower (1, 2, -2) with L_h^{-2}, L_h^{-1}, L_h^3, L_h^4 at
+degrees 0, 1, 1, 0 equals 2 N^2 + 3 sum, N = -32, and equals the alternating sum of the page -/
+theorem example_chi :
+    let es : List (Int × Int) := [(-2, 1), (-1, -1), (3, -1), (4, 1)]
+    2 * 32 ^ 2 + 3 * (es.foldl (fun acc x => acc + es.foldl (fun a y => a + x.2 * y.2 * (y.1 - x.1) ^ 6) 0) 0)
+      = 119048 ∧
+    (-46878 + 9301696 - 57726750 + 76188160 - 55313408 + 76188160 - 57726750 + 9301696 - 46878 : Int)
+      = 119048 := by decide
+
+/-- Proposition w:prop-koszulglue: the character of the Koszul part has Hankel rank three, chi = 25088,
+and the page of total degree two and the support bound for k = 6, a = 2, o = -1 -/
+def mom (j : Nat) : Int := 2 ^ j - 2 * 4 ^ j + 6 ^ j
+
+theorem glue_moments : (List.range 5).map mom = [0, 0, 8, 96, 800] ∧
+    mom 0 * (mom 2 * mom 4 - mom 3 * mom 3) - mom 1 * (mom 1 * mom 4 - mom 3 * mom 2)
+      + mom 2 * (mom 1 * mom 3 - mom 2 * mom 2) = -512 := by decide
+
+theorem glue_chi : 2 * 32 ^ 2 + 3 * (2 * 4 ^ 6 - 8 * 2 ^ 6) = (25088 : Int) := by decide
+
+theorem glue_page : 3 * 4 ^ 6 = 12288 ∧ 16 * (16 * 4 ^ 3) = 16384 ∧ 2 * 16 * (16 * 2 ^ 3) = 4096 ∧
+    12288 + 16384 + 4096 + 2560 = 35328 ∧ 4 * (3 * 2 ^ 6) = 768 ∧
+    35328 - 768 - 20480 = 14080 ∧ 57 < 14080 := by decide
+
+end NonSplit
+
+
+/-! ## Section 20: negative degrees, a twist of slope 3/2 and thickened threefolds (v9)
+
+Proposition w:prop-negdeg, Example w:ex-slope and Proposition w:prop-thick at h = (3,1,1,1,1,1). On the three
+curves of each Z_zeta the class theta_h has degrees d = (4,2,2); the twist M has degrees mu = (6,3,3). -/
+
+namespace NegDeg
+
+/-- exactness in negative degrees: with r_t = p_t - r_{t-1}, every r_t must lie in [0, p_{t+1}]; the list runs
+from the lowest page to p_0 -/
+def exactAux : Int → List Int → Bool
+  | _, [] => true
+  | rp, p :: tl =>
+    match tl with
+    | [] => true
+    | q :: _ => decide (0 ≤ p - rp) && decide (p - rp ≤ q) && exactAux (p - rp) tl
+def exactNeg (ps : List Int) : Bool := exactAux 0 ps
+
+/-- the pages p_{-5}, ..., p_0 of the tower of Example w:ex-slope at a general twist -/
+def slopePages : List Int := [0, 384, 3, 928, 198, 2560]
+
+theorem slope_not_exact : exactNeg slopePages = false := by decide
+
+/-- p_{-4} is two copies of Hom(O, L_h^2 (x) P) = 3 * 2^6, p_{-3} is Hom(O, L_h (x) P) = 3, and the bounds 381 (general
+twist) and 379 (trivial twist, where Hom(L_h^2, L_h^2) adds two) -/
+theorem slope_degree_minus_four :
+    2 * (3 * 2 ^ 6) = (384 : Int) ∧ 384 - 3 = (381 : Int) ∧ 384 - (3 + 2) = (379 : Int) := by decide
+
+/-- the section and trace dimensions of the chains O -> Z (x) M -> L^2 and L -> Z (x) M -> L^2 -/
+theorem slope_chains :
+    6 * 3 * 3 = 54 ∧ (8 - 6) * (4 - 3) * (4 - 3) = 2 ∧ (6 - 4) * (3 - 2) * (3 - 2) = 2 := by decide
+
+/-- P(x) = -1 + e^x - e^{2x}: moments mu_j = -0^j + 1 - 2^j and the 3 x 3 Hankel determinant 4 -/
+def mom (j : Nat) : Int := -(if j = 0 then 1 else 0) + 1 - 2 ^ j
+
+theorem slope_hankel : (List.range 5).map mom = [-1, -1, -3, -7, -15] ∧
+    mom 0 * (mom 2 * mom 4 - mom 3 * mom 3) - mom 1 * (mom 1 * mom 4 - mom 3 * mom 2)
+      + mom 2 * (mom 1 * mom 3 - mom 2 * mom 2) = 4 := by decide
+
+/-- Proposition w:prop-thick: residual degrees on the test curves (negative), the source dimension 16 * 16 * 48,
+the rank bound 40 * 15 * 15 for the reduced threefolds, and the multiplicity 4 * 3 * 3 -/
+theorem thick_counts :
+    4 * (1 * 1 + 1 * 1) - 3 * (1 + 1) ^ 2 = (-4 : Int) ∧ 4 * (1 * 3 ^ 2 + 3 * 1 ^ 2) - 4 * (3 + 1) ^ 2 = (-16 : Int) ∧
+    16 * 16 * 48 = 12288 ∧ (48 - 8) * (16 - 1) * (16 - 1) = 9000 ∧ 9000 < 12288 ∧ 4 * 3 * 3 = 36 := by decide
+
+end NegDeg
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -1888,3 +2101,23 @@ end HodgeClosure
 #print axioms HodgeClosure.Towers.sq_is_norm
 #print axioms HodgeClosure.Towers.rr_line_tower
 #print axioms HodgeClosure.Towers.rr_tower_tower
+#print axioms HodgeClosure.Support.g4_is_G4
+#print axioms HodgeClosure.Support.no_edge_into_g4
+#print axioms HodgeClosure.Support.desc_stable
+#print axioms HodgeClosure.Support.anc_stable
+#print axioms HodgeClosure.Support.nothing_precedes_y
+#print axioms HodgeClosure.Support.y_dim
+#print axioms HodgeClosure.Support.row_three
+#print axioms HodgeClosure.Support.support_bound
+#print axioms HodgeClosure.NonSplit.rr_nonsplit
+#print axioms HodgeClosure.NonSplit.degrees_in_range
+#print axioms HodgeClosure.NonSplit.mixed_at_three_four
+#print axioms HodgeClosure.NonSplit.example_chi
+#print axioms HodgeClosure.NonSplit.glue_moments
+#print axioms HodgeClosure.NonSplit.glue_chi
+#print axioms HodgeClosure.NonSplit.glue_page
+#print axioms HodgeClosure.NegDeg.slope_not_exact
+#print axioms HodgeClosure.NegDeg.slope_degree_minus_four
+#print axioms HodgeClosure.NegDeg.slope_chains
+#print axioms HodgeClosure.NegDeg.slope_hankel
+#print axioms HodgeClosure.NegDeg.thick_counts

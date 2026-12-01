@@ -1,0 +1,32 @@
+297 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
+'HodgeClosure.hc_from_f3' does not depend on any axioms
+'HodgeClosure.hc_from_l_m' does not depend on any axioms
+'HodgeClosure.hc_from_l_f3p' does not depend on any axioms
+'HodgeClosure.hc_from_v_f3p' does not depend on any axioms
+'HodgeClosure.minimal_sets_are' does not depend on any axioms
+'HodgeClosure.fricke_picard' does not depend on any axioms
+'HodgeClosure.fricke_sign_cases' does not depend on any axioms
+'HodgeClosure.dickson7_identity' does not depend on any axioms
+'HodgeClosure.dickson9_identity' does not depend on any axioms
+'HodgeClosure.weil_sum_32' does not depend on any axioms
+'HodgeClosure.three_step_chains' does not depend on any axioms
+'HodgeClosure.Isolated.iso_base35' depends on axioms: [propext]
+'HodgeClosure.witt_count' does not depend on any axioms
+'HodgeClosure.zk_hodge_numbers' does not depend on any axioms
+'HodgeClosure.sextic_discriminants' does not depend on any axioms
+'HodgeClosure.omega_power' depends on axioms: [propext]
+'HodgeClosure.gamma_counts' does not depend on any axioms
+'HodgeClosure.secant_ranks' does not depend on any axioms
+'HodgeClosure.serre_only_three' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.CMGraph.ab_from_cm_cl' does not depend on any axioms
+'HodgeClosure.CMGraph.minimal_sets2' does not depend on any axioms
+'HodgeClosure.AbelianV9.dense_from_cm' does not depend on any axioms
+'HodgeClosure.AbelianV9.prod_from_proved' does not depend on any axioms
+'HodgeClosure.Bhattacharjee.w6_from_bb' does not depend on any axioms
+'HodgeClosure.Survival.survival_bound' does not depend on any axioms
+'HodgeClosure.Orbit.orbit_from_bb' does not depend on any axioms
+'HodgeClosure.Towers.rr_tower_tower' does not depend on any axioms
+'HodgeClosure.Support.support_bound' does not depend on any axioms
+'HodgeClosure.NonSplit.rr_nonsplit' does not depend on any axioms
+'HodgeClosure.NegDeg.slope_not_exact' does not depend on any axioms

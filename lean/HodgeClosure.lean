@@ -1475,6 +1475,56 @@ theorem tmin_small : (List.range 10).map (fun n => tmin (n + 1)) = [2, 3, 4, 4, 
 
 end AbelianV9
 
+/-! ## Section 13: the Bhattacharjee route for Weil sixfolds (v9)
+
+Theorem gauge of the paper.  Nodes: CM (the CM theorem), Kch (the Chern
+character is a rational isomorphism K_0 -> CH^*), Pol (perfect complexes of
+polarised shape exist at every CM point of every Weil sixfold family),
+BB (a Bhattacharjee bundle: such a complex with Ext^{<0} = 0 and
+dim Ext^2 = r_0 at one CM point), Semi (the semiregularity theorem of
+Buchweitz--Flenner--Perry), W6 (the Weil classes are algebraic on every member
+of the non-split family).  Rules: CM and Kch give Pol; BB and Semi give W6. -/
+
+namespace Bhattacharjee
+
+inductive N | CM | Kch | Pol | BB | Semi | W6
+  deriving DecidableEq, Repr
+
+open N
+
+structure R where
+  prem : List N
+  concl : N
+
+def rules : List R := [ ⟨[CM, Kch], Pol⟩, ⟨[BB, Semi], W6⟩ ]
+
+def step (s : List N) : List N :=
+  rules.foldl (fun acc r =>
+    if r.prem.all (fun p => acc.contains p) && !acc.contains r.concl
+    then r.concl :: acc else acc) s
+
+def closure : Nat → List N → List N
+  | 0, s => s
+  | k+1, s => closure k (step s)
+
+def gives (s : List N) (x : N) : Bool := (closure 4 s).contains x
+
+def proved : List N := [CM, Kch, Semi]
+
+/-- Part (i) of Theorem gauge: complexes of polarised shape exist. -/
+theorem pol_from_proved : gives proved Pol = true := by rfl
+/-- The proved inputs alone do not give W6: a Bhattacharjee bundle is needed. -/
+theorem not_w6_from_proved : gives proved W6 = false := by rfl
+/-- Part (ii): one Bhattacharjee bundle gives W6. -/
+theorem w6_from_bb : gives (BB :: proved) W6 = true := by rfl
+
+/-- The target dimension r_0 = (4 + rho) n^2 - 2n at n = 3, rho = 3. -/
+def rTarget (n rho : Nat) : Nat := (4 + rho) * n * n - 2 * n
+theorem r_target_sixfold : rTarget 3 3 = 57 := by rfl
+theorem r_target_values : [1, 2, 3].map (rTarget 3) = [39, 48, 57] := by rfl
+
+end Bhattacharjee
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -1596,3 +1646,8 @@ end HodgeClosure
 #print axioms HodgeClosure.AbelianV9.tmin_squares
 #print axioms HodgeClosure.AbelianV9.tmin_monotone
 #print axioms HodgeClosure.AbelianV9.tmin_small
+#print axioms HodgeClosure.Bhattacharjee.pol_from_proved
+#print axioms HodgeClosure.Bhattacharjee.not_w6_from_proved
+#print axioms HodgeClosure.Bhattacharjee.w6_from_bb
+#print axioms HodgeClosure.Bhattacharjee.r_target_sixfold
+#print axioms HodgeClosure.Bhattacharjee.r_target_values

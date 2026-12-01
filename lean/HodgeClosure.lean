@@ -1525,6 +1525,40 @@ theorem r_target_values : [1, 2, 3].map (rTarget 3) = [39, 48, 57] := by rfl
 
 end Bhattacharjee
 
+/-! ## Section 14: a sink at the bottom of a cube (v9)
+
+Lemma w:lem-sinkpiece.  A cube with c = 1 has nodes 0..7 (subsets of {1,2,3}
+as bitmasks) and the multiples of theta A = 8, B = 9, C = 10, D = 11, with the
+edges of Lemma w:lem-cubewindows for generic twists.  U is the set of nodes 1..7. -/
+
+namespace SinkPiece
+
+def thetaEdges : List (Nat × Nat) := [(8, 9), (10, 11), (10, 8), (11, 9)]
+def c1Edges : List (Nat × Nat) :=
+  ((List.range 8).flatMap (fun s => ((List.range 8).filter (fun t => cubeEdge s t)).map (fun t => (s, t))))
+    ++ [(9, 0), (3, 10), (5, 10), (6, 10), (7, 8), (7, 11)] ++ thetaEdges
+
+def inU (x : Nat) : Bool := 1 ≤ x && x ≤ 7
+
+/-- The only edges entering U from outside U start at the bottom piece 0, and go to the M_j. -/
+theorem entries_into_U :
+    (c1Edges.filter (fun e => inU e.2 && !inU e.1)) = [(0, 1), (0, 2), (0, 4)] := by decide
+/-- The only edge entering the cube is B -> M_empty, and the exits are the M_jk and M_123. -/
+theorem entries_into_cube :
+    (c1Edges.filter (fun e => e.2 < 8 && 8 ≤ e.1)) = [(9, 0)] ∧
+    ((c1Edges.filter (fun e => e.1 < 8 && 8 ≤ e.2)).map Prod.fst) = [3, 5, 6, 7, 7] := by decide
+
+/-- Coefficient of the monomial m_T in sum over nonempty S of (-1)^(|S|+1) e^(m_S), with m_j^2 = 0:
+the sum over S containing T, S nonempty, of (-1)^(|S|+1). -/
+def chU (T : Nat) : Int :=
+  ((List.range 8).filter (fun S => S != 0 && (S &&& T) == T)).foldl
+    (fun acc S => acc + (if popc S % 2 == 1 then 1 else -1)) 0
+
+/-- ch(E_U) = 1 + m_1 m_2 m_3: constant term 1, every mixed lower monomial 0, top monomial 1. -/
+theorem ch_U : (List.range 8).map chU = [1, 0, 0, 0, 0, 0, 0, 1] := by decide
+
+end SinkPiece
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -1651,3 +1685,6 @@ end HodgeClosure
 #print axioms HodgeClosure.Bhattacharjee.w6_from_bb
 #print axioms HodgeClosure.Bhattacharjee.r_target_sixfold
 #print axioms HodgeClosure.Bhattacharjee.r_target_values
+#print axioms HodgeClosure.SinkPiece.entries_into_U
+#print axioms HodgeClosure.SinkPiece.entries_into_cube
+#print axioms HodgeClosure.SinkPiece.ch_U

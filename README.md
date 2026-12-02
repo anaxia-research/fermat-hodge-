@@ -41,6 +41,7 @@ Lean 4 formalization and machine checks for the paper
 | The Hodge conjecture on a dense union of curves in every family of K3 surfaces with real multiplication of degree two | Floccari's theorem | proved |
 | Weil classes are algebraic on every abelian sixfold of Weil type with complex multiplication; the Hodge conjecture for sixfolds with complex multiplication by KL | Markman's theorem | proved |
 | Weil classes are algebraic on dense quaternionic loci of every family of non-split Weil sixfolds | none | proved |
+| The discriminant of the Weil factor of a Galois cover of the line is decided by its branch points, one inert prime at a time; the covers with group G32 give non-split Weil sixfolds for Q(sqrt(-3)) of discriminant [-2] whose Weil classes are algebraic on every cover, in a nine-dimensional family | Severn's method (announced) for the last step | lemma proved; inputs computed ([`checks/`](checks)) |
 | The sixfold link: real multiplication of Z_K is algebraic, and the link is all or nothing; link classes and the Hodge conjecture on X_t^a × Z_{K,t}^b at every special point | the CM theorem | proved (Lean Section 9) |
 | At E₀⁶ and E₀⁸ no convolution of line bundles meets the polarised criterion, with any group | none | proved (Lean Sections 5, 6, 9) |
 | The Bhattacharjee route: a Bhattacharjee bundle at one CM point of a non-split Weil sixfold family makes the Weil classes algebraic on the whole family; orbit transport, Pontryagin towers, the support bound and the survival inequality | none | proved (Lean Sections 13 to 20) |
@@ -121,6 +122,10 @@ python3 python/support.py example      # also: split32, nonsplit, glue
 python3 python/gluing.py slope         # also: thick, three, koszul
 ```
 
+The checks of Appendix C (discriminants of Galois covers, the local formula and the
+supplier lattice of the G32 covers) are in [`checks/`](checks), with their own
+[README](checks/README.md); they need `numpy`, and the supplier lattice needs `libgap`.
+
 ## Main results
 
 Each row names a section of the Lean file, the statement it checks and its
@@ -171,6 +176,10 @@ python/
   towers.py, towers3.py     Pontryagin towers of one, two and three levels
   support.py                support bound, non-split polarisation, Koszul gluing
   gluing.py                 slope 3/2 twist, thickened threefolds, common twists
+checks/
+  README.md                 the checks of Appendix C and their results
+  covers/*.py               discriminants of Galois covers, local lengths, validations
+  covers/gap/               supplier lattice of the G32 datum (GAP through libgap), logs
 assets/banner.svg           banner
 Axioms.lean                 axiom audit and #print axioms
 axioms.txt                  output of Axioms.lean

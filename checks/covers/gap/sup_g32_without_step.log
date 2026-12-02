@@ -1,0 +1,16 @@
+group order 155520, points 12, product trivial true
+natural character is Irr[8]
+branch classes: orders [ 6, 3, 3 ] multiplicities [ 1, 5, 6 ]
+m_sigma = 6, Hodge number of sigma = 3, of its conjugate = 3
+pairs with m > 0: 44, quaternionic: 4
+e_sigma = [ 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ]
+subgroup classes: 519
+consistency of h with the multiplicities: true
+admissible Schoen suppliers (H', chi) with H' up to conjugacy: 3698
+product supplier generators: 3243
+rank of Schoen part 46, rank of the full lattice 47, dim X*(T) 48
+e_sigma in L: true
+e_sigma in Schoen part alone: false
+e_sigma in rational span: true
+rank of L (with the Z/2 relations) 47; elementary divisors other than 1: [ 0 ]
+an integral identity uses 1 rows of the Hermite form

@@ -1,0 +1,49 @@
+group order 155520, points 12, product trivial true
+natural character is Irr[8]
+branch classes: orders [ 6, 3, 3 ] multiplicities [ 1, 5, 6 ]
+m_sigma = 6, Hodge number of sigma = 3, of its conjugate = 3
+pairs with m > 0: 44, quaternionic: 4
+e_sigma = [ 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ]
+subgroup classes: 519
+consistency of h with the multiplicities: true
+admissible Schoen suppliers (H', chi) with H' up to conjugacy: 3990
+product supplier generators: 3248
+rank of Schoen part 46, rank of the full lattice 47, dim X*(T) 48
+e_sigma in L: true
+e_sigma in Schoen part alone: true
+e_sigma in rational span: true
+rank of L (with the Z/2 relations) 47; elementary divisors other than 1: [ 0 ]
+an integral identity uses 1 rows of the Hermite form
+sparse identity: 46 Schoen suppliers (plus the Z/2 relations)
+  coefficient 164: |H'| = 155520 (155520), chi of order 3, genus 0, h = 10, exponents [ [ 1, 6 ], [ 2, 6 ] ]
+  coefficient -1: |H'| = 3888 (3888), chi of order 6, genus 73, h = 160, exponents [ [ 2, 6 ], [ 3, 4 ], [ 4, 6 ] ]
+  coefficient -205: |H'| = 5760 (5760), chi of order 3, genus 84, h = 166, exponents [  ]
+  coefficient -205: |H'| = 3456 (3456), chi of order 3, genus 104, h = 206, exponents [  ]
+  coefficient 41: |H'| = 3456 (3456), chi of order 6, genus 104, h = 210, exponents [ [ 3, 4 ] ]
+  coefficient -82: |H'| = 4320 (4320), chi of order 3, genus 111, h = 220, exponents [  ]
+  coefficient -164: |H'| = 4320 (4320), chi of order 6, genus 111, h = 224, exponents [ [ 3, 4 ] ]
+  coefficient 164: |H'| = 3888 (3888), chi of order 3, genus 107, h = 260, exponents [ [ 1, 24 ], [ 2, 24 ] ]
+  coefficient 41: |H'| = 1728 ([ 1728, 32236 ]), chi of order 3, genus 209, h = 624, exponents [ [ 1, 104 ], [ 2, 104 ] ]
+  coefficient 41: |H'| = 1296 ([ 1296, 2895 ]), chi of order 3, genus 369, h = 736, exponents [  ]
+  coefficient -41: |H'| = 1296 ([ 1296, 2895 ]), chi of order 3, genus 369, h = 736, exponents [  ]
+  coefficient -164: |H'| = 1296 ([ 1296, 2980 ]), chi of order 6, genus 357, h = 748, exponents [ [ 2, 18 ], [ 4, 18 ] ]
+  coefficient -82: |H'| = 1152 ([ 1152, 157114 ]), chi of order 3, genus 414, h = 826, exponents [  ]
+  coefficient 164: |H'| = 1152 ([ 1152, 153391 ]), chi of order 3, genus 416, h = 830, exponents [  ]
+  coefficient -82: |H'| = 1152 ([ 1152, 153391 ]), chi of order 6, genus 416, h = 834, exponents [ [ 3, 4 ] ]
+  coefficient -123: |H'| = 1152 ([ 1152, 153391 ]), chi of order 6, genus 416, h = 834, exponents [ [ 3, 4 ] ]
+  coefficient -444: |H'| = 648 ([ 648, 643 ]), chi of order 8, genus 649, h = 1296, exponents [  ]
+  coefficient -448: |H'| = 648 ([ 648, 596 ]), chi of order 4, genus 713, h = 1436, exponents [ [ 2, 12 ] ]
+  coefficient 123: |H'| = 576 ([ 576, 7427 ]), chi of order 6, genus 729, h = 1456, exponents [  ]
+  coefficient 82: |H'| = 576 ([ 576, 5498 ]), chi of order 6, genus 831, h = 1664, exponents [ [ 3, 4 ] ]
+  coefficient -2: |H'| = 432 ([ 432, 698 ]), chi of order 6, genus 937, h = 1876, exponents [ [ 3, 4 ] ]
+  coefficient 1: |H'| = 288 ([ 288, 633 ]), chi of order 12, genus 1457, h = 2918, exponents [ [ 6, 6 ] ]
+  coefficient 364: |H'| = 288 ([ 288, 633 ]), chi of order 4, genus 1457, h = 2918, exponents [ [ 2, 6 ] ]
+  coefficient 41: |H'| = 324 ([ 324, 68 ]), chi of order 6, genus 1473, h = 2976, exponents [ [ 3, 32 ] ]
+  coefficient -41: |H'| = 324 ([ 324, 68 ]), chi of order 6, genus 1473, h = 2976, exponents [ [ 3, 32 ] ]
+  coefficient 123: |H'| = 216 ([ 216, 139 ]), chi of order 6, genus 2077, h = 4160, exponents [ [ 3, 8 ] ]
+  coefficient 1: |H'| = 162 ([ 162, 28 ]), chi of order 6, genus 2685, h = 5368, exponents [  ]
+  coefficient 1: |H'| = 162 ([ 162, 28 ]), chi of order 6, genus 2961, h = 5920, exponents [  ]
+  coefficient -1: |H'| = 162 ([ 162, 28 ]), chi of order 6, genus 2961, h = 5920, exponents [  ]
+  coefficient -1: |H'| = 144 ([ 144, 180 ]), chi of order 6, genus 3225, h = 6452, exponents [ [ 3, 4 ] ]
+  coefficient -1: |H'| = 120 ([ 120, 6 ]), chi of order 24, genus 3997, h = 7992, exponents [  ]
+check: true

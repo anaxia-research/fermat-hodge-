@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-269_theorems-7c5cff" alt="Lean 4: 269 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-270_theorems-7c5cff" alt="Lean 4: 270 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -100,7 +100,7 @@ mirror counts of the Bhattacharjee mirror stamps.
 | | |
 |---|---|
 | Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 36 sections |
-| Theorems | 269 |
+| Theorems | 270 |
 | Definitions | 387 |
 | Lines | about 3,090 |
 | Theorems audited | 509 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |

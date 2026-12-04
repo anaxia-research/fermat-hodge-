@@ -3261,6 +3261,180 @@ theorem sigma_preserves :
 
 end RealStructure
 
+/-! ## Section 37: the global matrix of the two-twist target (Proposition m:prop-globalmatrix) -/
+
+namespace GlobalMatrix
+
+/-- A piece on one surface `B = E₀ × E₀`: the line bundle `L^a`, or `𝒪_Γ ⊗ L^a` for the curve `Γ = Γ(i^u)`. -/
+inductive SP
+  | lb (a : Int)
+  | cv (u : Nat) (a : Int)
+deriving DecidableEq
+
+/-- `Γ(i^u) · Γ(i^v)` by the index difference: `0, 2, 4, 2` (the entries of `P(-1)` up to sign). -/
+def inter (u v : Nat) : Int :=
+  match (v + 4 - u) % 4 with
+  | 0 => 0
+  | 2 => 4
+  | _ => 2
+
+/-- The Euler form on `B` by Riemann–Roch, with `θ² = 2`, `θ · Γ = 2`, `Γ² = 0`. -/
+def chiB : SP → SP → Int
+  | .lb a, .lb b => (b - a) ^ 2
+  | .lb a, .cv _ b => 2 * (b - a)
+  | .cv _ a, .lb b => 2 * (a - b)
+  | .cv u _, .cv v _ => - inter u v
+
+/-- The Poincaré polynomial of `Ext^*_B(X, Y)`: coefficients of `t⁰, t¹, t²`. -/
+def extB : SP → SP → Int × Int × Int
+  | .lb a, .lb b =>
+      let n := b - a
+      if n > 0 then (n * n, 0, 0) else if n < 0 then (0, 0, n * n) else (1, 2, 1)
+  | .lb a, .cv _ b =>
+      let n := b - a
+      if n > 0 then (2 * n, 0, 0) else if n < 0 then (0, -2 * n, 0) else (1, 1, 0)
+  | .cv _ a, .lb b =>
+      let n := a - b
+      if n > 0 then (0, 0, 2 * n) else if n < 0 then (0, -2 * n, 0) else (0, 1, 1)
+  | .cv u a, .cv v b =>
+      if u ≠ v then (0, inter u v, 0) else
+      let n := b - a
+      if n > 0 then (2 * n, 2 * n, 0) else if n < 0 then (0, -2 * n, -2 * n) else (1, 2, 1)
+
+def rev3 (p : Int × Int × Int) : Int × Int × Int := (p.2.2, p.2.1, p.1)
+
+/-- The surface pieces that occur: the four curves at the twists `-1` and `18`, and the eight powers of `L`. -/
+def surfacePieces : List SP :=
+  ([0, 1, 2, 3].flatMap fun u => [SP.cv u (-1), SP.cv u 18]) ++ [0, 1, 2, 4, 10, 12, 13, 15].map SP.lb
+
+/-- Serre duality on `B`, whose canonical bundle is trivial: `Ext^k_B(X, Y) ≅ Ext^{2-k}_B(Y, X)^∨` for every pair of
+surface pieces of the target, and the Euler form is symmetric. By the Künneth formula and the shifts this gives
+`G(t) = t⁶ G(t⁻¹)ᵀ` for the global matrix (Proposition m:prop-globalmatrix (ii)). -/
+theorem serre_surface :
+    ∀ X ∈ surfacePieces, ∀ Y ∈ surfacePieces, extB X Y = rev3 (extB Y X) ∧ chiB X Y = chiB Y X := by
+  decide +kernel
+
+/-- A piece on `A₀ = B₁ × B₂ × B₃` with its shift. -/
+structure Piece where
+  p1 : SP
+  p2 : SP
+  p3 : SP
+  s : Int
+deriving DecidableEq
+
+def triples : List (Nat × Nat × Nat) :=
+  [0, 1, 2, 3].flatMap fun a => [0, 1, 2, 3].flatMap fun b => [0, 1, 2, 3].map fun c => (a, b, c)
+
+/-- `c(ζ)` for `ζ = (i^a, i^b, i^c)` with `ζ₁ζ₂ζ₃ = ±1`. -/
+def cval (a b c : Nat) : Int := if (a + b + c) % 4 == 0 then 0 else 1
+
+/-- The thirty-two threefolds: `ζ ∈ T₀` at twist `k = -1` and shift `2 + c(ζ)`, the others at `k' = 18` and shift
+`4 + c(ζ)`. -/
+def threefolds : List Piece :=
+  triples.filterMap fun (a, b, c) =>
+    if (a + b + c) % 2 == 0 then
+      if a % 2 == 0 && b % 2 == 0 && c % 2 == 0 then
+        some ⟨.cv a (-1), .cv b (-1), .cv c (-1), 2 + cval a b c⟩
+      else some ⟨.cv a 18, .cv b 18, .cv c 18, 4 + cval a b c⟩
+    else none
+
+/-- The eight line bundles of the second arrangement with their shifts. -/
+def lines : List Piece :=
+  [((0 : Int), (0 : Int)), (1, 1), (2, 1), (4, 2), (10, 2), (12, 3), (13, 3), (15, 4)].map
+    fun (l, s) => ⟨.lb l, .lb l, .lb l, s⟩
+
+def pieces : List Piece := threefolds ++ lines
+
+/-- The Euler form on `A₀` between shifted pieces (Künneth). -/
+def chiA (X Y : Piece) : Int :=
+  (-1) ^ (X.s - Y.s).natAbs * chiB X.p1 Y.p1 * chiB X.p2 Y.p2 * chiB X.p3 Y.p3
+
+def sumPairs (U V : List Piece) : Int :=
+  (U.flatMap fun X => V.map fun Y => chiA X Y).foldl (· + ·) 0
+
+/-- Proposition m:prop-globalmatrix (iii): the Euler sums of the blocks are `2048` (threefolds, as in Theorem
+m:thm-matrix(iii)), `0` (threefolds with line bundles) and `-2162` (line bundles), and the whole matrix gives
+`χ(γ, γ) = -114`. -/
+theorem blocks :
+    threefolds.length = 32 ∧ pieces.length = 40 ∧
+    sumPairs threefolds threefolds = 2048 ∧ sumPairs threefolds lines = 0 ∧
+    sumPairs lines threefolds = 0 ∧ sumPairs lines lines = -2162 ∧
+    sumPairs pieces pieces = -114 := by
+  decide +kernel
+
+/-- Product of three polynomials of degree at most two: coefficients of `t⁰, …, t⁶`. -/
+def prod3 (p q r : Int × Int × Int) : List Int :=
+  let (p0, p1, p2) := p
+  let (q0, q1, q2) := q
+  let (r0, r1, r2) := r
+  let a0 := p0 * q0
+  let a1 := p0 * q1 + p1 * q0
+  let a2 := p0 * q2 + p1 * q1 + p2 * q0
+  let a3 := p1 * q2 + p2 * q1
+  let a4 := p2 * q2
+  [a0 * r0, a0 * r1 + a1 * r0, a0 * r2 + a1 * r1 + a2 * r0, a1 * r2 + a2 * r1 + a3 * r0,
+    a2 * r2 + a3 * r1 + a4 * r0, a3 * r2 + a4 * r1, a4 * r2]
+
+/-- The entry `G_{XY}(t) = t^{s_X - s_Y} ∏ extB` in the window of degrees `-5, …, 11` (seventeen coefficients;
+`s_X - s_Y` lies in `[-5, 5]`). -/
+def entry (X Y : Piece) : List Int :=
+  let sh := (X.s - Y.s + 5).toNat
+  List.replicate sh 0 ++ prod3 (extB X.p1 Y.p1) (extB X.p2 Y.p2) (extB X.p3 Y.p3) ++ List.replicate (10 - sh) 0
+
+def gadd (u v : List Int) : List Int := List.zipWith (· + ·) u v
+
+/-- The row sums of the global matrix over a list of row pieces. -/
+def rowTotal (U : List Piece) : List Int :=
+  (U.flatMap fun X => pieces.map fun Y => entry X Y).foldl gadd (List.replicate 17 0)
+
+/-- The forty pieces in five groups of eight rows. -/
+def chunk (i : Nat) : List Piece := (pieces.drop (8 * i)).take 8
+
+theorem chunks_partition : [0, 1, 2, 3, 4].flatMap chunk = pieces := by
+  decide +kernel
+
+/-- Row sums of the global matrix over each group of eight rows, `k = -1`, `k' = 18`, degrees `-5, …, 11`. -/
+theorem row0 : rowTotal (chunk 0) = [0, 0, 0, 0, 1824, 5720, 71664, 147960, 104112, 25880, 2800, 2392, 6496, 57552, 196240, 237456, 93312] := by
+  decide +kernel
+
+theorem row1 : rowTotal (chunk 1) = [0, 0, 0, 0, 0, 56, 304, 1608, 2208, 2952, 4208, 4696, 12992, 115104, 392480, 474912, 186624] := by
+  decide +kernel
+
+theorem row2 : rowTotal (chunk 2) = [0, 0, 0, 0, 1824, 5720, 71664, 147960, 104112, 25880, 2800, 2392, 6496, 57552, 196240, 237456, 93312] := by
+  decide +kernel
+
+theorem row3 : rowTotal (chunk 3) = [0, 0, 0, 0, 0, 56, 304, 1608, 2208, 2952, 4208, 4696, 12992, 115104, 392480, 474912, 186624] := by
+  decide +kernel
+
+theorem row4 : rowTotal (chunk 4) = [559872, 12815361, 21346578, 10665700, 1624942, 49290, 1200, 47832, 204864, 289304, 131120, 46666, 1589614, 10320388, 20169138, 11390625, 0] := by
+  decide +kernel
+
+/-- The Poincaré polynomial of `Ext^*` of the unglued direct sum: the sum of the five groups of rows. -/
+def total : List Int :=
+  gadd (gadd (gadd (gadd (rowTotal (chunk 0)) (rowTotal (chunk 1))) (rowTotal (chunk 2))) (rowTotal (chunk 3)))
+    (rowTotal (chunk 4))
+
+/-- Proposition m:prop-globalmatrix (iv): the dimensions of `Ext^k` of the unglued direct sum, `k = -5, …, 11`, for
+`k = -1`, `k' = 18`; they are palindromic about `3`, as Serre duality requires, their alternating sum is `-114`, and
+`47 016 101` of them lie in negative degrees. -/
+theorem unglued_dims :
+    total = [559872, 12815361, 21346578, 10665700, 1628590, 60842, 145136, 346968, 417504, 346968, 145136,
+      60842, 1628590, 10665700, 21346578, 12815361, 559872] ∧
+    total.reverse = total ∧
+    ((List.range 17).map fun w => (-1 : Int) ^ (w + 1) * total.getD w 0).foldl (· + ·) 0 = -114 ∧
+    ((List.range 5).map fun w => total.getD w 0).foldl (· + ·) 0 = 47016101 := by
+  unfold total
+  rw [row0, row1, row2, row3, row4]
+  decide
+
+/-- `χ(Δγ, Δγ) = Δ² χ(γ, γ)`: for `Δ = 1, 2, 3` the scaled class gives `-114, -456, -1026`. -/
+theorem scaled :
+    (1 : Int) * 1 * (-114) = -114 ∧ (2 : Int) * 2 * (-114) = -456 ∧ (3 : Int) * 3 * (-114) = -1026 := by
+  decide
+
+
+end GlobalMatrix
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

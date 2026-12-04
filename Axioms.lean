@@ -149,3 +149,8 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.RootCorners.corner_table
 #print axioms HodgeClosure.RealStructure.forms
 #print axioms HodgeClosure.RealStructure.sigma_preserves
+#print axioms HodgeClosure.GlobalMatrix.serre_surface
+#print axioms HodgeClosure.GlobalMatrix.blocks
+#print axioms HodgeClosure.GlobalMatrix.chunks_partition
+#print axioms HodgeClosure.GlobalMatrix.unglued_dims
+#print axioms HodgeClosure.GlobalMatrix.scaled

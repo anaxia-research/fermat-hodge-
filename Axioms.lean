@@ -100,3 +100,8 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Cancellation.word_counts
 #print axioms HodgeClosure.Cancellation.alln_table
 #print axioms HodgeClosure.Cancellation.eisenstein_chi
+#print axioms HodgeClosure.Consequences.from_ab_hilb_kummer
+#print axioms HodgeClosure.Product.factor_matches_kappa
+#print axioms HodgeClosure.Product.pure_vanish_principal
+#print axioms HodgeClosure.Product.mixed_nonzero
+#print axioms HodgeClosure.Product.level_rule

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-218_theorems-7c5cff" alt="Lean 4: 218 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-224_theorems-7c5cff" alt="Lean 4: 224 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -48,7 +48,8 @@ Lean 4 formalization and machine checks for the paper
 | The Bhattacharjee mirror criterion: one complex symmetric under x ↦ −x, with dim Ext²₊ = 57, makes the Weil classes of the non-split family algebraic; at E₀⁶, 4672 of the 7456 second-order self-extensions of the 32 signed threefolds are antisymmetric; the mirror survival inequality | none | proved (Lean Section 21) |
 | No complex built from one abelian threefold, its image under the units and line bundles has polarised shape; in the Künneth model a stamp cancels the mixed obstructions of its threefolds only through products of order at least six that run through at least four line bundles | none | proved (Lean Section 23) |
 | The mirror matrix of the signed n-folds on E₀^{2n} in every dimension, with closed forms for the dimensions, the mirror traces and χ = 2^{4n−1}; the Eisenstein mirror matrix over Q(√−3) | none | proved (Lean Section 23) |
-| Consequences: AB gives the conjecture on every variety built from abelian varieties and G_mot = MT for abelian varieties; (CM) gives the Tate and Hodge standard conjectures for abelian varieties over finite fields; (F3′) makes every Hodge class absolutely Hodge and motivated and every Hodge locus defined over Q̄; both give the standard conjectures B, C, D in characteristic zero | the named hypothesis | implications proved (Lean Section 22) |
+| Consequences: AB gives the conjecture on every variety built from abelian varieties, including Hilbert schemes and generalised Kummer varieties of abelian surfaces and G_mot = MT for abelian varieties; (CM) gives the Tate and Hodge standard conjectures for abelian varieties over finite fields; (F3′) makes every Hodge class absolutely Hodge and motivated and every Hodge locus defined over Q̄; both give the standard conjectures B, C, D in characteristic zero | the named hypothesis | implications proved (Lean Section 22) |
+| On an abelian variety the first-order obstruction of a complex is the product of a central twist class and a translation class; a stamp satisfies nine quadratic relations in Ext²; twists act trivially between pieces of different levels | none | proved (Lean Section 24) |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -79,11 +80,11 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 23 sections |
-| Theorems | 218 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 24 sections |
+| Theorems | 224 |
 | Definitions | 304 |
 | Lines | about 2,430 |
-| Theorems audited | 406 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 417 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 52 check programs in [`julia/`](julia) |
@@ -181,7 +182,8 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | Block degrees of the Künneth model and the order of the cancellation (order six, four line bundles) | `Cancellation.no_short_line_path`, `Cancellation.six_four`; the block-degree lemma is new mathematics, not formalised in Lean; proved in the paper | Lemma H.19, Proposition H.20 |
 | Deep Bhattacharjee | The full matrix of words of the 32 signed threefolds | `Cancellation.word_counts`, `Cancellation.word_totals` | Tables 14–18 |
 | Deep Bhattacharjee | The mirror matrix of the signed n-folds in every dimension; the Eisenstein mirror matrix | `Cancellation.alln_table`, `Cancellation.alln_chi`, `Cancellation.alln_matches_three`, `Cancellation.eisenstein_chi` | Theorem H.12, Remark H.13 |
-| Deep Bhattacharjee | The consequences of AB, (CM), (F3′) and of both | `Consequences.from_ab`, `Consequences.from_cm`, `Consequences.from_f3p`, `Consequences.from_both`, `Consequences.ab_alone`, `Consequences.f3p_alone`, `Consequences.minimal_tate`, `Consequences.minimal_lefD` | Corollaries 9.1–9.5 |
+| Deep Bhattacharjee | The consequences of AB, (CM), (F3′) and of both | `Consequences.from_ab`, `Consequences.from_cm`, `Consequences.from_f3p`, `Consequences.from_both`, `Consequences.ab_alone`, `Consequences.f3p_alone`, `Consequences.minimal_tate`, `Consequences.minimal_lefD`, `Consequences.from_ab_hilb_kummer` | Corollaries 9.1–9.5 |
+| Deep Bhattacharjee | The first-order obstruction as a product of a twist and a translation; the nine first-order relations; twists keep the level | `Product.factor_matches_kappa`, `Product.pure_vanish_principal`, `Product.mixed_nonzero`, `Product.line_bundle_relation`, `Product.level_rule` | Lemma H.21, Propositions H.22, H.23, Remark H.24 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope

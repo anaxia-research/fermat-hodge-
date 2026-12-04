@@ -1,4 +1,4 @@
-406 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+417 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -53,3 +53,8 @@
 'HodgeClosure.Cancellation.word_counts' does not depend on any axioms
 'HodgeClosure.Cancellation.alln_table' depends on axioms: [propext]
 'HodgeClosure.Cancellation.eisenstein_chi' does not depend on any axioms
+'HodgeClosure.Consequences.from_ab_hilb_kummer' does not depend on any axioms
+'HodgeClosure.Product.factor_matches_kappa' depends on axioms: [propext]
+'HodgeClosure.Product.pure_vanish_principal' depends on axioms: [propext]
+'HodgeClosure.Product.mixed_nonzero' depends on axioms: [propext]
+'HodgeClosure.Product.level_rule' does not depend on any axioms

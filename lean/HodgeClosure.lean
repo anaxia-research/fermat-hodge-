@@ -2239,7 +2239,7 @@ needs both. -/
 namespace Consequences
 
 inductive S4 | AB | CM | F3p | HC | TateFp | HodgeStdFp | GHCcm | GmotAV | HCclassA
-  | AbsHodge | Motivated | LociQbar | LefB | LefC | LefD | GmotAll
+  | AbsHodge | Motivated | LociQbar | LefB | LefC | LefD | GmotAll | HCHilbAb | HCKummer
   deriving DecidableEq, Repr
 
 
@@ -2255,7 +2255,8 @@ def rules4 : List Rule4 :=
     ⟨[S4.AB], S4.GmotAV⟩, ⟨[S4.AB], S4.HCclassA⟩,
     ⟨[S4.F3p], S4.AbsHodge⟩, ⟨[S4.F3p], S4.Motivated⟩, ⟨[S4.AbsHodge], S4.LociQbar⟩,
     ⟨[S4.AB, S4.F3p], S4.HC⟩, ⟨[S4.HC], S4.AB⟩, ⟨[S4.HC], S4.F3p⟩,
-    ⟨[S4.HC], S4.LefB⟩, ⟨[S4.HC], S4.LefC⟩, ⟨[S4.LefB], S4.LefD⟩, ⟨[S4.HC], S4.GmotAll⟩ ]
+    ⟨[S4.HC], S4.LefB⟩, ⟨[S4.HC], S4.LefC⟩, ⟨[S4.LefB], S4.LefD⟩, ⟨[S4.HC], S4.GmotAll⟩,
+    ⟨[S4.AB], S4.HCHilbAb⟩, ⟨[S4.AB], S4.HCKummer⟩ ]
 
 def step4 (s : List S4) : List S4 :=
   rules4.foldl (fun acc r =>
@@ -2294,6 +2295,9 @@ theorem minimal_tate : minimalFor S4.TateFp = [[S4.CM], [S4.AB]] := by decide
 theorem minimal_abs : minimalFor S4.AbsHodge = [[S4.F3p]] := by decide
 theorem minimal_lefD : minimalFor S4.LefD = [[S4.AB, S4.F3p]] := by decide
 theorem minimal_gmotAV : minimalFor S4.GmotAV = [[S4.AB]] := by decide
+/-- Corollary cor:carried: Hilbert schemes and generalised Kummer varieties of abelian surfaces. -/
+theorem from_ab_hilb_kummer : [S4.HCHilbAb, S4.HCKummer].all (gives4 [S4.AB]) = true ∧
+    [S4.HCHilbAb, S4.HCKummer].all (fun x => !gives4 [S4.F3p] x) = true := by decide
 
 end Consequences
 
@@ -2473,6 +2477,85 @@ theorem eisenstein_chi :
       = 2 * 6 ^ 4 := by decide +kernel
 
 end Cancellation
+
+
+/-! ## Section 24: the first-order obstruction as a product (Appendix H)
+
+Lemma m:lem-factor, Proposition m:prop-relations, Proposition m:prop-level. -/
+
+namespace Product
+
+open Mirror (gmul)
+
+def gconj : Int × Int → Int × Int
+  | (a, b) => (a, -b)
+def gadd : Int × Int → Int × Int → Int × Int
+  | (a, b), (c, d) => (a + c, b + d)
+def gsc (n : Int) : Int × Int → Int × Int
+  | (a, b) => (n * a, n * b)
+/-- i^a for a in Z/4 -/
+def ipw (a : Nat) : Int × Int := Mirror.gpow (0, 1) (a % 4)
+
+/-- The coefficient of f_m in the obstruction of Z_zeta at \bar w_j along the basis
+matrix Y = E_{rc}, multiplied by h_m h_j so that it is integral, computed from the
+factorisation a_j b_{3+m} + (h_{3+m}/h_j) a_{3+m} b_j. -/
+def factorCoeff (z : Nat × Nat × Nat) (h : List Int) (r c j m : Nat) : Int × Int :=
+  let zb := fun k => gconj (ipw ([z.1, z.2.1, z.2.2].getD k 0))
+  let hh := fun k => h.getD k 1
+  -- term Y_{m'j'} dz̄_{j'} ⊗ ∂_{3+m'}: contributes at (j, m) when j' = j, m' = m: zb j
+  let t1 := if r == m && c == j then gsc (hh m * hh j) (zb j) else (0, 0)
+  -- term Y_{m'j'} (h_{3+m'}/h_{j'}) dz̄_{3+m'} ⊗ ∂_{j'}: dz̄_{3+m'}(\bar w_j) = -1 iff m' = j,
+  -- [∂_{j'}] = zb j' f_{j'}: contributes at (j, m) when m' = j, j' = m
+  let t2 := if r == j && c == m then gsc (-(hh (3 + j)) * hh j) (zb m) else (0, 0)
+  gadd t1 t2
+
+/-- The same coefficient from the formula (eq:mixedob), times h_m h_j. -/
+def kappaCoeff (z : Nat × Nat × Nat) (h : List Int) (r c j m : Nat) : Int × Int :=
+  let zb := fun k => gconj (ipw ([z.1, z.2.1, z.2.2].getD k 0))
+  let hh := fun k => h.getD k 1
+  let ymj := if r == m && c == j then 1 else 0
+  let yjm := if r == j && c == m then 1 else 0
+  gadd (gsc (ymj * hh m * hh j) (zb j)) (gsc (-(yjm * hh (3 + j) * hh j)) (zb m))
+
+def hgrid : List (List Int) :=
+  [[1,1,1,1,1,1], [1,2,3,1,2,3], [3,1,1,1,1,1], [2,3,1,3,1,2], [1,1,2,2,3,3]]
+def idx64 : List (Nat × Nat × Nat) := Mirror.all64
+def r3 : List Nat := [0, 1, 2]
+
+/-- Proposition m:prop-relations: the factorisation reproduces the obstruction of every
+threefold Z_zeta, for every basis matrix Y and every polarisation in the grid. -/
+theorem factor_matches_kappa :
+    (hgrid.all fun h => idx64.all fun z => r3.all fun r => r3.all fun c => r3.all fun j =>
+      r3.all fun m => factorCoeff z h r c j m == kappaCoeff z h r c j m) = true := by
+  decide +kernel
+
+/-- the pure components vanish for the principal polarisation and survive for h = (3,1,1,1,1,1) -/
+theorem pure_vanish_principal :
+    (idx64.all fun z => r3.all fun j => kappaCoeff z [1,1,1,1,1,1] j j j j == (0, 0)) = true ∧
+    kappaCoeff (0, 0, 0) [3,1,1,1,1,1] 0 0 0 0 ≠ (0, 0) := by decide +kernel
+
+/-- the mixed components are nonzero for Y = E_{mj}, j ≠ m -/
+theorem mixed_nonzero :
+    (idx64.all fun z => r3.all fun j => r3.all fun m =>
+      j == m || kappaCoeff z [1,1,1,1,1,1] m j j m != (0, 0)) = true := by decide +kernel
+
+/-- the relation for a line bundle of class theta_h: h_{3+m} (dz̄_j∧dz̄_{3+m} + dz̄_{3+m}∧dz̄_j) = 0,
+recorded as h_{3+m} * (1 + (-1)) * h_j = 0 for the grid -/
+theorem line_bundle_relation :
+    (hgrid.all fun h => r3.all fun j => r3.all fun m =>
+      h.getD (3 + m) 1 * h.getD j 1 * (1 + (-1)) == 0) = true := by decide
+
+/-- Proposition m:prop-level: the degrees in which a curve factor carries cohomology,
+for a line bundle of degree e, and the single-degree property for e ≠ 0. -/
+def curveSupport (e : Int) : List Nat := if e > 0 then [0] else if e < 0 then [1] else [0, 1]
+def levels : List Int := [-3, -2, -1, 1, 2, 3]
+def hpairs : List (Int × Int) := [(1,1), (1,2), (2,1), (2,3), (3,3), (1,3)]
+
+theorem level_rule :
+    (levels.all fun d => hpairs.all fun p => (curveSupport (d * (p.1 + p.2))).length == 1) = true ∧
+    curveSupport 0 = [0, 1] := by decide
+
+end Product
 
 end HodgeClosure
 

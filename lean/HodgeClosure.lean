@@ -93,6 +93,8 @@ by their labels in the LaTeX source.  What is checked is
   Section 35 the corners of the Koszul cone reached at the root
              (Lemma m:lem-rootproj, Propositions m:prop-shortpaths,
              m:prop-longpaths).
+  Section 36 the common real structure on E0 x E0: the forms of L and
+             of the four curves are real in xi (Lemma m:lem-realstructure).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -3220,6 +3222,44 @@ theorem corner_table :
   decide
 
 end RootCorners
+
+
+/-! ## Section 36: a common real structure (Lemma m:lem-realstructure) -/
+
+namespace RealStructure
+
+/-- Gaussian integers as pairs `(re, im)`. -/
+abbrev GI := Int × Int
+def gmul (a b : GI) : GI := (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1)
+def gadd (a b : GI) : GI := (a.1 + b.1, a.2 + b.2)
+def gconj (a : GI) : GI := (a.1, -a.2)
+def gnorm (a : GI) : Int := a.1 * a.1 + a.2 * a.2
+
+/-- The row `(1, ζ)` of `z + ζ w`, times `M` with `(z, w) = M ξ`, `M = [[1, i], [1, -i]]`. -/
+def rowM (ζ : GI) : GI × GI :=
+  (gadd (1, 0) ζ, gadd (0, 1) (gmul ζ (0, -1)))
+
+/-- `z + w = 2ξ₁`, `z - w = 2iξ₂`, `z + iw = (1+i)(ξ₁ + ξ₂)`, `z - iw = (1-i)(ξ₁ - ξ₂)`; the forms are
+`|row|²`, giving `diag(4,0)`, `diag(0,4)`, `2(1 1; 1 1)`, `2(1 -1; -1 1)`, all real; and `M^* M = 2 I`. -/
+theorem forms :
+    rowM (1, 0) = ((2, 0), (0, 0)) ∧ rowM (-1, 0) = ((0, 0), (0, 2)) ∧
+    rowM (0, 1) = ((1, 1), (1, 1)) ∧ rowM (0, -1) = ((1, -1), (-1, 1)) ∧
+    -- the off-diagonal entries row₁ · conj(row₂) are real (imaginary part 0) and the norms are 2 or 4
+    (gmul (rowM (0, 1)).1 (gconj (rowM (0, 1)).2)) = (2, 0) ∧
+    (gmul (rowM (0, -1)).1 (gconj (rowM (0, -1)).2)) = (-2, 0) ∧
+    gnorm (1, 1) = 2 ∧ gnorm (2, 0) = 4 ∧
+    -- columns of M: (1, 1) and (i, -i); M^* M = 2 I
+    gadd (gmul (gconj (1, 0)) (1, 0)) (gmul (gconj (1, 0)) (1, 0)) = (2, 0) ∧
+    gadd (gmul (gconj (1, 0)) (0, 1)) (gmul (gconj (1, 0)) (0, -1)) = (0, 0) ∧
+    gadd (gmul (gconj (0, 1)) (0, 1)) (gmul (gconj (0, -1)) (0, -1)) = (2, 0) := by decide
+
+/-- `σ(z, w) = (w̄, z̄)` maps `Γ(ζ)` to itself: the row `(1, ζ)` composed with the swap is `(ζ, 1) = ζ · conj(1, ζ)`
+for every unit `ζ`. -/
+theorem sigma_preserves :
+    ∀ ζ ∈ [((1 : Int), (0 : Int)), (0, 1), (-1, 0), (0, -1)],
+      gmul ζ (gconj (1, 0)) = ζ ∧ gmul ζ (gconj ζ) = (1, 0) := by decide
+
+end RealStructure
 
 end HodgeClosure
 

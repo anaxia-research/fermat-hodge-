@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-268_theorems-7c5cff" alt="Lean 4: 268 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-269_theorems-7c5cff" alt="Lean 4: 269 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -66,8 +66,9 @@ Lean 4 formalization and machine checks for the paper
 | All closed paths of excess zero for the two-twist target: lengths 6 (the 768 falling paths and type (iii)), 7 (a fall of raw degree 4), 8 (closed through a second threefold piece) and 12 (two climbs through all eight line bundles); nothing longer up to length 24 | none | proved (Proposition H.44; [`python/zero_excess.py`](python/zero_excess.py), degrees in Lean Section 33) |
 | No cancellation in length six or seven: with the root projections p_ε (twist k) and p′ (twist k′) of Lemma H.43, the root of every term on a path of length 6 or 7 splits off the holomorphic entry or exit, and on the surface with two homotopies the product lies in one corner of the Koszul cone, which the projection ignores; so for k′ ≥ 18 a gluing meeting the criterion must cancel the mixed obstructions through the paths of lengths 8 and 12 | none | proved (Proposition H.45; root splits in Lean `ShortPaths.root_split`); the paths of lengths 8 and 12 are not analysed, so the target is neither excluded nor confirmed |
 | What survives on the longer paths: with every rule available (Lemma H.20, rules (a)–(c), the root projections) and over all realisations by elements of G, at most 9 terms reach a mixed component on a path of length 8 (one in two of the base positions) and at most 1297 on a path of length 12; they split at the root at line bundles (left child of degree 0 at twist k, 1 at twist k′) or at threefold pieces, which no choice at the root removes. The same programme finds no survivor on lengths 6 and 7. The two-twist target is neither excluded nor confirmed | none | proved (Proposition H.46; [`python/long_paths.py`](python/long_paths.py), [`python/long_paths_count.py`](python/long_paths_count.py); corner table in Lean `RootCorners.corner_table`); the surviving terms are not evaluated |
-| The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among complexes pulled back from E₀¹⁸ | Buskin, Huybrechts, Imai | proved (Proposition H.52); the stamp is not constructed |
-| What a lamp stamp must contain: on S × C × C^∨ every line bundle is an exterior product (H¹(S, O) = 0), and every complex built from exterior products F ⊠ G has Chern character with no component in T(S) ⊗ H*(C × C^∨), where the Kuga–Satake class has one; so no complex of line bundles or exterior products is a lamp stamp, anywhere in the family. The candidates at σ₀ are images, under the Fourier–Mukai functor of a correspondence with A = E₀ × E₀, of complexes of line bundles on A × C₀ × C₀^∨ that use divisors mixing the factors | none | proved (Proposition H.53; counts in Lean `LampMust.lamp_counts`); the Ext groups of the candidates are not computed |
+| A common real structure: σ(z, w) = (w̄, z̄) preserves the lattice, L and every Γ(ζ), ζ ∈ μ₄; in ξ₁ = (z+w)/2, ξ₂ = (z−w)/2i it is complex conjugation, and on the fourfold cover C²/Z[i]² the forms of L, O(Γ(±1)), O(Γ(±i)) are diag(2,2), diag(4,0), diag(0,4), 2(1 ±1; ±1 1): one classical theta gauge serves every surface, including those where the curves differ by ±i. The rotated-frame Landau model is built and tested (holomorphic products 4·10⁻¹⁴, same-sign excited products 10⁻¹⁵, a definite mixed product 5·10⁻⁵ at 24 levels) | none | proved (Lemma H.47; identities in Lean `RealStructure.forms`, `RealStructure.sigma_preserves`; [`python/model2d/landau2d.py`](python/model2d/landau2d.py)); the surviving terms on the paths of length 8 are not yet evaluated |
+| The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among complexes pulled back from E₀¹⁸ | Buskin, Huybrechts, Imai | proved (Proposition H.53); the stamp is not constructed |
+| What a lamp stamp must contain: on S × C × C^∨ every line bundle is an exterior product (H¹(S, O) = 0), and every complex built from exterior products F ⊠ G has Chern character with no component in T(S) ⊗ H*(C × C^∨), where the Kuga–Satake class has one; so no complex of line bundles or exterior products is a lamp stamp, anywhere in the family. The candidates at σ₀ are images, under the Fourier–Mukai functor of a correspondence with A = E₀ × E₀, of complexes of line bundles on A × C₀ × C₀^∨ that use divisors mixing the factors | none | proved (Proposition H.54; counts in Lean `LampMust.lamp_counts`); the Ext groups of the candidates are not computed |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -98,15 +99,15 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 35 sections |
-| Theorems | 268 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 36 sections |
+| Theorems | 269 |
 | Definitions | 387 |
 | Lines | about 3,090 |
-| Theorems audited | 507 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 509 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
-| Python | 29 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface) |
+| Python | 30 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -191,6 +192,7 @@ main theorems.
 | 33. Short paths | Raw degrees of the closed paths of excess zero of lengths 6, 7, 8, 12 (`ShortPaths.path_degrees`); on every path of length 6 or 7 every tree not killed by rule (a) splits off the holomorphic end at the root (`ShortPaths.root_split`) |
 | 34. Lamp must | At σ₀: rank T(S₀) = 2, NS rank 20; the transcendental component of the Kuga–Satake class lives in a space of dimension 2 · 16 · 16 = 512; dim HT² = 22 + 496 = 518 and 518 − 4 = 514 (`LampMust.lamp_counts`) |
 | 35. Root corners | The corners of the Koszul cone reached at the root through a line bundle (degree 1: (e→e), (f→e); degree 0: (f→e), (f→f)) and through a cone ((f→f) iff d ∈ {0, −1}, (e→e) iff d ∈ {0, 1}) (`RootCorners.corner_table`) |
+| 36. Real structure | The rows of z + ζw in the coordinates ξ give real forms diag(4,0), diag(0,4), 2(1 ±1; ±1 1), M*M = 2I, and σ(z,w) = (w̄, z̄) preserves each Γ(ζ) (`RealStructure.forms`, `RealStructure.sigma_preserves`) |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -224,7 +226,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | Two twists: the splits that keep the polarised shape, the falling paths and the two-twist target | `TwoTwist.products`, `TwoTwist.T0_split`, `TwoTwist.T0_counts`, `TwoTwist.falling_degrees`, `TwoTwist.stairs_four`; programs [`python/two_twists.py`](python/two_twists.py), [`python/falling_paths.py`](python/falling_paths.py) | Propositions H.33, H.34, Corollary H.35 |
 | Deep Bhattacharjee | The Bhattacharjee mirror matrix and the Bhattacharjee reciprocal mirror (the reciprocal equals the mirror matrix by Serre duality); what carries the lamp (Clifford algebra); the target ranks 46 and 514 ([`python/lamp_witt_one.py`](python/lamp_witt_one.py)); the lamp: (F3′) at Picard number 16 reduced to one lamp stamp, the rational K3-type subspace, the target rank 46 | `Reciprocal.bhattacharjee_reciprocal_mirror`, `Reciprocal.palindromic`, `Reciprocal.split_palindromic`, `Reciprocal.double_transposition`, `Reciprocal.hprod`, `Reciprocal.norms`; [`python/lamp_rank.py`](python/lamp_rank.py) | Theorem H.11, Section H.17 |
 | Deep Bhattacharjee | The Landau model and the triple products on E₀ (first layer of the order-six products) | `Reciprocal.landau_identities`; programs [`python/elliptic_landau.py`](python/elliptic_landau.py), [`python/elliptic_m3.py`](python/elliptic_m3.py) | Propositions H.36, H.37 |
-| Deep Bhattacharjee | The surface layer on E₀ × E₀ with the curves Γ(ζ); the shape of the assembly; the lamp lit at one point and the start of the lamp stamp | `Reciprocal.surface_counts`, `Reciprocal.assembly_counts` | Propositions H.38, H.39, H.52 |
+| Deep Bhattacharjee | The surface layer on E₀ × E₀ with the curves Γ(ζ); the shape of the assembly; the lamp lit at one point and the start of the lamp stamp | `Reciprocal.surface_counts`, `Reciprocal.assembly_counts` | Propositions H.38, H.39, H.53 |
 | Deep Bhattacharjee | One term on each falling path: theta-stable retractions and the single comb | `OneTerm.single`, `OneTerm.characters`; [`python/single_term.py`](python/single_term.py) | Lemma H.40, Proposition H.41 |
 | Deep Bhattacharjee | The first surface factor, evaluated on the fourfold cover | `SurfaceFactor.cover_dims`, `SurfaceFactor.deck_constants`; [`python/surface/`](python/surface) | Proposition H.42 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |

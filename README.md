@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-231_theorems-7c5cff" alt="Lean 4: 231 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-236_theorems-7c5cff" alt="Lean 4: 236 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -50,6 +50,8 @@ Lean 4 formalization and machine checks for the paper
 | The mirror matrix of the signed n-folds on E₀^{2n} in every dimension, with closed forms for the dimensions, the mirror traces and χ = 2^{4n−1}; the Eisenstein mirror matrix over Q(√−3) | none | proved (Lean Section 23) |
 | Consequences: AB gives the conjecture on every variety built from abelian varieties, including Hilbert schemes and generalised Kummer varieties of abelian surfaces and G_mot = MT for abelian varieties; (CM) gives the Tate and Hodge standard conjectures for abelian varieties over finite fields; (F3′) makes every Hodge class absolutely Hodge and motivated and every Hodge locus defined over Q̄; both give the standard conjectures B, C, D in characteristic zero | the named hypothesis | implications proved (Lean Section 22) |
 | On an abelian variety the first-order obstruction of a complex is the product of a central twist class and a translation class; a stamp satisfies nine quadratic relations in Ext²; twists act trivially between pieces of different levels | none | proved (Lean Section 24) |
+| The line bundles of a stamp contain staircases with Σ(r−2) ≥ 2; all 31 open arrangements of eight and all 165 and 269 admissible states of the two remaining ones pass; the homotopies on a path of length six are shared 1, 1, 2 among the three surfaces | none | proved (Lean Sections 25, 26; state count by program) |
+| The Bhattacharjee ladder: dim Extᵏ(E,E) ≥ (1, 12, 57, 112, 57, 12, 1) at E₀⁶ for every complex of polarised shape; a simple stamp has χ ≤ −20, and χ ≠ −20 for threefolds with rank-zero line bundles; two target Chern characters, χ = −130 and −114, in the open arrangements | none | proved (Lean Section 27; ranks by exact modular computation) |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -80,15 +82,15 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 26 sections |
-| Theorems | 231 |
-| Definitions | 304 |
-| Lines | about 2,430 |
-| Theorems audited | 428 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 27 sections |
+| Theorems | 236 |
+| Definitions | 362 |
+| Lines | about 2,870 |
+| Theorems audited | 438 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
-| Julia | 52 check programs in [`julia/`](julia) |
-| Python | 5 programs in [`python/`](python) |
+| Julia | 54 check programs in [`julia/`](julia) |
+| Python | 15 programs in [`python/`](python) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -159,6 +161,12 @@ main theorems.
 | 17–18. Towers and supports | Riemann–Roch on three-level Pontryagin towers; the support bound | `Towers.rr_tower_tower`, `Support.support_bound` |
 | 19–20. Non-split polarisation, negative degrees | Riemann–Roch at θ_h, h = (3,1,1,1,1,1); gluing moments; the twist of slope 3/2 is not exact; thickened threefolds | `NonSplit.rr_nonsplit`, `NonSplit.glue_chi`, `NegDeg.slope_not_exact`, `NegDeg.thick_counts` |
 | 21. Bhattacharjee mirror stamps | Signs of x ↦ −x; units on the Weil plane; eigenvalues of the circulant P(t); Ext dimensions 224, 1344, 7456, 10624, … of the signed threefolds with mirror split 2784 + 4672; closed forms; row sums 87 and 280 or 12; even and odd sections; the mirror survival inequality; the mirror criterion | `Mirror.dims_signed`, `Mirror.plus_signed`, `Mirror.minus_signed`, `Mirror.closed_dims`, `Mirror.eigenvalues`, `Mirror.row_sums`, `Mirror.mirror_survival`, `Mirror.w6_from_mirror_stamp` |
+| 22. Consequences | The implications of Section 9 as a closure graph, each conclusion from its premises and from no smaller set | `Consequences.from_ab`, `Consequences.from_cm`, `Consequences.from_f3p`, `Consequences.from_both` |
+| 23. Cancellation | Sign table and Plücker terms of one threefold and its image under the units; order six through four line bundles; the words of the full matrix; closed forms for n ≤ 5; the Eisenstein χ | `Cancellation.iorbit_signs`, `Cancellation.six_four`, `Cancellation.word_totals`, `Cancellation.alln_table` |
+| 24. Product | The factorisation reproduces the obstruction of each of the 64 threefolds; pure components vanish, mixed ones do not; the level rule | `Product.factor_matches_kappa`, `Product.pure_vanish_principal`, `Product.mixed_nonzero`, `Product.level_rule` |
+| 25. Staircase | All 31 arrangements of eight contain the staircases; in the first remaining arrangement every staircase of length four runs from the first line bundle to the last; the counting step | `Staircase.all31_pass`, `Staircase.a8_stairs`, `Staircase.segment_count` |
+| 26. Staircase cycle | Shifts of the displayed cycle; homotopies 1, 1, 2 on a path of length six | `StairCycle.example_cycle`, `StairCycle.placement` |
+| 27. The Bhattacharjee ladder | χ = 41048 for the 260 pieces and −37392 for the example; Hom ≥ 20535; χ ≤ −20 for simple stamps; sixth powers modulo 64 and the residues of χ modulo 16; χ = −130 and −114 for the two targets | `Ladder.chi_values`, `Ladder.hom_bound`, `Ladder.simple_bound`, `Ladder.sixth_powers`, `Ladder.never_twelve` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -186,6 +194,8 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The first-order obstruction as a product of a twist and a translation; the nine first-order relations; twists keep the level | `Product.factor_matches_kappa`, `Product.pure_vanish_principal`, `Product.mixed_nonzero`, `Product.line_bundle_relation`, `Product.level_rule` | Lemma H.21, Propositions H.22, H.23, Remark H.24 |
 | Deep Bhattacharjee | Staircases: the line bundles of a stamp contain disjoint staircases L^{l_1}[s], L^{l_2}[s+1], … with Σ(r−2) ≥ 2; the paths of length six in the two remaining arrangements of eight | `Staircase.all31_pass`, `Staircase.a8_stairs`, `Staircase.b8_long`, `Staircase.segment_count` | Corollary H.25 |
 | Deep Bhattacharjee | The staircase condition on the admissible states of the fine model (all 165 and 269 pass; in the first open arrangement the threefolds sit on the runs L^{l8}→L^{l1} and L^{l4}→L^{l5}); the homotopies on a path of length six are shared 1, 1, 2 among the three surfaces | `StairCycle.example_cycle`, `StairCycle.placement`; the state count is computed by [`python/fine_staircase.py`](python/fine_staircase.py) | text after Corollary H.25 |
+| Deep Bhattacharjee | The Bhattacharjee ladder: the evaluation map from ∧*(H¹(O) ⊕ H⁰(T)) into Ext*(E,E) is a ring map, and its ranks bound every Extᵏ; at E₀⁶ the bound is (1, 12, 57, 112, 57, 12, 1) | `Ladder.hom_bound`; the ranks are computed by [`python/ladder.py`](python/ladder.py) | Proposition H.26, Corollary H.27 |
+| Deep Bhattacharjee | Simple stamps: χ ≤ −20, with equality iff Ext is minimal; the congruence that rules out χ = −20 for threefolds with rank-zero line bundles; the two target Chern characters | `Ladder.simple_bound`, `Ladder.sixth_powers`, `Ladder.never_twelve`, `Ladder.chi_values`; the search is [`python/stamp_targets.py`](python/stamp_targets.py) | Corollaries H.28, H.29 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope

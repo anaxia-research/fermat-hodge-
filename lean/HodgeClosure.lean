@@ -2635,6 +2635,44 @@ theorem placement :
 
 end StairCycle
 
+
+/-! ## Section 27: the Bhattacharjee ladder, simple stamps and their Chern characters -/
+
+namespace Ladder
+
+/-- chi(gamma, gamma) = 2 N^2 + h1...h6 * sum_{i,i'} mu_i mu_i' (lambda_i - lambda_i')^6 -/
+def chiOf (N : Int) (hp : Int) (ms ls : List Int) : Int :=
+  2 * N * N + hp * ((ms.zip ls).foldl (fun acc p =>
+    acc + (ms.zip ls).foldl (fun acc2 q => acc2 + p.1 * q.1 * (p.2 - q.2) ^ 6) 0) 0)
+
+/-- the 260 pieces, the example with chi = -37392, and the two targets -/
+theorem chi_values :
+    chiOf (-32) 1 [-1, 1, 1, -1] [-2, -1, 3, 4] = 41048 ∧
+    chiOf (-32) 1 [1, -1, 1] [0, 5, 1] = -37392 ∧
+    chiOf (-32) 1 [1, -1, -1, 1, -1, 1, 1, -1] [0, 1, 2, 4, 8, 9, 12, 17] = -130 ∧
+    chiOf (-32) 1 [1, -1, -1, 1, 1, -1, -1, 1] [0, 1, 2, 4, 10, 12, 13, 15] = -114 := by decide +kernel
+
+/-- Corollary m:cor-ladder(iii): chi = 2 Hom - 2 Ext1 + 114 - Ext3 and Ext3 ≥ 112 give
+2 (Hom - Ext1) ≥ chi - 2; for the 260 pieces and Ext1 ≥ 12 this is Hom ≥ 20535. -/
+theorem hom_bound (hom e1 e3 : Int) (hchi : 41048 = 2 * hom - 2 * e1 + 114 - e3)
+    (h3 : 112 ≤ e3) (h1 : 12 ≤ e1) : 20535 ≤ hom := by omega
+
+/-- Corollary m:cor-simple: a simple stamp has chi ≤ -20, with equality iff Ext1 = 12 and Ext3 = 112. -/
+theorem simple_bound (chi e1 e3 : Int) (hchi : chi = 2 - 2 * e1 + 114 - e3)
+    (h3 : 112 ≤ e3) (h1 : 12 ≤ e1) : chi ≤ -20 ∧ (chi = -20 → e1 = 12 ∧ e3 = 112) := by omega
+
+/-- Corollary m:cor-congruence: d^6 is 0 mod 64 for d even and 1 mod 8 for d odd (all residues mod 64) -/
+theorem sixth_powers :
+    (List.range 64).all (fun d => if d % 2 = 0 then d ^ 6 % 64 == 0 else d ^ 6 % 8 == 1) = true := by
+  decide +kernel
+
+/-- and -2 h x^2 mod 16 never equals 12 for h odd -/
+theorem never_twelve :
+    (List.range 16).all (fun x => (List.range 8).all (fun k =>
+      ((16 * 16 * 16 - 2 * (2 * k + 1) * x * x) % 16) != 12)) = true := by decide +kernel
+
+end Ladder
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

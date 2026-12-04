@@ -2893,6 +2893,20 @@ theorem bhattacharjee_reciprocal_mirror :
   decide +kernel
 end Reciprocal
 
+
+namespace Reciprocal
+/-- Proposition m:prop-clifford, the arithmetic of the two Witt-index-one examples:
+det T = 18 and 100; (-1/3) = -1 by Euler's criterion (2^1 = 2 mod 3), so the Hasse invariant at 3 is
+(-1,-2)_3 (-1,-3)_3 = 1 * (-1); 3 splits in Q(sqrt -2) as -2 = 1 mod 3; at 5, (-1/5) = 1 (4^2 = 1 mod 5)
+and (-2/5) = (3/5) = -1 (3^2 = 4 mod 5), so the six symbols give 1,1,1,-1,-1,-1 and the invariant -1;
+5 splits in Q(i) as -1 = 2^2 mod 5. -/
+theorem clifford_examples :
+    (1 * 1 * (-1) * (-2) * (-3) * (-3) : Int) = 18 ∧ (1 * 1 * (-1) * (-2) * (-5) * (-10) : Int) = 100 ∧
+    2 ^ 1 % 3 = 2 ∧ (1 : Int) * (-1) = -1 ∧ (-2 : Int) % 3 = 1 ∧
+    4 ^ 2 % 5 = 1 ∧ 3 ^ 2 % 5 = 4 ∧
+    (1 * 1 * 1 * (-1) * (-1) * (-1) : Int) = -1 ∧ (-1 : Int) % 5 = 2 ^ 2 % 5 := by decide
+end Reciprocal
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

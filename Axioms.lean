@@ -132,3 +132,4 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Reciprocal.norms
 #print axioms HodgeClosure.TwoTwist.mc_signs
 #print axioms HodgeClosure.Reciprocal.bhattacharjee_reciprocal_mirror
+#print axioms HodgeClosure.Reciprocal.clifford_examples

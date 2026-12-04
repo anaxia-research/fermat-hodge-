@@ -2938,6 +2938,21 @@ theorem surface_counts :
     (1 : Int) * (1 - 2) = -1 := by decide +kernel
 end Reciprocal
 
+
+namespace Reciprocal
+/-- Proposition m:prop-assembly. The Segner recurrence `C (n+1) = Σ C i * C (n - i)` counts planar binary
+trees; its sixth value is 42, the trees with six leaves. With the 4!/2! = 12 placements of the homotopies (1,1,2)
+on the four internal edges this gives 504 terms per path and component, and 768 * 6 * 504 = 2322432 in all. -/
+def segner : Nat → List Nat
+  | 0 => [1]
+  | n + 1 =>
+    let l := segner n
+    l ++ [((List.range (n + 1)).map (fun i => l.getD i 0 * l.getD (n - i) 0)).sum]
+theorem assembly_counts :
+    segner 5 = [1, 1, 2, 5, 14, 42] ∧ (4 * 3 * 2 * 1) / (2 * 1) = 12 ∧ 42 * 12 = 504 ∧
+      768 * 6 * 504 = 2322432 := by decide
+end Reciprocal
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

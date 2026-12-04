@@ -2866,6 +2866,33 @@ theorem norms :
 
 end Reciprocal
 
+
+namespace TwoTwist
+/-- The signs eps_{ab} of q_ab = eps_ab theta^(b-a) solve the eight relations
+sum_b q_ab q_bc = 0 between the line bundles of the second arrangement. -/
+def eps : Nat → Nat → Int
+  | 0, 1 => 1 | 0, 2 => 1 | 1, 4 => 1 | 2, 4 => -1 | 1, 10 => 1 | 2, 10 => -1
+  | 4, 12 => 1 | 4, 13 => 1 | 10, 12 => -1 | 10, 13 => -1 | 12, 15 => 1 | 13, 15 => -1
+  | _, _ => 0
+def mids (a c : Nat) : List Nat :=
+  [1, 2, 4, 10, 12, 13].filter (fun b => eps a b != 0 && eps b c != 0)
+def relations : List (Nat × Nat) := [(0,4),(0,10),(1,12),(1,13),(2,12),(2,13),(4,15),(10,15)]
+theorem mc_signs :
+    relations.all (fun p => (mids p.1 p.2).length == 2 &&
+      (mids p.1 p.2).foldl (fun acc b => acc + eps p.1 b * eps b p.2) 0 == 0) = true := by
+  decide +kernel
+end TwoTwist
+
+
+namespace Reciprocal
+/-- The Bhattacharjee reciprocal mirror M*(t) = t^6 M(1/t)^T equals the mirror matrix M(t) = P(t)^{(x)3}:
+on coefficient lists, reversing every entry of P (x) P (x) P returns it (Theorem m:thm-reciprocal). -/
+theorem bhattacharjee_reciprocal_mirror :
+    entries.all (fun a => entries.all (fun b => entries.all (fun c =>
+      (pmul (pmul a b) c).length == 7 && (pmul (pmul a b) c).reverse == pmul (pmul a b) c))) = true := by
+  decide +kernel
+end Reciprocal
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

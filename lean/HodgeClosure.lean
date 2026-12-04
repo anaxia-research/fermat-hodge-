@@ -2673,6 +2673,78 @@ theorem never_twelve :
 
 end Ladder
 
+
+/-! ## Section 28: one twist is not enough -/
+
+namespace OneTwist
+
+/-- A passage through line bundles: entry cost `ein`, exit cost `eout`, `r` rises (a staircase of
+length `r+1 ≤ 5`), first exponent `l1`, last `lr`, common twist `k` of the threefolds. The costs are those
+of Proposition m:prop-onetwist. Its excess `ein + eout - r` is nonnegative, and zero only for `r = 4`
+with costs (2,2) and `k ≤ l1`, or costs (5,-1) and `lr ≤ k`. -/
+theorem passage (k l1 lr ein eout r : Int) (hr : 0 ≤ r ∧ r ≤ 4)
+    (hrise : 1 ≤ r → l1 < lr) (h0 : r = 0 → l1 = lr)
+    (hin1 : k < l1 → ein = 2) (hin2 : l1 = k → 2 ≤ ein) (hin3 : l1 < k → ein = 5)
+    (hout1 : lr < k → eout = -1) (hout2 : lr = k → -1 ≤ eout) (hout3 : k < lr → eout = 2) :
+    0 ≤ ein + eout - r ∧
+    (ein + eout - r = 0 → r = 4 ∧
+      ((ein = 2 ∧ eout = 2 ∧ k ≤ l1) ∨ (ein = 5 ∧ eout = -1 ∧ lr ≤ k))) := by
+  omega
+
+/-- The shift of the threefold piece: entry degree 3 gives s+2, entry degree 6 gives s+5, and the exits
+from L^{l5}[s+4] then have degrees 3 and 0. -/
+theorem shifts (s sP : Int) :
+    (1 + sP - s = 3 → sP = s + 2) ∧ (1 + sP - s = 6 → sP = s + 5) ∧
+    1 + (s + 4) - (s + 2) = 3 ∧ 1 + (s + 4) - (s + 5) = 0 := by omega
+
+/-- Threefolds of both kinds need ten distinct line bundles. -/
+theorem ten (a1 a2 a3 a4 a5 b1 b2 b3 b4 b5 k : Int)
+    (ha : a1 < a2 ∧ a2 < a3 ∧ a3 < a4 ∧ a4 < a5) (hb : b1 < b2 ∧ b2 < b3 ∧ b3 < b4 ∧ b4 < b5)
+    (h : a5 ≤ k ∧ k ≤ b1) (hne : a5 ≠ b1) :
+    a1 < a2 ∧ a2 < a3 ∧ a3 < a4 ∧ a4 < a5 ∧ a5 < b1 ∧ b1 < b2 ∧ b2 < b3 ∧ b3 < b4 ∧ b4 < b5 := by
+  omega
+
+/-- line bundles of the two arrangements as (exponent, shift) -/
+def A8 : List (Int × Int) := [(0,0),(1,1),(2,1),(4,2),(8,1),(9,2),(12,2),(17,3)]
+def B8 : List (Int × Int) := [(0,0),(1,1),(2,1),(4,2),(10,2),(12,3),(13,3),(15,4)]
+
+def extend (L : List (Int × Int)) (c : List (Int × Int)) : List (List (Int × Int)) :=
+  match c.getLast? with
+  | none => L.map (fun p => [p])
+  | some q => (L.filter (fun p => (p.2 == q.2 + 1) && decide (q.1 < p.1))).map (fun p => c ++ [p])
+
+def cmap (f : List (Int × Int) → List (List (Int × Int))) : List (List (Int × Int)) → List (List (Int × Int))
+  | [] => []
+  | x :: xs => f x ++ cmap f xs
+
+/-- staircases of length n -/
+def stairs (L : List (Int × Int)) : Nat → List (List (Int × Int))
+  | 0 => [[]]
+  | n + 1 => cmap (extend L) (stairs L n)
+
+/-- The first arrangement has no staircase of length five; the second has eight, all from L^0[0] to L^15[4]. -/
+theorem stairs_five :
+    stairs A8 5 = [] ∧ (stairs B8 5).length = 8 ∧
+    (stairs B8 5).all (fun c => c.head? == some (0, 0) && c.getLast? == some (15, 4)) = true := by
+  decide +kernel
+
+/-- The thirty-two threefolds: zeta = (i^a, i^b, i^c) with a+b+c even; c(zeta) = 0 iff a+b+c ≡ 0 mod 4. -/
+def thr : List (Nat × Nat × Nat) :=
+  ((List.range 4).foldr (fun a acc => (List.range 4).foldr (fun b acc2 => (List.range 4).foldr
+    (fun c acc3 => if (a + b + c) % 2 == 0 then (a, b, c) :: acc3 else acc3) acc2) acc) [])
+def cz (z : Nat × Nat × Nat) : Nat := if (z.1 + z.2.1 + z.2.2) % 4 == 0 then 0 else 1
+def diff (z w : Nat × Nat × Nat) : Nat :=
+  (if z.1 == w.1 then 0 else 1) + (if z.2.1 == w.2.1 then 0 else 1) + (if z.2.2 == w.2.2 then 0 else 1)
+
+/-- 32 threefolds, 16 of each value of c(zeta): the signed threefolds sit at two shifts; and (S3): two of
+them at one shift differ in at least two coordinates. -/
+theorem threefolds :
+    thr.length = 32 ∧ (thr.filter (fun z => cz z == 0)).length = 16 ∧
+    thr.all (fun z => thr.all (fun w => z == w || cz z != cz w || decide (2 ≤ diff z w))) = true := by
+  decide +kernel
+
+end OneTwist
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

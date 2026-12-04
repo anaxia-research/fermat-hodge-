@@ -2606,6 +2606,35 @@ theorem segment_count (u f S T Z : Nat) (hS : S + (u + f) = T) (hZ : Z ≤ T + u
 
 end Staircase
 
+
+/-! ## Section 26: the staircase cycles of the open arrangement and the homotopy placement -/
+
+namespace StairCycle
+
+/-- the first open arrangement, shifts in the order of the exponents (indices 0..7 for l_1..l_8) -/
+def A8 : List Int := [0,1,1,2,1,2,2,3]
+def sh (i : Nat) : Int := A8.getD i 0
+
+/-- the cycle L5 -> L6 -> L8 -> (run) -> L1 -> L2 -> L4 -> (run) -> L5: up edges raise the shift by one
+and the index, and the two runs drop the shift by 3 and by 1 -/
+theorem example_cycle :
+    [(4, 5), (5, 7), (0, 1), (1, 3)].all (fun e => sh e.2 == sh e.1 + 1 && decide (e.1 < e.2)) = true ∧
+    sh 7 - sh 0 = 3 ∧ sh 3 - sh 4 = 1 := by decide
+
+/-- the two staircases (l5, l6, l8) and (l1, l2, l4) have length three: sum (r - 2) = 2 -/
+theorem example_value : (3 - 2) + (3 - 2) = 2 := by decide
+
+/-- homotopy placement on a path of length six: in each surface the inputs have degrees 1,0,0,0,0,1;
+an output of block degree d needs 2 - d homotopies there; for (1, 1, 0) these are (1, 1, 2), four in
+all, the number of internal edges of a binary tree with six leaves -/
+def homotopies (d : Nat) : Nat := 2 - d
+theorem placement :
+    [1, 0, 0, 0, 0, 1].foldl (· + ·) 0 = 2 ∧
+    (homotopies 1, homotopies 1, homotopies 0) = (1, 1, 2) ∧
+    homotopies 1 + homotopies 1 + homotopies 0 = 6 - 2 := by decide
+
+end StairCycle
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

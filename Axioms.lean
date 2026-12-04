@@ -108,3 +108,5 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Staircase.all31_pass
 #print axioms HodgeClosure.Staircase.a8_stairs
 #print axioms HodgeClosure.Staircase.segment_count
+#print axioms HodgeClosure.StairCycle.example_cycle
+#print axioms HodgeClosure.StairCycle.placement

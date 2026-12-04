@@ -88,6 +88,8 @@ by their labels in the LaTeX source.  What is checked is
   Section 33 the closed paths of excess zero (raw degrees) and the split
              at the root forced by rule (a) on paths of length six and
              seven (Propositions m:prop-allpaths, m:prop-shortpaths).
+  Section 34 the counts behind what a lamp stamp must contain
+             (Proposition m:prop-lampmust).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -3167,6 +3169,19 @@ theorem root_split :
   decide +kernel
 
 end ShortPaths
+
+
+/-! ## Section 34: what a lamp stamp must contain (Proposition m:prop-lampmust) -/
+
+namespace LampMust
+
+/-- At `σ₀` the K3 surface has `T(S₀)` of rank 2 and Néron–Severi rank 20; the component of the Kuga–Satake class
+lives in `T(S₀) ⊗ H¹(C) ⊗ H¹(C^∨)`, of dimension `2 · 16 · 16 = 512 > 0`, which no exterior product reaches; and
+`dim HT² = 22 + C(32, 2) = 518`. -/
+theorem lamp_counts :
+    20 + 2 = 22 ∧ 2 * 16 * 16 = 512 ∧ 0 < 512 ∧ 22 + 32 * 31 / 2 = 518 ∧ 518 - 4 = 514 := by decide
+
+end LampMust
 
 end HodgeClosure
 

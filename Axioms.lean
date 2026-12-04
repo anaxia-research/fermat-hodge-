@@ -143,3 +143,5 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.OneTerm.count
 #print axioms HodgeClosure.SurfaceFactor.cover_dims
 #print axioms HodgeClosure.SurfaceFactor.deck_constants
+#print axioms HodgeClosure.ShortPaths.path_degrees
+#print axioms HodgeClosure.ShortPaths.root_split

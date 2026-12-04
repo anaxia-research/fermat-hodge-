@@ -85,6 +85,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 32 dimensions on the fourfold cover and the cancellation of
              the deck factors for the first surface factor
              (Proposition m:prop-firstfactor).
+  Section 33 the closed paths of excess zero (raw degrees) and the split
+             at the root forced by rule (a) on paths of length six and
+             seven (Propositions m:prop-allpaths, m:prop-shortpaths).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -3124,6 +3127,46 @@ theorem deck_constants : ∀ n m : Int, (2 * n + 4 * m) + 2 * n = 4 * (n + m) :=
   intro n m; omega
 
 end SurfaceFactor
+
+
+/-! ## Section 33: the closed paths of excess zero and the root (Propositions m:prop-allpaths, m:prop-shortpaths) -/
+
+namespace ShortPaths
+open OneTerm
+
+/-- Raw degrees of the paths of Proposition m:prop-allpaths add up to their lengths (excess zero): length 7 with a
+fall of raw degree 4; length 8 closed through `(k,3)` or `(k',4)`; length 12 with two climbs. -/
+theorem path_degrees :
+    [3, 0, 0, 0, 0, 0, 4].sum = 7 ∧ [3, 0, 0, 0, 0, 0, 3, 2].sum = 8 ∧ [3, 0, 0, 0, 0, 0, 2, 3].sum = 8 ∧
+    [3, 0, 0, 0, 0, 0, 3, 3, 0, 0, 0, 3].sum = 12 ∧ [3, 0, 0, 0, 0, 3].sum = 6 ∧ [6, 0, 0, 0, 0, 0].sum = 6 := by
+  decide
+
+/-- Rule (a) on a list of kinds (0 power of theta, 1 holomorphic entry, 2 holomorphic exit, 3 other). -/
+def harm (kinds : List Nat) (iv : Nat × Nat) : Bool :=
+  let seg := (List.range (iv.2 + 1 - iv.1)).map fun i => kinds.getD (iv.1 - 1 + i) 3
+  seg.all (· == 0) || (seg.head? == some 1 && (seg.drop 1).all (· == 0)) ||
+    (seg.getLast? == some 2 && (seg.dropLast).all (· == 0))
+
+/-- Every planar binary tree on the leaves `1..n` none of whose internal edges is killed by rule (a) splits at the
+root as `{1} | {2..n}` (`side = true`) or as `{1..n-1} | {n}` (`side = false`). -/
+def rootSplits (kinds : List Nat) (side : Bool) : Bool :=
+  let n := kinds.length
+  (treesF n 1 n).all fun t =>
+    if (edgesBelow t).any (harm kinds) then true else
+    match t with
+    | .node l r => if side then l == .leaf 1 else r == .leaf n
+    | .leaf _ => false
+
+theorem root_split :
+    -- length six, read from twist k: types (i), (ii) and (iii) at (k,2)
+    rootSplits [1, 0, 0, 0, 2, 3] true = true ∧ rootSplits [1, 0, 0, 0, 0, 3] true = true ∧
+    -- length six, read from twist k': types (i), (ii) and (iii) at (k',5)
+    rootSplits [3, 1, 0, 0, 0, 2] false = true ∧ rootSplits [3, 0, 0, 0, 0, 2] false = true ∧
+    -- length seven, read from (k,2) and from (k',5)
+    rootSplits [1, 0, 0, 0, 0, 2, 3] true = true ∧ rootSplits [3, 1, 0, 0, 0, 0, 2] false = true := by
+  decide +kernel
+
+end ShortPaths
 
 end HodgeClosure
 

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-264_theorems-7c5cff" alt="Lean 4: 264 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-266_theorems-7c5cff" alt="Lean 4: 266 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -63,7 +63,9 @@ Lean 4 formalization and machine checks for the paper
 | The shape of the assembly: on each falling path every mixed component κ_jm of the order-six operation is a sum over 42 planar binary trees × 12 placements of the homotopies (one in B_j, one in B_m, two in B_t) of products of three surface values; none of the 504 terms is excluded by Lemma H.20, and there are 768 · 6 · 504 = 2,322,432 terms in all | none | proved (Proposition H.39; counts in Lean `Reciprocal.assembly_counts`); the values of the terms are not computed |
 | One term on each falling path: with retractions chosen theta-stable and μ₄³-equivariant (holomorphic representatives that multiply as sections do, killed by the homotopy), every component of block degree e_j + e_m of the order-six product at a threefold piece is a single term, the comb from the non-holomorphic step with the homotopies in decreasing order of the surface; 2,322,432 terms become 4,608, each a product of comb terms of m₃, m₃ and m₄ on the three surfaces; the μ₄³ symmetry gives selection rules but excludes no path | none | proved (Proposition H.41; enumeration in Lean Section 31 and [`python/single_term.py`](python/single_term.py)); the values of the 4,608 terms are not computed |
 | The first surface factor: on a surface where the two threefold pieces meet in the same curve Γ (k = −1, k′ = 18, a falling path of type (i) through L⁰, L¹, L⁴, L¹²), the factor p(e ϑ¹² · h(x · f)) with one homotopy is computed on the fourfold cover E₀ × E₀ → B, where L and O(Γ) become product bundles: it lies in H⁰(N_Γ), is not zero, and its unfoldings have ranks 2, 12 and 15 on the 2 entry, 12 exit and 38 fall classes; checked against the full perturbation-lemma retraction (D h(W) = W − ip(W) to 8·10⁻¹⁶) and stable under the Landau cut-off (2·10⁻¹¹) | none | computed (Proposition H.42; numerical, not interval-certified; [`python/surface/`](python/surface)); the factors on surfaces where the curves differ by ±i, and those with two homotopies, are not evaluated |
-| The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among complexes pulled back from E₀¹⁸ | Buskin, Huybrechts, Imai | proved (Proposition H.48); the stamp is not constructed |
+| All closed paths of excess zero for the two-twist target: lengths 6 (the 768 falling paths and type (iii)), 7 (a fall of raw degree 4), 8 (closed through a second threefold piece) and 12 (two climbs through all eight line bundles); nothing longer up to length 24 | none | proved (Proposition H.44; [`python/zero_excess.py`](python/zero_excess.py), degrees in Lean Section 33) |
+| No cancellation in length six or seven: with the root projections p_ε (twist k) and p′ (twist k′) of Lemma H.43, the root of every term on a path of length 6 or 7 splits off the holomorphic entry or exit, and on the surface with two homotopies the product lies in one corner of the Koszul cone, which the projection ignores; so for k′ ≥ 18 a gluing meeting the criterion must cancel the mixed obstructions through the paths of lengths 8 and 12 | none | proved (Proposition H.45; root splits in Lean `ShortPaths.root_split`); the paths of lengths 8 and 12 are not analysed, so the target is neither excluded nor confirmed |
+| The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among complexes pulled back from E₀¹⁸ | Buskin, Huybrechts, Imai | proved (Proposition H.51); the stamp is not constructed |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -94,15 +96,15 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 32 sections |
-| Theorems | 264 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 33 sections |
+| Theorems | 266 |
 | Definitions | 387 |
 | Lines | about 3,090 |
-| Theorems audited | 502 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 505 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
-| Python | 26 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface) |
+| Python | 27 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -184,6 +186,7 @@ main theorems.
 | 30. Reciprocal and lamp | P, the entries of M = P⊗P⊗P, the eigenvalues and the mirror split are palindromic; ε_{abcd}ε_{cdab} = 1 and H₁H₂H₃H₄ = h₁h₂h₃h₄ (so τψτψ = h₁h₂h₃h₄); 1 and 5 are sums of two squares, 3 is not | `Reciprocal.palindromic`, `Reciprocal.split_palindromic`, `Reciprocal.double_transposition`, `Reciprocal.hprod`, `Reciprocal.norms`, `Reciprocal.clifford_examples` (the Hilbert symbols of the Witt-index-one examples), `Reciprocal.target_counts`, `Reciprocal.landau_identities`, `Reciprocal.surface_counts` |
 | 31. One term | For each of the six kinds of closed path and each component, exactly one of the 42 × 81 decorated trees survives the degree, Ext and representative rules, and it is a comb (`OneTerm.trees_count`, `OneTerm.single`); the characters of μ₄ on sections with poles of order 0, 2, 3, 4, 5; 768 · 2 · 3 = 4,608 (`OneTerm.characters`, `OneTerm.count`) |
 | 32. Surface factor | Dimensions on the fourfold cover: 3 entries with 2 classes, complements of dimension 2n for n = 3, …, 6, 399 − 361 = 38 falls (`SurfaceFactor.cover_dims`); the deck factors cancel since (2n+4m) + 2n = 4(n+m) (`SurfaceFactor.deck_constants`) |
+| 33. Short paths | Raw degrees of the closed paths of excess zero of lengths 6, 7, 8, 12 (`ShortPaths.path_degrees`); on every path of length 6 or 7 every tree not killed by rule (a) splits off the holomorphic end at the root (`ShortPaths.root_split`) |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -217,7 +220,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | Two twists: the splits that keep the polarised shape, the falling paths and the two-twist target | `TwoTwist.products`, `TwoTwist.T0_split`, `TwoTwist.T0_counts`, `TwoTwist.falling_degrees`, `TwoTwist.stairs_four`; programs [`python/two_twists.py`](python/two_twists.py), [`python/falling_paths.py`](python/falling_paths.py) | Propositions H.33, H.34, Corollary H.35 |
 | Deep Bhattacharjee | The Bhattacharjee mirror matrix and the Bhattacharjee reciprocal mirror (the reciprocal equals the mirror matrix by Serre duality); what carries the lamp (Clifford algebra); the target ranks 46 and 514 ([`python/lamp_witt_one.py`](python/lamp_witt_one.py)); the lamp: (F3′) at Picard number 16 reduced to one lamp stamp, the rational K3-type subspace, the target rank 46 | `Reciprocal.bhattacharjee_reciprocal_mirror`, `Reciprocal.palindromic`, `Reciprocal.split_palindromic`, `Reciprocal.double_transposition`, `Reciprocal.hprod`, `Reciprocal.norms`; [`python/lamp_rank.py`](python/lamp_rank.py) | Theorem H.11, Section H.17 |
 | Deep Bhattacharjee | The Landau model and the triple products on E₀ (first layer of the order-six products) | `Reciprocal.landau_identities`; programs [`python/elliptic_landau.py`](python/elliptic_landau.py), [`python/elliptic_m3.py`](python/elliptic_m3.py) | Propositions H.36, H.37 |
-| Deep Bhattacharjee | The surface layer on E₀ × E₀ with the curves Γ(ζ); the shape of the assembly; the lamp lit at one point and the start of the lamp stamp | `Reciprocal.surface_counts`, `Reciprocal.assembly_counts` | Propositions H.38, H.39, H.48 |
+| Deep Bhattacharjee | The surface layer on E₀ × E₀ with the curves Γ(ζ); the shape of the assembly; the lamp lit at one point and the start of the lamp stamp | `Reciprocal.surface_counts`, `Reciprocal.assembly_counts` | Propositions H.38, H.39, H.51 |
 | Deep Bhattacharjee | One term on each falling path: theta-stable retractions and the single comb | `OneTerm.single`, `OneTerm.characters`; [`python/single_term.py`](python/single_term.py) | Lemma H.40, Proposition H.41 |
 | Deep Bhattacharjee | The first surface factor, evaluated on the fourfold cover | `SurfaceFactor.cover_dims`, `SurfaceFactor.deck_constants`; [`python/surface/`](python/surface) | Proposition H.42 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |

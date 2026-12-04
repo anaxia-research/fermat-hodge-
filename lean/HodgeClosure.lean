@@ -2745,6 +2745,76 @@ theorem threefolds :
 
 end OneTwist
 
+
+/-! ## Section 29: two twists -/
+
+namespace TwoTwist
+
+/-- Exterior algebra on dz, dzbar, dz', dzbar' (bits 0,1,2,3) over Int, monomials as (coefficient, bitmask). -/
+def bit (n i : Nat) : Bool := (n / 2 ^ i) % 2 == 1
+def inv (a b : Nat) : Nat :=
+  (List.range 4).foldl (fun acc i => (List.range 4).foldl (fun acc2 j =>
+    if bit a i && bit b j && decide (j < i) then acc2 + 1 else acc2) acc) 0
+def wedge (x y : Int × Nat) : Int × Nat :=
+  if (List.range 4).any (fun i => bit x.2 i && bit y.2 i) then (0, 0)
+  else (x.1 * y.1 * (if inv x.2 y.2 % 2 == 0 then 1 else -1), x.2 + y.2)
+
+/-- a = dz^dzbar, b = dz'^dzbar', e = dz^dzbar', f = dz'^dzbar = -(dzbar^dz') -/
+def a : Int × Nat := (1, 3)
+def b : Int × Nat := (1, 12)
+def e : Int × Nat := (1, 9)
+def f : Int × Nat := (-1, 6)
+
+/-- In H^4(B): a b = v, e f = -v, and every other product of a, b, e, f vanishes, so that
+theta_j = a + b gives theta_j^2 = 2v, theta_j [Gamma] = 2v and [Gamma]^2 = 2v - 2|zeta|^2 v = 0. -/
+theorem products :
+    wedge a b = (1, 15) ∧ wedge e f = (-1, 15) ∧ wedge b a = (1, 15) ∧ wedge f e = (-1, 15) ∧
+    (wedge a e).1 = 0 ∧ (wedge a f).1 = 0 ∧ (wedge b e).1 = 0 ∧ (wedge b f).1 = 0 ∧
+    (wedge a a).1 = 0 ∧ (wedge b b).1 = 0 ∧ (wedge e e).1 = 0 ∧ (wedge f f).1 = 0 := by
+  decide +kernel
+
+/-- i^n as a Gaussian integer -/
+def ipow (n : Nat) : Int × Int :=
+  match n % 4 with
+  | 0 => (1, 0) | 1 => (0, 1) | 2 => (-1, 0) | _ => (0, -1)
+def T0 : List (Nat × Nat × Nat) :=
+  [(0,0,0),(0,0,2),(0,2,0),(0,2,2),(2,0,0),(2,0,2),(2,2,0),(2,2,2)]
+def bs : List (Nat × Nat × Nat) :=
+  ((List.range 3).foldr (fun x acc => (List.range 3).foldr (fun y acc2 => (List.range 3).foldr
+    (fun z acc3 => if x == 1 || y == 1 || z == 1 then (x, y, z) :: acc3 else acc3) acc2) acc) [])
+def csum (T : List (Nat × Nat × Nat)) (bb : Nat × Nat × Nat) : Int × Int :=
+  T.foldl (fun acc m => let u := ipow (bb.1 * m.1 + bb.2.1 * m.2.1 + bb.2.2 * m.2.2);
+    (acc.1 + u.1, acc.2 + u.2)) (0, 0)
+
+/-- Proposition m:prop-twotwist for T0 = {zeta_j = ±1}: all nineteen character sums vanish. -/
+theorem T0_split :
+    bs.length = 19 ∧ bs.all (fun bb => csum T0 bb == (0, 0)) = true := by decide +kernel
+
+/-- T0 has four threefolds with c = 0 and four with c = 1; G \ T0 has twelve of each. -/
+theorem T0_counts :
+    (T0.filter (fun m => (m.1 + m.2.1 + m.2.2) % 4 == 0)).length = 4 ∧
+    (T0.filter (fun m => (m.1 + m.2.1 + m.2.2) % 4 == 2)).length = 4 ∧
+    (OneTwist.thr.filter (fun z => (z.1 + z.2.1 + z.2.2) % 4 == 0)).length - 4 = 12 ∧ 8 * 4 * 12 = 384 := by
+  decide +kernel
+
+/-- Raw degrees delta = 1 + s_a - s_b of the paths of Proposition m:prop-falling from their shifts. -/
+def degs (sh : List Int) : List Int := (sh.zip (sh.drop 1)).map (fun p => 1 + p.1 - p.2)
+theorem falling_degrees :
+    degs [2, 0, 1, 2, 3, 4, 2] = [3, 0, 0, 0, 0, 3] ∧
+    degs [3, 1, 2, 3, 4, 5, 3] = [3, 0, 0, 0, 0, 3] ∧
+    degs [2, 0, 1, 2, 3, 4, 2] = [3, 0, 0, 0, 0, 3] ∧
+    degs [5, 0, 1, 2, 3, 4, 5] = [6, 0, 0, 0, 0, 0] ∧
+    (degs [2, 0, 1, 2, 3, 4, 2]).foldl (· + ·) 0 = 6 ∧ (degs [5, 0, 1, 2, 3, 4, 5]).foldl (· + ·) 0 = 6 := by
+  decide +kernel
+
+/-- Staircases of length four of the second arrangement: eight from shift 0 and eight from shift 1. -/
+theorem stairs_four :
+    ((OneTwist.stairs OneTwist.B8 4).filter (fun c => c.head?.map (·.2) == some 0)).length = 8 ∧
+    ((OneTwist.stairs OneTwist.B8 4).filter (fun c => c.head?.map (·.2) == some 1)).length = 8 := by
+  decide +kernel
+
+end TwoTwist
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

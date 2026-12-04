@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-241_theorems-7c5cff" alt="Lean 4: 241 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-246_theorems-7c5cff" alt="Lean 4: 246 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -53,6 +53,7 @@ Lean 4 formalization and machine checks for the paper
 | The line bundles of a stamp contain staircases with Σ(r−2) ≥ 2; all 31 open arrangements of eight and all 165 and 269 admissible states of the two remaining ones pass; the homotopies on a path of length six are shared 1, 1, 2 among the three surfaces | none | proved (Lean Sections 25, 26; state count by program) |
 | The Bhattacharjee ladder: dim Extᵏ(E,E) ≥ (1, 12, 57, 112, 57, 12, 1) at E₀⁶ for every complex of polarised shape; a simple stamp has χ ≤ −20, and χ ≠ −20 for threefolds with rank-zero line bundles; two target Chern characters, χ = −130 and −114, in the open arrangements | none | proved (Lean Section 27; ranks by exact modular computation) |
 | One twist is not enough: with all threefold pieces at one twist, at most nine line bundles and line-bundle shifts in five consecutive values, every threefold piece needs a staircase of length five and all threefolds sit at one shift; so the signed threefolds at one twist never glue, and both targets above are excluded | none | proved (Lean Section 28; all passages enumerated by program) |
+| Two twists: exactly 216 splits of the 32 signed threefolds between two twists keep the polarised shape (the smallest: ζ ∈ {±1}³); with the second arrangement every threefold then lies on a falling path of excess zero, so the χ = −114 Chern character is a target again; the line-bundle part of the Maurer–Cartan equation is eight quadratic relations among theta functions | none | proved (Lean Section 29; splits and paths by program); the gluing is open |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -83,15 +84,15 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 28 sections |
-| Theorems | 241 |
-| Definitions | 370 |
-| Lines | about 2,940 |
-| Theorems audited | 448 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 29 sections |
+| Theorems | 246 |
+| Definitions | 382 |
+| Lines | about 3,010 |
+| Theorems audited | 458 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
-| Python | 16 programs in [`python/`](python) |
+| Python | 18 programs in [`python/`](python) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -169,6 +170,7 @@ main theorems.
 | 26. Staircase cycle | Shifts of the displayed cycle; homotopies 1, 1, 2 on a path of length six | `StairCycle.example_cycle`, `StairCycle.placement` |
 | 27. The Bhattacharjee ladder | χ = 41048 for the 260 pieces and −37392 for the example; Hom ≥ 20535; χ ≤ −20 for simple stamps; sixth powers modulo 64 and the residues of χ modulo 16; χ = −130 and −114 for the two targets | `Ladder.chi_values`, `Ladder.hom_bound`, `Ladder.simple_bound`, `Ladder.sixth_powers`, `Ladder.never_twelve` |
 | 28. One twist | The excess of a passage through line bundles is at least 4 − r and vanishes only for a staircase of length five with costs (2,2) or (5,−1); the shifts s+2 and s+5; ten line bundles for both kinds; no staircase of length five in the first arrangement, eight from L⁰[0] to L¹⁵[4] in the second; the 32 threefolds, 16 at each value of c(ζ), and condition (S3) | `OneTwist.passage`, `OneTwist.shifts`, `OneTwist.ten`, `OneTwist.stairs_five`, `OneTwist.threefolds` |
+| 29. Two twists | Cup products a·b = v, e·f = −v and the zero products in H⁴(E₀×E₀); the nineteen character sums for T₀ = {±1}³ vanish; the counts 4, 4, 12 and 384; raw degrees of the falling paths; eight staircases of length four from each of shifts 0 and 1 | `TwoTwist.products`, `TwoTwist.T0_split`, `TwoTwist.T0_counts`, `TwoTwist.falling_degrees`, `TwoTwist.stairs_four` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -199,6 +201,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The Bhattacharjee ladder: the evaluation map from ∧*(H¹(O) ⊕ H⁰(T)) into Ext*(E,E) is a ring map, and its ranks bound every Extᵏ; at E₀⁶ the bound is (1, 12, 57, 112, 57, 12, 1) | `Ladder.hom_bound`; the ranks are computed by [`python/ladder.py`](python/ladder.py) | Proposition H.26, Corollary H.27 |
 | Deep Bhattacharjee | Simple stamps: χ ≤ −20, with equality iff Ext is minimal; the congruence that rules out χ = −20 for threefolds with rank-zero line bundles; the two target Chern characters | `Ladder.simple_bound`, `Ladder.sixth_powers`, `Ladder.never_twelve`, `Ladder.chi_values`; the search is [`python/stamp_targets.py`](python/stamp_targets.py) | Corollaries H.28, H.29 |
 | Deep Bhattacharjee | One twist is not enough: the excess count with a common twist; the signed threefolds at one twist never glue with at most nine line bundles in five shifts | `OneTwist.passage`, `OneTwist.shifts`, `OneTwist.ten`, `OneTwist.stairs_five`, `OneTwist.threefolds`; the enumeration is [`python/one_twist.py`](python/one_twist.py) | Proposition H.30, Corollary H.31 |
+| Deep Bhattacharjee | Two twists: the splits that keep the polarised shape, the falling paths and the two-twist target | `TwoTwist.products`, `TwoTwist.T0_split`, `TwoTwist.T0_counts`, `TwoTwist.falling_degrees`, `TwoTwist.stairs_four`; programs [`python/two_twists.py`](python/two_twists.py), [`python/falling_paths.py`](python/falling_paths.py) | Propositions H.32, H.33, Corollary H.34 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope

@@ -120,3 +120,8 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.OneTwist.ten
 #print axioms HodgeClosure.OneTwist.stairs_five
 #print axioms HodgeClosure.OneTwist.threefolds
+#print axioms HodgeClosure.TwoTwist.products
+#print axioms HodgeClosure.TwoTwist.T0_split
+#print axioms HodgeClosure.TwoTwist.T0_counts
+#print axioms HodgeClosure.TwoTwist.falling_degrees
+#print axioms HodgeClosure.TwoTwist.stairs_four

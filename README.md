@@ -1,18 +1,18 @@
-<p align="center"><img src="assets/banner.svg" alt="Hodge Classes for All Abelian Varieties" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Hodge Conjecture for Abelian Varieties" width="100%"></p>
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-159_theorems-7c5cff" alt="Lean 4: 159 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-194_theorems-7c5cff" alt="Lean 4: 194 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-# Hodge Classes for All Abelian Varieties: Lean 4 Formalization
+# Hodge Conjecture for Abelian Varieties: Lean 4 Formalization
 
 Lean 4 formalization and machine checks for the paper
 
-**Hodge Classes for All Abelian Varieties**
+**Hodge Conjecture for Abelian Varieties**
 
 ## Authors
 
@@ -32,22 +32,24 @@ Lean 4 formalization and machine checks for the paper
 |---|---|---|
 | The Hodge conjecture is equivalent to (F2) and (F3′) together, and (F2) is equivalent to (AB); the minimal sets of statements that give the conjecture are exactly {F3}, {L, M}, {L, F3′}, {V, F3′}, {F2, F3′} | none | proved (Lean Section 1) |
 | The algebraic locus of a flat Hodge class is either everything or meagre; for Weil classes it is dense | none | proved |
-| Every Hodge class on an abelian variety is algebraic on a dense set of its deformations | the CM theorem of van Hoften–Sempliner | proved (Lean Section 12) |
-| The Hodge conjecture for every Fermat variety and every product of CM curves | the CM theorem | proved |
-| The Hodge conjecture for B × C, with B of CM type and C of dimension at most five with semisimple Hodge group | the CM theorem | proved |
-| (F2) holds at every CM point and on families of product type; (F2) is equivalent to the algebraic locus being closed in every Shimura family | the CM theorem | proved (Lean Section 11) |
+| Every Hodge class on an abelian variety is algebraic on a dense set of its deformations | the CM statement (CM), as a hypothesis | proved given (CM) (Lean Section 12) |
+| The Hodge conjecture for every Fermat variety and every product of CM curves | (CM), as a hypothesis | proved given (CM) |
+| The Hodge conjecture for B × C, with B of CM type and C of dimension at most five with semisimple Hodge group | (CM), as a hypothesis | proved given (CM) |
+| (F2) holds at every CM point and on families of product type; (F2) is equivalent to the algebraic locus being closed in every Shimura family | (CM), as a hypothesis | proved given (CM) (Lean Section 11) |
 | The Hodge conjecture on all powers and Hilbert schemes of every K3 surface of Picard number at least 17 | Floccari's theorem | proved |
 | The Hodge conjecture on all powers of the Fricke families, N = 5, 7; real multiplication by √6, by Q(ζ₇)⁺ and Q(ζ₉)⁺, and by every Q(√d) in transcendental rank six | none (Floccari for rank six) | proved (Lean Sections 3, 4, 8) |
 | The Hodge conjecture on a dense union of curves in every family of K3 surfaces with real multiplication of degree two | Floccari's theorem | proved |
 | Weil classes are algebraic on every abelian sixfold of Weil type with complex multiplication; the Hodge conjecture for sixfolds with complex multiplication by KL | Markman's theorem | proved |
 | Weil classes are algebraic on dense quaternionic loci of every family of non-split Weil sixfolds | none | proved |
 | The discriminant of the Weil factor of a Galois cover of the line is decided by its branch points, one inert prime at a time; the covers with group G32 give non-split Weil sixfolds for Q(sqrt(-3)) of discriminant [-2] whose Weil classes are algebraic on every cover, in a nine-dimensional family | Severn's method (announced) for the last step | lemma proved; inputs computed ([`checks/`](checks)) |
-| The sixfold link: real multiplication of Z_K is algebraic, and the link is all or nothing; link classes and the Hodge conjecture on X_t^a × Z_{K,t}^b at every special point | the CM theorem | proved (Lean Section 9) |
+| The sixfold link: real multiplication of Z_K is algebraic, and the link is all or nothing; link classes and the Hodge conjecture on X_t^a × Z_{K,t}^b at every special point | (CM) for the special points | proved; special points given (CM) (Lean Section 9) |
 | At E₀⁶ and E₀⁸ no convolution of line bundles meets the polarised criterion, with any group | none | proved (Lean Sections 5, 6, 9) |
 | The Bhattacharjee route: a Bhattacharjee bundle at one CM point of a non-split Weil sixfold family makes the Weil classes algebraic on the whole family; orbit transport, Pontryagin towers, the support bound and the survival inequality | none | proved (Lean Sections 13 to 20) |
+| The Bhattacharjee mirror criterion: one complex symmetric under x ↦ −x, with dim Ext²₊ = 57, makes the Weil classes of the non-split family algebraic; at E₀⁶, 4672 of the 7456 second-order self-extensions of the 32 signed threefolds are antisymmetric; the mirror survival inequality | none | proved (Lean Section 21) |
 
-The decisive inputs named above are published or announced theorems, cited
-in the paper. "Proved" refers to the paper; the Lean file checks the finite
+The decisive inputs named above are published theorems, cited in the paper.
+The statement (CM) on abelian varieties of CM type, announced in two unrefereed
+manuscripts, enters only as a hypothesis, and the rows that use it say so. "Proved" refers to the paper; the Lean file checks the finite
 arithmetic and the propositional logic of each row, not the algebraic geometry
 (see [Scope](#scope)).
 
@@ -56,8 +58,9 @@ equivalent to the closedness of the algebraic locus in every Shimura family,
 which is the next case of the programme. For Weil classes on the very general
 non-split Weil sixfold the next case is a Bhattacharjee bundle: a perfect
 complex of polarised shape at a CM point with Ext<sup>&lt;0</sup> = 0 and
-dim Ext² = r₀. Every explicit complex tested in the paper fails at least one of the tests, which are
-in [`python/`](python) and in Sections 14 to 20 of the Lean file.
+dim Ext² = r₀, or, for a complex symmetric under x ↦ −x, a Bhattacharjee mirror stamp
+with dim Ext²₊ = r₀. Every explicit complex tested in the paper fails at least one of the tests, which are
+in [`python/`](python) and in Sections 14 to 21 of the Lean file.
 
 ## Overview
 
@@ -67,20 +70,21 @@ dimension counts of the loci on which Weil classes are algebraic, the
 polynomial identities of the Fricke and Dickson families, the intersection
 numbers and isolated-block certificates at the CM point E₀⁶, the Gram matrices,
 discriminants and Witt indices behind Floccari's theorem and the sixfold link,
-the exterior algebra on E₀⁸, the contraction ranks of Markman's route, and the
-counts and inequalities of the Bhattacharjee route.
+the exterior algebra on E₀⁸, the contraction ranks of Markman's route, the
+counts and inequalities of the Bhattacharjee route, and the mirror matrix and
+mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 20 sections |
-| Theorems | 159 |
-| Definitions | 256 |
-| Lines | about 2,100 |
-| Theorems audited | 297 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 21 sections |
+| Theorems | 194 |
+| Definitions | 304 |
+| Lines | about 2,430 |
+| Theorems audited | 352 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 52 check programs in [`julia/`](julia) |
-| Python | 4 programs in [`python/`](python) |
+| Python | 5 programs in [`python/`](python) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -120,6 +124,7 @@ python3 python/towers.py
 python3 python/towers3.py
 python3 python/support.py example      # also: split32, nonsplit, glue
 python3 python/gluing.py slope         # also: thick, three, koszul
+python3 python/mirror.py               # the mirror matrix and the points of order two
 ```
 
 The checks of Appendix C (discriminants of Galois covers, the local formula and the
@@ -149,14 +154,33 @@ main theorems.
 | 14–16. Sink, survival, orbits | Entries into a sink of a cube; the survival inequality; orbit transport and the rank count | `SinkPiece.ch_U`, `Survival.survival_bound`, `Orbit.orbit_from_bb`, `Orbit.rank_count` |
 | 17–18. Towers and supports | Riemann–Roch on three-level Pontryagin towers; the support bound | `Towers.rr_tower_tower`, `Support.support_bound` |
 | 19–20. Non-split polarisation, negative degrees | Riemann–Roch at θ_h, h = (3,1,1,1,1,1); gluing moments; the twist of slope 3/2 is not exact; thickened threefolds | `NonSplit.rr_nonsplit`, `NonSplit.glue_chi`, `NegDeg.slope_not_exact`, `NegDeg.thick_counts` |
+| 21. Bhattacharjee mirror stamps | Signs of x ↦ −x; units on the Weil plane; eigenvalues of the circulant P(t); Ext dimensions 224, 1344, 7456, 10624, … of the signed threefolds with mirror split 2784 + 4672; closed forms; row sums 87 and 280 or 12; even and odd sections; the mirror survival inequality; the mirror criterion | `Mirror.dims_signed`, `Mirror.plus_signed`, `Mirror.minus_signed`, `Mirror.closed_dims`, `Mirror.eigenvalues`, `Mirror.row_sums`, `Mirror.mirror_survival`, `Mirror.w6_from_mirror_stamp` |
 
 All theorem names lie in the `HodgeClosure` namespace.
+
+## Constructions
+
+| Author | Construction | Lean | Paper |
+|---|---|---|---|
+| Deep Bhattacharjee | Bhattacharjee bundles and the Bhattacharjee route (gauge-bundle criterion) | `Bhattacharjee.w6_from_bb`, `Bhattacharjee.not_w6_from_proved`, `Bhattacharjee.r_target_sixfold` | Theorem 8.14 |
+| Deep Bhattacharjee | Orbit transport of Bhattacharjee bundles | `Orbit.orbit_from_bb`, `Orbit.rank_count` | Theorem 8.17 |
+| Deep Bhattacharjee | Pontryagin towers | `Towers.rr_line_tower`, `Towers.rr_tower_tower`, `Towers.page_values` | Proposition 8.18, Theorem 8.22 |
+| Deep Bhattacharjee | The survival inequality and the two theta edges | `Survival.survival_bound`, `Survival.two_theta` | Theorem A.79 |
+| Deep Bhattacharjee | The support bound | `Support.support_bound`, `Support.row_three` | Proposition 8.25 |
+| Deep Bhattacharjee | Bhattacharjee mirror stamps and the mirror criterion | `Mirror.w6_from_mirror_stamp`, `Mirror.w6_from_symmetric_bundle`, `Mirror.no_w6_without_stamp`, `Mirror.injective_on_plus`, `Mirror.full_count_iff`, `Mirror.sigma_target_even`, `Mirror.ht2_even` | Definition 8.15, Theorem 8.16 |
+| Deep Bhattacharjee | The symmetric deformation lemma | new mathematics, not formalised in Lean; proved in the paper | Lemma H.5 |
+| Deep Bhattacharjee | The units on the Weil plane: only ±1 can be imposed over Q(i) | `Mirror.i_reverses_weil`, `Mirror.minus_one_fixes_weil`, `Mirror.eisenstein_units_fix_weil`, `Mirror.zeta6_order` | Lemma H.1 |
+| Deep Bhattacharjee | The mirror matrix M(t) = P(t)⊗P(t)⊗P(t) of the signed threefolds and its spectrum | `Mirror.dims_signed`, `Mirror.plus_signed`, `Mirror.minus_signed`, `Mirror.closed_dims`, `Mirror.closed_trace`, `Mirror.closed_plus`, `Mirror.eigenvalues`, `Mirror.row_sums`, `Mirror.same_sign_odd`, `Mirror.diag_ext` | Proposition H.9, Theorem H.10, Table 13 |
+| Deep Bhattacharjee | The fixed-point formula for the mirror Euler characteristic | `Mirror.chi_iota_signed`, `Mirror.sign_free_on_two_torsion`, `Mirror.partner_reverses_sign`, `Mirror.odd_zero_points`, `Mirror.chi_iota_260` | Lemma H.13 |
+| Deep Bhattacharjee | Even and odd sections of the line-bundle pieces | `Mirror.even_odd_one_curve`, `Mirror.split_Lh`, `Mirror.split_L` | Lemma H.12 |
+| Deep Bhattacharjee | The mirror survival inequality and the demands on a mirror stamp | `Mirror.mirror_survival`, `Mirror.demands`, `Mirror.five_orbits` | Theorem H.14, Proposition H.15 |
+| Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope
 
 Nothing in this repository formalises algebraic geometry. Hodge structures,
 algebraic cycles, derived categories, Shimura varieties and the cited
-theorems (van Hoften–Sempliner, Floccari, Markman) need machinery that no Lean
+theorems (Floccari, Markman) and the statement (CM) need machinery that no Lean
 library provides yet. The Lean file checks the finite arithmetic and the
 propositional logic that the proofs of the paper use; the Julia and Python
 programs recompute every finite quantity used in the proofs. Every proved
@@ -167,7 +191,7 @@ enumeration are marked as such there.
 
 ```
 lean/
-  HodgeClosure.lean         the Lean file, Sections 1 to 20
+  HodgeClosure.lean         the Lean file, Sections 1 to 21
   lean-toolchain            toolchain for checking the file on its own
 julia/
   run_all.jl                runs every check program
@@ -176,6 +200,7 @@ python/
   towers.py, towers3.py     Pontryagin towers of one, two and three levels
   support.py                support bound, non-split polarisation, Koszul gluing
   gluing.py                 slope 3/2 twist, thickened threefolds, common twists
+  mirror.py                 mirror matrix of the signed threefolds, points of order two
 checks/
   README.md                 the checks of Appendix C and their results
   covers/*.py               discriminants of Galois covers, local lengths, validations
@@ -193,7 +218,9 @@ CITATION.cff                citation metadata
 
 The Bhattacharjee bundles and the Bhattacharjee route through them (the
 gauge-bundle criterion, orbit transport, Pontryagin towers, gluing along cuts,
-Hecke smearing and the reflection–doubling lift) are due to Deep Bhattacharjee.
+Hecke smearing and the reflection–doubling lift), and the Bhattacharjee mirror
+stamps with the mirror criterion, the mirror matrix and the mirror survival
+inequality, are due to Deep Bhattacharjee.
 The project was organised in [Anaxia](https://github.com/anaxia-research/anaxia),
 the research workspace of Deep Bhattacharjee, and its construction engine
 [eBLLM](https://github.com/anaxia-research/eBLLM).

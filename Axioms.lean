@@ -76,3 +76,16 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Support.support_bound
 #print axioms HodgeClosure.NonSplit.rr_nonsplit
 #print axioms HodgeClosure.NegDeg.slope_not_exact
+-- Section 21: Bhattacharjee mirror stamps
+#print axioms HodgeClosure.Mirror.dims_signed
+#print axioms HodgeClosure.Mirror.plus_signed
+#print axioms HodgeClosure.Mirror.minus_signed
+#print axioms HodgeClosure.Mirror.chi_iota_signed
+#print axioms HodgeClosure.Mirror.row_sums
+#print axioms HodgeClosure.Mirror.closed_dims
+#print axioms HodgeClosure.Mirror.closed_trace
+#print axioms HodgeClosure.Mirror.eigenvalues
+#print axioms HodgeClosure.Mirror.i_reverses_weil
+#print axioms HodgeClosure.Mirror.mirror_survival
+#print axioms HodgeClosure.Mirror.w6_from_mirror_stamp
+#print axioms HodgeClosure.Mirror.no_w6_without_stamp

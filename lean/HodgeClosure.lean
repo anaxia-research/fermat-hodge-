@@ -2,7 +2,7 @@
 HodgeClosure.lean
 
 Kernel-checked finite arithmetic and propositional logic behind the paper
-"Hodge Classes on K3 Powers and Sixfolds"
+"Hodge Conjecture for Abelian Varieties"
 (D. Bhattacharjee, U. Bhattacharya).
 
 Nothing here formalises algebraic geometry.  Results of the paper are named
@@ -68,9 +68,19 @@ by their labels in the LaTeX source.  What is checked is
   Section 17 Pontryagin towers of three levels: the Ext groups of tower
              pieces against Riemann-Roch and the page of the tower with
              levels 1, 2, -2 (Theorem w:thm-threelevels).
+  Sections 18-20 the support bound, the non-split polarisation and the
+             tests in negative degrees.
+  Section 21 Bhattacharjee mirror stamps (Appendix app:mirror): the signs
+             of the inversion, the units on the Weil plane, the circulant
+             P(t) and its eigenvalues, the dimensions 224, 1344, 7456, ...
+             of Ext^k of the thirty-two signed threefolds with their mirror
+             split 2784 + 4672 in degree two, the closed forms, the row sums
+             87 and 280 or 12, the pairing at the points of order two, the
+             even and odd sections, the mirror survival inequality and the
+             closure rule of the mirror criterion.
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
-Sections 6, 9 and 17 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
+Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
 and integers and the omega tactic; `native_decide` is not
 used.  The block at the end prints the axioms of each one.
 -/
@@ -1960,6 +1970,265 @@ theorem thick_counts :
     16 * 16 * 48 = 12288 ∧ (48 - 8) * (16 - 1) * (16 - 1) = 9000 ∧ 9000 < 12288 ∧ 4 * 3 * 3 = 36 := by decide
 
 end NegDeg
+
+/-! ## Section 21: Bhattacharjee mirror stamps
+
+Appendix app:mirror of the paper (D. Bhattacharjee's construction).  The inversion iota(x) = -x of an
+abelian variety acts on H^q(Omega^p) and on H^q(wedge^p T) by (-1)^(p+q) (Lemma m:lem-signs); a unit u of
+O_K acts on the Weil plane by u^(2n).  For the thirty-two signed threefolds Z_zeta at E_0^6 the Poincare
+polynomials of Ext form the matrix M(t) = P(t) (x) P(t) (x) P(t) with P(t) the 4 x 4 circulant of
+Proposition m:prop-eigen, and iota acts on Ext^k by (-1)^k (Proposition m:prop-threefoldext).  Checked
+here: the signs, the unit actions, the eigenvalues of P(t), the dimensions and mirror split of
+Ext^k(E_Z, E_Z) and the closed forms of Theorem m:thm-matrix, the row sums of Table tab:mirrormatrix, the
+pairing behind the cancellation (m:eq-tauzero) at the points of order two, the value 504 of the
+mirror Euler characteristic of the 260 pieces, the even and odd sections of Lemma m:lem-theta, the counting
+logic of Proposition m:prop-count and Theorem m:thm-mirrorsurvival, and the closure rule of Theorem
+thm:mirror. -/
+
+namespace Mirror
+
+/-! ### Signs (Lemma m:lem-signs) -/
+
+def sgn (n : Nat) : Int := if n % 2 = 0 then 1 else -1
+
+/-- iota acts trivially on the target of the semiregularity map: degree (q+2) + q is even. -/
+theorem sigma_target_even : (List.range 7).all (fun q => sgn ((q + 2) + q) == 1) = true := by decide
+/-- iota acts trivially on HT^2 = H^0(wedge^2 T) + H^1(T) + H^2(O): p + q = 2 in each summand. -/
+theorem ht2_even : [sgn (2 + 0), sgn (1 + 1), sgn (0 + 2)] = [1, 1, 1] := by decide
+/-- iota acts trivially on H^6(O) of a sixfold, so Serre duality is symmetric. -/
+theorem top_even : sgn 6 = 1 := by decide
+
+/-- Gaussian integers a + b i. -/
+def gmul : Int × Int → Int × Int → Int × Int
+  | (a, b), (c, d) => (a * c - b * d, a * d + b * c)
+def gpow (z : Int × Int) : Nat → Int × Int
+  | 0 => (1, 0)
+  | n + 1 => gmul (gpow z n) z
+
+/-- [i]^* acts on the Weil plane of a Weil 2n-fold for Q(i) by i^(2n) = -1 when n is odd (n = 1, 3, 5, 7). -/
+theorem i_reverses_weil : [1, 3, 5, 7].map (fun n => gpow (0, 1) (2 * n)) = [(-1, 0), (-1, 0), (-1, 0), (-1, 0)] := by
+  decide
+/-- the inversion [-1] fixes the Weil plane. -/
+theorem minus_one_fixes_weil : gpow (-1, 0) 6 = (1, 0) := by decide
+
+/-- Eisenstein integers a + b w with w^2 = -1 - w. -/
+def emul : Int × Int → Int × Int → Int × Int
+  | (a, b), (c, d) => (a * c - b * d, a * d + b * c - b * d)
+def epow (z : Int × Int) : Nat → Int × Int
+  | 0 => (1, 0)
+  | n + 1 => emul (epow z n) z
+
+/-- for K = Q(sqrt -3) and n = 3 every unit fixes the Weil plane: the six units have sixth power 1. -/
+theorem eisenstein_units_fix_weil :
+    [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)].map (fun u => epow u 6) =
+      [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)] := by decide
+/-- and these six are units of order dividing six: 1 + w has order exactly six. -/
+theorem zeta6_order : (List.range 6).map (fun k => epow (1, 1) (k + 1)) =
+    [(1, 1), (0, 1), (-1, 0), (-1, -1), (0, -1), (1, 0)] := by decide
+
+/-! ### The mirror count (Proposition m:prop-count) -/
+
+/-- equality dim Ext^2_+ = 57 forces the restriction of sigma, of rank at least 57, to be injective. -/
+theorem injective_on_plus (dp rk ker : Nat) (hrk : 57 ≤ rk) (hsum : rk + ker = dp) (hdp : dp = 57) :
+    ker = 0 := by omega
+/-- dim Ext^2 = 57 exactly when dim Ext^2_+ = 57 and Ext^2_- = 0. -/
+theorem full_count_iff (d dp dm : Nat) (hd : d = dp + dm) (hp : 57 ≤ dp) :
+    (d = 57 ↔ (dp = 57 ∧ dm = 0)) := by omega
+
+/-! ### The circulant P(t) and the matrix M(t) (Propositions m:prop-threefoldext, m:prop-eigen) -/
+
+/-- polynomials with natural coefficients, constant term first -/
+def padd : List Nat → List Nat → List Nat
+  | [], q => q
+  | p, [] => p
+  | a :: p, b :: q => (a + b) :: padd p q
+def pmul : List Nat → List Nat → List Nat
+  | [], _ => []
+  | a :: p, q => padd (q.map (a * ·)) (0 :: pmul p q)
+def coeff (p : List Nat) (i : Int) : Nat :=
+  if i < 0 then 0 else p.getD i.toNat 0
+
+/-- the entry P_{ab}(t), a, b in Z/4 standing for i^a, i^b -/
+def blockP (a b : Nat) : List Nat :=
+  match (b + 4 - a % 4) % 4 with
+  | 0 => [1, 2, 1]
+  | 2 => [0, 4]
+  | _ => [0, 2]
+
+def ext3 (z w : Nat × Nat × Nat) : List Nat :=
+  pmul (pmul (blockP z.1 w.1) (blockP z.2.1 w.2.1)) (blockP z.2.2 w.2.2)
+
+/-- the 64 indices of mu_4^3 and the 32 with product +-1 -/
+def all64 : List (Nat × Nat × Nat) :=
+  (List.range 4).flatMap (fun a => (List.range 4).flatMap (fun b => (List.range 4).map (fun c => (a, b, c))))
+def sgnSum (z : Nat × Nat × Nat) : Nat := (z.1 + z.2.1 + z.2.2) % 4
+def idx32 : List (Nat × Nat × Nat) := all64.filter (fun z => sgnSum z == 0 || sgnSum z == 2)
+def cz (z : Nat × Nat × Nat) : Nat := if sgnSum z == 0 then 0 else 1
+
+theorem idx32_length : idx32.length = 32 := by decide
+
+/-- the diagonal: Ext^k(O_Z, O_Z) has dimensions binom(6, k) -/
+theorem diag_ext : ext3 (0, 0, 0) (0, 0, 0) = [1, 6, 15, 20, 15, 6, 1] := by decide
+
+def nsum : List Nat → Nat := List.foldl (· + ·) 0
+
+/-- degree of the block from z to w inside Ext^k(E_Z, E_Z) -/
+def blockDeg (k : Nat) (z w : Nat × Nat × Nat) : Int := (k : Int) + (cz w : Int) - (cz z : Int)
+
+def dimExt (k : Nat) : Nat :=
+  nsum (idx32.flatMap (fun z => idx32.map (fun w => coeff (ext3 z w) (blockDeg k z w))))
+def plusExt (k : Nat) : Nat :=
+  nsum (idx32.flatMap (fun z => idx32.map (fun w =>
+    if (blockDeg k z w) % 2 == 0 then coeff (ext3 z w) (blockDeg k z w) else 0)))
+
+/-- Theorem m:thm-matrix (i): the dimensions of Ext^k(E_Z, E_Z), k = 0, ..., 6 -/
+theorem dims_signed : (List.range 7).map dimExt = [224, 1344, 7456, 10624, 7456, 1344, 224] := by
+  decide +kernel
+/-- Theorem m:thm-matrix (ii): the symmetric parts -/
+theorem plus_signed : (List.range 7).map plusExt = [32, 1152, 2784, 2304, 2784, 1152, 32] := by
+  decide +kernel
+/-- Theorem m:thm-matrix (ii): the antisymmetric parts, in degree two 4672 of 7456 -/
+theorem minus_signed : (List.range 7).map (fun k => dimExt k - plusExt k) =
+    [192, 192, 4672, 8320, 4672, 192, 192] := by decide +kernel
+
+/-- Theorem m:thm-matrix (iii): chi = 2048 -/
+theorem chi_signed : (224 : Int) - 1344 + 7456 - 10624 + 7456 - 1344 + 224 = 2048 := by decide
+/-- Theorem m:thm-matrix (iii): chi_iota = sum over blocks of (-1)^(c z + c w) times the total dimension -/
+def chiIota : Int :=
+  (idx32.flatMap (fun z => idx32.map (fun w =>
+    (if (cz z + cz w) % 2 == 0 then (1 : Int) else -1) * (nsum (ext3 z w) : Int)))).foldl (· + ·) 0
+theorem chi_iota_signed : chiIota = 0 := by decide +kernel
+
+/-- Table tab:mirrormatrix: row sums of the Ext^2 blocks, symmetric 87 in every row, antisymmetric 280 or 12 -/
+def rowPlus (z : Nat × Nat × Nat) : Nat :=
+  nsum (idx32.map (fun w => if (blockDeg 2 z w) % 2 == 0 then coeff (ext3 z w) (blockDeg 2 z w) else 0))
+def rowMinus (z : Nat × Nat × Nat) : Nat :=
+  nsum (idx32.map (fun w => if (blockDeg 2 z w) % 2 == 0 then 0 else coeff (ext3 z w) (blockDeg 2 z w)))
+theorem row_sums : idx32.all (fun z => rowPlus z == 87 &&
+    rowMinus z == (if cz z == 0 then 280 else 12)) = true := by decide +kernel
+
+/-- Theorem m:thm-matrix (v): between two threefolds of the same sign a twisting cochain sits in odd degree -/
+theorem same_sign_odd : idx32.all (fun z => idx32.all (fun w =>
+    cz z != cz w || ((1 : Int) + cz z - cz w) % 2 == 1)) = true := by decide +kernel
+
+/-! ### Closed forms and eigenvalues (Proposition m:prop-eigen, Theorem m:thm-matrix) -/
+
+def iadd : List Int → List Int → List Int
+  | [], q => q
+  | p, [] => p
+  | a :: p, b :: q => (a + b) :: iadd p q
+def imul : List Int → List Int → List Int
+  | [], _ => []
+  | a :: p, q => iadd (q.map (a * ·)) (0 :: imul p q)
+def iscale (c : Int) (p : List Int) : List Int := p.map (c * ·)
+def ipow (p : List Int) : Nat → List Int
+  | 0 => [1]
+  | n + 1 => imul (ipow p n) p
+
+def onePlus : List Int := [1, 1]
+def oneMinus : List Int := [1, -1]
+def lam0 : List Int := [1, 10, 1]
+def lam0m : List Int := [1, -10, 1]
+
+/-- 4[(1+t)^2((1+10t+t^2)^3 + (1+t)^6) - 2(1-t)^8] -/
+def closedDims : List Int :=
+  iscale 4 (iadd (imul (ipow onePlus 2) (iadd (ipow lam0 3) (ipow onePlus 6))) (iscale (-2) (ipow oneMinus 8)))
+/-- 4[(1+t)^2((1-10t+t^2)^3 + (1-t)^6) - 2(1-t)^2(1+t)^6] -/
+def closedTrace : List Int :=
+  iscale 4 (iadd (imul (ipow onePlus 2) (iadd (ipow lam0m 3) (ipow oneMinus 6)))
+    (iscale (-2) (imul (ipow oneMinus 2) (ipow onePlus 6))))
+
+theorem closed_dims : closedDims = [0, 224, 1344, 7456, 10624, 7456, 1344, 224, 0] := by decide
+theorem closed_trace : closedTrace = [0, -160, 960, -1888, -6016, -1888, 960, -160, 0] := by decide
+/-- symmetric part = (dimension + trace) / 2, degree by degree -/
+theorem closed_plus : (List.zipWith (fun a b => (a + b) / 2) closedDims closedTrace) =
+    [0, 32, 1152, 2784, 2304, 2784, 1152, 32, 0] := by decide
+
+/-- first row of P(t) as integer polynomials, and Re, Im of i^k -/
+def rowP : List (List Int) := [[1, 2, 1], [0, 2], [0, 4], [0, 2]]
+def reI (k : Nat) : Int := [1, 0, -1, 0].getD (k % 4) 0
+def imI (k : Nat) : Int := [0, 1, 0, -1].getD (k % 4) 0
+def eigRe (m : Nat) : List Int :=
+  (List.range 4).foldl (fun acc b => iadd acc (iscale (reI (b * m)) (rowP.getD b []))) []
+def eigIm (m : Nat) : List Int :=
+  (List.range 4).foldl (fun acc b => iadd acc (iscale (imI (b * m)) (rowP.getD b []))) []
+/-- the eigenvalues of the circulant: 1 + 10t + t^2, (1-t)^2, (1+t)^2, (1-t)^2, all real -/
+theorem eigenvalues : (List.range 4).map eigRe = [[1, 10, 1], [1, -2, 1], [1, 2, 1], [1, -2, 1]] ∧
+    (List.range 4).map eigIm = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]] := by decide
+
+/-! ### Points of order two (Lemma m:lem-lefschetz, equation m:eq-tauzero) -/
+
+/-- E_0[2] = F_2^2; multiplication by i swaps the coordinates, multiplication by -1 is trivial -/
+def e2mul (a : Nat) (q : Nat × Nat) : Nat × Nat := if a % 2 == 1 then (q.2, q.1) else q
+def e2pts : List (Nat × Nat) := [(0, 0), (1, 0), (0, 1), (1, 1)]
+/-- multiplication by i^a and by i^(a+2) agree on points of order two -/
+theorem sign_free_on_two_torsion :
+    (List.range 4).all (fun a => e2pts.all (fun q => e2mul a q == e2mul (a + 2) q)) = true := by decide
+/-- changing zeta_1 to -zeta_1 stays among the thirty-two and reverses the sign c; since Z_zeta[2] only
+depends on zeta up to these sign changes, the signed threefolds cancel at every point of order two -/
+theorem partner_reverses_sign : idx32.all (fun z =>
+    idx32.contains ((z.1 + 2) % 4, z.2.1, z.2.2) && cz ((z.1 + 2) % 4, z.2.1, z.2.2) != cz z) = true := by decide
+
+def binom : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => binom n k + binom n (k + 1)
+/-- points of A_0[2] with an odd number of zero coordinates: sum over odd z of binom(6,z) 3^(6-z) -/
+theorem odd_zero_points : (List.range 7).foldl (fun acc z => if z % 2 == 1 then acc + binom 6 z * 3 ^ (6 - z) else acc) 0
+    = 2016 ∧ (4 ^ 6 - 2 ^ 6) / 2 = 2016 := by decide
+/-- chi_iota of the 260 pieces: the cubes cancel, the line bundles give tau = -4 at 2016 points -/
+theorem chi_iota_260 : 2016 * 4 ^ 2 = 504 * 2 ^ 6 := by decide
+
+/-! ### Even and odd sections (Lemma m:lem-theta) -/
+
+def hEven (d : Nat) : Nat := d / 2 + 1
+def hOdd (d : Nat) : Nat := (d + 1) / 2 - 1
+def eps (d : Nat) : Nat := if d % 2 == 0 then 2 else 1
+theorem even_odd_one_curve : (List.range 30).all (fun i =>
+    hEven (i + 1) + hOdd (i + 1) == i + 1 && hEven (i + 1) == hOdd (i + 1) + eps (i + 1)) = true := by decide
+/-- the product structure: (even, odd) dimensions of H^0 of an exterior product -/
+def split : List Nat → Nat × Nat
+  | [] => (1, 0)
+  | d :: ds => let (e, o) := split ds; (e * hEven d + o * hOdd d, e * hOdd d + o * hEven d)
+theorem split_Lh : [1, 2, 3, 4].map (fun s => split ([3 * s] ++ List.replicate 5 s)) =
+    [(2, 1), (128, 64), (1094, 1093), (6176, 6112)] := by decide
+theorem split_L : [1, 2, 3, 4].map (fun s => split (List.replicate 6 s)) =
+    [(1, 0), (64, 0), (365, 364), (2080, 2016)] := by decide
+
+/-! ### The mirror survival inequality (Theorem m:thm-mirrorsurvival) and the demands (Proposition m:prop-must) -/
+
+theorem mirror_survival (chi chiI e0 e1 e2 e3 : Int)
+    (hchi : chi + chiI = 2 * (2 * e0 - 2 * e1 + 2 * e2 - e3))
+    (h2 : e2 = 57) (h1 : 0 ≤ e1) (h3 : 0 ≤ e3) : chi + chiI ≤ 4 * e0 + 228 := by omega
+/-- the demand on Hom_+ for the 260 pieces, against the demand on Hom of Theorem w:thm-survival -/
+theorem demands : (41048 - 228) / 4 = 10205 ∧ (41048 - 228) % 4 = 0 ∧ (41048 - 114) / 2 = 20467 := by decide
+/-- five mirror orbits with diagonal Ext^2 of dimension 15 exceed 57 -/
+theorem five_orbits : 5 * 15 = 75 ∧ 75 > 57 ∧ 6 * 5 / 2 = 15 := by decide
+
+/-! ### The closure rule (Theorem thm:mirror) -/
+
+inductive N | MS | SymBB | SymDef | Dich | W6
+  deriving DecidableEq, Repr
+open N
+structure R where
+  prem : List N
+  concl : N
+def rules : List R := [⟨[SymBB], MS⟩, ⟨[MS, SymDef, Dich], W6⟩]
+def step (s : List N) : List N :=
+  rules.foldl (fun acc r =>
+    if r.prem.all (fun p => acc.contains p) && !acc.contains r.concl then r.concl :: acc else acc) s
+def closure : Nat → List N → List N
+  | 0, s => s
+  | k + 1, s => closure k (step s)
+def gives (s : List N) (x : N) : Bool := (closure 4 s).contains x
+/-- proved in the paper: the symmetric deformation lemma and the dichotomy -/
+def proved : List N := [SymDef, Dich]
+theorem w6_from_mirror_stamp : gives (MS :: proved) W6 = true := by rfl
+theorem w6_from_symmetric_bundle : gives (SymBB :: proved) W6 = true := by rfl
+theorem no_w6_without_stamp : gives proved W6 = false := by rfl
+
+end Mirror
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -2121,3 +2390,38 @@ end HodgeClosure
 #print axioms HodgeClosure.NegDeg.slope_chains
 #print axioms HodgeClosure.NegDeg.slope_hankel
 #print axioms HodgeClosure.NegDeg.thick_counts
+#print axioms HodgeClosure.Mirror.sigma_target_even
+#print axioms HodgeClosure.Mirror.ht2_even
+#print axioms HodgeClosure.Mirror.top_even
+#print axioms HodgeClosure.Mirror.i_reverses_weil
+#print axioms HodgeClosure.Mirror.minus_one_fixes_weil
+#print axioms HodgeClosure.Mirror.eisenstein_units_fix_weil
+#print axioms HodgeClosure.Mirror.zeta6_order
+#print axioms HodgeClosure.Mirror.injective_on_plus
+#print axioms HodgeClosure.Mirror.full_count_iff
+#print axioms HodgeClosure.Mirror.idx32_length
+#print axioms HodgeClosure.Mirror.diag_ext
+#print axioms HodgeClosure.Mirror.dims_signed
+#print axioms HodgeClosure.Mirror.plus_signed
+#print axioms HodgeClosure.Mirror.minus_signed
+#print axioms HodgeClosure.Mirror.chi_signed
+#print axioms HodgeClosure.Mirror.chi_iota_signed
+#print axioms HodgeClosure.Mirror.row_sums
+#print axioms HodgeClosure.Mirror.same_sign_odd
+#print axioms HodgeClosure.Mirror.closed_dims
+#print axioms HodgeClosure.Mirror.closed_trace
+#print axioms HodgeClosure.Mirror.closed_plus
+#print axioms HodgeClosure.Mirror.eigenvalues
+#print axioms HodgeClosure.Mirror.sign_free_on_two_torsion
+#print axioms HodgeClosure.Mirror.partner_reverses_sign
+#print axioms HodgeClosure.Mirror.odd_zero_points
+#print axioms HodgeClosure.Mirror.chi_iota_260
+#print axioms HodgeClosure.Mirror.even_odd_one_curve
+#print axioms HodgeClosure.Mirror.split_Lh
+#print axioms HodgeClosure.Mirror.split_L
+#print axioms HodgeClosure.Mirror.mirror_survival
+#print axioms HodgeClosure.Mirror.demands
+#print axioms HodgeClosure.Mirror.five_orbits
+#print axioms HodgeClosure.Mirror.w6_from_mirror_stamp
+#print axioms HodgeClosure.Mirror.w6_from_symmetric_bundle
+#print axioms HodgeClosure.Mirror.no_w6_without_stamp

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-194_theorems-7c5cff" alt="Lean 4: 194 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-218_theorems-7c5cff" alt="Lean 4: 218 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -46,6 +46,9 @@ Lean 4 formalization and machine checks for the paper
 | At E₀⁶ and E₀⁸ no convolution of line bundles meets the polarised criterion, with any group | none | proved (Lean Sections 5, 6, 9) |
 | The Bhattacharjee route: a Bhattacharjee bundle at one CM point of a non-split Weil sixfold family makes the Weil classes algebraic on the whole family; orbit transport, Pontryagin towers, the support bound and the survival inequality | none | proved (Lean Sections 13 to 20) |
 | The Bhattacharjee mirror criterion: one complex symmetric under x ↦ −x, with dim Ext²₊ = 57, makes the Weil classes of the non-split family algebraic; at E₀⁶, 4672 of the 7456 second-order self-extensions of the 32 signed threefolds are antisymmetric; the mirror survival inequality | none | proved (Lean Section 21) |
+| No complex built from one abelian threefold, its image under the units and line bundles has polarised shape; in the Künneth model a stamp cancels the mixed obstructions of its threefolds only through products of order at least six that run through at least four line bundles | none | proved (Lean Section 23) |
+| The mirror matrix of the signed n-folds on E₀^{2n} in every dimension, with closed forms for the dimensions, the mirror traces and χ = 2^{4n−1}; the Eisenstein mirror matrix over Q(√−3) | none | proved (Lean Section 23) |
+| Consequences: AB gives the conjecture on every variety built from abelian varieties and G_mot = MT for abelian varieties; (CM) gives the Tate and Hodge standard conjectures for abelian varieties over finite fields; (F3′) makes every Hodge class absolutely Hodge and motivated and every Hodge locus defined over Q̄; both give the standard conjectures B, C, D in characteristic zero | the named hypothesis | implications proved (Lean Section 22) |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -76,11 +79,11 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 21 sections |
-| Theorems | 194 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 23 sections |
+| Theorems | 218 |
 | Definitions | 304 |
 | Lines | about 2,430 |
-| Theorems audited | 352 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 406 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 52 check programs in [`julia/`](julia) |
@@ -171,9 +174,14 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The symmetric deformation lemma | new mathematics, not formalised in Lean; proved in the paper | Lemma H.5 |
 | Deep Bhattacharjee | The units on the Weil plane: only ±1 can be imposed over Q(i) | `Mirror.i_reverses_weil`, `Mirror.minus_one_fixes_weil`, `Mirror.eisenstein_units_fix_weil`, `Mirror.zeta6_order` | Lemma H.1 |
 | Deep Bhattacharjee | The mirror matrix M(t) = P(t)⊗P(t)⊗P(t) of the signed threefolds and its spectrum | `Mirror.dims_signed`, `Mirror.plus_signed`, `Mirror.minus_signed`, `Mirror.closed_dims`, `Mirror.closed_trace`, `Mirror.closed_plus`, `Mirror.eigenvalues`, `Mirror.row_sums`, `Mirror.same_sign_odd`, `Mirror.diag_ext` | Proposition H.9, Theorem H.10, Table 13 |
-| Deep Bhattacharjee | The fixed-point formula for the mirror Euler characteristic | `Mirror.chi_iota_signed`, `Mirror.sign_free_on_two_torsion`, `Mirror.partner_reverses_sign`, `Mirror.odd_zero_points`, `Mirror.chi_iota_260` | Lemma H.13 |
-| Deep Bhattacharjee | Even and odd sections of the line-bundle pieces | `Mirror.even_odd_one_curve`, `Mirror.split_Lh`, `Mirror.split_L` | Lemma H.12 |
-| Deep Bhattacharjee | The mirror survival inequality and the demands on a mirror stamp | `Mirror.mirror_survival`, `Mirror.demands`, `Mirror.five_orbits` | Theorem H.14, Proposition H.15 |
+| Deep Bhattacharjee | The fixed-point formula for the mirror Euler characteristic | `Mirror.chi_iota_signed`, `Mirror.sign_free_on_two_torsion`, `Mirror.partner_reverses_sign`, `Mirror.odd_zero_points`, `Mirror.chi_iota_260` | Lemma H.15 |
+| Deep Bhattacharjee | Even and odd sections of the line-bundle pieces | `Mirror.even_odd_one_curve`, `Mirror.split_Lh`, `Mirror.split_L` | Lemma H.14 |
+| Deep Bhattacharjee | The mirror survival inequality and the demands on a mirror stamp | `Mirror.mirror_survival`, `Mirror.demands`, `Mirror.five_orbits` | Theorem H.16, Proposition H.17 |
+| Deep Bhattacharjee | One threefold and its image under the units: no polarised shape | `Cancellation.iorbit_signs`, `Cancellation.weil_odd_theta_even`, `Cancellation.pluecker_terms` | Proposition H.18 |
+| Deep Bhattacharjee | Block degrees of the Künneth model and the order of the cancellation (order six, four line bundles) | `Cancellation.no_short_line_path`, `Cancellation.six_four`; the block-degree lemma is new mathematics, not formalised in Lean; proved in the paper | Lemma H.19, Proposition H.20 |
+| Deep Bhattacharjee | The full matrix of words of the 32 signed threefolds | `Cancellation.word_counts`, `Cancellation.word_totals` | Tables 14–18 |
+| Deep Bhattacharjee | The mirror matrix of the signed n-folds in every dimension; the Eisenstein mirror matrix | `Cancellation.alln_table`, `Cancellation.alln_chi`, `Cancellation.alln_matches_three`, `Cancellation.eisenstein_chi` | Theorem H.12, Remark H.13 |
+| Deep Bhattacharjee | The consequences of AB, (CM), (F3′) and of both | `Consequences.from_ab`, `Consequences.from_cm`, `Consequences.from_f3p`, `Consequences.from_both`, `Consequences.ab_alone`, `Consequences.f3p_alone`, `Consequences.minimal_tate`, `Consequences.minimal_lefD` | Corollaries 9.1–9.5 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope

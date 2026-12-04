@@ -2229,6 +2229,251 @@ theorem no_w6_without_stamp : gives proved W6 = false := by rfl
 
 end Mirror
 
+
+/-! ## Section 22: consequences (Section "Consequences" of the paper)
+
+The implications of the section as a closure graph: each conclusion is reached
+from the premises named in its corollary, and the halves do not give what
+needs both. -/
+
+namespace Consequences
+
+inductive S4 | AB | CM | F3p | HC | TateFp | HodgeStdFp | GHCcm | GmotAV | HCclassA
+  | AbsHodge | Motivated | LociQbar | LefB | LefC | LefD | GmotAll
+  deriving DecidableEq, Repr
+
+
+
+structure Rule4 where
+  prem : List S4
+  concl : S4
+
+/-- Corollaries cor:carried, cor:gmot, cor:finitefields, cor:absolute,
+cor:standard and Theorem intro-reduction. -/
+def rules4 : List Rule4 :=
+  [ ⟨[S4.AB], S4.CM⟩, ⟨[S4.CM], S4.TateFp⟩, ⟨[S4.CM], S4.HodgeStdFp⟩, ⟨[S4.CM], S4.GHCcm⟩,
+    ⟨[S4.AB], S4.GmotAV⟩, ⟨[S4.AB], S4.HCclassA⟩,
+    ⟨[S4.F3p], S4.AbsHodge⟩, ⟨[S4.F3p], S4.Motivated⟩, ⟨[S4.AbsHodge], S4.LociQbar⟩,
+    ⟨[S4.AB, S4.F3p], S4.HC⟩, ⟨[S4.HC], S4.AB⟩, ⟨[S4.HC], S4.F3p⟩,
+    ⟨[S4.HC], S4.LefB⟩, ⟨[S4.HC], S4.LefC⟩, ⟨[S4.LefB], S4.LefD⟩, ⟨[S4.HC], S4.GmotAll⟩ ]
+
+def step4 (s : List S4) : List S4 :=
+  rules4.foldl (fun acc r =>
+    if r.prem.all (fun p => acc.contains p) && !acc.contains r.concl
+    then r.concl :: acc else acc) s
+
+def closure4 : Nat → List S4 → List S4
+  | 0, s => s
+  | k+1, s => closure4 k (step4 s)
+
+def gives4 (s : List S4) (x : S4) : Bool := (closure4 8 s).contains x
+
+theorem from_ab :
+    [S4.CM, S4.TateFp, S4.HodgeStdFp, S4.GHCcm, S4.GmotAV, S4.HCclassA].all (gives4 [S4.AB]) = true := by decide
+theorem from_cm : [S4.TateFp, S4.HodgeStdFp, S4.GHCcm].all (gives4 [S4.CM]) = true := by decide
+theorem cm_not_gmot : gives4 [S4.CM] S4.GmotAV = false := by decide
+theorem from_f3p : [S4.AbsHodge, S4.Motivated, S4.LociQbar].all (gives4 [S4.F3p]) = true := by decide
+theorem from_both :
+    [S4.HC, S4.LefB, S4.LefC, S4.LefD, S4.GmotAll].all (gives4 [S4.AB, S4.F3p]) = true := by decide
+/-- neither half alone gives the conjecture or the standard conjectures. -/
+theorem ab_alone : [S4.HC, S4.AbsHodge, S4.LefB, S4.LefD, S4.GmotAll].all (fun x => !gives4 [S4.AB] x) = true := by decide
+theorem f3p_alone : [S4.HC, S4.TateFp, S4.GmotAV, S4.LefB, S4.LefD].all (fun x => !gives4 [S4.F3p] x) = true := by decide
+
+def subsets4 : List S4 → List (List S4)
+  | [] => [[]]
+  | x :: xs => let r := subsets4 xs; r ++ r.map (fun s => x :: s)
+
+def isSub4 (a b : List S4) : Bool := a.all (fun x => b.contains x)
+
+def minimalFor (x : S4) : List (List S4) :=
+  (subsets4 [S4.AB, S4.CM, S4.F3p]).filter (fun s =>
+    gives4 s x && (subsets4 s).all (fun t => isSub4 s t || !gives4 t x))
+
+/-- the minimal premise sets among S4.AB, (S4.CM), (F3'). -/
+theorem minimal_tate : minimalFor S4.TateFp = [[S4.CM], [S4.AB]] := by decide
+theorem minimal_abs : minimalFor S4.AbsHodge = [[S4.F3p]] := by decide
+theorem minimal_lefD : minimalFor S4.LefD = [[S4.AB, S4.F3p]] := by decide
+theorem minimal_gmotAV : minimalFor S4.GmotAV = [[S4.AB]] := by decide
+
+end Consequences
+
+/-! ## Section 23: where the cancellation has to come from (Appendix H)
+
+Proposition m:prop-iorbit, Proposition m:prop-order, the words of the full
+mirror matrix, Theorem m:thm-alln and Remark m:rem-eisenstein. -/
+
+namespace Cancellation
+
+
+def gconj : Int × Int → Int × Int
+  | (a, b) => (a, -b)
+
+/-- the three-element subsets of {0,...,5}; indices 0,1,2 are z1,z2,z3 -/
+def subsets3 : List (List Nat) :=
+  (List.range 6).flatMap fun a => (List.range 6).flatMap fun b =>
+    (List.range 6).filterMap fun c => if a < b && b < c then some [a, b, c] else none
+
+def sOf (S : List Nat) : Nat := (S.filter (· < 3)).length
+
+/-- the factor by which [i] multiplies dz_S ∧ d\bar z_{S'} -/
+def factor (S S' : List Nat) : Int × Int :=
+  let u := Mirror.gmul (Mirror.gpow (0, 1) (sOf S)) (Mirror.gpow (0, -1) (3 - sOf S))
+  let v := Mirror.gmul (Mirror.gpow (0, 1) (sOf S')) (Mirror.gpow (0, -1) (3 - sOf S'))
+  Mirror.gmul u (gconj v)
+
+def sgnI (n : Nat) : Int × Int := if n % 2 = 0 then (1, 0) else (-1, 0)
+
+theorem subsets3_length : subsets3.length = 20 := by decide
+
+/-- Proposition m:prop-iorbit: [i] acts on dz_S ∧ d\bar z_{S'} by (-1)^(s+s'). -/
+theorem iorbit_signs :
+    (subsets3.flatMap fun S => subsets3.map fun S' => factor S S' == sgnI (sOf S + sOf S')).all id
+      = true := by decide +kernel
+
+/-- the Weil terms have s + s' odd and the terms of theta_h^3 (S = S') even. -/
+theorem weil_odd_theta_even :
+    (sOf [0, 1, 2] + sOf [3, 4, 5]) % 2 = 1 ∧ subsets3.all (fun S => (sOf S + sOf S) % 2 == 0) = true := by
+  decide
+
+/-- the three other terms of the Plücker relation each contain a coordinate {0,1,x}, x ≥ 3, with s = 2. -/
+theorem pluecker_terms : [3, 4, 5].all (fun x => sOf [0, 1, x] == 2) = true := by decide
+
+/-! ### The excess count (Proposition m:prop-order) on a configuration of seven pieces -/
+
+/-- a piece: (true, level) a threefold piece with its twist, (false, level) a line bundle -/
+def dmin : Bool × Int → Bool × Int → Nat
+  | (false, la), (false, lb) => if lb > la then 0 else 6
+  | (false, la), (true, lb) => if lb ≥ la then 0 else 3
+  | (true, la), (false, lb) => if lb ≥ la then 3 else 6
+  | (true, la), (true, lb) => if lb ≥ la then 1 else 3
+
+def pieces7 : List (Bool × Int) :=
+  [(true, 0), (true, 5), (true, 2), (false, 1), (false, 2), (false, 3), (false, 4)]
+
+/-- sequences of distinct indices from a list -/
+def arrangements : Nat → List Nat → List (List Nat)
+  | 0, _ => [[]]
+  | k + 1, xs => xs.flatMap fun x => (arrangements k (xs.filter (· != x))).map (x :: ·)
+
+def cycleCost (c : List Nat) : Nat :=
+  let ps := c.map (fun i => pieces7.getD i (true, 0))
+  Mirror.nsum ((List.range ps.length).map fun i =>
+    dmin (ps.getD i (true, 0)) (ps.getD ((i + 1) % ps.length) (true, 0)))
+
+def lineCount (c : List Nat) : Nat := (c.filter (fun i => !(pieces7.getD i (true, 0)).1)).length
+
+/-- closed paths from the threefold piece 0 of length n -/
+def closedPaths (n : Nat) : List (List Nat) :=
+  (arrangements (n - 1) [1, 2, 3, 4, 5, 6]).map (0 :: ·)
+
+/-- no closed path of length at most five whose raw degrees can add up to its length passes a line bundle -/
+theorem no_short_line_path :
+    ([2, 3, 4, 5].all fun n => (closedPaths n).all fun c => !(decide (cycleCost c ≤ n)) || lineCount c == 0)
+      = true := by decide +kernel
+
+/-- at length six such a path has at least four line bundles, and one exists -/
+theorem six_four :
+    (closedPaths 6).all (fun c => !(decide (cycleCost c ≤ 6)) || lineCount c == 0 || decide (4 ≤ lineCount c)) = true ∧
+    cycleCost [0, 3, 4, 5, 6, 1] = 6 := by decide +kernel
+
+/-! ### The words of the full mirror matrix (Tables tab:fmlegend to tab:fm11) -/
+
+def letter (a b : Nat) : Nat :=
+  match (b + 4 - a % 4) % 4 with
+  | 0 => 0
+  | 2 => 1
+  | _ => 2
+
+/-- kind of a word: numbers of e, d and o -/
+def kind (z w : Nat × Nat × Nat) : Nat × Nat × Nat :=
+  let ls := [letter z.1 w.1, letter z.2.1 w.2.1, letter z.2.2 w.2.2]
+  ((ls.filter (· == 0)).length, (ls.filter (· == 1)).length, (ls.filter (· == 2)).length)
+
+def pairs32 : List ((Nat × Nat × Nat) × (Nat × Nat × Nat)) :=
+  Mirror.idx32.flatMap fun z => Mirror.idx32.map fun w => (z, w)
+
+theorem word_counts :
+    [(3, 0, 0), (2, 1, 0), (1, 2, 0), (1, 0, 2), (0, 3, 0), (0, 1, 2)].map
+      (fun k => (pairs32.filter (fun p => kind p.1 p.2 == k)).length) = [32, 96, 96, 384, 32, 384] ∧
+    (pairs32.all fun p => (kind p.1 p.2).2.2 % 2 == 0) = true := by decide +kernel
+
+theorem word_totals :
+    (List.range 7).map (fun (k : Nat) => Mirror.nsum (pairs32.map fun p => Mirror.coeff (Mirror.ext3 p.1 p.2) (Int.ofNat k))) =
+      [32, 576, 5088, 17280, 5088, 576, 32] := by decide +kernel
+
+/-! ### Theorem m:thm-alln: the closed forms for n ≤ 5 -/
+
+/-- integer polynomials, constant term first -/
+def iadd : List Int → List Int → List Int
+  | [], q => q
+  | p, [] => p
+  | a :: p, b :: q => (a + b) :: iadd p q
+def imul : List Int → List Int → List Int
+  | [], _ => []
+  | a :: p, q => iadd (q.map (a * ·)) (0 :: imul p q)
+def ipow (p : List Int) : Nat → List Int
+  | 0 => [1]
+  | k + 1 => imul (ipow p k) p
+def iscale (c : Int) (p : List Int) : List Int := p.map (c * ·)
+
+/-- 4^(n-2) [ (1+t)^2 (l0^n + l2^n) - 2 (1-t)^(2n+2) ], coefficient of t^(k+1) = dim Ext^k -/
+def closedDims (n : Nat) : List Int :=
+  iscale (4 ^ (n - 2)) (iadd (imul [1, 2, 1] (iadd (ipow [1, 10, 1] n) (ipow [1, 2, 1] n)))
+    (iscale (-2) (ipow [1, -1] (2 * n + 2))))
+
+def closedTrace (n : Nat) : List Int :=
+  iscale (4 ^ (n - 2)) (iadd (imul [1, 2, 1] (iadd (ipow [1, -10, 1] n) (ipow [1, -2, 1] n)))
+    (iscale (-2) (imul [1, -2, 1] (ipow [1, 2, 1] n))))
+
+def ext2 (n : Nat) : Int := (closedDims n).getD 3 0
+def ext2plus (n : Nat) : Int := ((closedDims n).getD 3 0 + (closedTrace n).getD 3 0) / 2
+def homDim (n : Nat) : Int := (closedDims n).getD 1 0
+
+theorem alln_table :
+    [2, 3, 4, 5].map (fun n => (ext2 n, ext2plus n, homDim n)) =
+      [(304, 240, 40), (7456, 2784, 224), (91648, 22016, 1152), (826880, 145920, 5632)] := by decide +kernel
+
+/-- the Euler characteristic 2^(4n-1): the alternating sum of the coefficients. -/
+def altSum (p : List Int) : Int :=
+  ((List.range p.length).map fun i => (if i % 2 = 0 then 1 else -1) * p.getD i 0).foldl (· + ·) 0
+
+theorem alln_chi :
+    [2, 3, 4, 5].map (fun n => -altSum (closedDims n)) = [128, 2048, 32768, 524288] := by decide +kernel
+
+/-- at n = 3 the closed form is the brute-force count of Section 21 (Theorem m:thm-matrix). -/
+theorem alln_matches_three :
+    (List.range 7).map (fun k => (closedDims 3).getD (k + 1) 0) =
+      [224, 1344, 7456, 10624, 7456, 1344, 224] := by decide +kernel
+
+/-! ### Remark m:rem-eisenstein: chi = 2 * 6^(2n) at n = 2 -/
+
+def bp6m (a b : Nat) : Int :=
+  match (b + 6 - a % 6) % 6 with
+  | 0 => 0
+  | 3 => -4
+  | 2 => -3
+  | 4 => -3
+  | _ => -1
+
+/-- 2 Re of a sixth root of unity, indexed by its exponent -/
+def twoRe (k : Nat) : Int :=
+  match k % 6 with
+  | 0 => 2
+  | 1 => 1
+  | 2 => -1
+  | 3 => -2
+  | 4 => -1
+  | _ => 1
+
+def idx36 : List (Nat × Nat) := (List.range 6).flatMap fun a => (List.range 6).map fun b => (a, b)
+
+theorem eisenstein_chi :
+    (idx36.flatMap fun z => idx36.map fun w =>
+        twoRe (z.1 + z.2) * twoRe (w.1 + w.2) * bp6m z.1 w.1 * bp6m z.2 w.2).foldl (· + ·) 0
+      = 2 * 6 ^ 4 := by decide +kernel
+
+end Cancellation
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

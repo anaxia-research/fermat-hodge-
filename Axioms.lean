@@ -89,3 +89,14 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Mirror.mirror_survival
 #print axioms HodgeClosure.Mirror.w6_from_mirror_stamp
 #print axioms HodgeClosure.Mirror.no_w6_without_stamp
+#print axioms HodgeClosure.Consequences.from_ab
+#print axioms HodgeClosure.Consequences.from_f3p
+#print axioms HodgeClosure.Consequences.from_both
+#print axioms HodgeClosure.Consequences.ab_alone
+#print axioms HodgeClosure.Consequences.minimal_lefD
+#print axioms HodgeClosure.Cancellation.iorbit_signs
+#print axioms HodgeClosure.Cancellation.no_short_line_path
+#print axioms HodgeClosure.Cancellation.six_four
+#print axioms HodgeClosure.Cancellation.word_counts
+#print axioms HodgeClosure.Cancellation.alln_table
+#print axioms HodgeClosure.Cancellation.eisenstein_chi

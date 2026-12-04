@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-256_theorems-7c5cff" alt="Lean 4: 256 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-257_theorems-7c5cff" alt="Lean 4: 257 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -59,6 +59,8 @@ Lean 4 formalization and machine checks for the paper
 | What carries the lamp: the even Clifford algebra C⁺(T) splits over K exactly when T ⊗ K is hyperbolic (always for Witt index two); for the Witt-index-one spaces ⟨1,1,−1,−2,−3,−3⟩ and ⟨1,1,−1,−2,−5,−10⟩ it is M₂(D) with D a quaternion division algebra, so KS(S) ~ C² with C an abelian eightfold with quaternionic multiplication, not a power of a Weil fourfold | none | proved (Lean Section 30; local invariants by program) |
 | The target rank of the lamp for Witt index one: on S × C × C^∨, dim HT² = 518, rank 395 on the Kuga–Satake class and 514 = 518 − 4 with the classes that stay Hodge; the kernel is the 4-dimensional family (singular values drop from 7·10⁻³ to 8·10⁻¹⁶ at the cut). The rule target rank = dim HT² − dim family gives 57 = 66 − 9, 46 = 50 − 4 and 514 = 518 − 4 | none | proved (program; counts in Lean Section 30); the lamp stamp is open |
 | The elliptic-curve layer of the order-six products: on E₀ the Dolbeault operators are diagonal in the Landau-level basis; Green operator 1/(2πnj), homotopy raising or lowering the level with factor (π|n|(j+1))^{−1/2} or (π|n|j)^{−1/2}, a special deformation retraction; the transferred triple product satisfies the A∞-relation of order four (residual 3·10⁻¹⁰ at 50 levels, decreasing geometrically) | none | proved (Proposition H.36); m₃ checked numerically (Proposition H.37); the surface layer is open |
+| The surface layer: on E₀ × E₀ every line bundle is two oscillators (frequencies 2π|λ₁|, 2π|λ₂|, the eigenvalues of its hermitian form) or one oscillator and a flat direction; the curves Γ(ζ) enter through the Koszul cones of s_Γ between L^d and L^d(±Γ), with eigenvalues d, d ± 2; explicit special deformation retractions | none | proved (Proposition H.38; counts in Lean Section 30); the assembly over the three surfaces is open |
+| The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among complexes pulled back from E₀¹⁸ | Buskin, Huybrechts, Imai | proved (Proposition H.44); the stamp is not constructed |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -90,10 +92,10 @@ mirror counts of the Bhattacharjee mirror stamps.
 | | |
 |---|---|
 | Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 30 sections |
-| Theorems | 256 |
+| Theorems | 257 |
 | Definitions | 387 |
 | Lines | about 3,090 |
-| Theorems audited | 473 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 475 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
@@ -176,7 +178,7 @@ main theorems.
 | 27. The Bhattacharjee ladder | χ = 41048 for the 260 pieces and −37392 for the example; Hom ≥ 20535; χ ≤ −20 for simple stamps; sixth powers modulo 64 and the residues of χ modulo 16; χ = −130 and −114 for the two targets | `Ladder.chi_values`, `Ladder.hom_bound`, `Ladder.simple_bound`, `Ladder.sixth_powers`, `Ladder.never_twelve` |
 | 28. One twist | The excess of a passage through line bundles is at least 4 − r and vanishes only for a staircase of length five with costs (2,2) or (5,−1); the shifts s+2 and s+5; ten line bundles for both kinds; no staircase of length five in the first arrangement, eight from L⁰[0] to L¹⁵[4] in the second; the 32 threefolds, 16 at each value of c(ζ), and condition (S3) | `OneTwist.passage`, `OneTwist.shifts`, `OneTwist.ten`, `OneTwist.stairs_five`, `OneTwist.threefolds` |
 | 29. Two twists | Cup products a·b = v, e·f = −v and the zero products in H⁴(E₀×E₀); the nineteen character sums for T₀ = {±1}³ vanish; the counts 4, 4, 12 and 384; raw degrees of the falling paths; eight staircases of length four from each of shifts 0 and 1 | `TwoTwist.products`, `TwoTwist.T0_split`, `TwoTwist.T0_counts`, `TwoTwist.falling_degrees`, `TwoTwist.stairs_four`, `TwoTwist.mc_signs` (signs solving the eight theta relations) |
-| 30. Reciprocal and lamp | P, the entries of M = P⊗P⊗P, the eigenvalues and the mirror split are palindromic; ε_{abcd}ε_{cdab} = 1 and H₁H₂H₃H₄ = h₁h₂h₃h₄ (so τψτψ = h₁h₂h₃h₄); 1 and 5 are sums of two squares, 3 is not | `Reciprocal.palindromic`, `Reciprocal.split_palindromic`, `Reciprocal.double_transposition`, `Reciprocal.hprod`, `Reciprocal.norms`, `Reciprocal.clifford_examples` (the Hilbert symbols of the Witt-index-one examples), `Reciprocal.target_counts`, `Reciprocal.landau_identities` |
+| 30. Reciprocal and lamp | P, the entries of M = P⊗P⊗P, the eigenvalues and the mirror split are palindromic; ε_{abcd}ε_{cdab} = 1 and H₁H₂H₃H₄ = h₁h₂h₃h₄ (so τψτψ = h₁h₂h₃h₄); 1 and 5 are sums of two squares, 3 is not | `Reciprocal.palindromic`, `Reciprocal.split_palindromic`, `Reciprocal.double_transposition`, `Reciprocal.hprod`, `Reciprocal.norms`, `Reciprocal.clifford_examples` (the Hilbert symbols of the Witt-index-one examples), `Reciprocal.target_counts`, `Reciprocal.landau_identities`, `Reciprocal.surface_counts` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -208,8 +210,9 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | Simple stamps: χ ≤ −20, with equality iff Ext is minimal; the congruence that rules out χ = −20 for threefolds with rank-zero line bundles; the two target Chern characters | `Ladder.simple_bound`, `Ladder.sixth_powers`, `Ladder.never_twelve`, `Ladder.chi_values`; the search is [`python/stamp_targets.py`](python/stamp_targets.py) | Corollaries H.29, H.30 |
 | Deep Bhattacharjee | One twist is not enough: the excess count with a common twist; the signed threefolds at one twist never glue with at most nine line bundles in five shifts | `OneTwist.passage`, `OneTwist.shifts`, `OneTwist.ten`, `OneTwist.stairs_five`, `OneTwist.threefolds`; the enumeration is [`python/one_twist.py`](python/one_twist.py) | Proposition H.31, Corollary H.32 |
 | Deep Bhattacharjee | Two twists: the splits that keep the polarised shape, the falling paths and the two-twist target | `TwoTwist.products`, `TwoTwist.T0_split`, `TwoTwist.T0_counts`, `TwoTwist.falling_degrees`, `TwoTwist.stairs_four`; programs [`python/two_twists.py`](python/two_twists.py), [`python/falling_paths.py`](python/falling_paths.py) | Propositions H.33, H.34, Corollary H.35 |
-| Deep Bhattacharjee | The Bhattacharjee mirror matrix and the Bhattacharjee reciprocal mirror (the reciprocal equals the mirror matrix by Serre duality); what carries the lamp (Clifford algebra); the target ranks 46 and 514 ([`python/lamp_witt_one.py`](python/lamp_witt_one.py)); the lamp: (F3′) at Picard number 16 reduced to one lamp stamp, the rational K3-type subspace, the target rank 46 | `Reciprocal.bhattacharjee_reciprocal_mirror`, `Reciprocal.palindromic`, `Reciprocal.split_palindromic`, `Reciprocal.double_transposition`, `Reciprocal.hprod`, `Reciprocal.norms`; [`python/lamp_rank.py`](python/lamp_rank.py) | Theorem H.11, Section H.16 |
+| Deep Bhattacharjee | The Bhattacharjee mirror matrix and the Bhattacharjee reciprocal mirror (the reciprocal equals the mirror matrix by Serre duality); what carries the lamp (Clifford algebra); the target ranks 46 and 514 ([`python/lamp_witt_one.py`](python/lamp_witt_one.py)); the lamp: (F3′) at Picard number 16 reduced to one lamp stamp, the rational K3-type subspace, the target rank 46 | `Reciprocal.bhattacharjee_reciprocal_mirror`, `Reciprocal.palindromic`, `Reciprocal.split_palindromic`, `Reciprocal.double_transposition`, `Reciprocal.hprod`, `Reciprocal.norms`; [`python/lamp_rank.py`](python/lamp_rank.py) | Theorem H.11, Section H.17 |
 | Deep Bhattacharjee | The Landau model and the triple products on E₀ (first layer of the order-six products) | `Reciprocal.landau_identities`; programs [`python/elliptic_landau.py`](python/elliptic_landau.py), [`python/elliptic_m3.py`](python/elliptic_m3.py) | Propositions H.36, H.37 |
+| Deep Bhattacharjee | The surface layer on E₀ × E₀ with the curves Γ(ζ); the lamp lit at one point and the start of the lamp stamp | `Reciprocal.surface_counts` | Propositions H.38, H.44 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope

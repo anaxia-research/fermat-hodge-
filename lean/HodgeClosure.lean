@@ -2928,6 +2928,16 @@ theorem landau_identities :
   decide +kernel
 end Reciprocal
 
+
+namespace Reciprocal
+/-- Proposition m:prop-surface (iii): |u|^2 = 1 + |zeta|^2 = 2 for zeta in mu_4; chi(L^d(Gamma)) = d(d+2) = d^2 + 2d,
+so Ext^1(O_Gamma (x) L^k, L^l) has dimension (d^2 + 2d) - d^2 = 2d; and chi(L(-Gamma)) = 1 * (1 - 2) = -1. -/
+theorem surface_counts :
+    [(1,0),(0,1),(-1,0),(0,-1)].all (fun (p : Int × Int) => 1 + p.1 * p.1 + p.2 * p.2 == 2) = true ∧
+    (List.range 20).all (fun d => d * (d + 2) == d * d + 2 * d && (d * d + 2 * d) - d * d == 2 * d) = true ∧
+    (1 : Int) * (1 - 2) = -1 := by decide +kernel
+end Reciprocal
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

@@ -1,4 +1,4 @@
-473 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+475 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -88,3 +88,4 @@
 'HodgeClosure.Reciprocal.clifford_examples' does not depend on any axioms
 'HodgeClosure.Reciprocal.target_counts' does not depend on any axioms
 'HodgeClosure.Reciprocal.landau_identities' does not depend on any axioms
+'HodgeClosure.Reciprocal.surface_counts' does not depend on any axioms

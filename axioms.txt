@@ -1,4 +1,4 @@
-506 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+507 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -99,3 +99,4 @@
 'HodgeClosure.ShortPaths.path_degrees' does not depend on any axioms
 'HodgeClosure.ShortPaths.root_split' depends on axioms: [propext]
 'HodgeClosure.LampMust.lamp_counts' does not depend on any axioms
+'HodgeClosure.RootCorners.corner_table' does not depend on any axioms

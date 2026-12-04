@@ -146,3 +146,4 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.ShortPaths.path_degrees
 #print axioms HodgeClosure.ShortPaths.root_split
 #print axioms HodgeClosure.LampMust.lamp_counts
+#print axioms HodgeClosure.RootCorners.corner_table

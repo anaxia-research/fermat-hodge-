@@ -90,6 +90,9 @@ by their labels in the LaTeX source.  What is checked is
              seven (Propositions m:prop-allpaths, m:prop-shortpaths).
   Section 34 the counts behind what a lamp stamp must contain
              (Proposition m:prop-lampmust).
+  Section 35 the corners of the Koszul cone reached at the root
+             (Lemma m:lem-rootproj, Propositions m:prop-shortpaths,
+             m:prop-longpaths).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -3182,6 +3185,41 @@ theorem lamp_counts :
     20 + 2 = 22 ∧ 2 * 16 * 16 = 512 ∧ 0 < 512 ∧ 22 + 32 * 31 / 2 = 518 ∧ 518 - 4 = 514 := by decide
 
 end LampMust
+
+
+/-! ## Section 35: the corners of the Koszul cone at the root (Lemma m:lem-rootproj) -/
+
+namespace RootCorners
+
+/-- Components of a morphism of total degree `d`: from a cone `C = [L(-Γ) → L]` (corners `e` in position `-1`, `f` in
+position `0`) or a line bundle (`g`), as (source corner, target corner, Dolbeault degree). -/
+def comps (srcCone tgtCone : Bool) (d : Int) : List (Char × Char × Int) :=
+  match srcCone, tgtCone with
+  | true, false => [('e', 'g', d - 1), ('f', 'g', d)]
+  | false, true => [('g', 'e', d + 1), ('g', 'f', d)]
+  | true, true  => [('e', 'e', d), ('f', 'f', d), ('e', 'f', d - 1), ('f', 'e', d + 1)]
+  | false, false => [('g', 'g', d)]
+
+def okDolb (x : Int) : Bool := 0 ≤ x && x ≤ 2
+
+/-- Corners of `End(C_P)` reached by `R ∘ L` with `L` of degree `d` from `C_P` to the middle piece and `R` of degree
+`-d` back (the root has degree 0 on `B_t`). -/
+def corners (midCone : Bool) (d : Int) : List (Char × Char) :=
+  ((comps true midCone d).flatMap fun a => (comps midCone true (-d)).filterMap fun b =>
+    if a.2.1 == b.1 && okDolb a.2.2 && okDolb b.2.2 then some (a.1, b.2.1) else none).eraseDups
+
+/-- The table used in Propositions m:prop-shortpaths and m:prop-longpaths: through a line bundle, degree 1 reaches
+only `(e→e), (f→e)` (so `p_ε`, which reads `(f→f)`, vanishes) and degree 0 only `(f→e), (f→f)` (so `p'`, which reads
+`(e→e)`, vanishes); through a cone, `(f→f)` needs `d ∈ {0, -1}` and `(e→e)` needs `d ∈ {0, 1}`. -/
+theorem corner_table :
+    ((corners false 1).contains ('f', 'f') = false ∧ (corners false 1).contains ('e', 'e') = true) ∧
+    ((corners false 0).contains ('e', 'e') = false ∧ (corners false 0).contains ('f', 'f') = true) ∧
+    (∀ d ∈ [-3, -2, 2, 3], corners false d = []) ∧
+    (∀ d ∈ [-3, -2, -1, 0, 1, 2, 3], (corners true d).contains ('f', 'f') = (d == 0 || d == -1)) ∧
+    (∀ d ∈ [-3, -2, -1, 0, 1, 2, 3], (corners true d).contains ('e', 'e') = (d == 0 || d == 1)) := by
+  decide
+
+end RootCorners
 
 end HodgeClosure
 

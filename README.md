@@ -93,7 +93,7 @@ mirror counts of the Bhattacharjee mirror stamps.
 | Theorems | 256 |
 | Definitions | 387 |
 | Lines | about 3,090 |
-| Theorems audited | 472 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 473 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |

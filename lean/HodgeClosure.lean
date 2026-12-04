@@ -82,6 +82,9 @@ by their labels in the LaTeX source.  What is checked is
              each component, exactly one of the 42 x 81 decorated trees
              survives the degree, Ext and representative rules, and it is
              a comb (Proposition m:prop-oneterm).
+  Section 32 dimensions on the fourfold cover and the cancellation of
+             the deck factors for the first surface factor
+             (Proposition m:prop-firstfactor).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -3100,6 +3103,27 @@ theorem characters :
 theorem count : 768 * 2 * 3 = 4608 ∧ 768 * 6 * 504 = 4608 * 504 := by decide
 
 end OneTerm
+
+
+/-! ## Section 32: the first surface factor (Proposition m:prop-firstfactor) -/
+
+namespace SurfaceFactor
+
+/-- Dimensions on the fourfold cover `A' = E₀ × E₀` of `B = E₀ × E₀` (levels `(2n+4m, 2n)` for `L^n(mΓ)`, sections on
+`B` the invariants of `(ℤ/2)²`): the entries `H⁰(L(Γ))` (levels (6,2)) have dimension 3, containing the line `s_Γ ϑ`,
+so 2 entry classes; the complements `V_n` of `s_Γ H⁰(L^n(-Γ))` in `H⁰(L^n)` have dimension `2n` for `n = 3, …, 6`;
+the falls `ker(H²(L^{-19}(-Γ)) → H²(L^{-19}))` have dimension `399 - 361 = 38 = 2 (k' - k)` for `k = -1, k' = 18`. -/
+theorem cover_dims :
+    6 * 2 / 4 = 3 ∧ 3 - 1 = 2 ∧
+    (∀ n ∈ [3, 4, 5, 6], (2 * n) * (2 * n) / 4 - (2 * n - 4) * (2 * n) / 4 = 2 * n) ∧
+    42 * 38 / 4 = 399 ∧ 38 * 38 / 4 = 361 ∧ 399 - 361 = 38 ∧ 38 = 2 * (18 + 1) := by decide
+
+/-- The exponential factors of the deck translation by `(i/2, i/2)` cancel: the levels of `L^n(mΓ)` on the cover add
+up to `4(n + m)`. -/
+theorem deck_constants : ∀ n m : Int, (2 * n + 4 * m) + 2 * n = 4 * (n + m) := by
+  intro n m; omega
+
+end SurfaceFactor
 
 end HodgeClosure
 

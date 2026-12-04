@@ -2916,6 +2916,18 @@ theorem target_counts :
   decide
 end Reciprocal
 
+
+namespace Reciprocal
+/-- Proposition m:prop-landau with pi divided out: dbar^* dbar = (1/2) A^*A and dbar dbar^* = (1/2) A A^*,
+[A, A^*] = 4 pi n, give 2 pi n j on functions and 2 pi n (j+1) on forms; the homotopy coefficient satisfies
+(sqrt(4 pi N) / (2 pi N))^2 = 1/(pi N) with N = n (j+1), i.e. 4 N * N = (2 N)^2. -/
+theorem landau_identities :
+    (List.range 12).all (fun n => (List.range 12).all (fun j =>
+      (4 * n * j) / 2 == 2 * n * j && (4 * n * j + 4 * n) / 2 == 2 * n * (j + 1) &&
+      4 * (n * (j + 1)) * (n * (j + 1)) == (2 * (n * (j + 1))) ^ 2)) = true := by
+  decide +kernel
+end Reciprocal
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

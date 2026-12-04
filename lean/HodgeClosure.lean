@@ -2557,6 +2557,55 @@ theorem level_rule :
 
 end Product
 
+
+/-! ## Section 25: staircases (Corollary m:cor-staircase) -/
+
+namespace Staircase
+
+def C31 : List (List Nat) :=
+  [[0,0,1,2,1,2,2,3],[0,0,1,2,1,2,3,3],[0,1,0,1,2,3,3,4],[0,1,1,2,1,2,2,3],[0,1,1,2,1,2,3,3],[0,1,1,2,1,2,3,4],
+   [0,1,1,2,2,3,3,4],[0,1,1,2,2,3,4,3],[0,1,1,2,3,2,3,4],[0,1,1,2,3,4,3,4],[0,1,2,1,2,2,3,4],[0,1,2,1,2,3,3,4],
+   [0,1,2,1,2,3,4,3],[0,1,2,1,3,2,3,4],[0,1,2,2,1,2,3,4],[0,1,2,2,3,2,3,4],[0,1,2,2,3,3,4,5],[0,1,2,2,3,4,3,5],
+   [0,1,2,2,3,4,5,3],[0,1,2,2,3,4,5,4],[0,1,2,3,1,2,3,4],[0,1,2,3,2,2,3,4],[0,1,2,3,2,3,3,4],[0,1,2,3,2,3,4,5],
+   [0,1,2,3,3,4,5,6],[0,2,1,2,3,3,4,5],[1,0,1,2,2,3,3,4],[1,0,1,2,2,3,4,3],[1,0,1,2,3,2,3,4],[1,0,1,2,3,3,4,5],
+   [2,0,1,2,3,3,4,5]]
+def A8 : List Nat := [0,1,1,2,1,2,2,3]
+def B8 : List Nat := [0,1,1,2,2,3,3,4]
+
+/-- increasing index sequences of length r in 0..7 -/
+def seqs : Nat → Nat → List (List Nat)
+  | 0, _ => [[]]
+  | r + 1, start => (List.range 8).filter (· ≥ start) |>.flatMap fun i => (seqs r (i + 1)).map (i :: ·)
+
+/-- a staircase: consecutive shifts rise by one (exponents rise with the index) -/
+def isStair (s : List Nat) : List Nat → Bool
+  | i :: j :: rest => s.getD j 0 == s.getD i 0 + 1 && isStair s (j :: rest)
+  | _ => true
+
+def stairs (s : List Nat) (r : Nat) : List (List Nat) := (seqs r 0).filter (isStair s)
+def disjoint (a b : List Nat) : Bool := a.all (fun x => !b.contains x)
+
+/-- the corollary's condition: a staircase of length four, or two disjoint of length three -/
+def passes (s : List Nat) : Bool :=
+  !(stairs s 4).isEmpty || (stairs s 3).any (fun a => (stairs s 3).any (fun b => disjoint a b))
+
+theorem all31_pass : C31.all passes = true := by decide +kernel
+
+/-- in the first remaining arrangement every staircase of length four runs from index 0 to index 7,
+and there is none of length five -/
+theorem a8_stairs :
+    (stairs A8 4).all (fun st => st.head? == some 0 && st.getLast? == some 7) = true ∧
+    (stairs A8 4).length = 8 ∧ (stairs A8 5).isEmpty = true := by decide +kernel
+
+theorem b8_long : (stairs B8 5).length = 8 := by decide +kernel
+
+/-- the counting step: with T = sum (r - 1) and S = sum (r - 2) over the u + f segments, at most T + u
+steps of excess -1 balance an excess of at least 2u + 2 + 5f, so S ≥ 2 + 4f. -/
+theorem segment_count (u f S T Z : Nat) (hS : S + (u + f) = T) (hZ : Z ≤ T + u)
+    (hbal : 2 * u + 2 + 5 * f ≤ Z) : 2 + 4 * f ≤ S := by omega
+
+end Staircase
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

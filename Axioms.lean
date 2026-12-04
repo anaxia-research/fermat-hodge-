@@ -105,3 +105,6 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Product.pure_vanish_principal
 #print axioms HodgeClosure.Product.mixed_nonzero
 #print axioms HodgeClosure.Product.level_rule
+#print axioms HodgeClosure.Staircase.all31_pass
+#print axioms HodgeClosure.Staircase.a8_stairs
+#print axioms HodgeClosure.Staircase.segment_count

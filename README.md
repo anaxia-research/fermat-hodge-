@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-224_theorems-7c5cff" alt="Lean 4: 224 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-228_theorems-7c5cff" alt="Lean 4: 228 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -80,11 +80,11 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 24 sections |
-| Theorems | 224 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 25 sections |
+| Theorems | 228 |
 | Definitions | 304 |
 | Lines | about 2,430 |
-| Theorems audited | 417 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 425 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 52 check programs in [`julia/`](julia) |
@@ -184,6 +184,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The mirror matrix of the signed n-folds in every dimension; the Eisenstein mirror matrix | `Cancellation.alln_table`, `Cancellation.alln_chi`, `Cancellation.alln_matches_three`, `Cancellation.eisenstein_chi` | Theorem H.12, Remark H.13 |
 | Deep Bhattacharjee | The consequences of AB, (CM), (F3′) and of both | `Consequences.from_ab`, `Consequences.from_cm`, `Consequences.from_f3p`, `Consequences.from_both`, `Consequences.ab_alone`, `Consequences.f3p_alone`, `Consequences.minimal_tate`, `Consequences.minimal_lefD`, `Consequences.from_ab_hilb_kummer` | Corollaries 9.1–9.5 |
 | Deep Bhattacharjee | The first-order obstruction as a product of a twist and a translation; the nine first-order relations; twists keep the level | `Product.factor_matches_kappa`, `Product.pure_vanish_principal`, `Product.mixed_nonzero`, `Product.line_bundle_relation`, `Product.level_rule` | Lemma H.21, Propositions H.22, H.23, Remark H.24 |
+| Deep Bhattacharjee | Staircases: the line bundles of a stamp contain disjoint staircases L^{l_1}[s], L^{l_2}[s+1], … with Σ(r−2) ≥ 2; the paths of length six in the two remaining arrangements of eight | `Staircase.all31_pass`, `Staircase.a8_stairs`, `Staircase.b8_long`, `Staircase.segment_count` | Corollary H.25 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope

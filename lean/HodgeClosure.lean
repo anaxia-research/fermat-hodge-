@@ -2907,6 +2907,15 @@ theorem clifford_examples :
     (1 * 1 * 1 * (-1) * (-1) * (-1) : Int) = -1 ∧ (-1 : Int) % 5 = 2 ^ 2 % 5 := by decide
 end Reciprocal
 
+
+namespace Reciprocal
+/-- The target ranks of Propositions m:prop-lamprank and m:prop-lamprank1 and Theorem thm:criterion as
+dim HT^2 minus the dimension of the family. -/
+theorem target_counts :
+    22 + 32 * 31 / 2 = 518 ∧ 518 - 4 = 514 ∧ 22 + 8 * 7 / 2 = 50 ∧ 50 - 4 = 46 ∧ 12 * 11 / 2 = 66 ∧ 66 - 9 = 57 := by
+  decide
+end Reciprocal
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

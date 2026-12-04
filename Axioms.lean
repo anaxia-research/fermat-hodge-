@@ -137,3 +137,7 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Reciprocal.landau_identities
 #print axioms HodgeClosure.Reciprocal.surface_counts
 #print axioms HodgeClosure.Reciprocal.assembly_counts
+#print axioms HodgeClosure.OneTerm.trees_count
+#print axioms HodgeClosure.OneTerm.single
+#print axioms HodgeClosure.OneTerm.characters
+#print axioms HodgeClosure.OneTerm.count

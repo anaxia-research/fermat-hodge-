@@ -78,6 +78,10 @@ by their labels in the LaTeX source.  What is checked is
              87 and 280 or 12, the pairing at the points of order two, the
              even and odd sections, the mirror survival inequality and the
              closure rule of the mirror criterion.
+  Section 31 one term on each falling path: for each kind of path and
+             each component, exactly one of the 42 x 81 decorated trees
+             survives the degree, Ext and representative rules, and it is
+             a comb (Proposition m:prop-oneterm).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -2952,6 +2956,150 @@ theorem assembly_counts :
     segner 5 = [1, 1, 2, 5, 14, 42] ∧ (4 * 3 * 2 * 1) / (2 * 1) = 12 ∧ 42 * 12 = 504 ∧
       768 * 6 * 504 = 2322432 := by decide
 end Reciprocal
+
+
+/-! ## Section 31: one term on each falling path (Proposition m:prop-oneterm) -/
+
+namespace OneTerm
+
+/-- A piece on one surface: `(curve?, level)`, levels shifted by one so that the twist `k = -1` is `0`;
+the line bundles `L^0, L^1, L^4, L^12, L^15` are `1, 2, 5, 13, 16` and the twist `k' = 18` is `19`. -/
+abbrev Piece := Bool × Nat
+
+/-- Degrees, shifted by one (`0` stands for degree `-1`), in which `Ext^*` on a surface between two pieces is
+nonzero: from a line bundle to a line bundle, to a curve, from a curve to a line bundle, from a curve to itself. -/
+def extOK (src tgt : Piece) (e : Nat) : Bool :=
+  let up := decide (src.2 < tgt.2)
+  let eq := decide (src.2 = tgt.2)
+  match src.1, tgt.1 with
+  | false, false => if up then e == 1 else if eq then (e == 1 || e == 2 || e == 3) else e == 3
+  | false, true  => if up then e == 1 else if eq then (e == 1 || e == 2) else e == 2
+  | true,  false => if up then e == 2 else if eq then (e == 2 || e == 3) else e == 3
+  | true,  true  => if up then (e == 1 || e == 2) else if eq then (e == 1 || e == 2 || e == 3) else (e == 2 || e == 3)
+
+/-- The lowest shifted degree of a Hom complex: `1` (degree 0) into a line bundle, `0` (degree -1) into a curve. -/
+def minE (tgt : Piece) : Nat := if tgt.1 then 0 else 1
+
+/-- Planar binary trees whose leaves are numbered. -/
+inductive Tree where
+  | leaf : Nat → Tree
+  | node : Tree → Tree → Tree
+deriving DecidableEq, Repr
+
+/-- All planar binary trees with leaves `a, ..., a+n-1`, by recursion on a fuel argument. -/
+def treesF : Nat → Nat → Nat → List Tree
+  | 0, _, _ => []
+  | f + 1, a, n =>
+    if n == 1 then [Tree.leaf a] else
+    (List.range (n - 1)).flatMap fun s =>
+      (treesF f a (s + 1)).flatMap fun l =>
+        (treesF f (a + s + 1) (n - s - 1)).map fun r => Tree.node l r
+
+def allTrees : List Tree := treesF 6 1 6
+
+def first : Tree → Nat
+  | .leaf i => i
+  | .node l _ => first l
+def last : Tree → Nat
+  | .leaf i => i
+  | .node _ r => last r
+
+/-- The intervals of the internal edges (all nodes but the leaves and the root). -/
+def edgesBelow : Tree → List (Nat × Nat)
+  | .leaf _ => []
+  | .node l r =>
+    (match l with | .leaf _ => [] | _ => [(first l, last l)]) ++
+    (match r with | .leaf _ => [] | _ => [(first r, last r)]) ++ edgesBelow l ++ edgesBelow r
+
+def lookup (deco : List ((Nat × Nat) × Nat)) (iv : Nat × Nat) : Option Nat :=
+  (deco.find? (fun p => p.1 == iv)).map (·.2)
+
+/-- A path: seven pieces per surface (the last equal to the first) and the shifted block degrees of the six steps;
+all three surfaces carry the same pieces. -/
+structure Path where
+  pieces : List Piece
+  steps : List (List Nat)
+  kinds : List Nat   -- 0 power of theta, 1 entry of raw degree three, 2 exit of raw degree zero, 3 other
+
+def pieceAt (P : Path) (i : Nat) : Piece := P.pieces.getD i (false, 0)
+
+/-- Evaluate a decorated tree: shifted block degrees at the node, or `none` if rule (b) or (c) kills it. -/
+def eval (P : Path) (deco : List ((Nat × Nat) × Nat)) : Tree → Bool → Option (List Nat)
+  | .leaf i, _ => some (P.steps.getD (i - 1) [0, 0, 0])
+  | .node l r, isRoot =>
+    match eval P deco l false, eval P deco r false with
+    | some dl, some dr =>
+      let d := (List.range 3).map fun x => dl.getD x 0 + dr.getD x 0 - 1
+      let src := pieceAt P (first l - 1)
+      let tgt := pieceAt P (last r)
+      if isRoot then
+        if (List.range 3).all fun x => extOK src tgt (d.getD x 0) then some d else none
+      else
+        match lookup deco (first l, last r) with
+        | none => none
+        | some c =>
+          if d.getD c 0 < minE tgt + 1 then none
+          else if (List.range c).all (fun x => extOK src tgt (d.getD x 0)) then
+            some (d.set c (d.getD c 0 - 1))
+          else none
+    | _, _ => none
+
+/-- Rule (a): the interval lies in a run of powers of theta, possibly with an entry of raw degree three before
+or an exit of raw degree zero after. -/
+def harmonicIv (P : Path) (iv : Nat × Nat) : Bool :=
+  let seg := (List.range (iv.2 + 1 - iv.1)).map fun i => P.kinds.getD (iv.1 - 1 + i) 3
+  seg.all (· == 0) || (seg.head? == some 1 && (seg.drop 1).all (· == 0)) ||
+    (seg.getLast? == some 2 && (seg.dropLast).all (· == 0))
+
+def decos (es : List (Nat × Nat)) : List (List ((Nat × Nat) × Nat)) :=
+  es.foldr (fun e acc => [0, 1, 2].flatMap fun c => acc.map fun rest => (e, c) :: rest) [[]]
+
+/-- The surviving decorated trees for the component of shifted block degrees `tgt`. -/
+def survivors (P : Path) (tgt : List Nat) : List (Tree × List ((Nat × Nat) × Nat)) :=
+  allTrees.flatMap fun t =>
+    let es := edgesBelow t
+    if es.any (harmonicIv P) then [] else
+    (decos es).filterMap fun dc => if eval P dc t true == some tgt then some (t, dc) else none
+
+-- the shifted block degrees of the steps
+def A : List Nat := [2, 2, 2]
+def Z : List Nat := [1, 1, 1]
+def C (k : Nat) : Piece := (true, k)
+def L (l : Nat) : Piece := (false, l)
+
+def paths : List Path :=
+  [ ⟨[C 0, L 1, L 2, L 5, L 13, C 19, C 0], [A, Z, Z, Z, Z, A], [1, 0, 0, 0, 2, 3]⟩,     -- (i) at P
+    ⟨[C 19, C 0, L 1, L 2, L 5, L 13, C 19], [A, A, Z, Z, Z, Z], [3, 1, 0, 0, 0, 2]⟩,    -- (i) at P'
+    ⟨[C 0, L 2, L 5, L 13, L 16, C 19, C 0], [A, Z, Z, Z, Z, A], [1, 0, 0, 0, 2, 3]⟩,    -- (ii) at P
+    ⟨[C 19, C 0, L 2, L 5, L 13, L 16, C 19], [A, A, Z, Z, Z, Z], [3, 1, 0, 0, 0, 2]⟩,   -- (ii) at P'
+    ⟨[C 0, L 1, L 2, L 5, L 13, L 16, C 0], [A, Z, Z, Z, Z, A], [1, 0, 0, 0, 0, 3]⟩,     -- (iii) at (k,2)
+    ⟨[C 19, L 1, L 2, L 5, L 13, L 16, C 19], [[3, 3, 3], Z, Z, Z, Z, Z], [3, 0, 0, 0, 0, 2]⟩ ]  -- (iii) at (k',5)
+
+/-- The components `e_j + e_m`, shifted. -/
+def targets : List (List Nat) := [[2, 2, 1], [2, 1, 2], [1, 2, 2]]
+
+/-- The tree count, the comb, and the check of Proposition m:prop-oneterm(i): for each of the six kinds of path
+and each of the three components exactly one decorated tree survives, and it is a comb (all its internal edges
+contain the first leaf, or all contain the last). -/
+def isComb (t : Tree) : Bool :=
+  (edgesBelow t).all (fun iv => iv.1 == 1) || (edgesBelow t).all (fun iv => iv.2 == 6)
+
+theorem trees_count : allTrees.length = 42 ∧ allTrees.eraseDups.length = 42 := by decide +kernel
+
+theorem single :
+    paths.all (fun P => targets.all fun tg =>
+      match survivors P tg with
+      | [(t, _)] => isComb t
+      | _ => false) = true := by decide +kernel
+
+/-- Part (iii): the characters of `μ₄` (exponents mod 4, pull-back) on the functions on `C/Z[i]` with poles of order
+`0, 2, 3, 4, 5` at the origin are all four; and the count `768 * 2 * 3 = 4608 = 2322432 / 504`. -/
+theorem characters :
+    ∀ r ∈ [0, 1, 2, 3], r ∈ ([0, 2, 3, 4, 5].map fun p => (4 - p % 4) % 4) := by decide
+
+theorem count : 768 * 2 * 3 = 4608 ∧ 768 * 6 * 504 = 4608 * 504 := by decide
+
+end OneTerm
 
 end HodgeClosure
 

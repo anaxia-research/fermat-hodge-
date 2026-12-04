@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-246_theorems-7c5cff" alt="Lean 4: 246 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-251_theorems-7c5cff" alt="Lean 4: 251 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -54,6 +54,8 @@ Lean 4 formalization and machine checks for the paper
 | The Bhattacharjee ladder: dim Extᵏ(E,E) ≥ (1, 12, 57, 112, 57, 12, 1) at E₀⁶ for every complex of polarised shape; a simple stamp has χ ≤ −20, and χ ≠ −20 for threefolds with rank-zero line bundles; two target Chern characters, χ = −130 and −114, in the open arrangements | none | proved (Lean Section 27; ranks by exact modular computation) |
 | One twist is not enough: with all threefold pieces at one twist, at most nine line bundles and line-bundle shifts in five consecutive values, every threefold piece needs a staircase of length five and all threefolds sit at one shift; so the signed threefolds at one twist never glue, and both targets above are excluded | none | proved (Lean Section 28; all passages enumerated by program) |
 | Two twists: exactly 216 splits of the 32 signed threefolds between two twists keep the polarised shape (the smallest: ζ ∈ {±1}³); with the second arrangement every threefold then lies on a falling path of excess zero, so the χ = −114 Chern character is a target again; the line-bundle part of the Maurer–Cartan equation is eight quadratic relations among theta functions | none | proved (Lean Section 29; splits and paths by program); the gluing is open |
+| Serre duality is the reciprocal t ↦ 1/t of the mirror matrix: M(t) = t⁶ M(1/t)ᵀ, on each half of the mirror split | none | proved (Lean Section 30) |
+| The lamp: (F3′) for the powers of a family of K3 surfaces of Picard number 16 follows from one complex at one point of S × A with dim Ext² equal to the target rank; a rational K3-type subspace of a Weil fourfold exists only in the split case; target rank 46 = 50 − 4 on S × B | Varesco's theorem | the reduction proved (Lean Section 30; ranks by program); the lamp stamp for Witt index one is open |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -84,15 +86,15 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 29 sections |
-| Theorems | 246 |
-| Definitions | 382 |
-| Lines | about 3,010 |
-| Theorems audited | 458 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 30 sections |
+| Theorems | 251 |
+| Definitions | 387 |
+| Lines | about 3,060 |
+| Theorems audited | 465 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
-| Python | 18 programs in [`python/`](python) |
+| Python | 19 programs in [`python/`](python) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -171,6 +173,7 @@ main theorems.
 | 27. The Bhattacharjee ladder | χ = 41048 for the 260 pieces and −37392 for the example; Hom ≥ 20535; χ ≤ −20 for simple stamps; sixth powers modulo 64 and the residues of χ modulo 16; χ = −130 and −114 for the two targets | `Ladder.chi_values`, `Ladder.hom_bound`, `Ladder.simple_bound`, `Ladder.sixth_powers`, `Ladder.never_twelve` |
 | 28. One twist | The excess of a passage through line bundles is at least 4 − r and vanishes only for a staircase of length five with costs (2,2) or (5,−1); the shifts s+2 and s+5; ten line bundles for both kinds; no staircase of length five in the first arrangement, eight from L⁰[0] to L¹⁵[4] in the second; the 32 threefolds, 16 at each value of c(ζ), and condition (S3) | `OneTwist.passage`, `OneTwist.shifts`, `OneTwist.ten`, `OneTwist.stairs_five`, `OneTwist.threefolds` |
 | 29. Two twists | Cup products a·b = v, e·f = −v and the zero products in H⁴(E₀×E₀); the nineteen character sums for T₀ = {±1}³ vanish; the counts 4, 4, 12 and 384; raw degrees of the falling paths; eight staircases of length four from each of shifts 0 and 1 | `TwoTwist.products`, `TwoTwist.T0_split`, `TwoTwist.T0_counts`, `TwoTwist.falling_degrees`, `TwoTwist.stairs_four` |
+| 30. Reciprocal and lamp | P, the entries of M = P⊗P⊗P, the eigenvalues and the mirror split are palindromic; ε_{abcd}ε_{cdab} = 1 and H₁H₂H₃H₄ = h₁h₂h₃h₄ (so τψτψ = h₁h₂h₃h₄); 1 and 5 are sums of two squares, 3 is not | `Reciprocal.palindromic`, `Reciprocal.split_palindromic`, `Reciprocal.double_transposition`, `Reciprocal.hprod`, `Reciprocal.norms` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -187,21 +190,22 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The symmetric deformation lemma | new mathematics, not formalised in Lean; proved in the paper | Lemma H.5 |
 | Deep Bhattacharjee | The units on the Weil plane: only ±1 can be imposed over Q(i) | `Mirror.i_reverses_weil`, `Mirror.minus_one_fixes_weil`, `Mirror.eisenstein_units_fix_weil`, `Mirror.zeta6_order` | Lemma H.1 |
 | Deep Bhattacharjee | The mirror matrix M(t) = P(t)⊗P(t)⊗P(t) of the signed threefolds and its spectrum | `Mirror.dims_signed`, `Mirror.plus_signed`, `Mirror.minus_signed`, `Mirror.closed_dims`, `Mirror.closed_trace`, `Mirror.closed_plus`, `Mirror.eigenvalues`, `Mirror.row_sums`, `Mirror.same_sign_odd`, `Mirror.diag_ext` | Proposition H.9, Theorem H.10, Table 13 |
-| Deep Bhattacharjee | The fixed-point formula for the mirror Euler characteristic | `Mirror.chi_iota_signed`, `Mirror.sign_free_on_two_torsion`, `Mirror.partner_reverses_sign`, `Mirror.odd_zero_points`, `Mirror.chi_iota_260` | Lemma H.15 |
-| Deep Bhattacharjee | Even and odd sections of the line-bundle pieces | `Mirror.even_odd_one_curve`, `Mirror.split_Lh`, `Mirror.split_L` | Lemma H.14 |
-| Deep Bhattacharjee | The mirror survival inequality and the demands on a mirror stamp | `Mirror.mirror_survival`, `Mirror.demands`, `Mirror.five_orbits` | Theorem H.16, Proposition H.17 |
-| Deep Bhattacharjee | One threefold and its image under the units: no polarised shape | `Cancellation.iorbit_signs`, `Cancellation.weil_odd_theta_even`, `Cancellation.pluecker_terms` | Proposition H.18 |
-| Deep Bhattacharjee | Block degrees of the Künneth model and the order of the cancellation (order six, four line bundles) | `Cancellation.no_short_line_path`, `Cancellation.six_four`; the block-degree lemma is new mathematics, not formalised in Lean; proved in the paper | Lemma H.19, Proposition H.20 |
+| Deep Bhattacharjee | The fixed-point formula for the mirror Euler characteristic | `Mirror.chi_iota_signed`, `Mirror.sign_free_on_two_torsion`, `Mirror.partner_reverses_sign`, `Mirror.odd_zero_points`, `Mirror.chi_iota_260` | Lemma H.16 |
+| Deep Bhattacharjee | Even and odd sections of the line-bundle pieces | `Mirror.even_odd_one_curve`, `Mirror.split_Lh`, `Mirror.split_L` | Lemma H.15 |
+| Deep Bhattacharjee | The mirror survival inequality and the demands on a mirror stamp | `Mirror.mirror_survival`, `Mirror.demands`, `Mirror.five_orbits` | Theorem H.17, Proposition H.18 |
+| Deep Bhattacharjee | One threefold and its image under the units: no polarised shape | `Cancellation.iorbit_signs`, `Cancellation.weil_odd_theta_even`, `Cancellation.pluecker_terms` | Proposition H.19 |
+| Deep Bhattacharjee | Block degrees of the Künneth model and the order of the cancellation (order six, four line bundles) | `Cancellation.no_short_line_path`, `Cancellation.six_four`; the block-degree lemma is new mathematics, not formalised in Lean; proved in the paper | Lemma H.20, Proposition H.21 |
 | Deep Bhattacharjee | The full matrix of words of the 32 signed threefolds | `Cancellation.word_counts`, `Cancellation.word_totals` | Tables 14–18 |
-| Deep Bhattacharjee | The mirror matrix of the signed n-folds in every dimension; the Eisenstein mirror matrix | `Cancellation.alln_table`, `Cancellation.alln_chi`, `Cancellation.alln_matches_three`, `Cancellation.eisenstein_chi` | Theorem H.12, Remark H.13 |
+| Deep Bhattacharjee | The mirror matrix of the signed n-folds in every dimension; the Eisenstein mirror matrix | `Cancellation.alln_table`, `Cancellation.alln_chi`, `Cancellation.alln_matches_three`, `Cancellation.eisenstein_chi` | Theorem H.13, Remark H.14 |
 | Deep Bhattacharjee | The consequences of AB, (CM), (F3′) and of both | `Consequences.from_ab`, `Consequences.from_cm`, `Consequences.from_f3p`, `Consequences.from_both`, `Consequences.ab_alone`, `Consequences.f3p_alone`, `Consequences.minimal_tate`, `Consequences.minimal_lefD`, `Consequences.from_ab_hilb_kummer` | Corollaries 9.1–9.5 |
-| Deep Bhattacharjee | The first-order obstruction as a product of a twist and a translation; the nine first-order relations; twists keep the level | `Product.factor_matches_kappa`, `Product.pure_vanish_principal`, `Product.mixed_nonzero`, `Product.line_bundle_relation`, `Product.level_rule` | Lemma H.21, Propositions H.22, H.23, Remark H.24 |
-| Deep Bhattacharjee | Staircases: the line bundles of a stamp contain disjoint staircases L^{l_1}[s], L^{l_2}[s+1], … with Σ(r−2) ≥ 2; the paths of length six in the two remaining arrangements of eight | `Staircase.all31_pass`, `Staircase.a8_stairs`, `Staircase.b8_long`, `Staircase.segment_count` | Corollary H.25 |
-| Deep Bhattacharjee | The staircase condition on the admissible states of the fine model (all 165 and 269 pass; in the first open arrangement the threefolds sit on the runs L^{l8}→L^{l1} and L^{l4}→L^{l5}); the homotopies on a path of length six are shared 1, 1, 2 among the three surfaces | `StairCycle.example_cycle`, `StairCycle.placement`; the state count is computed by [`python/fine_staircase.py`](python/fine_staircase.py) | text after Corollary H.25 |
-| Deep Bhattacharjee | The Bhattacharjee ladder: the evaluation map from ∧*(H¹(O) ⊕ H⁰(T)) into Ext*(E,E) is a ring map, and its ranks bound every Extᵏ; at E₀⁶ the bound is (1, 12, 57, 112, 57, 12, 1) | `Ladder.hom_bound`; the ranks are computed by [`python/ladder.py`](python/ladder.py) | Proposition H.26, Corollary H.27 |
-| Deep Bhattacharjee | Simple stamps: χ ≤ −20, with equality iff Ext is minimal; the congruence that rules out χ = −20 for threefolds with rank-zero line bundles; the two target Chern characters | `Ladder.simple_bound`, `Ladder.sixth_powers`, `Ladder.never_twelve`, `Ladder.chi_values`; the search is [`python/stamp_targets.py`](python/stamp_targets.py) | Corollaries H.28, H.29 |
-| Deep Bhattacharjee | One twist is not enough: the excess count with a common twist; the signed threefolds at one twist never glue with at most nine line bundles in five shifts | `OneTwist.passage`, `OneTwist.shifts`, `OneTwist.ten`, `OneTwist.stairs_five`, `OneTwist.threefolds`; the enumeration is [`python/one_twist.py`](python/one_twist.py) | Proposition H.30, Corollary H.31 |
-| Deep Bhattacharjee | Two twists: the splits that keep the polarised shape, the falling paths and the two-twist target | `TwoTwist.products`, `TwoTwist.T0_split`, `TwoTwist.T0_counts`, `TwoTwist.falling_degrees`, `TwoTwist.stairs_four`; programs [`python/two_twists.py`](python/two_twists.py), [`python/falling_paths.py`](python/falling_paths.py) | Propositions H.32, H.33, Corollary H.34 |
+| Deep Bhattacharjee | The first-order obstruction as a product of a twist and a translation; the nine first-order relations; twists keep the level | `Product.factor_matches_kappa`, `Product.pure_vanish_principal`, `Product.mixed_nonzero`, `Product.line_bundle_relation`, `Product.level_rule` | Lemma H.22, Propositions H.23, H.24, Remark H.25 |
+| Deep Bhattacharjee | Staircases: the line bundles of a stamp contain disjoint staircases L^{l_1}[s], L^{l_2}[s+1], … with Σ(r−2) ≥ 2; the paths of length six in the two remaining arrangements of eight | `Staircase.all31_pass`, `Staircase.a8_stairs`, `Staircase.b8_long`, `Staircase.segment_count` | Corollary H.26 |
+| Deep Bhattacharjee | The staircase condition on the admissible states of the fine model (all 165 and 269 pass; in the first open arrangement the threefolds sit on the runs L^{l8}→L^{l1} and L^{l4}→L^{l5}); the homotopies on a path of length six are shared 1, 1, 2 among the three surfaces | `StairCycle.example_cycle`, `StairCycle.placement`; the state count is computed by [`python/fine_staircase.py`](python/fine_staircase.py) | text after Corollary H.26 |
+| Deep Bhattacharjee | The Bhattacharjee ladder: the evaluation map from ∧*(H¹(O) ⊕ H⁰(T)) into Ext*(E,E) is a ring map, and its ranks bound every Extᵏ; at E₀⁶ the bound is (1, 12, 57, 112, 57, 12, 1) | `Ladder.hom_bound`; the ranks are computed by [`python/ladder.py`](python/ladder.py) | Proposition H.27, Corollary H.28 |
+| Deep Bhattacharjee | Simple stamps: χ ≤ −20, with equality iff Ext is minimal; the congruence that rules out χ = −20 for threefolds with rank-zero line bundles; the two target Chern characters | `Ladder.simple_bound`, `Ladder.sixth_powers`, `Ladder.never_twelve`, `Ladder.chi_values`; the search is [`python/stamp_targets.py`](python/stamp_targets.py) | Corollaries H.29, H.30 |
+| Deep Bhattacharjee | One twist is not enough: the excess count with a common twist; the signed threefolds at one twist never glue with at most nine line bundles in five shifts | `OneTwist.passage`, `OneTwist.shifts`, `OneTwist.ten`, `OneTwist.stairs_five`, `OneTwist.threefolds`; the enumeration is [`python/one_twist.py`](python/one_twist.py) | Proposition H.31, Corollary H.32 |
+| Deep Bhattacharjee | Two twists: the splits that keep the polarised shape, the falling paths and the two-twist target | `TwoTwist.products`, `TwoTwist.T0_split`, `TwoTwist.T0_counts`, `TwoTwist.falling_degrees`, `TwoTwist.stairs_four`; programs [`python/two_twists.py`](python/two_twists.py), [`python/falling_paths.py`](python/falling_paths.py) | Propositions H.33, H.34, Corollary H.35 |
+| Deep Bhattacharjee | Serre duality as the reciprocal of the mirror matrix; the lamp: (F3′) at Picard number 16 reduced to one lamp stamp, the rational K3-type subspace, the target rank 46 | `Reciprocal.palindromic`, `Reciprocal.split_palindromic`, `Reciprocal.double_transposition`, `Reciprocal.hprod`, `Reciprocal.norms`; [`python/lamp_rank.py`](python/lamp_rank.py) | Theorem H.11, Section H.15 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope

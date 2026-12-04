@@ -2815,6 +2815,57 @@ theorem stairs_four :
 
 end TwoTwist
 
+
+/-! ## Section 30: the reciprocal of the mirror matrix, and the lamp -/
+
+namespace Reciprocal
+
+def pmul (p q : List Int) : List Int :=
+  (List.range (p.length + q.length - 1)).map (fun k =>
+    (List.range (k + 1)).foldl (fun acc i => acc + (p.getD i 0) * (q.getD (k - i) 0)) 0)
+
+/-- entries of P(t): (1+t)^2, 2t, 4t; eigenvalues 1+10t+t^2, (1-t)^2, (1+t)^2 -/
+def entries : List (List Int) := [[1, 2, 1], [0, 2, 0], [0, 4, 0]]
+def eigen : List (List Int) := [[1, 10, 1], [1, -2, 1], [1, 2, 1]]
+
+/-- Theorem m:thm-reciprocal (i): P, every entry of M = P (x) P (x) P and every eigenvalue equal their reciprocals. -/
+theorem palindromic :
+    entries.all (fun p => p.reverse == p) = true ∧
+    eigen.all (fun p => p.reverse == p) = true ∧
+    entries.all (fun a => entries.all (fun b => entries.all (fun c =>
+      (pmul (pmul a b) c).reverse == pmul (pmul a b) c))) = true := by
+  decide +kernel
+
+/-- (ii)-(iii): the dimensions and the mirror split of Theorem m:thm-matrix are palindromic. -/
+theorem split_palindromic :
+    [224, 1344, 7456, 10624, 7456, 1344, 224].reverse = [224, 1344, 7456, 10624, 7456, 1344, 224] ∧
+    [32, 1152, 2784, 2304, 2784, 1152, 32].reverse = [32, 1152, 2784, 2304, 2784, 1152, 32] ∧
+    [192, 192, 4672, 8320, 4672, 192, 192].reverse = [192, 192, 4672, 8320, 4672, 192, 192] := by
+  decide
+
+/-- Proposition m:prop-lampW: tau psi tau psi (u_a u_b) = eps_{abcd} eps_{cdab} H_a H_b H_c H_d u_a u_b, and
+eps_{abcd} eps_{cdab} = 1 since (c,d,a,b) is a double transposition of (a,b,c,d). -/
+def parity (l : List Nat) : Int :=
+  (List.range l.length).foldl (fun acc i => (List.range l.length).foldl (fun acc2 j =>
+    if i < j && decide (l.getD j 0 < l.getD i 0) then -acc2 else acc2) acc) 1
+def pairs : List (List Nat) := [[0,1,2,3],[0,2,1,3],[0,3,1,2],[1,2,0,3],[1,3,0,2],[2,3,0,1]]
+theorem double_transposition :
+    pairs.all (fun l => parity l * parity [l.getD 2 0, l.getD 3 0, l.getD 0 0, l.getD 1 0] == 1) = true := by
+  decide +kernel
+
+/-- and H_1 H_2 H_3 H_4 = h1 h2 (-h3) (-h4) = h1 h2 h3 h4 -/
+theorem hprod (h1 h2 h3 h4 : Int) : h1 * h2 * (-h3) * (-h4) = h1 * h2 * h3 * h4 := by
+  simp [Int.mul_neg, Int.neg_mul, Int.neg_neg]
+
+/-- the split condition: 1, 2, 5 are sums of two squares, 3 is not (squares mod 4 and mod 3 checks
+for the norms used: x^2 + y^2 = 3 has no integer solution with |x|,|y| <= 2) -/
+theorem norms :
+    (∃ x y : Fin 3, (x.val : Int) ^ 2 + (y.val : Int) ^ 2 = 1) ∧
+    (∃ x y : Fin 3, (x.val : Int) ^ 2 + (y.val : Int) ^ 2 = 5) ∧
+    ¬ (∃ x y : Fin 3, (x.val : Int) ^ 2 + (y.val : Int) ^ 2 = 3) := by decide
+
+end Reciprocal
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

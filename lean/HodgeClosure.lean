@@ -3845,6 +3845,58 @@ theorem line_twist_count : 8 ^ 7 = 2097152 ∧ 15264 / 8 = 1908 ∧ 15264 % 8 = 
 
 end EqLadder
 
+/-! ## Section 43: the open twist case on `G[2]`, and where the obstruction lives -/
+
+namespace EqTwist
+
+/-- The seven involutions `g ∈ G[2]` as exponent triples and the values `χ_g(𝓔,𝓔)` of the exact witness
+(`python/eqladder/walsh_exact.py`, verified from the sector multiplicities by `verify_witnesses.check`). -/
+def invs : List (List Nat) := [[0, 0, 2], [0, 2, 0], [0, 2, 2], [2, 0, 0], [2, 0, 2], [2, 2, 0], [2, 2, 2]]
+def chiW : List Int := [62, 62, -82, 66, -78, -78, 322]
+
+/-- `η(g) = (-1)^{η·g/2}` for `η ∈ (ℤ/2)³` given by its bits. -/
+def sgn (eta g : List Nat) : Int :=
+  if ((List.range 3).foldl (fun acc c => acc + eta.getD c 0 * (g.getD c 0 / 2)) 0) % 2 == 0 then 1 else -1
+def etas : List (List Nat) := [[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]]
+/-- Eight times the sum of `χ_ξ` over the coset `η`: `-114 + Σ_g η(g) χ_g`. -/
+def coset8 (eta : List Nat) : Int :=
+  -114 + ((List.range 7).map fun k => sgn eta (invs.getD k []) * chiW.getD k 0).sum
+/-- The bounds `Σ_{ξ ≡ η} U_ξ`, by the number of odd coordinates of `η` (Theorem m:thm-eqtest(ii)). -/
+def bound (eta : List Nat) : Int := match eta.sum with | 0 => 32 | 1 => -32 | 2 => 28 | _ => -40
+
+/-- The witness meets the eight bounds of `G[2]`: the coset sums are `20, -36, -36, 28, -38, 28, 28, -108`,
+three of them with equality, and `χ_ι = 322` as Theorem m:thm-eqtest(iii) requires. -/
+theorem witness_meets_bounds :
+    etas.map coset8 = [160, -288, -288, 224, -304, 224, 224, -864] ∧
+    (etas.all fun e => coset8 e ≤ 8 * bound e) ∧
+    ((etas.filter fun e => coset8 e == 8 * bound e).length = 3) ∧ chiW.getD 6 0 = 322 := by decide
+
+/-- The windows `|U_g - χ_g| ≤ 94` hold for each involution (`U_g = 12, -4, 252` by support size). -/
+def Ug (g : List Nat) : Int := match (g.filter (· != 0)).length with | 1 => 12 | 2 => -4 | _ => 252
+theorem witness_windows :
+    (List.range 7).all (fun k => (chiW.getD k 0 - Ug (invs.getD k [])) ≤ 94 ∧ Ug (invs.getD k []) - chiW.getD k 0 ≤ 94) = true := by decide
+
+/-- Where the obstruction lives.  The twelve generators of `V`: `0..5` are `dz̄_k`, `6..11` are `∂_{z_{k-6}}`, on the
+surface `k mod 3`; each has the character `u³` there.  The sector of a pair of generators, and the dimension of each
+sector of `⋀²V`. -/
+def surf (x : Nat) : Nat := (if x < 6 then x else x - 6) % 3
+def pairs : List (Nat × Nat) := (List.range 12).flatMap fun a => (List.range 12).filterMap fun b => if a < b then some (a, b) else none
+def sectorOf (p : Nat × Nat) : List Nat :=
+  (List.range 3).map fun c => (3 * ((if surf p.1 == c then 1 else 0) + (if surf p.2 == c then 1 else 0))) % 4
+def dimSector (xi : List Nat) : Nat := (pairs.filter fun p => sectorOf p == xi).length
+
+/-- `⋀²V` has dimension `66`; the sectors permuting `(0,3,3)` have dimension `16` and those permuting `(0,0,2)`
+dimension `6`.  With the ranks `14` and `5` of Proposition m:prop-eqladder the kernels are `2` and `1`, and
+`3·2 + 3·1 = 9 = 66 - 57`, the dimension of the Weil family: the mixed obstructions lie in the three sectors
+permuting `(0,3,3)`, two directions in each, and the pure ones in the three permuting `(0,0,2)`. -/
+theorem obstruction_sectors :
+    pairs.length = 66 ∧
+    dimSector [0, 3, 3] = 16 ∧ dimSector [3, 0, 3] = 16 ∧ dimSector [3, 3, 0] = 16 ∧
+    dimSector [0, 0, 2] = 6 ∧ dimSector [0, 2, 0] = 6 ∧ dimSector [2, 0, 0] = 6 ∧
+    3 * (16 - 14) + 3 * (6 - 5) = 9 ∧ 66 - 57 = 9 := by decide
+
+end EqTwist
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

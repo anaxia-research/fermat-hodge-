@@ -176,3 +176,6 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.EqLadder.natural_fails
 #print axioms HodgeClosure.EqLadder.gram6_entries
 #print axioms HodgeClosure.EqLadder.iota_forced
+#print axioms HodgeClosure.EqTwist.witness_meets_bounds
+#print axioms HodgeClosure.EqTwist.witness_windows
+#print axioms HodgeClosure.EqTwist.obstruction_sectors

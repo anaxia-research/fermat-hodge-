@@ -1,6 +1,6 @@
 # The equivariant ladder (Section H.17)
 
-Programs behind Proposition H.56, Lemma H.57, Theorem H.58, Remark H.59 and Figure 30 of
+Programs behind Proposition H.56, Lemma H.57, Theorems H.58 and H.60, Proposition H.61, Remarks H.59 and H.62 and Figure 30 of
 *Hodge Conjecture for Abelian Varieties* (D. Bhattacharjee, U. Bhattacharya). The constructions are
 Deep Bhattacharjee's.
 
@@ -19,6 +19,10 @@ Run them from this folder, in this order. The first three write the data files t
 | `exact2.py`, `exact2_pruned.py` | Exact CP-SAT models of the G[2] bounds; `python3 exact2.py control` and `python3 exact2.py i2i3` give two witnesses; the pruned full model did not finish |
 | `subgroups.py`, `sub_anneal.py`, `sub_anneal2.py`, `tabu.py`, `pair_lp.py` | Searches and relaxations; best total excess for all of G is 1946 |
 | `verify_witnesses.py`, `witness4.py`, `permute_witnesses.py` | Witnesses for every proper subgroup of G[2], carried by permutations of the surfaces and checked from c_ij; results in `witnesses_final.json` and `witnesses/` |
+| `walsh_basis.py` | The involution forms in Walsh coordinates of the families: which coefficients enter, the line coupling only at ν = (1,1,1), the cross-family pattern (Theorem H.60(i)) |
+| `walsh_exact.py` | Exact CP-SAT decision of the eight G[2] bounds over all twists, line twists up to permutation (256): feasible; the witness is `g2_witness.npy` (Theorem H.60(ii)) |
+| `walsh_full.py`, `walsh_sub.py` | The exact model of all 64 bounds (3868 products) and its restriction to a subgroup; not decided |
+| `count_single.py` | Counts of class vectors and twist patterns within the windows for one line configuration |
 | `draw_eqladder.py` | Figure 30 |
 
 Requirements: Python 3 with NumPy, SciPy, Matplotlib and OR-Tools (`pip install ortools`).

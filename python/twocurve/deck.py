@@ -6,7 +6,7 @@ alpha(l1), alpha(l2) are fixed for L and the four curves by the invariance of th
 import numpy as np
 from math import pi
 import theta1d as T1
-from model import Bundle, Rank1
+from model import Bundle, Rank1, cbundle
 
 L1 = np.array([0.5, -0.5j]); L2 = np.array([0.5j, 0.5])           # (a, b) = (1, 0), (i, 0)
 
@@ -48,7 +48,7 @@ def bundle(coef):
     N = sum(e * GEN[g][0] for g, e in coef.items())
     c1 = sum(e * CURVES[g].c1 for g, e in coef.items() if g != 'L') if any(g != 'L' for g in coef) else np.zeros(2)
     c2 = sum(e * CURVES[g].c2 for g, e in coef.items() if g != 'L') if any(g != 'L' for g in coef) else np.zeros(2)
-    return Bundle(N, c1, c2)
+    return cbundle(N, c1, c2)
 
 def deck_matrix(B, al, lam):
     """Matrix of T_lambda on Zak classes (levels untouched): (T u)_[K] = al^{-1} e^{pi i nu N mu + 2 pi i (K - N nu).mu + 2 pi i c2.nu} u_[K - N nu]."""

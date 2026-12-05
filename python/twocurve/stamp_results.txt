@@ -1,0 +1,20 @@
+surface 3: R = i, Q = -1
+  falls on B: 2
+  exits on B: 6
+  m2 in kernel: 4.878796365027899e-15
+  m2 singular values: [1.000e+00 9.306e-01 6.214e-16 5.336e-16 4.623e-16 4.153e-16 3.879e-16
+ 3.632e-16 3.479e-16 3.304e-16 3.008e-16 2.853e-16]
+  rank per fall: [2, 2]
+  residuals (fall closed: E0, E1; x closed; D h x = x - i p x): [4.126e-15 1.680e-05 5.090e-15 1.975e-16]
+  level-0 m2 vs full: 5.466993736456341e-16
+  time: 605.2497589588165
+surface 2: R = i, Q = 1
+  falls on B: 2
+  exits on B: 6
+  m2 in kernel: 4.78974821404305e-15
+  m2 singular values: [1.000e+00 9.306e-01 4.769e-16 4.487e-16 4.258e-16 4.096e-16 4.034e-16
+ 3.679e-16 3.512e-16 3.088e-16 2.874e-16 2.554e-16]
+  rank per fall: [2, 2]
+  residuals (fall closed: E0, E1; x closed; D h x = x - i p x): [4.085e-15 1.680e-05 5.036e-15 1.973e-16]
+  level-0 m2 vs full: 5.00658869378364e-16
+  time: 569.121244430542

@@ -1,4 +1,4 @@
-555 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+558 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -113,3 +113,6 @@
 'HodgeClosure.PairsCurves.sizes_stamp' does not depend on any axioms
 'HodgeClosure.PairsCurves.descent_dims' does not depend on any axioms
 'HodgeClosure.PairsCurves.characteristic' does not depend on any axioms
+'HodgeClosure.Innermost.degrees' does not depend on any axioms
+'HodgeClosure.Innermost.stamp_sizes' does not depend on any axioms
+'HodgeClosure.Innermost.model_sizes' does not depend on any axioms

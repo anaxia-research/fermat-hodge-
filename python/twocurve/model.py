@@ -27,15 +27,29 @@ class Bundle:
         self.lam, self.R = lam, R
         self.sdet = int(round(np.linalg.det(self.N))); self.det = abs(self.sdet)
         Ni = np.array(N, dtype=int); self.adj = np.array([[Ni[1, 1], -Ni[0, 1]], [-Ni[1, 0], Ni[0, 0]]])
-        reps, seen = [], {}
-        rng = range(-self.det - 2, self.det + 3)
-        for m in sorted(iprod(rng, rng), key=lambda v: (v[0] + self.c1[0]) ** 2 + (v[1] + self.c1[1]) ** 2):
-            key = self._key(np.array(m))
-            if key not in seen:
-                seen[key] = len(reps); reps.append(np.array(m) + self.c1)
+        Rbox = int(1.5 * max(abs(lam))) + 3
+        while True:
+            reps, seen = [], {}
+            rng = range(-Rbox, Rbox + 1)
+            for m in sorted(iprod(rng, rng), key=lambda v: (v[0] + self.c1[0]) ** 2 + (v[1] + self.c1[1]) ** 2):
+                key = self._key(np.array(m))
+                if key not in seen:
+                    seen[key] = len(reps); reps.append(np.array(m) + self.c1)
+                if len(reps) == self.det: break
             if len(reps) == self.det: break
+            Rbox *= 2
         assert len(reps) == self.det
         self.reps, self.keymap = reps, seen
+        self.keyarr = np.full(self.det * self.det, -1, dtype=np.int64)
+        for (a, b), idx in seen.items(): self.keyarr[a * self.det + b] = idx
+    def cls_many(self, K):
+        """Class indices of the rows of K (array (S, 2)), vectorised."""
+        M = np.round(np.asarray(K) - self.c1).astype(np.int64)
+        keys = (M @ self.adj.T) * (1 if self.sdet > 0 else -1)
+        keys %= self.det
+        out = self.keyarr[keys[:, 0] * self.det + keys[:, 1]]
+        assert np.all(out >= 0)
+        return out
     def _key(self, m):
         return tuple(int(v) % self.det for v in (self.adj @ m) * (1 if self.sdet > 0 else -1))
     def cls(self, k):
@@ -53,6 +67,12 @@ class Bundle:
         s = self.R.T @ t
         return np.exp(-pi * (abs(self.lam[0]) * s[0] ** 2 + abs(self.lam[1]) * s[1] ** 2))
     def ground_degree(self): return int(np.sum(self.lam < 0))
+
+_BCACHE = {}
+def cbundle(N, c1=(0, 0), c2=(0, 0)):
+    key = (tuple(np.round(np.array(N, float).ravel(), 9)), tuple(np.round(frac(c1), 9)), tuple(np.round(frac(c2), 9)))
+    if key not in _BCACHE: _BCACHE[key] = Bundle(N, c1, c2)
+    return _BCACHE[key]
 
 def add_char(*cs): return frac(np.sum([np.asarray(c, float) for c in cs], axis=0))
 

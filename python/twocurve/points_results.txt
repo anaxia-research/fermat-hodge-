@@ -1,0 +1,6 @@
+surface 3: t = -0.285998+2.012428j: singular values of e -> m2((F0 + t F1), e): 5.564e+00, 1.3e-15
+surface 3: t = 0.069221-0.487075j: singular values of e -> m2((F0 + t F1), e): 2.942e+00, 7.3e-16
+surface 3: the two exit functionals are independent: singular values [1. 1.]
+surface 2: t = -1.711458-2.098565j: singular values of e -> m2((F0 + t F1), e): 7.091e+00, 4.2e-16
+surface 2: t = 0.233389+0.286179j: singular values of e -> m2((F0 + t F1), e): 2.814e+00, 4.6e-16
+surface 2: the two exit functionals are independent: singular values [1. 1.]

@@ -3523,6 +3523,36 @@ theorem characteristic :
 
 end PairsCurves
 
+/-! ## Section 39: the corrected falls and the innermost edge on a surface where the curves differ by `±i`
+(Proposition m:prop-innermost) -/
+
+namespace Innermost
+
+/-- On `Γ_Q` the bundle `L^m` has degree `2m` (`L · Γ = 2`); for the stamp twists `k = -1`, `k' = 18`, exits from
+`L^15` (`m = k - 15 = -16`) and for the model `k = -1`, `k' = 4` (`m = -2`): the target `Ext¹(L^l, 𝒪_Q ⊗ L^k)` has
+dimension `2|m|`, the exits `2 · 3 = 6` (the degree of `L³` on `Γ_R`), the falls `Γ_R · Γ_Q = 2`; and the point
+classes of the two intersection points are independent because `L^m(P₁ + P₂)` has negative degree `2m + 2`. -/
+theorem degrees :
+    (2 * (-16 : Int) = -32 ∧ 2 * (-16 : Int) + 2 < 0 ∧ Int.natAbs (2 * (-16 : Int)) = 32) ∧
+    (2 * (-2 : Int) = -4 ∧ 2 * (-2 : Int) + 2 < 0 ∧ Int.natAbs (2 * (-2 : Int)) = 4) ∧
+    2 * 3 = 6 ∧ (2 : Nat) ≤ 2 * 6 := by decide
+
+/-- Sizes on the cover at the stamp twists for `Γ_R = Γ(i)`, `Γ_Q = Γ(-1)`: the fall complex starts with
+`L^{-19}(-Γ_Q)` (form `diag(-38, -42)`, determinant `1596`) and `L^{-19}` (`1444`); the target complex is
+`L^{-16}(-Γ_Q)` (`diag(-32, -36)`, `1152`) and `L^{-16}` (`1024`), with invariant parts `288` and `256` and kernel
+`32 = 2|m|` on `B`. -/
+theorem stamp_sizes :
+    (-38) * (-42) = (1596 : Int) ∧ (-38) * (-38) = (1444 : Int) ∧ (-32) * (-36) = (1152 : Int) ∧
+    (-32) * (-32) = (1024 : Int) ∧ 1152 / 4 = 288 ∧ 1024 / 4 = 256 ∧ 288 - 256 = 32 := by decide
+
+/-- The same for the model `k = -1`, `k' = 4`: `L^{-5}(-Γ_Q)` (`140`), `L^{-2}(-Γ_Q)` (`diag(-4, -8)`, `32`) and
+`L^{-2}` (`16`): kernel `8 - 4 = 4 = 2|m|` on `B`. -/
+theorem model_sizes :
+    (-10) * (-14) = (140 : Int) ∧ (-4) * (-8) = (32 : Int) ∧ (-4) * (-4) = (16 : Int) ∧
+    32 / 4 - 16 / 4 = 4 := by decide
+
+end Innermost
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-296_theorems-7c5cff" alt="Lean 4: 296 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-311_theorems-7c5cff" alt="Lean 4: 311 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -72,6 +72,7 @@ Lean 4 formalization and machine checks for the paper
 | The corrected falls and the innermost edge on surfaces with curves in ratio ±i: the perturbation lemma corrects a harmonic fall η to (η, −h(s_Q η), …), and only its first two components enter a composition with an exit; m₂(fall, exit) = e(P₁)v₁ + e(P₂)v₂ for the two points of Γ_R ∩ Γ_Q with v₁, v₂ independent (proof: local Ext and an injective connecting map, degree 2m + 2 < 0), so it is never zero and spans exactly 2 dimensions; the innermost edge h′(fall·exit) satisfies D h′x = x − i′p′x (to 2·10⁻¹⁶) and its low Landau levels do not depend on the truncation. Computed for k = −1, k′ = 4 and at the target twists k = −1, k′ = 18 on both ±i surfaces of the realisation (1,1,1), (1,1,−1), (1,i,i); exactly two rank-one fall directions (second singular values 10⁻¹⁵) | none | proved and computed (Proposition H.52; [`python/twocurve/fall.py`](python/twocurve/fall.py), `stamp.py`, `points.py`; Lean `Innermost.*`); the further edges of the comb and the root are not yet computed |
 | The frequencies of the inputs: μ₄ acting on each surface by pull-back (ϑ invariant, every s_Γ of character u); multiplicities of u⁰…u³: exits (2,1,2,1) for every curve, entries (0,1,0,1), (1,1,0,2), (1,2,1,2) for gaps 1, 2, 3, falls (0,1,0,1) (ratio ±i), (0,2,0,2) (opposite), (3,4,3,4) (equal, n = −7 ≡ −19 mod 4), with the Koszul complexes linearised so that their differential is equivariant; the falls between different curves have odd characters, so ι acts on them by −1, as M(−t) requires, H⁰(Lⁿ) (1,0,0,0), (2,0,2,0), (2,2,3,2), (5,4,5,2). Every surviving term contains an exit, and the exits carry every character, so the symmetry excludes no term; it splits each component into 4³ sectors, in each of which only exits of one character enter | none | computed (Proposition H.53; [`python/twocurve/freq.py`](python/twocurve/freq.py), `freq_falls.py`; Lean `Frequencies.*`); the amplitudes decide |
 | The Bhattacharjee magic mirror matrix M(t; ξ): the mirror matrix with every Ext class labelled by its character ξ ∈ (Z/4)³; on one surface the circulant with entries d = [0] + 2[3]t + [2]t², r = 2[3]t (ratio ±i), o = ([1] + 3[3])t (opposite); ξ = 1 gives M(t), ξ = −1 gives M(−t), ξ = i gives the traces of (i,i,i) (eigenvalues 1 − 8it − t², 1 − t²). Ext² of the signed threefolds by character: even characters carry the 2784 symmetric classes, odd ones the 4672 antisymmetric ones, the invariant character none. Drawn in full with the mirror matrix and the global matrix (Figures 27–29). The cancellation matrix C_q (Remark H.55): a stamp needs every obstruction vector in its image; symmetry gives its block structure, not its entries | none | proved and computed (Theorem H.54, Remark H.55; [`python/twocurve/magic.py`](python/twocurve/magic.py), `draw_matrices.py`; Lean `Magic.*`); the entries of C_q are the surviving terms, not yet computed |
+| The equivariant Bhattacharjee ladder: for a G-equivariant simple stamp (G = μ₄³) meeting the criterion, χ_ξ(E,E) ≤ U_ξ in each of the 64 sectors, U_ξ the alternating sum of the contraction ranks there (zero on every sector with a coordinate 1; values 1, 5, −4, −12, 14, −40; total −20); equivalently |U_g − χ_g| ≤ 94 for every g. The sector values of the χ = −114 target come from the holomorphic Lefschetz formula at the fixed points of μ₄. With the Koszul structures 32 sectors exceed the bound; with twists constant on each family of eight threefolds every twist of the line bundles fails the eight bounds of G[2]; for arbitrary twists χ_ι = 322 is forced, one family must break the cancellation at ι, 1312 of the 8⁷ line twists remain, and every proper subgroup of G[2] can meet its bounds (Figure 30) | none | proved and computed (Proposition H.56, Lemma H.57, Theorem H.58, Remark H.59; [`python/eqladder/`](python/eqladder); Lean `EqLadder.*`); twists varying inside a family are not decided, and non-equivariant stamps are not touched |
 | The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among images of mixed complexes through a correspondence with E₀ × E₀ | Buskin, Huybrechts, Imai | proved (Proposition H.61); the stamp is not constructed |
 | What a lamp stamp must contain: on S × C × C^∨ every line bundle is an exterior product (H¹(S, O) = 0), and every complex built from exterior products F ⊠ G has Chern character with no component in T(S) ⊗ H*(C × C^∨), where the Kuga–Satake class has one; so no complex of line bundles or exterior products is a lamp stamp, anywhere in the family. The candidates at σ₀ are images, under the Fourier–Mukai functor of a correspondence with A = E₀ × E₀, of complexes of line bundles on A × C₀ × C₀^∨ that use divisors mixing the factors | none | proved (Proposition H.62; counts in Lean `LampMust.lamp_counts`); the Ext groups of the candidates are not computed |
 
@@ -104,15 +105,15 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 41 sections |
-| Theorems | 296 |
-| Definitions | 474 |
-| Lines | about 3,840 |
-| Theorems audited | 565 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 42 sections |
+| Theorems | 311 |
+| Definitions | 490 |
+| Lines | about 4,040 |
+| Theorems audited | 591 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
-| Python | 58 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface) |
+| Python | 82 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface) and the equivariant ladder in [`python/eqladder/`](python/eqladder) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -203,6 +204,7 @@ main theorems.
 | 39. Innermost edge | The degree 2m of L^m on Γ_Q, the negativity of 2m + 2 that makes the point classes independent, the dimensions 2|m|, 6, 2, and the determinants of the bundles at the target twists (1596, 1444, 1152, 1024; invariant 288 − 256 = 32) and at the model twists (`Innermost.degrees`, `Innermost.stamp_sizes`, `Innermost.model_sizes`) |
 | 40. Frequencies | The multiplicities of Proposition H.53 add up to the dimensions 6, 2n, 2, 4, 14, n² (`Frequencies.dimensions`); every residue modulo 4 is completed by an exit character (`Frequencies.exits_complete`); the entries of gap one miss u⁰ and u² (`Frequencies.entry_one_incomplete`); falls between different curves are odd (`Frequencies.falls_odd`) |
 | 41. Magic mirror matrix | The substitutions 1 and −1 in d, r, o give P(t) and P(−t) (`Magic.specialisations`); the substitution i and the eigenvalues of P(t; i) in the Gaussian integers (`Magic.at_i`); the 64 sectors of Ext², adding up to 7456, with 2784 even and the invariant sector empty (`Magic.sector_sums`) |
+| 42. Equivariant ladder | The ranks of the 64 sectors add up to the ladder (1, 12, 57, 112, 57, 12, 1) and the bounds U_ξ to −20 (`EqLadder.ladder_by_sector`); U_ξ vanishes when a coordinate is 1 and U_ξ = U_{(2,2,2)−ξ} (`EqLadder.zero_and_serre`); the values (`EqLadder.values`); the sums 32, −32, 28, −40 over G[2] and U₊ = 116, U₋ = −136 (`EqLadder.two_torsion_sums`); the Koszul sector values: total −114, Serre symmetric, 32 over the bound (`EqLadder.natural_fails`); the Gram matrix at ι as a product of surface entries (`EqLadder.gram6_entries`); the window forces χ_ι = 322 (`EqLadder.iota_forced`) |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -244,6 +246,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The corrected falls and the innermost edge on surfaces with curves in ratio ±i; m₂(fall, exit) as evaluation at the two intersection points | `Innermost.degrees`, `Innermost.stamp_sizes`, `Innermost.model_sizes`; [`python/twocurve/fall.py`](python/twocurve/fall.py) | Proposition H.52 |
 | Deep Bhattacharjee | The frequency test (his interference picture): the μ₄ characters of exits, entries, falls and powers of ϑ, and the selection rule on the surviving terms | `Frequencies.dimensions`, `Frequencies.exits_complete`; [`python/twocurve/freq.py`](python/twocurve/freq.py) | Proposition H.53 |
 | Deep Bhattacharjee | The Bhattacharjee magic mirror matrix M(t; ξ) and the cancellation matrix (his chessboard and symmetry-overload pictures); the drawings of the mirror matrix, the global matrix and the sectors | `Magic.specialisations`, `Magic.at_i`, `Magic.sector_sums`; [`python/twocurve/magic.py`](python/twocurve/magic.py) | Theorem H.54, Remark H.55, Figures 27–29 |
+| Deep Bhattacharjee | The equivariant Bhattacharjee ladder and the equivariant test of the χ = −114 target | `EqLadder.ladder_by_sector`, `EqLadder.natural_fails`, `EqLadder.iota_forced`; [`python/eqladder/`](python/eqladder) | Proposition H.56, Lemma H.57, Theorem H.58, Remark H.59, Figure 30 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope

@@ -3644,6 +3644,207 @@ theorem sector_sums :
 
 end Magic
 
+/-! ## Section 42: the equivariant ladder (Proposition m:prop-eqladder, Theorem m:thm-eqtest)
+
+Sectors are the characters `ξ = (a, b, c) ∈ (ℤ/4)³` of `G = μ₄³`, indexed by `16a + 4b + c`. -/
+
+namespace EqLadder
+
+/-- The ranks `r_k(ξ)`, `k = 0..6`, of the contraction into the target on each sector (computed modulo
+`998244353` by `python/eqladder/sector_ladder.py`). -/
+def ranks : List (List Int) :=
+  [[1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 5, 0, 0, 0, 0],
+    [0, 4, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 5, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 5, 0, 0],
+    [0, 0, 0, 12, 0, 0, 0],
+    [0, 4, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 12, 0, 0, 0],
+    [0, 0, 14, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 5, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 5, 0, 0],
+    [0, 0, 0, 12, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 5, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, 4, 0],
+    [0, 0, 0, 12, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 4, 0],
+    [0, 0, 0, 0, 14, 0, 0],
+    [0, 4, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 12, 0, 0, 0],
+    [0, 0, 14, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 12, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 4, 0],
+    [0, 0, 0, 0, 14, 0, 0],
+    [0, 0, 14, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 14, 0, 0],
+    [0, 0, 0, 40, 0, 0, 0]]
+
+/-- `U_ξ = Σ_k (-1)^k r_k(ξ)`. -/
+def U (s : Nat) : Int :=
+  let r := ranks.getD s []
+  r.getD 0 0 - r.getD 1 0 + r.getD 2 0 - r.getD 3 0 + r.getD 4 0 - r.getD 5 0 + r.getD 6 0
+
+def idx (a b c : Nat) : Nat := 16 * a + 4 * b + c
+def dual (s : Nat) : Nat := idx ((6 - s / 16) % 4) ((6 - s / 4 % 4) % 4) ((6 - s % 4) % 4)
+def sectors : List Nat := List.range 64
+
+/-- The ranks add up, over the sectors, to the ladder `(1,12,57,112,57,12,1)`, and the bounds to `-20`. -/
+theorem ladder_by_sector :
+    ranks.length = 64 ∧
+    (List.range 7).map (fun k => (ranks.map fun r => r.getD k 0).sum) = [1, 12, 57, 112, 57, 12, 1] ∧
+    (sectors.map U).sum = -20 := by decide
+
+/-- `U_ξ = 0` whenever a coordinate of `ξ` is `1`, and `U_ξ = U_{ω-ξ}` with `ω = (2,2,2)`. -/
+theorem zero_and_serre :
+    (sectors.all fun s => (s / 16 == 1 || s / 4 % 4 == 1 || s % 4 == 1) → U s == 0) ∧
+    (sectors.all fun s => U s == U (dual s)) := by decide
+
+/-- The values: `1, 5, -4, -12, 14, -40` as in Proposition m:prop-eqladder(ii). -/
+theorem values :
+    U (idx 0 0 0) = 1 ∧ U (idx 2 2 2) = 1 ∧ U (idx 0 0 2) = 5 ∧ U (idx 0 2 2) = 5 ∧ U (idx 0 0 3) = -4 ∧
+    U (idx 2 2 3) = -4 ∧ U (idx 0 2 3) = -12 ∧ U (idx 0 3 3) = 14 ∧ U (idx 2 3 3) = 14 ∧ U (idx 3 3 3) = -40 ∧
+    ((sectors.filter fun s => U s != 0).length = 27) := by decide
+
+/-- The bounds summed over the cosets of characters of `G[2] = {±1}³`: `32, -32, 28, -40` by the number of odd
+coordinates; and over the weight parity, `U₊ = 116`, `U₋ = -136`, so `U_ι = 252`. -/
+def coset (e : Nat) : Int :=
+  ((sectors.filter fun s => (s / 16 % 2) * 4 + (s / 4 % 4 % 2) * 2 + (s % 4 % 2) == e).map U).sum
+theorem two_torsion_sums :
+    (List.range 8).map coset = [32, -32, -32, 28, -32, 28, 28, -40] ∧
+    ((sectors.filter fun s => (s / 16 + s / 4 % 4 + s % 4) % 2 == 0).map U).sum = 116 ∧
+    ((sectors.filter fun s => (s / 16 + s / 4 % 4 + s % 4) % 2 == 1).map U).sum = -136 := by decide
+
+/-- The sector Euler characteristics of the target with the structures of Proposition m:prop-frequencies
+(`python/eqladder/target_sectors.py`): they add up to `-114`, satisfy Serre symmetry, and thirty-two exceed `U`. -/
+def chiNat : List Int := [-7197, -3418, -7240, -1222, -3418, 364, -3440, 2460, -7240, -3440, -7240, -1244, -1222, 2460, -1244, 4356, -3418, 364, -3440, 2460, 364, 4176, 364, 6160, -3440, 364, -3418, 2460, 2460, 6160, 2460, 7920, -7240, -3440, -7240, -1244, -3440, 364, -3418, 2460, -7240, -3418, -7197, -1222, -1244, 2460, -1222, 4356, -1222, 2460, -1244, 4356, 2460, 6160, 2460, 7920, -1244, 2460, -1222, 4356, 4356, 7920, 4356, 9408]
+theorem natural_fails :
+    chiNat.length = 64 ∧ chiNat.sum = -114 ∧
+    (sectors.all fun s => chiNat.getD s 0 == chiNat.getD (dual s) 0) ∧
+    (sectors.filter fun s => chiNat.getD s 0 > U s).length = 32 ∧
+    chiNat.getD (idx 1 3 3) 0 = 7920 ∧ chiNat.getD (idx 3 3 3) 0 = 9408 := by decide
+
+/-- The Gram matrix of the fixed-point functions at `ι`, per surface on the basis `1, τ, A, B` (curves through the
+points of order two of type `A = Γ(±1)` or `B = Γ(±i)`), divided by `(1 - (-1))² = 4`. -/
+def g1 : List (List Int) := [[4, 1, 2, 2], [1, 4, 2, 2], [2, 2, 4, 2], [2, 2, 2, 4]]
+/-- The six classes at `ι`: the families `T₀ = AAA`, `F₁ = ABB`, `F₂ = BAB`, `F₃ = BBA` and the even and odd
+line bundles `111`, `τττ`; their Gram matrix is the product of the surface entries. -/
+def types : List (List Nat) := [[2, 2, 2], [2, 3, 3], [3, 2, 3], [3, 3, 2], [0, 0, 0], [1, 1, 1]]
+def gram6 : List (List Int) :=
+  types.map fun x => types.map fun y => (List.range 3).foldl (fun acc c => acc * ((g1.getD (x.getD c 0) []).getD (y.getD c 0) 0)) 1
+theorem gram6_entries :
+    gram6 = [[64, 16, 16, 16, 8, 8], [16, 64, 16, 16, 8, 8], [16, 16, 64, 16, 8, 8], [16, 16, 16, 64, 8, 8],
+             [8, 8, 8, 8, 64, 1], [8, 8, 8, 8, 1, 64]] := by decide
+
+/-- `χ_ι` as the quadratic form of `gram6` on the class sums. -/
+def chiIota (y1 y2 y3 y4 le lo : Int) : Int :=
+  64 * (y1 * y1 + y2 * y2 + y3 * y3 + y4 * y4) + 32 * (y1 * y2 + y1 * y3 + y1 * y4 + y2 * y3 + y2 * y4 + y3 * y4)
+  + 16 * (y1 + y2 + y3 + y4) * (le + lo) + 64 * (le * le + lo * lo) + 2 * le * lo
+
+theorem chiIota_form (y1 y2 y3 y4 le lo : Int) :
+    chiIota y1 y2 y3 y4 le lo = 48 * (y1 * y1 + y2 * y2 + y3 * y3 + y4 * y4)
+      + 16 * (y1 + y2 + y3 + y4) * (y1 + y2 + y3 + y4) + 16 * (y1 + y2 + y3 + y4) * (le + lo)
+      + 64 * (le * le + lo * lo) + 2 * le * lo := by
+  unfold chiIota; grind
+
+theorem sq_nonneg' (x : Int) : 0 ≤ x * x := by
+  rcases Int.le_total 0 x with h | h
+  · exact Int.mul_nonneg h h
+  · have h2 := Int.mul_nonneg (Int.neg_nonneg.mpr h) (Int.neg_nonneg.mpr h)
+    rwa [Int.neg_mul_neg] at h2
+
+/-- Completing the square in `Y = Σ y_F`. -/
+theorem chiIota_lower (y1 y2 y3 y4 le lo : Int) :
+    chiIota y1 y2 y3 y4 le lo ≥ 48 * (y1 * y1 + y2 * y2 + y3 * y3 + y4 * y4)
+      + 60 * (le * le) + 60 * (lo * lo) - 6 * (le * lo) := by
+  have h := sq_nonneg' (2 * (y1 + y2 + y3 + y4) + le + lo)
+  rw [chiIota_form]; grind
+
+def evens8 : List Int := [-8, -6, -4, -2, 0, 2, 4, 6, 8]
+def odd5 : List Int := [-5, -3, -1, 1, 3, 5]
+def odd3 : List Int := [-3, -1, 1, 3]
+
+theorem lines_forced : ∀ le ∈ odd5, ∀ lo ∈ odd3,
+    60 * (le * le) + 60 * (lo * lo) - 6 * (le * lo) ≤ 346 → le = 1 ∨ le = -1 := by decide
+theorem lines_forced' : ∀ le ∈ odd5, ∀ lo ∈ odd3,
+    60 * (le * le) + 60 * (lo * lo) - 6 * (le * lo) ≤ 346 → lo = 1 ∨ lo = -1 := by decide
+theorem small_evens : ∀ y ∈ evens8, y * y ≤ 4 → y = -2 ∨ y = 0 ∨ y = 2 := by decide
+
+/-- The finite core of Theorem m:thm-eqtest(iii): with class sums in `{-2, 0, 2}` and `ℓ = ±1`, the window
+`158 ≤ χ_ι ≤ 346` holds exactly for `χ_ι = 322`, one family at `±2`, `ℓ_e = ℓ_o = -Y/2`. -/
+def small : List Int := [-2, 0, 2]
+def pm1 : List Int := [-1, 1]
+theorem iota_core : ∀ y1 ∈ small, ∀ y2 ∈ small, ∀ y3 ∈ small, ∀ y4 ∈ small, ∀ le ∈ pm1, ∀ lo ∈ pm1,
+    (158 ≤ chiIota y1 y2 y3 y4 le lo ∧ chiIota y1 y2 y3 y4 le lo ≤ 346) →
+    (chiIota y1 y2 y3 y4 le lo = 322 ∧ le = lo ∧ y1 + y2 + y3 + y4 = -2 * le ∧
+     y1 * y1 + y2 * y2 + y3 * y3 + y4 * y4 = 4) := by decide
+
+/-- Theorem m:thm-eqtest(iii), first part: the window `|U_ι - χ_ι| ≤ 94`, `U_ι = 252`, forces `χ_ι = 322`. -/
+theorem iota_forced (y1 y2 y3 y4 le lo : Int)
+    (h1 : y1 ∈ evens8) (h2 : y2 ∈ evens8) (h3 : y3 ∈ evens8) (h4 : y4 ∈ evens8) (he : le ∈ odd5) (ho : lo ∈ odd3)
+    (hw : 158 ≤ chiIota y1 y2 y3 y4 le lo ∧ chiIota y1 y2 y3 y4 le lo ≤ 346) :
+    chiIota y1 y2 y3 y4 le lo = 322 ∧ le = lo ∧ y1 + y2 + y3 + y4 = -2 * le ∧
+    y1 * y1 + y2 * y2 + y3 * y3 + y4 * y4 = 4 := by
+  have hl := chiIota_lower y1 y2 y3 y4 le lo
+  have q1 := sq_nonneg' y1; have q2 := sq_nonneg' y2; have q3 := sq_nonneg' y3; have q4 := sq_nonneg' y4
+  have hb : 60 * (le * le) + 60 * (lo * lo) - 6 * (le * lo) ≤ 346 := by omega
+  have hle := lines_forced le he lo ho hb
+  have hlo := lines_forced' le he lo ho hb
+  have hq : y1 * y1 + y2 * y2 + y3 * y3 + y4 * y4 ≤ 4 := by
+    rcases hle with rfl | rfl <;> rcases hlo with rfl | rfl <;> omega
+  have s1 := small_evens y1 h1 (by omega); have s2 := small_evens y2 h2 (by omega)
+  have s3 := small_evens y3 h3 (by omega); have s4 := small_evens y4 h4 (by omega)
+  have m1 : y1 ∈ small := by rcases s1 with rfl | rfl | rfl <;> decide
+  have m2 : y2 ∈ small := by rcases s2 with rfl | rfl | rfl <;> decide
+  have m3 : y3 ∈ small := by rcases s3 with rfl | rfl | rfl <;> decide
+  have m4 : y4 ∈ small := by rcases s4 with rfl | rfl | rfl <;> decide
+  have me : le ∈ pm1 := by rcases hle with rfl | rfl <;> decide
+  have mo : lo ∈ pm1 := by rcases hlo with rfl | rfl <;> decide
+  exact iota_core y1 m1 y2 m2 y3 m3 y4 m4 le me lo mo hw
+
+/-- The number of twists of the line bundles modulo `2` relative to `L⁰`, and the excess in (ii). -/
+theorem line_twist_count : 8 ^ 7 = 2097152 ∧ 15264 / 8 = 1908 ∧ 15264 % 8 = 0 := by decide
+
+end EqLadder
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

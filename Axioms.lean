@@ -170,3 +170,9 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Magic.specialisations
 #print axioms HodgeClosure.Magic.at_i
 #print axioms HodgeClosure.Magic.sector_sums
+#print axioms HodgeClosure.EqLadder.ladder_by_sector
+#print axioms HodgeClosure.EqLadder.zero_and_serre
+#print axioms HodgeClosure.EqLadder.two_torsion_sums
+#print axioms HodgeClosure.EqLadder.natural_fails
+#print axioms HodgeClosure.EqLadder.gram6_entries
+#print axioms HodgeClosure.EqLadder.iota_forced

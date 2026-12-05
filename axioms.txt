@@ -1,4 +1,4 @@
-565 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+591 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -123,3 +123,9 @@
 'HodgeClosure.Magic.specialisations' depends on axioms: [propext]
 'HodgeClosure.Magic.at_i' depends on axioms: [propext]
 'HodgeClosure.Magic.sector_sums' does not depend on any axioms
+'HodgeClosure.EqLadder.ladder_by_sector' depends on axioms: [propext]
+'HodgeClosure.EqLadder.zero_and_serre' depends on axioms: [propext]
+'HodgeClosure.EqLadder.two_torsion_sums' depends on axioms: [propext]
+'HodgeClosure.EqLadder.natural_fails' depends on axioms: [propext]
+'HodgeClosure.EqLadder.gram6_entries' depends on axioms: [propext]
+'HodgeClosure.EqLadder.iota_forced' depends on axioms: [propext, Classical.choice, Quot.sound]

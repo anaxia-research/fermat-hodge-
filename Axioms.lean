@@ -190,3 +190,6 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Block303.census
 #print axioms HodgeClosure.Block303.parity_rule
 #print axioms HodgeClosure.Block303.theta_powers
+#print axioms HodgeClosure.Heisenberg.survivors
+#print axioms HodgeClosure.Heisenberg.leading_order
+#print axioms HodgeClosure.Heisenberg.ranks

@@ -13,6 +13,8 @@ of one-dimensional complexes on E₀ (degenerate factors included). The construc
 | `check_equiv.py` | Deck equivariance of the cover tensor (run after `b3factor.py odd`) |
 | `b3general.py` | The factor on B₃ for all four curves of R, with both Künneth orders (`RLIST=1,-1,i,-i python3 b3general.py`): Proposition H.69(iii) |
 | `b12factor.py` | The factors c₁, c₂ on B₁ and B₂ of the term (Γ_P = Γ_Q = Γ(1), Γ_R = Γ(i)); `STAIR=random|even|odd` for other staircases: Proposition H.69(ii) |
+| `heisen.py` | Heisenberg staircases for the 96 trees; orders and leading coefficients along the pencil (`R1=-1 RB="-1,1j,(-0-1j)" python3 heisen.py`): Proposition H.70 |
+| `c1test.py` | The factor on B₁ for Γ_P = Γ(−1) with random and translated staircases (`python3 c1test.py -1`) |
 | `reflection.py` | The reflection rule: parities of the class spaces, the split 120 + 105 of H⁰(L¹⁵), rank 0 on the even part and 28 on the odd part |
 
 Requirements: NumPy, SciPy and the modules of `../twocurve/`. Run order: `b3factor.py odd`, `check_equiv.py`, `reflection.py`.

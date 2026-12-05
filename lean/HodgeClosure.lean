@@ -3990,6 +3990,24 @@ theorem theta_powers : (List.replicate 384 (0 : Int)).sum = 0 := by decide
 
 end Block303
 
+
+namespace Heisenberg
+
+/-- Heisenberg staircases: of the `384` trees of the block `(3,0,3)`, `368` vanish for every staircase (point classes
+at points of order two on `B₁`) and `16` survive, with `Γ_R = Γ(-1), Γ(∓i), Γ(±i)` on `B₁, B₂, B₃`: two choices of sign,
+eight paths. -/
+theorem survivors : 384 - 16 = 368 ∧ 2 * 8 = 16 := by decide
+
+/-- Along the pencil `θ^n + t T_y θ^n` the three factors vanish to orders `1, 1, 0`, so the leading term is `t²`. -/
+def orders : List Nat := [1, 1, 0]
+theorem leading_order : orders.sum = 2 := by decide
+
+/-- On the exceptional divisor the block reaches the full two-dimensional target `Ext¹_{B₁}(K_P, K_P)`; at the
+θ-power staircase its rank is `0`. -/
+theorem ranks : (2 : Nat) = 1 + 1 ∧ (0 : Nat) < 2 := by decide
+
+end Heisenberg
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

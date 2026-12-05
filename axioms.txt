@@ -1,4 +1,4 @@
-605 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+608 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -143,3 +143,6 @@
 'HodgeClosure.Block303.census' does not depend on any axioms
 'HodgeClosure.Block303.parity_rule' does not depend on any axioms
 'HodgeClosure.Block303.theta_powers' does not depend on any axioms
+'HodgeClosure.Heisenberg.survivors' does not depend on any axioms
+'HodgeClosure.Heisenberg.leading_order' does not depend on any axioms
+'HodgeClosure.Heisenberg.ranks' does not depend on any axioms

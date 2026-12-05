@@ -187,3 +187,6 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.B3Factor.class_dims
 #print axioms HodgeClosure.B3Factor.reflection_split
 #print axioms HodgeClosure.B3Factor.staircase_split
+#print axioms HodgeClosure.Block303.census
+#print axioms HodgeClosure.Block303.parity_rule
+#print axioms HodgeClosure.Block303.theta_powers

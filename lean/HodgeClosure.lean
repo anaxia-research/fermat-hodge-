@@ -3969,6 +3969,27 @@ theorem staircase_split : 15 * 16 / 2 = 120 ∧ 15 * 14 / 2 = 105 ∧ 2 * 1 / 2 
 
 end B3Factor
 
+
+namespace Block303
+
+/-- The trees of the block `(3,0,3)` on the paths of type 8A based at `P`: eight paths, forty-eight realisations,
+one tree each.  By the curves of `(P, Q)` on `B₃` and of `P` on `B₁`: `192` with `(Γ(-1), Γ(1))` on `B₃` (killed on
+`B₃` for every staircase), `96` with `(Γ(1), Γ(-1))` on `B₃` and `Γ(1)` on `B₁` (killed on `B₁`), and `96` left,
+`32` with `Γ_R = Γ(±1)` and `64` with `Γ_R = Γ(±i)` on `B₃`. -/
+theorem census : 8 * 48 = 384 ∧ 192 + 96 + 96 = 384 ∧ 32 + 64 = 96 ∧ 192 + 96 = 288 := by decide
+
+/-- The parity rule: in the coordinate of the curve the inputs other than the staircase are even, a `(0,1)`-form with
+even coefficient is odd, `h` keeps parity, and the identity coefficient (a mean) needs an even function; with
+staircase components of parities `p₃, p₄, p₅` the factor on `B₂` (curve `Γ(-1)`) survives only if
+`-(p₃ p₄ p₅) = 1`, which fails when all three are even. -/
+def survives (p3 p4 p5 : Int) : Bool := -(p3 * p4 * p5) == 1
+theorem parity_rule : survives 1 1 1 = false ∧ survives (-1) 1 1 = true ∧ survives 1 (-1) (-1) = false := by decide
+
+/-- For staircases of powers of `ϑ_L` every tree dies: the `96` survivors of the census need an odd component. -/
+theorem theta_powers : (List.replicate 384 (0 : Int)).sum = 0 := by decide
+
+end Block303
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

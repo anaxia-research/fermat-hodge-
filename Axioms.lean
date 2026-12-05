@@ -179,3 +179,4 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.EqTwist.witness_meets_bounds
 #print axioms HodgeClosure.EqTwist.witness_windows
 #print axioms HodgeClosure.EqTwist.obstruction_sectors
+#print axioms HodgeClosure.Decisive.decisive_degrees

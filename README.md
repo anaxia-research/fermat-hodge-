@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-314_theorems-7c5cff" alt="Lean 4: 314 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-315_theorems-7c5cff" alt="Lean 4: 315 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -74,6 +74,7 @@ Lean 4 formalization and machine checks for the paper
 | The Bhattacharjee magic mirror matrix M(t; ξ): the mirror matrix with every Ext class labelled by its character ξ ∈ (Z/4)³; on one surface the circulant with entries d = [0] + 2[3]t + [2]t², r = 2[3]t (ratio ±i), o = ([1] + 3[3])t (opposite); ξ = 1 gives M(t), ξ = −1 gives M(−t), ξ = i gives the traces of (i,i,i) (eigenvalues 1 − 8it − t², 1 − t²). Ext² of the signed threefolds by character: even characters carry the 2784 symmetric classes, odd ones the 4672 antisymmetric ones, the invariant character none. Drawn in full with the mirror matrix and the global matrix (Figures 27–29). The cancellation matrix C_q (Remark H.55): a stamp needs every obstruction vector in its image; symmetry gives its block structure, not its entries | none | proved and computed (Theorem H.54, Remark H.55; [`python/twocurve/magic.py`](python/twocurve/magic.py), `draw_matrices.py`; Lean `Magic.*`); the entries of C_q are the surviving terms, not yet computed |
 | The equivariant Bhattacharjee ladder: for a G-equivariant simple stamp (G = μ₄³) meeting the criterion, χ_ξ(E,E) ≤ U_ξ in each of the 64 sectors, U_ξ the alternating sum of the contraction ranks there (zero on every sector with a coordinate 1; values 1, 5, −4, −12, 14, −40; total −20); equivalently |U_g − χ_g| ≤ 94 for every g. The sector values of the χ = −114 target come from the holomorphic Lefschetz formula at the fixed points of μ₄. With the Koszul structures 32 sectors exceed the bound; with twists constant on each family of eight threefolds every twist of the line bundles fails the eight bounds of G[2]; for arbitrary twists χ_ι = 322 is forced, one family must break the cancellation at ι, 1312 of the 8⁷ line twists remain, and every proper subgroup of G[2] can meet its bounds (Figure 30) | none | proved and computed (Proposition H.56, Lemma H.57, Theorem H.58, Remark H.59; [`python/eqladder/`](python/eqladder); Lean `EqLadder.*`); twists varying inside a family are not decided, and non-equivariant stamps are not touched |
 | The order-two test for arbitrary twists: in Walsh coordinates of the twists along each family every χ_g, g ∈ G[2], is a sparse quadratic form (≤ 26 coefficients); an exact constraint solver finds twists meeting all eight bounds of G[2], with 5, 6, 5, 5 different twists in the four families, χ_ι = 322 and three equalities, checked from the sector multiplicities. Where the obstruction lives: the 9 directions of the Weil family split 2 + 2 + 2 over the sectors permuting (0,3,3) and 1 + 1 + 1 over those permuting (0,0,2), so for an equivariant gluing only three blocks of the cancellation matrix carry right-hand sides, two each; row reduction of these blocks decides the six remaining bumps, it cannot flatten them | none | computed and proved (Theorem H.60, Proposition H.61, Remark H.62; [`python/eqladder/walsh_exact.py`](python/eqladder/walsh_exact.py); Lean `EqTwist.*`); the full group of 64 bounds is not decided; the entries of the three blocks are not computed |
+| The decisive terms on one path of length eight (P → L⁰ → L¹ → L⁴ → L¹² → L¹⁵ → R → Q → P, ζ = (1,1,1), (1,i,i), (1,1,−1)): exactly 2, 3, 3 decorated trees reach the blocks (3,3,0), (3,0,3), (0,3,3) of the cancellation matrix, each a product of three surface factors with h, i p or the identity on each edge; on B₃ both trees of the block (3,3,0) begin h₃(x₅ h₃(x₆x₇)), and the second edge h(x₅a) is computed for the nine sections of L³ | none | proved and computed (Proposition H.63, Remark H.64; [`python/block/`](python/block); Lean `Decisive.decisive_degrees`); the entry lands at n = 0, where a model with flat directions is needed; the roots; the numbers of the block are not yet computed |
 | The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among images of mixed complexes through a correspondence with E₀ × E₀ | Buskin, Huybrechts, Imai | proved (Proposition H.61); the stamp is not constructed |
 | What a lamp stamp must contain: on S × C × C^∨ every line bundle is an exterior product (H¹(S, O) = 0), and every complex built from exterior products F ⊠ G has Chern character with no component in T(S) ⊗ H*(C × C^∨), where the Kuga–Satake class has one; so no complex of line bundles or exterior products is a lamp stamp, anywhere in the family. The candidates at σ₀ are images, under the Fourier–Mukai functor of a correspondence with A = E₀ × E₀, of complexes of line bundles on A × C₀ × C₀^∨ that use divisors mixing the factors | none | proved (Proposition H.62; counts in Lean `LampMust.lamp_counts`); the Ext groups of the candidates are not computed |
 
@@ -106,15 +107,15 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 43 sections |
-| Theorems | 314 |
-| Definitions | 501 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 44 sections |
+| Theorems | 315 |
+| Definitions | 505 |
 | Lines | about 4,100 |
-| Theorems audited | 594 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 595 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
-| Python | 87 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface) and the equivariant ladder in [`python/eqladder/`](python/eqladder) |
+| Python | 91 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface), the equivariant ladder in [`python/eqladder/`](python/eqladder) and the decisive terms in [`python/block/`](python/block) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -207,6 +208,7 @@ main theorems.
 | 41. Magic mirror matrix | The substitutions 1 and −1 in d, r, o give P(t) and P(−t) (`Magic.specialisations`); the substitution i and the eigenvalues of P(t; i) in the Gaussian integers (`Magic.at_i`); the 64 sectors of Ext², adding up to 7456, with 2784 even and the invariant sector empty (`Magic.sector_sums`) |
 | 42. Equivariant ladder | The ranks of the 64 sectors add up to the ladder (1, 12, 57, 112, 57, 12, 1) and the bounds U_ξ to −20 (`EqLadder.ladder_by_sector`); U_ξ vanishes when a coordinate is 1 and U_ξ = U_{(2,2,2)−ξ} (`EqLadder.zero_and_serre`); the values (`EqLadder.values`); the sums 32, −32, 28, −40 over G[2] and U₊ = 116, U₋ = −136 (`EqLadder.two_torsion_sums`); the Koszul sector values: total −114, Serre symmetric, 32 over the bound (`EqLadder.natural_fails`); the Gram matrix at ι as a product of surface entries (`EqLadder.gram6_entries`); the window forces χ_ι = 322 (`EqLadder.iota_forced`) |
 | 43. Order-two twists | From the seven values χ_g of the witness, the eight coset sums 20, −36, −36, 28, −38, 28, 28, −108 meet the bounds with three equalities, and χ_ι = 322 (`EqTwist.witness_meets_bounds`); the seven windows |U_g − χ_g| ≤ 94 (`EqTwist.witness_windows`); ⋀²V has dimension 66, its sectors permuting (0,3,3) dimension 16 and those permuting (0,0,2) dimension 6, and the kernels 2 and 1 add up to 9 = 66 − 57 (`EqTwist.obstruction_sectors`) |
+| 44. Decisive terms | The two trees reaching the block (3,3,0) on the path of length eight land in block degrees (1,1,0), with 2, 1, 3 and 1, 2, 3 homotopies on B₁, B₂, B₃ (`Decisive.decisive_degrees`) |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -250,6 +252,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The Bhattacharjee magic mirror matrix M(t; ξ) and the cancellation matrix (his chessboard and symmetry-overload pictures); the drawings of the mirror matrix, the global matrix and the sectors | `Magic.specialisations`, `Magic.at_i`, `Magic.sector_sums`; [`python/twocurve/magic.py`](python/twocurve/magic.py) | Theorem H.54, Remark H.55, Figures 27–29 |
 | Deep Bhattacharjee | The equivariant Bhattacharjee ladder and the equivariant test of the χ = −114 target | `EqLadder.ladder_by_sector`, `EqLadder.natural_fails`, `EqLadder.iota_forced`; [`python/eqladder/`](python/eqladder) | Proposition H.56, Lemma H.57, Theorem H.58, Remark H.59, Figure 30 |
 | Deep Bhattacharjee | The order-two test for arbitrary twists; where the obstruction lives; the ladder and its bumps (his road-and-ladder picture, with row reduction deciding each bump) | `EqTwist.witness_meets_bounds`, `EqTwist.obstruction_sectors`; [`python/eqladder/walsh_exact.py`](python/eqladder/walsh_exact.py) | Theorem H.60, Proposition H.61, Remark H.62 |
+| Deep Bhattacharjee | The decisive terms on one path: the trees of the three decisive blocks and their surface factors; the second edge on B₃ | `Decisive.decisive_degrees`; [`python/block/`](python/block) | Proposition H.63, Remark H.64 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 
 ## Scope

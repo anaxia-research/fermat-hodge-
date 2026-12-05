@@ -3897,6 +3897,37 @@ theorem obstruction_sectors :
 
 end EqTwist
 
+/-! ## Section 44: the decisive terms on one path of length eight -/
+
+namespace Decisive
+
+/-- The eight inputs of the path `P → L⁰ → L¹ → L⁴ → L¹² → L¹⁵ → R → Q → P` (entry, four powers of `ϑ`, exit,
+fall, step `Q → P`), with their degrees on the three surfaces; the step has degrees `(1,0,1)` or `(0,1,1)`. -/
+def inputDeg (stepDeg : List Int) : List (List Int) :=
+  [[1, 1, 1], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [1, 1, 1], stepDeg]
+
+/-- A comb is given by the surface (`0, 1, 2`) carrying `h` on each of its six internal edges, from the innermost
+outwards.  The two trees reaching the block of degrees `(1,1,0)` (the block `(3,3,0)` of the cancellation matrix):
+`p(h₃(1·h₁(2·h₁(3·h₂(4·h₃(5·h₃(6·7))))))·8)` with step `(1,0,1)` and `p(h₃(1·h₁(2·h₂(3·h₂(4·h₃(5·h₃(6·7))))))·8)`
+with step `(0,1,1)`. -/
+def tree1 : List Nat := [2, 2, 1, 0, 0, 2]
+def tree2 : List Nat := [2, 2, 1, 1, 0, 2]
+
+/-- The degree of the output on surface `a`: the input degrees minus the homotopies on `a`. -/
+def outDeg (tree : List Nat) (stepDeg : List Int) (a : Nat) : Int :=
+  ((inputDeg stepDeg).map fun d => d.getD a 0).sum - (tree.filter (· == a)).length
+
+/-- Both trees land in block degrees `(1,1,0)`, with six homotopies in all: two, one, three on `B₁, B₂, B₃` for the
+first tree and one, two, three for the second; the third surface carries three in both. -/
+theorem decisive_degrees :
+    (List.range 3).map (outDeg tree1 [1, 0, 1]) = [1, 1, 0] ∧
+    (List.range 3).map (outDeg tree2 [0, 1, 1]) = [1, 1, 0] ∧
+    (List.range 3).map (fun a => (tree1.filter (· == a)).length) = [2, 1, 3] ∧
+    (List.range 3).map (fun a => (tree2.filter (· == a)).length) = [1, 2, 3] ∧
+    tree1.length = 6 ∧ tree2.length = 6 := by decide
+
+end Decisive
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

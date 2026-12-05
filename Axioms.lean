@@ -163,3 +163,6 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Innermost.degrees
 #print axioms HodgeClosure.Innermost.stamp_sizes
 #print axioms HodgeClosure.Innermost.model_sizes
+#print axioms HodgeClosure.Frequencies.dimensions
+#print axioms HodgeClosure.Frequencies.exits_complete
+#print axioms HodgeClosure.Frequencies.entry_one_incomplete

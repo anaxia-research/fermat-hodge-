@@ -3553,6 +3553,37 @@ theorem model_sizes :
 
 end Innermost
 
+/-! ## Section 40: the frequencies of the inputs (Proposition m:prop-frequencies) -/
+
+namespace Frequencies
+
+/-- Multiplicities of the characters `u⁰, u¹, u², u³` of `μ₄` computed in Proposition m:prop-frequencies. -/
+def exits : List Nat := [2, 1, 2, 1]
+def entries : List (List Nat) := [[1, 0, 1, 0], [2, 1, 1, 0], [2, 1, 2, 1]]
+def fallsI : List Nat := [1, 0, 1, 0]
+def fallsOpp : List Nat := [2, 0, 2, 0]
+def fallsEq : List Nat := [4, 3, 4, 3]
+def h0 : List (List Nat) := [[1, 0, 0, 0], [2, 0, 2, 0], [2, 2, 3, 2], [5, 4, 5, 2]]
+
+/-- The multiplicities add up to the dimensions: `6 = 2 · 3` exits, `2n` entries, `Γ · Γ' = 2, 4` falls between
+different curves, `2|n| = 14` between equal curves at `n = -7`, and `n²` sections of `L^n`. -/
+theorem dimensions :
+    exits.sum = 6 ∧ entries.map List.sum = [2, 4, 6] ∧ fallsI.sum = 2 ∧ fallsOpp.sum = 4 ∧ fallsEq.sum = 14 ∧
+    h0.map List.sum = [1, 4, 9, 16] := by decide
+
+/-- Every residue modulo `4` is completed by a character of the exits: for every target character `t` and every
+character `o` of the other inputs, some exit character `a` with positive multiplicity has `o + a ≡ t`; so no term
+that contains an exit is excluded. The entries of gap `1` alone would not do (characters `u¹`, `u³` are missing). -/
+theorem exits_complete :
+    ∀ t ∈ List.range 4, ∀ o ∈ List.range 4,
+      (List.range 4).any (fun a => decide (exits.getD a 0 > 0) && (o + a) % 4 == t) = true := by decide
+
+theorem entry_one_incomplete :
+    (List.range 4).any (fun a => decide ((entries.getD 0 []).getD a 0 > 0) && (0 + a) % 4 == 1) = false := by
+  decide
+
+end Frequencies
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

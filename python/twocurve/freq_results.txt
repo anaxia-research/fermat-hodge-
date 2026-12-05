@@ -1,0 +1,20 @@
+theta_L: 0   s_Gamma(zeta): {'1': 1, '-1': 1, '1j': 1, '(-0-1j)': 1}
+H0(L^1): multiplicities of i^0, i^1, i^2, i^3 = (1, 0, 0, 0)  (fit 7e-16)
+H0(L^2): multiplicities of i^0, i^1, i^2, i^3 = (2, 0, 2, 0)  (fit 1e-15)
+H0(L^3): multiplicities of i^0, i^1, i^2, i^3 = (2, 2, 3, 2)  (fit 8e-15)
+H0(L^4): multiplicities of i^0, i^1, i^2, i^3 = (5, 4, 5, 2)  (fit 7e-15)
+-- exits: H0(L^3) minus chi(s_R) H0(L^3(-G_R)), one surface
+  exits into Gamma(1): multiplicities of i^0, i^1, i^2, i^3 = (2, 1, 2, 1)
+  exits into Gamma(-1): multiplicities of i^0, i^1, i^2, i^3 = (2, 1, 2, 1)
+  exits into Gamma(1j): multiplicities of i^0, i^1, i^2, i^3 = (2, 1, 2, 1)
+  exits into Gamma((-0-1j)): multiplicities of i^0, i^1, i^2, i^3 = (2, 1, 2, 1)
+-- entries: H0(L^n(G_P)) minus chi(s_P) H0(L^n), n = l - k
+  entries from Gamma(1), n = 1: multiplicities of i^0, i^1, i^2, i^3 = (1, 0, 1, 0)
+  entries from Gamma(1), n = 2: multiplicities of i^0, i^1, i^2, i^3 = (2, 1, 1, 0)
+  entries from Gamma(1), n = 3: multiplicities of i^0, i^1, i^2, i^3 = (2, 1, 2, 1)
+  entries from Gamma(-1), n = 1: multiplicities of i^0, i^1, i^2, i^3 = (1, 0, 1, 0)
+  entries from Gamma(-1), n = 2: multiplicities of i^0, i^1, i^2, i^3 = (2, 1, 1, 0)
+  entries from Gamma(-1), n = 3: multiplicities of i^0, i^1, i^2, i^3 = (2, 1, 2, 1)
+
+falls Gamma(1j) -> Gamma(-1), dim 2: (1, 0, 1, 0); Gamma(1j) -> Gamma(1): (1, 0, 1, 0); Gamma(-1j) -> Gamma(1): (1, 0, 1, 0)
+falls Gamma(1) -> Gamma(-1), dim 4: (2, 0, 2, 0); Gamma(1) -> Gamma(1), dim 14: (4, 3, 4, 3)

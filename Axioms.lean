@@ -166,3 +166,7 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Frequencies.dimensions
 #print axioms HodgeClosure.Frequencies.exits_complete
 #print axioms HodgeClosure.Frequencies.entry_one_incomplete
+#print axioms HodgeClosure.Frequencies.falls_odd
+#print axioms HodgeClosure.Magic.specialisations
+#print axioms HodgeClosure.Magic.at_i
+#print axioms HodgeClosure.Magic.sector_sums

@@ -3559,10 +3559,10 @@ namespace Frequencies
 
 /-- Multiplicities of the characters `u⁰, u¹, u², u³` of `μ₄` computed in Proposition m:prop-frequencies. -/
 def exits : List Nat := [2, 1, 2, 1]
-def entries : List (List Nat) := [[1, 0, 1, 0], [2, 1, 1, 0], [2, 1, 2, 1]]
-def fallsI : List Nat := [1, 0, 1, 0]
-def fallsOpp : List Nat := [2, 0, 2, 0]
-def fallsEq : List Nat := [4, 3, 4, 3]
+def entries : List (List Nat) := [[0, 1, 0, 1], [1, 1, 0, 2], [1, 2, 1, 2]]
+def fallsI : List Nat := [0, 1, 0, 1]
+def fallsOpp : List Nat := [0, 2, 0, 2]
+def fallsEq : List Nat := [3, 4, 3, 4]
 def h0 : List (List Nat) := [[1, 0, 0, 0], [2, 0, 2, 0], [2, 2, 3, 2], [5, 4, 5, 2]]
 
 /-- The multiplicities add up to the dimensions: `6 = 2 · 3` exits, `2n` entries, `Γ · Γ' = 2, 4` falls between
@@ -3573,16 +3573,76 @@ theorem dimensions :
 
 /-- Every residue modulo `4` is completed by a character of the exits: for every target character `t` and every
 character `o` of the other inputs, some exit character `a` with positive multiplicity has `o + a ≡ t`; so no term
-that contains an exit is excluded. The entries of gap `1` alone would not do (characters `u¹`, `u³` are missing). -/
+that contains an exit is excluded. The entries of gap `1` alone would not do (characters `u⁰`, `u²` are missing). -/
 theorem exits_complete :
     ∀ t ∈ List.range 4, ∀ o ∈ List.range 4,
       (List.range 4).any (fun a => decide (exits.getD a 0 > 0) && (o + a) % 4 == t) = true := by decide
 
 theorem entry_one_incomplete :
-    (List.range 4).any (fun a => decide ((entries.getD 0 []).getD a 0 > 0) && (0 + a) % 4 == 1) = false := by
+    (List.range 4).any (fun a => decide ((entries.getD 0 []).getD a 0 > 0) && (0 + a) % 4 == 0) = false := by
   decide
 
+/-- With the Koszul linearisation the falls between different curves have odd characters only, so the inversion
+`ι = (-1, -1, -1)` acts on them by `-1`: the traces `-2` and `-4` of the matrix `M(-t)`. -/
+theorem falls_odd :
+    fallsI.getD 0 0 = 0 ∧ fallsI.getD 2 0 = 0 ∧ fallsOpp.getD 0 0 = 0 ∧ fallsOpp.getD 2 0 = 0 ∧
+    (0 : Int) - 1 - 1 = -2 ∧ (0 : Int) - 2 - 2 = -4 := by decide
+
 end Frequencies
+
+
+/-! ## Section 41: the Bhattacharjee magic mirror matrix (Theorem m:thm-magic) -/
+
+namespace Magic
+
+/-- An element of `ℤ[t][ℤ/4]` of degree at most two: `x[k][a]` is the coefficient of `t^k [a]`. -/
+abbrev GR := List (List Int)
+def d : GR := [[1, 0, 0, 0], [0, 0, 0, 2], [0, 0, 1, 0]]
+def r : GR := [[0, 0, 0, 0], [0, 0, 0, 2], [0, 0, 0, 0]]
+def o : GR := [[0, 0, 0, 0], [0, 1, 0, 3], [0, 0, 0, 0]]
+
+/-- Substitution of `±1` for the generator: `[a] ↦ s^a`. -/
+def specR (x : GR) (s : Int) : List Int := x.map fun row => (List.range 4).foldl (fun acc a => acc + row.getD a 0 * s ^ a) 0
+
+/-- Gaussian integers as pairs; `i^a`. -/
+abbrev GZ := Int × Int
+def gmulZ (a b : GZ) : GZ := (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1)
+def ipow : Nat → GZ
+  | 0 => (1, 0)
+  | n + 1 => gmulZ (0, 1) (ipow n)
+def specI (x : GR) : List GZ :=
+  x.map fun row => (List.range 4).foldl (fun acc a => (acc.1 + row.getD a 0 * (ipow a).1, acc.2 + row.getD a 0 * (ipow a).2)) (0, 0)
+def addL (u v : List GZ) : List GZ := List.zipWith (fun a b => (a.1 + b.1, a.2 + b.2)) u v
+def smulL (c : Int) (u : List GZ) : List GZ := u.map fun a => (c * a.1, c * a.2)
+
+/-- (i): `1` gives `P(t)` (entries `(1+t)², 2t, 4t`) and `-1` gives `P(-t)` (entries `(1-t)², -2t, -4t`). -/
+theorem specialisations :
+    specR d 1 = [1, 2, 1] ∧ specR r 1 = [0, 2, 0] ∧ specR o 1 = [0, 4, 0] ∧
+    specR d (-1) = [1, -2, 1] ∧ specR r (-1) = [0, -2, 0] ∧ specR o (-1) = [0, -4, 0] := by decide
+
+/-- (ii): `i` gives `(1 - it)² = 1 - 2it - t²` on the diagonal and `-2it` off it; the eigenvalues
+`d + r(i^m + i^{-m}) + o(-1)^m` are `1 - 8it - t²` for `m = 0` and `1 - t²` for `m = 1, 2, 3`. -/
+theorem at_i :
+    specI d = [(1, 0), (0, -2), (-1, 0)] ∧ specI r = [(0, 0), (0, -2), (0, 0)] ∧ specI o = [(0, 0), (0, -2), (0, 0)] ∧
+    addL (addL (specI d) (smulL 2 (specI r))) (specI o) = [(1, 0), (0, -8), (-1, 0)] ∧
+    addL (specI d) (smulL (-1) (specI o)) = [(1, 0), (0, 0), (-1, 0)] ∧
+    addL (addL (specI d) (smulL (-2) (specI r))) (specI o) = [(1, 0), (0, 0), (-1, 0)] := by decide
+
+/-- (iii): the sectors of `Ext²(𝓔_Z, 𝓔_Z)` by orbit of the characters under permutation of the surfaces, as
+(orbit size, weight parity, dimension of each sector): they add up to `7456`, the even ones to `2784`, and the
+invariant sector is empty. -/
+def sectors : List (Nat × Nat × Nat) :=
+  [(1, 0, 0), (3, 1, 16), (3, 0, 32), (3, 1, 48), (3, 0, 32), (6, 1, 16), (6, 0, 96), (3, 0, 0), (6, 1, 48),
+   (3, 0, 672), (1, 1, 16), (3, 0, 0), (3, 1, 48), (3, 1, 0), (6, 0, 0), (3, 1, 336), (1, 0, 0), (3, 1, 0),
+   (3, 0, 0), (1, 1, 2928)]
+
+theorem sector_sums :
+    sectors.length = 20 ∧ (sectors.map (·.1)).sum = 64 ∧ (sectors.map fun x => x.1 * x.2.2).sum = 7456 ∧
+    ((sectors.filter fun x => x.2.1 == 0).map fun x => x.1 * x.2.2).sum = 2784 ∧
+    ((sectors.filter fun x => x.2.1 == 1).map fun x => x.1 * x.2.2).sum = 4672 ∧
+    (sectors.head?.map (·.2.2)) = some 0 := by decide
+
+end Magic
 
 end HodgeClosure
 

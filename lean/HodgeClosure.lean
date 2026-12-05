@@ -3435,6 +3435,94 @@ theorem scaled :
 
 end GlobalMatrix
 
+/-! ## Section 38: pairs of curves and the Koszul complexes between two curves (Lemma m:lem-pairs,
+Proposition m:prop-twocurves) -/
+
+namespace PairsCurves
+
+/-- Gaussian integers as pairs `(re, im)`. -/
+abbrev GZ := Int × Int
+def zmul (a b : GZ) : GZ := (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1)
+def znorm (a : GZ) : Int := a.1 * a.1 + a.2 * a.2
+
+def units : List GZ := [(1, 0), (0, 1), (-1, 0), (0, -1)]
+def zsub (a b : GZ) : GZ := (a.1 - b.1, a.2 - b.2)
+
+/-- `φ(z, w) = (z, i w)` sends `Γ(iζ)` to `Γ(ζ)`: multiplication by `i` runs through the four units from `1`, so the
+four curves form one orbit. -/
+theorem phi_orbit :
+    zmul (0, 1) (1, 0) = (0, 1) ∧ zmul (0, 1) (0, 1) = (-1, 0) ∧ zmul (0, 1) (-1, 0) = (0, -1) ∧
+    zmul (0, 1) (0, -1) = (1, 0) := by decide
+
+/-- `Γ(ζ) · Γ(ζ') = |ζ' - ζ|²`: `0` for equal curves, `4` for opposite ones, `2` for curves in ratio `±i`. -/
+theorem intersections :
+    ∀ ζ ∈ units, ∀ ζ' ∈ units,
+      znorm (zsub ζ' ζ) = (if ζ' = ζ then 0 else if ζ' = (-ζ.1, -ζ.2) then 4 else 2) := by decide
+
+/-- Real symmetric forms `[[a, b], [b, c]]` on the cover, as `(a, b, c)`: `L`, `Γ(1)`, `Γ(-1)`, `Γ(i)`, `Γ(-i)`. -/
+abbrev F3 := Int × Int × Int
+def fL : F3 := (2, 0, 2)
+def fG : GZ → F3
+  | (1, 0) => (4, 0, 0)
+  | (-1, 0) => (0, 0, 4)
+  | (0, 1) => (2, 2, 2)
+  | _ => (2, -2, 2)
+def fadd (f g : F3) : F3 := (f.1 + g.1, f.2.1 + g.2.1, f.2.2 + g.2.2)
+def fsmul (n : Int) (f : F3) : F3 := (n * f.1, n * f.2.1, n * f.2.2)
+def fneg (f : F3) : F3 := fsmul (-1) f
+def fdet (f : F3) : Int := f.1 * f.2.2 - f.2.1 * f.2.1
+
+/-- The four bundles of the complex `Hom(K_Γ ⊗ L^a, K_Γ' ⊗ L^b)`, `n = b - a`, as forms on the cover. -/
+def terms (G G' : GZ) (n : Int) : F3 × F3 × F3 × F3 :=
+  (fadd (fsmul n fL) (fneg (fG G')), fsmul n fL,
+   if G = G' then fsmul n fL else fadd (fadd (fsmul n fL) (fG G)) (fneg (fG G')),
+   fadd (fsmul n fL) (fG G))
+
+/-- The alternating sum of the determinants of the four bundles. -/
+def eulerSum (G G' : GZ) (n : Int) : Int :=
+  match terms G G' n with
+  | (a, b, c, d) => -fdet a + fdet b + fdet c - fdet d
+
+/-- The holomorphic Euler characteristic on the cover is `det N`; the alternating sum over the four bundles is
+`χ(𝒪_Γ̃, 𝒪_Γ̃') = -4 Γ · Γ'` for every pair of curves and every `|n| ≤ 30`. -/
+theorem euler_terms :
+    ∀ G ∈ units, ∀ G' ∈ units, ∀ m ∈ List.range 61,
+      eulerSum G G' ((m : Int) - 30) = -4 * znorm (zsub G' G) := by
+  decide +kernel
+
+/-- The sizes of the complex: the determinant of the first bundle, the sum for the two middle ones, the last. -/
+def sizes (G G' : GZ) (n : Int) : Int × Int × Int :=
+  match terms G G' n with
+  | (a, b, c, d) => (fdet a, fdet b + fdet c, fdet d)
+
+/-- The sizes of the complex at `n = -19` for `Γ(1)`, `Γ(i)` (and at `n = 19`), their invariant parts `det N / 4`
+and the Euler characteristic `-2 = -Γ · Γ'` on `B`. -/
+theorem sizes_stamp :
+    sizes (1, 0) (0, 1) (-19) = (1596, 2880, 1292) ∧ sizes (1, 0) (0, 1) 19 = (1292, 2880, 1596) ∧
+    1596 / 4 = 399 ∧ 2880 / 4 = 720 ∧ 1292 / 4 = 323 ∧ -399 + 720 - 323 = -2 := by
+  decide
+
+/-- The invariant dimensions `det N / 4 = χ_B` of the seven bundles used to test the descent: `L`, `L²`,
+`L³(Γ(1))`, `L³(Γ(i))`, `L³(-Γ(-i))`, `L⁴(Γ(1) - Γ(i))`, `L⁵(Γ(-1) + Γ(-i))`. -/
+theorem descent_dims :
+    [fdet fL, fdet (fsmul 2 fL), fdet (fadd (fsmul 3 fL) (fG (1, 0))), fdet (fadd (fsmul 3 fL) (fG (0, 1))),
+      fdet (fadd (fsmul 3 fL) (fneg (fG (0, -1)))),
+      fdet (fadd (fadd (fsmul 4 fL) (fG (1, 0))) (fneg (fG (0, 1)))),
+      fdet (fadd (fadd (fsmul 5 fL) (fG (-1, 0))) (fG (0, -1)))] = [4, 16, 60, 60, 12, 56, 188] ∧
+    [4 / 4, 16 / 4, 60 / 4, 12 / 4, 56 / 4, 188 / 4] = [1, 4, 15, 3, 14, 47] := by
+  decide
+
+/-- The characteristic of `𝒪(Γ(±i))`, in doubled coordinates modulo `2`: the zeros of `s_Γ(±1)` in `ν`, the points of
+`½ℤ[i]/ℤ[i]`, add up to `(2, 2) ≡ 0`, as for a classical theta function of degree four (`4p`, doubled `(4, 4)`);
+the zeros `0` and `p` of `s_Γ(±i)` add up to `(1, 1)`, while those of a classical theta function of degree two add up
+to `2p`, doubled `(2, 2) ≡ 0`. -/
+theorem characteristic :
+    ((0 + 1 + 0 + 1) % 2, (0 + 0 + 1 + 1) % 2) = ((4 : Int) % 2, (4 : Int) % 2) ∧
+    ((0 + 1 : Int) % 2, (0 + 1 : Int) % 2) ≠ ((2 : Int) % 2, (2 : Int) % 2) := by
+  decide
+
+end PairsCurves
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

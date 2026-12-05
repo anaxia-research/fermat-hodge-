@@ -154,3 +154,9 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.GlobalMatrix.chunks_partition
 #print axioms HodgeClosure.GlobalMatrix.unglued_dims
 #print axioms HodgeClosure.GlobalMatrix.scaled
+#print axioms HodgeClosure.PairsCurves.phi_orbit
+#print axioms HodgeClosure.PairsCurves.intersections
+#print axioms HodgeClosure.PairsCurves.euler_terms
+#print axioms HodgeClosure.PairsCurves.sizes_stamp
+#print axioms HodgeClosure.PairsCurves.descent_dims
+#print axioms HodgeClosure.PairsCurves.characteristic

@@ -180,3 +180,10 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.EqTwist.witness_windows
 #print axioms HodgeClosure.EqTwist.obstruction_sectors
 #print axioms HodgeClosure.Decisive.decisive_degrees
+#print axioms HodgeClosure.B3Factor.b3_degree
+#print axioms HodgeClosure.B3Factor.degenerate_count
+#print axioms HodgeClosure.B3Factor.fall_dim
+#print axioms HodgeClosure.B3Factor.step_dims
+#print axioms HodgeClosure.B3Factor.class_dims
+#print axioms HodgeClosure.B3Factor.reflection_split
+#print axioms HodgeClosure.B3Factor.staircase_split

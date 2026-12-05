@@ -3928,6 +3928,47 @@ theorem decisive_degrees :
 
 end Decisive
 
+
+namespace B3Factor
+
+/-- The inputs of the surviving term `p(h₃(x₁ h₁(x₂ h₁(x₃ h₂(x₄ h₂(x₅ h₃(x₆x₇)))))) x₈)` on the third surface, in
+path order (entry, four staircase sections, exit, fall, step of degrees `(1,0,1)`), and the surfaces carrying the
+six homotopies from the innermost edge outwards. -/
+def degB3 : List Int := [1, 0, 0, 0, 0, 0, 1, 1]
+def homs : List Nat := [2, 1, 1, 0, 0, 2]
+
+/-- On `B₃` two homotopies act, so the root receives degree `1`, the degree of `H⁰(N_{Γ_P})` in `Ext¹(𝒪_Γ, 𝒪_Γ)`. -/
+theorem b3_degree : degB3.sum - ((homs.filter (· == 2)).length : Int) = 1 := by decide
+
+/-- The forms on the cover `E₀ × E₀` of the bundles met on `B₃` (coordinates `ξ`; `L = (2,2)`, `Γ(1) = (4,0)`,
+`Γ(-1) = (0,4)`): inner edge `L⁻¹⁶(-Γ_Q)`, `L⁻¹⁶`; outer edge `𝒪(Γ_P - Γ_Q)`; step slots `𝒪(-Γ_P)`, `𝒪`,
+`𝒪(Γ_Q - Γ_P)`, `𝒪(Γ_Q)`; root slot `𝒪(Γ_P)`.  Four of them have a zero eigenvalue. -/
+def forms : List (Int × Int) := [(-32, -36), (-32, -32), (4, -4), (-4, 0), (0, 0), (-4, 4), (0, 4), (4, 0)]
+theorem degenerate_count : (forms.filter (fun f => f.1 * f.2 == 0)).length = 4 := by decide
+
+/-- The fall complex `Hom(𝒪_{Γ_R} ⊗ L¹⁸, 𝒪_{Γ_Q} ⊗ L⁻¹)` on `B₃` has its cohomology in degree one, of dimension
+`χ = h²(L⁻¹⁹(-Γ_Q)) - h²(L⁻¹⁹) - h²(L⁻¹⁹(Γ_R - Γ_Q)) + h²(L⁻¹⁹(Γ_R)) = 399 - 361 - 357 + 323 = 4`, each `h²` being the
+determinant of the form on the cover divided by the degree four of the cover. -/
+theorem fall_dim : (38 * 42) / 4 - (38 * 38) / 4 - (34 * 42) / 4 + (34 * 38) / 4 = (4 : Int) ∧
+    (38 * 42) % 4 = 0 ∧ (38 * 38) % 4 = 0 ∧ (34 * 42) % 4 = 0 ∧ (34 * 38) % 4 = 0 := by decide
+
+/-- The step complex `Hom(K_Q, K_P)` on the cover: harmonic spaces of dimensions `5, 26, 5` in degrees `0, 1, 2`,
+Euler characteristic `-16 = 4 · (-4)`; its cohomology is sixteen classes in degree one, four on `B₃`. -/
+theorem step_dims : (4 + 1 : Int) - (4 + 2 + 16 + 4) + (1 + 4) = -16 ∧ 16 / 4 = 4 := by decide
+
+/-- Dimensions on `B₃` of the class spaces (cover dimension over four): entry `(12 - 4)/4`, exit `(36 - 12)/4`,
+fall `16/4`, step `16/4`; the surface factor is a tensor with `2 · 6 · 4 · 4 = 192` entries. -/
+theorem class_dims : (12 - 4) / 4 = 2 ∧ (36 - 12) / 4 = 6 ∧ 16 / 4 = 4 ∧ 2 * 6 * 4 * 4 = 192 := by decide
+
+/-- The reflection `ι₁` in `Γ_P` splits `H⁰(L^n)` on `B₃`, of dimension `n²`, into `n(n+1)/2` even and `n(n-1)/2` odd
+sections (computed for `n = 2, 3, 8, 15`): for the staircase product in `H⁰(L¹⁵)`, `120 + 105 = 225`.  The odd part of
+`H⁰(L²)` is one line, spanned by `s_P s_Q`. -/
+theorem reflection_split :
+    ∀ n ∈ [1, 2, 3, 8, 15], n * (n + 1) / 2 + n * (n - 1) / 2 = n ^ 2 ∧ 2 * (n * (n - 1) / 2) = n * (n - 1) := by decide
+theorem staircase_split : 15 * 16 / 2 = 120 ∧ 15 * 14 / 2 = 105 ∧ 2 * 1 / 2 = 1 := by decide
+
+end B3Factor
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

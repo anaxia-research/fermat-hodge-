@@ -1,0 +1,8 @@
+[   0.0s] L^3: translate by a point of order 3: invariant part defect 3.9e-15; odd parts (xi1, xi2 reflections) 0.516, 0.516
+[   0.0s] L^8: translate by a point of order 8: invariant part defect 9.7e-15; odd parts (xi1, xi2 reflections) 0.433, 0.433
+[   0.4s] Toeplitz tables ready
+[   2.6s] pairings ready
+[ 175.2s] B1/B2 classes for the four curves of R ready
+[ 175.2s] 2 curve combinations of R among the 96 trees
+[ 947.1s] R on (B1,B2,B3) = (-1,-i,i), 8 trees: orders (1, 1, 0), total 2; leading norms 9.819e-02 x 1.956e-03 x 6.337e-02 = 1.217e-05
+[1750.4s] R on (B1,B2,B3) = (-1,i,-i), 8 trees: orders (1, 1, 0), total 2; leading norms 9.819e-02 x 1.956e-03 x 6.337e-02 = 1.217e-05

@@ -37,14 +37,20 @@ builds a general evaluator in four checked stages:
      ≤ 2·10⁻¹¹ when x₃ is even under ξ₂ ↦ −ξ₂; ≤ 8·10⁻¹² for Γ_P = Γ(−1), Γ_R = Γ(1).
    - **H.69 (iii), diagonal curves.** On B₃ with (Γ_P, Γ_Q) = (Γ(1), Γ(−1)) and Γ_R = Γ(±1): |V| ≤ 4·10⁻¹¹ on
      ϑ_L¹⁵ against 3.7·10³ and 4.0·10³ on the odd staircase (same random cover classes, unnormalised). With
-     (Γ(−1), Γ(1)) and Γ_R = Γ(−1): |V| = 4·10⁻¹¹ even for a random staircase. With (Γ(−1), Γ(1)) and
-     Γ_R = Γ(1): |V| = 9·10⁻¹⁰ on ϑ_L¹⁵ and 7·10⁻¹¹ on the odd staircase, but 1.4·10⁴ on a random deck-invariant
-     staircase (and 4.9·10³ on a random cover tensor), all with random cover classes. H.69 (iii) asserts vanishing
-     for every staircase on the classes of B₃, which are deck-invariant; this case is **open** until it is rerun
-     with invariant entry, exit, fall and step classes (`b3var_inv.log`).
-   - **Not yet reproduced.** H.69 (iii) for Γ_R = Γ(±i) (norm 1.1292) and H.70 (0.09819 on B₁, 0.001956 on B₂,
-     0.06337 on B₃): the factors on B₂ and B₃ have Γ_R = Γ(±i), which needs the two-dimensional model (stage 2c);
-     the B₁ number needs the deck-invariant classes of B₁ in the normalisation of `../entry/heisen.py`.
+     (Γ(−1), Γ(1)) and Γ_R = Γ(−1): |V| = 4·10⁻¹¹ even for random cover classes and staircases.
+     (Γ(−1), Γ(1)) and Γ_R = Γ(1), **on deck-invariant classes** (`invb3.py`; invariant dimensions 2, 6, 38, 4;
+     deck operators involutive, commuting and d_H-equivariant to 5·10⁻¹⁴; for the H.67 configuration they give the
+     reference dimensions 2, 6, 4, 4): two random sections of L¹⁵ on B₃ of norm one give |V| = 6.88 and 0.737, the
+     line values obeying the deck relation to 2·10⁻¹⁴; ϑ_L¹⁵ gives 3·10⁻¹⁴. So the vanishing "for every staircase"
+     claimed in H.69 (iii) **fails** for this case; the paper now states the corrected counts (H.69 (iv): 208 trees
+     vanish for every staircase by (ii)–(iii); H.70 (i): 352, plus 16 that vanish on the symmetric staircases and
+     enter the Heisenberg pencil only at order t³, so C₂ is unchanged).
+   - **Γ(±i) and H.70, rerun with the original two-dimensional-model programs** (`../entry/b3general.py`,
+     `../entry/heisen.py`, R1 = −1): 1.129227 for ϑ_L¹⁵ (H.69 (iii)); leading factors 0.09819, 0.001956, 0.06337
+     for both curve combinations (H.70). The general evaluator does not yet treat Γ(±i).
+   - **Independent check of the Γ(±i) values** by the general evaluator: needs stage 2c. Only the exit and fall
+     class spaces see Γ_R (the (0, j) components of the fall cocycle are diagonal), so 2c can import those class
+     spaces from the two-dimensional model and evaluate the rest of the tree here.
    (c) Next: the two-dimensional model for Γ(±i) (`../twocurve/`), invariant classes, then H.70.
 3. **The block (3,0,3)**, with (3,3,0) from it by the reshuffle.
 4. **The rank test** against the mirror count, sector by sector.

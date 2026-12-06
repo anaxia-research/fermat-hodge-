@@ -139,6 +139,7 @@ def classes(GR, GQ=-1, n=-19):
     exp_ = np.zeros((36, ex.shape[1]), complex); exp_[to_prod(Be_, 6, 6)] = ex
     return Kp.reshape(abs(d1), abs(d2), -1), exp_.reshape(6, 6, -1)
 res = {}
+CLS = {}
 aP = deck.alpha({1: 1})
 def e1(l, xi, d=4):
     mu, nu = l.real, l.imag; return np.exp(-2j * pi * nu * d * xi - 1j * pi * nu * d * mu + pi * nu * d * nu)
@@ -152,7 +153,7 @@ def line_check(W):
             errs.append(np.linalg.norm(val - a * e1(l, c) * W[:, j]) / max(np.linalg.norm(W), 1e-300))
     return max(errs)
 for GR, name in [x for x in ((1, '1'), (-1, '-1'), (1j, 'i'), (-1j, '-i')) if x[1] in _os.environ.get('RLIST', '1,-1,i,-i').split(',')]:
-    Kr, Er = classes(GR)
+    Kr, Er = classes(GR); CLS[name] = (Kr, Er)
     log('R = Gamma(%s): exit classes %d, fall classes %d on B3' % (name, Er.shape[2], Kr.shape[2]))
     for tag, Th in (('theta15', T15), ('odd', Todd)):
         def contract(A, G):
@@ -170,4 +171,5 @@ for GR, name in [x for x in ((1, '1'), (-1, '-1'), (1j, 'i'), (-1j, '-i')) if x[
             res['%s|%s|%s' % (name, tag, hname)] = dict(norm_line0=float(n0), norm_all=float(np.linalg.norm(W)), deck=chk,
                                                          shape=list(W.shape[:4]))
             log('  %-8s %s: |W| on line 0 = %.6e (all lines %.3e), deck relation %.1e' % (tag, hname, n0, np.linalg.norm(W), chk))
+np.savez('b3pieces.npz', Al=Al, Be=Be, Ga=Ga, De=De, Sinv=Sinv, Xinv=Xinv, **{'K_' + k: v[0] for k, v in CLS.items()}, **{'E_' + k: v[1] for k, v in CLS.items()})
 json.dump(res, open('b3general_%s.json' % _os.environ.get('RLIST', 'all').replace(',', '_'), 'w'), indent=1)

@@ -1,0 +1,73 @@
+{
+ "Gamma(1) prime(D psi) part O, |psi| = -1": 3.1350131176223354e-16,
+ "Gamma(1) eps(D psi) part O, |psi| = -1": 3.1350131176223354e-16,
+ "Gamma(1) prime(D psi) part H1, |psi| = 0": 4.466574131924437e-17,
+ "Gamma(1) prime(D psi) part N, |psi| = 0": 1.2955668625657753e-15,
+ "Gamma(1) eps(D psi) part H1, |psi| = 0": 4.466574131924437e-17,
+ "Gamma(1) eps(D psi) part N, |psi| = 0": 1.2955668625657753e-15,
+ "Gamma(1) prime: root_product(x, y) = root(x.y)": 1.0269096442248838e-12,
+ "Gamma(1) eps: root_product(x, y) = root(x.y)": 1.0784790590893083e-12,
+ "Gamma(1) eps parts N, H1 = peps_product": 0.0,
+ "Gamma(1) classes of degree 0": {
+  "classes": 4,
+  "O": {
+   "rank_prime": 4,
+   "rank_eps": 4,
+   "sign": 1,
+   "rel_diff_after_sign": 6.67324915169165e-17
+  },
+  "rank_prime_all_parts": 4
+ },
+ "Gamma(1) classes of degree 1": {
+  "classes": 8,
+  "H1": {
+   "rank_prime": 4,
+   "rank_eps": 4,
+   "sign": 1,
+   "rel_diff_after_sign": 4.433600720449378e-17
+  },
+  "N": {
+   "rank_prime": 4,
+   "rank_eps": 4,
+   "sign": 1,
+   "rel_diff_after_sign": 0.0
+  },
+  "rank_prime_all_parts": 8
+ },
+ "Gamma(-1) prime(D psi) part O, |psi| = -1": 1.8031940480187107e-16,
+ "Gamma(-1) eps(D psi) part O, |psi| = -1": 1.8031940480187107e-16,
+ "Gamma(-1) prime(D psi) part H1, |psi| = 0": 1.9627557221381925e-18,
+ "Gamma(-1) prime(D psi) part N, |psi| = 0": 1.2741749723150019e-16,
+ "Gamma(-1) eps(D psi) part H1, |psi| = 0": 1.9627557221381925e-18,
+ "Gamma(-1) eps(D psi) part N, |psi| = 0": 1.2741749723150019e-16,
+ "Gamma(-1) prime: root_product(x, y) = root(x.y)": 2.115841683239527e-12,
+ "Gamma(-1) eps: root_product(x, y) = root(x.y)": 2.063258449221238e-12,
+ "Gamma(-1) eps parts N, H1 = peps_product": 0.0,
+ "Gamma(-1) classes of degree 0": {
+  "classes": 4,
+  "O": {
+   "rank_prime": 4,
+   "rank_eps": 4,
+   "sign": 1,
+   "rel_diff_after_sign": 9.437399455417085e-17
+  },
+  "rank_prime_all_parts": 4
+ },
+ "Gamma(-1) classes of degree 1": {
+  "classes": 8,
+  "H1": {
+   "rank_prime": 4,
+   "rank_eps": 4,
+   "sign": 1,
+   "rel_diff_after_sign": 1.272600817131544e-16
+  },
+  "N": {
+   "rank_prime": 4,
+   "rank_eps": 4,
+   "sign": 1,
+   "rel_diff_after_sign": 0.0
+  },
+  "rank_prime_all_parts": 8
+ }
+}
+time 49.2s

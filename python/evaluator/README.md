@@ -59,7 +59,14 @@ builds a general evaluator in four checked stages:
      class spaces see Γ_R (the (0, j) components of the fall cocycle are diagonal), so 2c can import those class
      spaces from the two-dimensional model and evaluate the rest of the tree here.
    (c) Next: the two-dimensional model for Γ(±i) (`../twocurve/`), invariant classes, then H.70.
-3. **The block (3,0,3)**, with (3,3,0) from it by the reshuffle.
+3. **The block (3,0,3)**, with (3,3,0) from it by the reshuffle. (a) Census (`stage3/terms_P_101_prime.json`): 19 968
+   trees in 29 shapes. (b) The root projection p′ of Lemma m:lem-rootproj (`cone.root`, `cone.root_product`; the edge
+   i′p′ is `cone.ipp`): p′ is p_ε of the transposed endomorphism on the dual cone, so it reads the components leaving
+   slot −1 (slot (−1,−1) in degree 0 and for H¹(O_Γ), slot (−1,0) for H⁰(N_Γ), the latter shared with p_ε). Checks
+   (`test_root.py`, `test_root.json`), on both curves Γ(±1): p′(Dψ) = 0 to 1.3·10⁻¹⁵ in every part; the product
+   formula agrees with p′ of the formed product to 2·10⁻¹²; on the classes of End(P) (4 in degree 0, 8 in degree 1
+   on the cover) c ↦ p′(i′c) has full rank and equals c ↦ p_ε(i′c) to 1.3·10⁻¹⁶, sign +1, so the two roots are the
+   same isomorphism on cohomology and differ only off the cocycles.
 4. **The rank test** against the mirror count, sector by sector.
 
 The constructions are Deep Bhattacharjee's.

@@ -150,6 +150,57 @@ def peps_product(z, x, P, pts):
                     _collect(parts, key, lt, sgn * arr)
     return parts
 
+ROOTKEY = {
+    # proj -> (i, l, f) -> part.  p_eps reads the components entering slot 0 (augmentation P -> O_Gamma (x) A_0);
+    # p' is p_eps of the transposed element on the dual cone P^v[1], whose slot 0 is A_{-1}^v: it reads the components
+    # leaving slot -1.  The N part, component (-1, 0) of form degree 0, is common to both.
+    'eps': {(0, 0, 0): 'O', (-1, 0, 0): 'N', (0, 0, 1): 'H1'},
+    'prime': {(-1, -1, 0): 'O', (-1, 0, 0): 'N', (-1, -1, 1): 'H1'},
+}
+
+def root_product(z, x, P, pts, proj='prime'):
+    """root projection (p_eps or p') of the product z.x in End(P), P a cone, without forming the product.
+    Parts: 'O' (H^0(O_Gamma), degree 0), 'N' (H^0(N_Gamma)) and 'H1' (H^1(O_Gamma)), degree 1; each a list of
+    (labels, array[..., point]), the values on the lines of Gamma at pts after the torus mean along them.
+    On the components it reads, (Dpsi)|Gamma = dbar(psi|Gamma) (the delta' terms carry s_Gamma), so it is a chain map."""
+    which = P.curve[0]; parts = {}; keys = ROOTKEY[proj]
+    for (i, j), X in z.items():
+        if proj == 'prime' and i != -1: continue
+        for (j2, l), Y in x.items():
+            if j2 != j or (proj == 'eps' and l != 0): continue
+            for c, a, b in X.terms:
+                for c2, a2, b2 in Y.terms:
+                    f = a.deg + b.deg + a2.deg + b2.deg
+                    key = keys.get((i, l, f))
+                    if key is None: continue
+                    u, u2, v, v2 = (a, a2, b, b2) if which == 0 else (b, b2, a, a2)
+                    if u.deg + u2.deg != 0: continue                  # d xi-bar of the normal coordinate restricts to 0
+                    sgn = c * c2 * (-1) ** (b.deg * a2.deg) * (-1) ** ((j - i) * (a2.deg + b2.deg))
+                    lu = B.union(u.labels, u2.labels)
+                    val = B.align(B.values(u, pts), u.labels, lu, 1) * B.align(B.values(u2, pts), u2.labels, lu, 1)
+                    m = B.mean2(v, v2); lv = B.union(v.labels, v2.labels); lt = B.union(lu, lv)
+                    arr = B.align(val, lu, lt, 1) * B.align(m, lv, lt, 0)[..., None]
+                    _collect(parts, key, lt, sgn * arr)
+    return parts
+
+def root(phi, P, pts, proj='prime'):
+    """root projection of one element of End(P): same parts as root_product."""
+    which = P.curve[0]; parts = {}; keys = ROOTKEY[proj]
+    for (i, l), X in phi.items():
+        for c, a, b in X.terms:
+            key = keys.get((i, l, a.deg + b.deg))
+            if key is None: continue
+            u, v = (a, b) if which == 0 else (b, a)
+            if u.deg != 0: continue
+            assert v.d == 0
+            lt = B.union(u.labels, v.labels)
+            _collect(parts, key, lt, c * B.align(B.values(u, pts), u.labels, lt, 1) * B.align(v.data[..., B.C.KM, B.C.NM], v.labels, lt, 0)[..., None])
+    return parts
+
+def ipp(phi, A, Bo, kmax=6):
+    """the edge i'p' of the Kunneth homotopy on a surface where another surface carries h"""
+    return iprime(pprime(phi, A, Bo, kmax), A, Bo, kmax)
+
 def peps(phi, P, pts):
     """p_eps of one element of End(P) (checks): same parts as peps_product."""
     which = P.curve[0]; parts = {}

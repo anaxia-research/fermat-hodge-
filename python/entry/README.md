@@ -16,5 +16,7 @@ of one-dimensional complexes on E₀ (degenerate factors included). The construc
 | `heisen.py` | Heisenberg staircases for the 96 trees; orders and leading coefficients along the pencil (`R1=-1 RB="-1,1j,(-0-1j)" python3 heisen.py`): Proposition H.70 |
 | `c1test.py` | The factor on B₁ for Γ_P = Γ(−1) with random and translated staircases (`python3 c1test.py -1`) |
 | `reflection.py` | The reflection rule: parities of the class spaces, the split 120 + 105 of H⁰(L¹⁵), rank 0 on the even part and 28 on the odd part |
+| `reshuffle.py` | The Bhattacharjee reshuffle: the exchange of B₂ and B₃ matches the 384 configurations of the blocks (3,0,3) and (3,3,0) with p′ at the root (run `PROJ=prime python3 corner_trees.py P 101` and `P 110` in `../block` first): Proposition H.72 |
+| `irotation.py` | The generator of μ₄ on theta functions of degree d of E₀: the inverse discrete Fourier transform, multiplicative, with the closed-form character multiplicities; characters of the class spaces (run after `b3factor.py`): Remark H.73 |
 
 Requirements: NumPy, SciPy and the modules of `../twocurve/`. Run order: `b3factor.py odd`, `check_equiv.py`, `reflection.py`.

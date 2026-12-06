@@ -193,3 +193,10 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Heisenberg.survivors
 #print axioms HodgeClosure.Heisenberg.leading_order
 #print axioms HodgeClosure.Heisenberg.ranks
+#print axioms HodgeClosure.Reshuffle.sig_involution
+#print axioms HodgeClosure.Reshuffle.preserves_iff
+#print axioms HodgeClosure.Reshuffle.discriminants
+#print axioms HodgeClosure.Reshuffle.sectors
+#print axioms HodgeClosure.Reshuffle.mult_sum
+#print axioms HodgeClosure.Reshuffle.mult_trace
+#print axioms HodgeClosure.Reshuffle.mult_table

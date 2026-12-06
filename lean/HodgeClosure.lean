@@ -4008,6 +4008,73 @@ theorem ranks : (2 : Nat) = 1 + 1 ∧ (0 : Nat) < 2 := by decide
 
 end Heisenberg
 
+/-! ## Section 48: the Bhattacharjee reshuffle and the frequencies on one curve -/
+
+namespace Reshuffle
+
+/-- The exchange `σ` of `B₂` and `B₃` on the coordinates `z₁, …, z₆` (indices `0, …, 5`): `z₂ ↔ z₃`, `z₅ ↔ z₆`.
+It is an involution and keeps the block `{z₁, z₂, z₃}`, where `i ∈ ℚ(i)` acts by `i`, and the block `{z₄, z₅, z₆}`,
+where it acts by `-i`; so it commutes with the action of `ℚ(i)`. -/
+def sig : List Nat := [0, 2, 1, 3, 5, 4]
+theorem sig_involution : (List.range 6).all (fun j => sig.getD (sig.getD j 0) 0 == j) = true := by decide
+theorem sig_keeps_blocks :
+    (List.range 6).all (fun j => decide (sig.getD j 0 < 3) == decide (j < 3)) = true := by decide
+
+/-- `σ` preserves the diagonal form `θ_h` exactly when `h ∘ σ = h`, that is when `h₂ = h₃` and `h₅ = h₆`; this holds
+for `h = 1` and for `h = (3,1,1,1,1,1)`, and fails for `h = (1,2,1,1,1,1)`. -/
+def preserves (h : List Int) : Bool := (List.range 6).all (fun j => h.getD (sig.getD j 0) 0 == h.getD j 0)
+theorem preserves_split :
+    preserves [1, 1, 1, 1, 1, 1] = true ∧ preserves [3, 1, 1, 1, 1, 1] = true ∧
+      preserves [1, 2, 1, 1, 1, 1] = false := by decide
+theorem preserves_iff (a b c d e f : Int) : preserves [a, b, c, d, e, f] = true ↔ (b = c ∧ e = f) := by
+  simp [preserves, sig, List.range, List.range.loop, List.all, List.getD]
+  constructor
+  · intro h; omega
+  · intro h; omega
+
+/-- The discriminants `-∏ hⱼ` of the two forms kept by `σ`: `-1` (split) and `-3` (not a norm from `ℚ(i)`). -/
+theorem discriminants :
+    -(([1, 1, 1, 1, 1, 1] : List Int).foldl (· * ·) 1) = -1 ∧
+      -(([3, 1, 1, 1, 1, 1] : List Int).foldl (· * ·) 1) = -3 := by decide
+
+/-- On the characters of `μ₄³`, written as exponents of `i` on `(B₁, B₂, B₃)`, `σ` exchanges the last two exponents:
+it carries the sector `(3,0,3)` to `(3,3,0)` and fixes `(0,3,3)`. -/
+def swapChar (c : Nat × Nat × Nat) : Nat × Nat × Nat := (c.1, c.2.2, c.2.1)
+theorem sectors :
+    swapChar (3, 0, 3) = (3, 3, 0) ∧ swapChar (0, 3, 3) = (0, 3, 3) ∧ swapChar (swapChar (3, 0, 3)) = (3, 0, 3) := by
+  decide
+
+/-- On the theta functions of degree `d` of `E₀ = ℂ/ℤ[i]` the generator `(Jf)(z) = e^{-πdz²} f(iz)` of `μ₄` is the
+inverse discrete Fourier transform on the Zak basis.  Its eigenvalues `1, i, -1, -i` have the multiplicities
+`(⌊d/4⌋ + 1, ⌊(d+1)/4⌋, ⌊(d+2)/4⌋, ⌊(d-1)/4⌋)`; they add up to `d`. -/
+def mult (d : Nat) : Nat × Nat × Nat × Nat := (d / 4 + 1, (d + 1) / 4, (d + 2) / 4, (d - 1) / 4)
+theorem mult_sum (d : Nat) (h : 1 ≤ d) : d / 4 + 1 + (d + 1) / 4 + (d + 2) / 4 + (d - 1) / 4 = d := by omega
+
+/-- `J² = (c ↦ -c)`: the eigenvalues `±1` fill the even part, of dimension `⌊d/2⌋ + 1`, and `±i` the odd part. -/
+theorem mult_even_odd (d : Nat) (h : 1 ≤ d) :
+    d / 4 + 1 + (d + 2) / 4 = d / 2 + 1 ∧ (d + 1) / 4 + (d - 1) / 4 = (d - 1) / 2 := by omega
+
+/-- The trace of `J` is the Gauss sum `d^{-1/2} Σ_c e^{2πic²/d} = (1+i)(1+i^{-d})/2`, with real and imaginary parts
+`(1,1), (1,0), (0,0), (0,1)` for `d ≡ 0, 1, 2, 3 (mod 4)`; the multiplicities reproduce it. -/
+def gaussRe (d : Nat) : Nat := if d % 4 ≤ 1 then 1 else 0
+def gaussIm (d : Nat) : Nat := if d % 4 = 0 ∨ d % 4 = 3 then 1 else 0
+theorem mult_trace (d : Nat) (h : 1 ≤ d) :
+    d / 4 + 1 = (d + 2) / 4 + gaussRe d ∧ (d + 1) / 4 = (d - 1) / 4 + gaussIm d := by
+  unfold gaussRe gaussIm
+  constructor <;> split <;> omega
+
+/-- The multiplicities for `d = 1, …, 8`, as computed from values at random points (`python/entry/irotation.py`). -/
+theorem mult_table : (List.range 8).map (fun j => mult (j + 1)) =
+    [(1, 0, 0, 0), (1, 0, 1, 0), (1, 1, 1, 0), (2, 1, 1, 0), (2, 1, 1, 1), (2, 1, 2, 1), (2, 2, 2, 1), (3, 2, 2, 1)] := by
+  decide
+
+/-- The class spaces on one curve split into characters: the entries and exits in `H⁰(6)` as `(2,0,2,0)`, the step
+complement of `g₄` in `H⁰(4)` as `(2,0,1,0)` and `g₄` as `(0,1,0,0)`; the last two add up to the multiplicities of
+`H⁰(4)`. -/
+theorem class_chars : 2 + 0 + 2 + 0 = 4 ∧ 2 + 0 + 1 + 0 = 3 ∧ (2 + 0, 0 + 1, 1 + 0, 0 + 0) = mult 4 := by decide
+
+end Reshuffle
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

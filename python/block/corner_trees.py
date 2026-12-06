@@ -1,4 +1,5 @@
-"""Record the decorated trees that survive the corner-and-form-degree rule (block/corners.py), with their B3 factors."""
+"""Record the decorated trees that survive the corner-and-form-degree rule (block/corners.py), with their B3 factors.
+Usage: python3 corner_trees.py P 101 (block (3,0,3)); PROJ=prime forces the root projection p' (Lemma m:lem-rootproj)."""
 import sys, itertools, json
 import os as _os; _H = _os.path.dirname(_os.path.abspath(__file__)); sys.path.insert(0, _os.path.join(_H, '..')); sys.path.insert(0, _H)
 import long_paths as lp
@@ -82,7 +83,7 @@ if __name__ == '__main__':
             for start in range(n):
                 if cyc[start][0] != 'T' or cyc[start][2] != base: continue
                 rot = cyc[start:-1] + cyc[:start] + [cyc[start]]
-                proj = 'eps' if rot[0][1] == lp.KK else 'prime'
+                proj = _os.environ.get('PROJ', 'eps' if rot[0][1] == lp.KK else 'prime')
                 opts = [lp.step_options(rot[i], rot[i + 1], zeta) for i in range(n)]
                 for choice in itertools.product(*opts):
                     for (r, X, dL, T, rootc) in trees_C(rot, zeta, target, choice, proj):
@@ -90,7 +91,7 @@ if __name__ == '__main__':
                         found.append(dict(key=list(key), zeta={k: [str(x) for x in v] for k, v in zeta.items()}, rot=[list(map(str, p)) for p in rot],
                                           steps=[list(map(list, c)) for c in choice], r=r, X=X, dL=dL, tree=show(T), B3=show(T, 2), root=str(rootc)))
     print(base, target, 'surviving terms:', len(found))
-    json.dump(found, open(f'terms_{base}_{sys.argv[2]}.json', 'w'))
+    json.dump(found, open(f'terms_{base}_{sys.argv[2]}_{_os.environ.get("PROJ", "auto")}.json', 'w'))
     from collections import Counter
     cnt = Counter((f['B3'], tuple(f['zeta'][nm][2] for nm in sorted(f['zeta'])), str(f['steps'][-1][0])) for f in found)
     for (b3, z3, st), m in cnt.most_common(12): print(m, 'B3 curves (P,Q,R)=', z3, 'B3 factor:', b3)

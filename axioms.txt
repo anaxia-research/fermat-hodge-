@@ -1,4 +1,4 @@
-608 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+629 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -146,3 +146,10 @@
 'HodgeClosure.Heisenberg.survivors' does not depend on any axioms
 'HodgeClosure.Heisenberg.leading_order' does not depend on any axioms
 'HodgeClosure.Heisenberg.ranks' does not depend on any axioms
+'HodgeClosure.Reshuffle.sig_involution' depends on axioms: [propext]
+'HodgeClosure.Reshuffle.preserves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Reshuffle.discriminants' does not depend on any axioms
+'HodgeClosure.Reshuffle.sectors' does not depend on any axioms
+'HodgeClosure.Reshuffle.mult_sum' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Reshuffle.mult_trace' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Reshuffle.mult_table' does not depend on any axioms

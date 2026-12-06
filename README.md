@@ -1,18 +1,18 @@
-<p align="center"><img src="assets/banner.svg" alt="Hodge Conjecture for Abelian Varieties" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Hodge Classes on Abelian Varieties: Algebraicity of Weil Classes and Reduction to (F2) and (F3′)" width="100%"></p>
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-328_theorems-7c5cff" alt="Lean 4: 328 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-339_theorems-7c5cff" alt="Lean 4: 339 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-# Hodge Conjecture for Abelian Varieties: Lean 4 Formalization
+# Hodge Classes on Abelian Varieties: Lean 4 Formalization
 
 Lean 4 formalization and machine checks for the paper
 
-**Hodge Conjecture for Abelian Varieties**
+**Hodge Classes on Abelian Varieties: Algebraicity of Weil Classes and Reduction to (F2) and (F3′)**
 
 ## Authors
 
@@ -78,6 +78,7 @@ Lean 4 formalization and machine checks for the paper
 | Form degrees and corners: components (source Koszul slot, target slot, form degree) tracked on every surface, with Mumford's index theorem for degenerate and indefinite forms; surviving root configurations 3976 → 2560 → 960 → 360 on each type of length eight, 143,392 → 8,608 on length twelve; based at P no tree reaches the block (3,3,0), so the two trees above vanish. Flat directions: on surfaces with curves Γ(±1) every edge complex is a tensor product of one-dimensional Koszul–Dolbeault complexes, the perturbed retraction is the tensor product, and the homotopies are closed forms. The third surface factor of the term p(h₃(x₁h₁(x₂h₁(x₃h₂(x₄h₂(x₅h₃(x₆x₇))))))x₈) (block (3,0,3), ζ_R = (i,i,1)) computed end to end: it lies in H⁰(N_{Γ_P}) and vanishes on the half of H⁰(L¹⁵) even under the reflection ξ₁ ↦ −ξ₁, so for staircases of powers of ϑ_L the term is zero; on the odd half it has rank 28 (norm 0.74081 on one line for ϑ_L¹³ s_P s_Q) | none | proved and computed (Propositions H.65–H.67, Remark H.68; [`python/block/corners.py`](python/block/corners.py), [`python/entry/`](python/entry); Lean `B3Factor.*`); the factors on B₁ and B₂, the other 383 trees of the block; no entry of C_q is complete |
 | The factors on B₁ and B₂ and the other 383 trees of the block (3,0,3) on the paths of type 8A based at P (Künneth homotopy with ξ₁ first): all 384 trees share one shape; on B₁, B₂ the factor is the identity coefficient c of Ext⁰(K_P, K_Q) times [x₈]; c₁ = 0 for every staircase when Γ_P = Γ(1) on B₁, and parity conditions otherwise; on B₃ the factor vanishes for every staircase when (Γ_P, Γ_Q) = (Γ(−1), Γ(1)), and for Γ_R = Γ(±i) it does not vanish even for ϑ_L¹⁵ (norm 1.1292). 288 trees vanish for every staircase (this term and the 8 trees of the realisation ζ_R = (1,i,i) among them); for staircases of powers of ϑ_L all 384 vanish | none | proved and computed (Proposition H.69; [`python/entry/b12factor.py`](python/entry/b12factor.py), [`python/entry/b3general.py`](python/entry/b3general.py); Lean `Block303.*`); 96 trees with odd staircase components; the paths of type 12 |
 | Heisenberg staircases x(t) = ϑ_Lⁿ + t T_y ϑ_Lⁿ (translation in the theta group by a point of order n): 368 of the 384 trees vanish for every staircase (point classes at points of order two on B₁); the other 16 (Γ_R = Γ(−1), Γ(∓i), Γ(±i) on B₁, B₂, B₃) are t² C₂ + O(t³) with C₂ ≠ 0, leading factors 0.09819, 0.001956, 0.06337 — the first nonzero terms of C_q; on the exceptional divisor of the blow-up of the staircase space along the zero locus the block has rank 2, at the ϑ-power staircase rank 0 | none | computed (Proposition H.70, Remark H.71; [`python/entry/heisen.py`](python/entry/heisen.py); Lean `Heisenberg.*`); the bumps against im C₂ after the character projection; equivariance of the staircase |
+| The Bhattacharjee reshuffle: exchanging B₂ and B₃ commutes with ℚ(i), carries the sector (3,0,3) to (3,3,0), and preserves θ_h exactly when h₂ = h₃, h₅ = h₆ (so for h = 1 and the non-split h = (3,1,1,1,1,1)); with p′ at the root the blocks have 19 968 and 18 176 trees but the same 384 configurations, matched one to one, over 144 realisations (4 fixed); the counts differ only through the order of the Künneth homotopy, so only (3,0,3) is evaluated and the bump system splits into even and odd halves. The Bhattacharjee bump-nullification test (Remark H.73) decides the first obstruction on the paths of type 8A at h = 1; on one curve the generator of μ₄ is the inverse discrete Fourier transform, so the character multiplicities are (⌊d/4⌋+1, ⌊(d+1)/4⌋, ⌊(d+2)/4⌋, ⌊(d−1)/4⌋). The test has not been run; no cancellation is claimed | none | proved; computed (Proposition H.72, Remark H.73; [`python/entry/reshuffle.py`](python/entry/reshuffle.py), [`python/entry/irotation.py`](python/entry/irotation.py)) |
 | The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among images of mixed complexes through a correspondence with E₀ × E₀ | Buskin, Huybrechts, Imai | proved (Proposition H.61); the stamp is not constructed |
 | What a lamp stamp must contain: on S × C × C^∨ every line bundle is an exterior product (H¹(S, O) = 0), and every complex built from exterior products F ⊠ G has Chern character with no component in T(S) ⊗ H*(C × C^∨), where the Kuga–Satake class has one; so no complex of line bundles or exterior products is a lamp stamp, anywhere in the family. The candidates at σ₀ are images, under the Fourier–Mukai functor of a correspondence with A = E₀ × E₀, of complexes of line bundles on A × C₀ × C₀^∨ that use divisors mixing the factors | none | proved (Proposition H.62; counts in Lean `LampMust.lamp_counts`); the Ext groups of the candidates are not computed |
 
@@ -111,14 +112,14 @@ mirror counts of the Bhattacharjee mirror stamps.
 | | |
 |---|---|
 | Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 44 sections |
-| Theorems | 328 |
+| Theorems | 339 |
 | Definitions | 505 |
 | Lines | about 4,100 |
-| Theorems audited | 608 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 629 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
-| Python | 104 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface), the equivariant ladder in [`python/eqladder/`](python/eqladder), the decisive terms in [`python/block/`](python/block) and the third surface factor in [`python/entry/`](python/entry) |
+| Python | 106 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface), the equivariant ladder in [`python/eqladder/`](python/eqladder), the decisive terms in [`python/block/`](python/block) and the third surface factor in [`python/entry/`](python/entry) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -212,6 +213,10 @@ main theorems.
 | 42. Equivariant ladder | The ranks of the 64 sectors add up to the ladder (1, 12, 57, 112, 57, 12, 1) and the bounds U_ξ to −20 (`EqLadder.ladder_by_sector`); U_ξ vanishes when a coordinate is 1 and U_ξ = U_{(2,2,2)−ξ} (`EqLadder.zero_and_serre`); the values (`EqLadder.values`); the sums 32, −32, 28, −40 over G[2] and U₊ = 116, U₋ = −136 (`EqLadder.two_torsion_sums`); the Koszul sector values: total −114, Serre symmetric, 32 over the bound (`EqLadder.natural_fails`); the Gram matrix at ι as a product of surface entries (`EqLadder.gram6_entries`); the window forces χ_ι = 322 (`EqLadder.iota_forced`) |
 | 43. Order-two twists | From the seven values χ_g of the witness, the eight coset sums 20, −36, −36, 28, −38, 28, 28, −108 meet the bounds with three equalities, and χ_ι = 322 (`EqTwist.witness_meets_bounds`); the seven windows |U_g − χ_g| ≤ 94 (`EqTwist.witness_windows`); ⋀²V has dimension 66, its sectors permuting (0,3,3) dimension 16 and those permuting (0,0,2) dimension 6, and the kernels 2 and 1 add up to 9 = 66 − 57 (`EqTwist.obstruction_sectors`) |
 | 44. Decisive terms | The two trees reaching the block (3,3,0) on the path of length eight land in block degrees (1,1,0), with 2, 1, 3 and 1, 2, 3 homotopies on B₁, B₂, B₃ (`Decisive.decisive_degrees`) |
+| 45. Third surface factor | The degree count on B₃, the four degenerate forms, the fall and step dimensions, the class dimensions 2, 6, 4, 4 and the split 120 + 105 of H⁰(L¹⁵) under the reflection (`B3Factor.b3_degree`, `B3Factor.reflection_split`) |
+| 46. Block (3,0,3) | The census 8 · 48 = 384 trees and the surfaces that kill them, 192 + 96 + 96 (`Block303.census`) |
+| 47. Heisenberg staircases | 368 + 16 = 384 trees and the orders 1 + 1 + 0 = 2 of the leading term (`Heisenberg.survivors`, `Heisenberg.leading_order`) |
+| 48. Reshuffle | The exchange σ of B₂ and B₃ is an involution keeping the two blocks of coordinates, preserves θ_h exactly when h₂ = h₃ and h₅ = h₆ (`Reshuffle.preserves_iff`), with discriminants −1 and −3 in the two cases used, and carries the sector (3,0,3) to (3,3,0) (`Reshuffle.sectors`); the character multiplicities on one curve add up to d, split as J² requires and reproduce the Gauss sum (`Reshuffle.mult_trace`), and match the computed values for d ≤ 8 (`Reshuffle.mult_table`) |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -258,6 +263,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The rule of form degrees and corners; the model with flat directions; the third surface factor of one decisive term and its reflection rule | `B3Factor.b3_degree`, `B3Factor.fall_dim`, `B3Factor.reflection_split`; [`python/entry/`](python/entry), [`python/block/corners.py`](python/block/corners.py) | Propositions H.65–H.67, Remark H.68 |
 | Deep Bhattacharjee | The factors on the other surfaces and the census of the block (3,0,3) | `Block303.census`, `Block303.parity_rule`; [`python/entry/b12factor.py`](python/entry/b12factor.py), [`python/entry/b3general.py`](python/entry/b3general.py) | Proposition H.69 |
 | Deep Bhattacharjee | Heisenberg staircases and the blow-up of the space of staircases along the zero locus of the block (his global covering and resolution picture) | `Heisenberg.survivors`, `Heisenberg.leading_order`; [`python/entry/heisen.py`](python/entry/heisen.py) | Proposition H.70, Remark H.71 |
+| Deep Bhattacharjee | The Bhattacharjee reshuffle of the blocks (3,0,3) and (3,3,0) and the Bhattacharjee bump-nullification test, with the frequencies of theta functions on one curve | `Reshuffle.preserves_iff`, `Reshuffle.sectors`, `Reshuffle.mult_trace`; [`python/entry/reshuffle.py`](python/entry/reshuffle.py), [`python/entry/irotation.py`](python/entry/irotation.py) | Proposition H.72, Remark H.73 |
 | Deep Bhattacharjee | The decisive terms on one path: the trees of the three decisive blocks and their surface factors; the second edge on B₃ | `Decisive.decisive_degrees`; [`python/block/`](python/block) | Proposition H.63, Remark H.64 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 

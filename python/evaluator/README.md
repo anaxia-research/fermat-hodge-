@@ -48,7 +48,14 @@ builds a general evaluator in four checked stages:
    - **Γ(±i) and H.70, rerun with the original two-dimensional-model programs** (`../entry/b3general.py`,
      `../entry/heisen.py`, R1 = −1): 1.129227 for ϑ_L¹⁵ (H.69 (iii)); leading factors 0.09819, 0.001956, 0.06337
      for both curve combinations (H.70). The general evaluator does not yet treat Γ(±i).
-   - **Independent check of the Γ(±i) values** by the general evaluator: needs stage 2c. Only the exit and fall
+   - **Stage 2c (`stage2c.py`, `stage2c_result.json`).** For Γ_R = Γ(±i) only the exit and fall classes see Γ_R (the
+     fall enters through its components from slot 0 of R, built from the class with s_Q alone), so these class
+     spaces come from the two-dimensional model and the rest of the tree is evaluated here. Against the formula of
+     `../entry/b3general.py` for (Γ(1), Γ(−1)): 6.8·10⁻¹⁰, 7.6·10⁻¹⁰, 7.0·10⁻¹⁰, 5.3·10⁻¹⁰ (Γ(i), Γ(−i); ϑ_L¹⁵, odd),
+     sign −1 as for H.67. The 16 open trees, (Γ(−1), Γ(1)) and Γ_R = Γ(±i) on B₃, invariant classes, random sections
+     of L¹⁵ on B₃: |V| = 0.444 and 0.329 (deck relation 10⁻¹⁴); on ϑ_L¹⁵ 1·10⁻¹⁰ and 4·10⁻¹⁰. So their B₃ factor does
+     not vanish for general staircases; it does vanish at t = 0 of the Heisenberg pencil.
+   - Earlier note: Only the exit and fall
      class spaces see Γ_R (the (0, j) components of the fall cocycle are diagonal), so 2c can import those class
      spaces from the two-dimensional model and evaluate the rest of the tree here.
    (c) Next: the two-dimensional model for Γ(±i) (`../twocurve/`), invariant classes, then H.70.

@@ -1,0 +1,18 @@
+[  369.8s]     chunk of the fall done
+[  369.9s] A  R = Gamma(i) theta15  generic vs b3general: rel diff 6.82e-10 (sign -1), |V| 1.028e+02
+[  651.4s]     chunk of the fall done
+[  651.4s] A  R = Gamma(i) odd      generic vs b3general: rel diff 7.55e-10 (sign -1), |V| 3.646e+01
+[  982.3s]     chunk of the fall done
+[  982.4s] A  R = Gamma(-i) theta15  generic vs b3general: rel diff 7.01e-10 (sign -1), |V| 1.138e+02
+[ 1274.8s]     chunk of the fall done
+[ 1274.8s] A  R = Gamma(-i) odd      generic vs b3general: rel diff 5.33e-10 (sign -1), |V| 3.098e+01
+[ 1293.1s] B  R = Gamma(i): fall classes 2 on B3, degrees (-42, -38)
+[ 1920.6s]     chunk of the fall done
+[ 1920.6s] B  (P,Q,R) = (G(-1),G(1),G(i)) random_inv |V| on the four lines = 4.441e-01
+[ 2282.1s]     chunk of the fall done
+[ 2282.1s] B  (P,Q,R) = (G(-1),G(1),G(i)) theta15    |V| on the four lines = 1.028e-10
+[ 2295.6s] B  R = Gamma(-i): fall classes 2 on B3, degrees (-42, -38)
+[ 2994.9s]     chunk of the fall done
+[ 2994.9s] B  (P,Q,R) = (G(-1),G(1),G(-i)) random_inv |V| on the four lines = 3.290e-01
+[ 3373.1s]     chunk of the fall done
+[ 3373.1s] B  (P,Q,R) = (G(-1),G(1),G(-i)) theta15    |V| on the four lines = 3.863e-10

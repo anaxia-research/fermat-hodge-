@@ -106,24 +106,25 @@ def tree(P, Q, R, sig, ee, eta, x8, Theta):
         V = V + K.finish(K.peps_product(z, x8, P, PTS), ()).get('N', 0)
     return np.atleast_1d(V)
 
-res = {}
-nm = {0: 'G(1)', 1: 'G(-1)'}
-for (wP, wQ, wR), stairs in (((0, 1, 0), ()), ((1, 0, 0), ('random_inv', 'random_inv', 'theta15')), ((1, 0, 1), ('random_inv',))):
-    tag = '(P,Q,R) = (%s,%s,%s)' % (nm[wP], nm[wQ], nm[wR])
-    P = K.cone(-1, wP, g4); Q = K.cone(-1, wQ, g4); R = K.cone(18, wR, g4); L0, L15 = K.line(0), K.line(15)
-    be, Ne, ce = invariant_classes(P, L0, 1); bx, Nx, cx = invariant_classes(L15, R, 0); bs, Ns, cs = invariant_classes(Q, P, 1)
-    Ks, Uf, cf = fall_inv(R, Q, wR, wQ)
-    r = dict(invariant_dims=dict(entry=Ne.shape[1], exit=Nx.shape[1], fall=Uf.shape[1], step=Ns.shape[1]),
-             checks=dict(entry=ce, exit=cx, step=cs, fall_involution=cf), runs=[])
-    log(tag, r['invariant_dims'], r['checks'])
-    for st in stairs:
-        Theta = stair_inv(15) if st == 'random_inv' else Th15 / np.linalg.norm(Th15)
-        rv = lambda N: N @ (rng.normal(size=N.shape[1]) + 1j * rng.normal(size=N.shape[1]))
-        sig = as_elem(be, rv(Ne)); ee = as_elem(bx, rv(Nx)); x8 = K.iprime(as_elem(bs, rv(Ns)), Q, P)
-        eta = K.iprime(fall_elem(Ks, Uf, R, Q, rng.normal(size=Uf.shape[1]) + 1j * rng.normal(size=Uf.shape[1])), R, Q)
-        V = tree(P, Q, R, sig, ee, eta, x8, Theta)
-        # control: the same inputs with the step replaced by a non-invariant class
-        r['runs'].append(dict(staircase=st, V_lines=[[float(v.real), float(v.imag)] for v in V], norm=float(np.linalg.norm(V))))
-        log('  %-10s |V| on the four lines = %.3e' % (st, np.linalg.norm(V)))
-    res[tag] = r
-    json.dump(res, open('invb3_result.json', 'w'), indent=1)
+if __name__ == '__main__':
+    res = {}
+    nm = {0: 'G(1)', 1: 'G(-1)'}
+    for (wP, wQ, wR), stairs in (((0, 1, 0), ()), ((1, 0, 0), ('random_inv', 'random_inv', 'theta15')), ((1, 0, 1), ('random_inv',))):
+        tag = '(P,Q,R) = (%s,%s,%s)' % (nm[wP], nm[wQ], nm[wR])
+        P = K.cone(-1, wP, g4); Q = K.cone(-1, wQ, g4); R = K.cone(18, wR, g4); L0, L15 = K.line(0), K.line(15)
+        be, Ne, ce = invariant_classes(P, L0, 1); bx, Nx, cx = invariant_classes(L15, R, 0); bs, Ns, cs = invariant_classes(Q, P, 1)
+        Ks, Uf, cf = fall_inv(R, Q, wR, wQ)
+        r = dict(invariant_dims=dict(entry=Ne.shape[1], exit=Nx.shape[1], fall=Uf.shape[1], step=Ns.shape[1]),
+                 checks=dict(entry=ce, exit=cx, step=cs, fall_involution=cf), runs=[])
+        log(tag, r['invariant_dims'], r['checks'])
+        for st in stairs:
+            Theta = stair_inv(15) if st == 'random_inv' else Th15 / np.linalg.norm(Th15)
+            rv = lambda N: N @ (rng.normal(size=N.shape[1]) + 1j * rng.normal(size=N.shape[1]))
+            sig = as_elem(be, rv(Ne)); ee = as_elem(bx, rv(Nx)); x8 = K.iprime(as_elem(bs, rv(Ns)), Q, P)
+            eta = K.iprime(fall_elem(Ks, Uf, R, Q, rng.normal(size=Uf.shape[1]) + 1j * rng.normal(size=Uf.shape[1])), R, Q)
+            V = tree(P, Q, R, sig, ee, eta, x8, Theta)
+            # control: the same inputs with the step replaced by a non-invariant class
+            r['runs'].append(dict(staircase=st, V_lines=[[float(v.real), float(v.imag)] for v in V], norm=float(np.linalg.norm(V))))
+            log('  %-10s |V| on the four lines = %.3e' % (st, np.linalg.norm(V)))
+        res[tag] = r
+        json.dump(res, open('invb3_result.json', 'w'), indent=1)

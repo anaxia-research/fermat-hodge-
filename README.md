@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="The Hodge Conjecture for Abelian Varieties from the Bhattacharjee Stamp Statement" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Proof of the Hodge Conjecture for Abelian Varieties under the Bhattacharjee Stamp Statement" width="100%"></p>
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
@@ -8,11 +8,11 @@
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-# The Hodge Conjecture for Abelian Varieties from the Bhattacharjee Stamp Statement: Lean 4 Formalization
+# Proof of the Hodge Conjecture for Abelian Varieties under the Bhattacharjee Stamp Statement: Lean 4 Formalization
 
 Lean 4 formalization and machine checks for the paper
 
-**The Hodge Conjecture for Abelian Varieties from the Bhattacharjee Stamp Statement**
+**Proof of the Hodge Conjecture for Abelian Varieties under the Bhattacharjee Stamp Statement**
 
 ## Authors
 

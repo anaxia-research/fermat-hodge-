@@ -1,0 +1,14 @@
+{
+ "a_idempotent_commutes": true,
+ "dim_H1C": 16,
+ "a_KS_preserves": true,
+ "b_u2_central_anticommutes": true,
+ "c_commutes_J_and_right_mults": true,
+ "d_u_reverses_KS": true,
+ "d_u_squared_is_inversion": true,
+ "e_KS_e2_equals": "KS_e1 J",
+ "e_fixed_space_dim": 8,
+ "e_W_plus_JW_is_everything": true,
+ "e_diagonal_on_eight_lines": true,
+ "negative_part_J_linear": true
+}

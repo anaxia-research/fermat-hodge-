@@ -1,0 +1,46 @@
+{
+ "witt_one dx*,dy* sign +1": {
+  "right_type": true,
+  "prop_X1": true,
+  "prop_Xi": false
+ },
+ "witt_one dx*,dy* sign -1": {
+  "right_type": false,
+  "prop_X1": false,
+  "prop_Xi": false
+ },
+ "witt_one dy,-dx sign +1": {
+  "right_type": true,
+  "prop_X1": false,
+  "prop_Xi": true
+ },
+ "witt_one dy,-dx sign -1": {
+  "right_type": false,
+  "prop_X1": false,
+  "prop_Xi": false
+ },
+ "witt_one -dy,dx sign +1": {
+  "right_type": true,
+  "prop_X1": false,
+  "prop_Xi": true
+ },
+ "witt_one -dy,dx sign -1": {
+  "right_type": false,
+  "prop_X1": false,
+  "prop_Xi": false
+ },
+ "witt_one dx*,-dy* sign +1": {
+  "right_type": false,
+  "prop_X1": false,
+  "prop_Xi": false
+ },
+ "witt_one dx*,-dy* sign -1": {
+  "right_type": false,
+  "prop_X1": false,
+  "prop_Xi": false
+ },
+ "split": {
+  "prop_X1": true,
+  "prop_Xi": false
+ }
+}

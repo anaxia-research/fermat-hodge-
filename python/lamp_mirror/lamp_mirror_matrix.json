@@ -1,0 +1,475 @@
+{
+ "validation_signed_threefolds": {
+  "dims": [
+   224,
+   1344,
+   7456,
+   10624,
+   7456,
+   1344,
+   224
+  ],
+  "symmetric": [
+   32,
+   1152,
+   2784,
+   2304,
+   2784,
+   1152,
+   32
+  ],
+  "antisymmetric": [
+   192,
+   192,
+   4672,
+   8320,
+   4672,
+   192,
+   192
+  ]
+ },
+ "split_lamp_SxB": {
+  "n": 6,
+  "pieces_on_AxY": 16,
+  "induced_pieces_on_KmxY": 8,
+  "degrees": [
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "dims": [
+   0,
+   40,
+   224,
+   664,
+   960,
+   664,
+   224,
+   40,
+   0
+  ],
+  "symmetric": [
+   0,
+   8,
+   176,
+   344,
+   352,
+   344,
+   176,
+   8,
+   0
+  ],
+  "antisymmetric": [
+   0,
+   32,
+   48,
+   320,
+   608,
+   320,
+   48,
+   32,
+   0
+  ],
+  "chi": 0,
+  "chi_iota": 0,
+  "Ext2": 664,
+  "Ext2_plus": 344,
+  "Ext2_minus": 320,
+  "Ext_negative": 0,
+  "gluing_degree_one": {
+   "same k, signs 0->0": {
+    "pairs": 32,
+    "dim": 48,
+    "sym": 0,
+    "anti": 48,
+    "block_dims": [
+     [
+      0,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 24.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 24.0
+   },
+   "same k, signs 0->1": {
+    "pairs": 32,
+    "dim": 320,
+    "sym": 320,
+    "anti": 0,
+    "block_dims": [
+     [
+      4,
+      4
+     ],
+     [
+      16,
+      16
+     ]
+    ],
+    "dim_on_KmxY": 160.0,
+    "sym_on_KmxY": 160.0,
+    "anti_on_KmxY": 0.0
+   },
+   "other k, signs 0->0": {
+    "pairs": 32,
+    "dim": 0,
+    "sym": 0,
+    "anti": 0,
+    "block_dims": [
+     [
+      0,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 0.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 0.0
+   },
+   "other k, signs 0->1": {
+    "pairs": 32,
+    "dim": 32,
+    "sym": 32,
+    "anti": 0,
+    "block_dims": [
+     [
+      1,
+      1
+     ]
+    ],
+    "dim_on_KmxY": 16.0,
+    "sym_on_KmxY": 16.0,
+    "anti_on_KmxY": 0.0
+   },
+   "same k, signs 1->0": {
+    "pairs": 32,
+    "dim": 0,
+    "sym": 0,
+    "anti": 0,
+    "block_dims": [
+     [
+      0,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 0.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 0.0
+   },
+   "same k, signs 1->1": {
+    "pairs": 32,
+    "dim": 48,
+    "sym": 0,
+    "anti": 48,
+    "block_dims": [
+     [
+      0,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 24.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 24.0
+   },
+   "other k, signs 1->0": {
+    "pairs": 32,
+    "dim": 0,
+    "sym": 0,
+    "anti": 0,
+    "block_dims": [
+     [
+      0,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 0.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 0.0
+   },
+   "other k, signs 1->1": {
+    "pairs": 32,
+    "dim": 0,
+    "sym": 0,
+    "anti": 0,
+    "block_dims": [
+     [
+      0,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 0.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 0.0
+   }
+  },
+  "cross_pair_intersections(dimW,e,m,n_c,n_f)": [
+   [
+    2,
+    0,
+    2,
+    1,
+    1
+   ]
+  ]
+ },
+ "witt_one_lamp_SxCxCv": {
+  "n": 18,
+  "pieces_on_AxY": 64,
+  "induced_pieces_on_KmxY": 32,
+  "degrees": [
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "dims": [
+   0,
+   160,
+   3200,
+   30112,
+   176128,
+   715392,
+   2139648,
+   4880512,
+   8679424,
+   12199616,
+   13654784,
+   12199616,
+   8679424,
+   4880512,
+   2139648,
+   715392,
+   176128,
+   30112,
+   3200,
+   160,
+   0
+  ],
+  "symmetric": [
+   0,
+   32,
+   2624,
+   6560,
+   126720,
+   249344,
+   1259776,
+   2259712,
+   4329728,
+   6397248,
+   6388096,
+   6397248,
+   4329728,
+   2259712,
+   1259776,
+   249344,
+   126720,
+   6560,
+   2624,
+   32,
+   0
+  ],
+  "antisymmetric": [
+   0,
+   128,
+   576,
+   23552,
+   49408,
+   466048,
+   879872,
+   2620800,
+   4349696,
+   5802368,
+   7266688,
+   5802368,
+   4349696,
+   2620800,
+   879872,
+   466048,
+   49408,
+   23552,
+   576,
+   128,
+   0
+  ],
+  "chi": 0,
+  "chi_iota": 0,
+  "Ext2": 30112,
+  "Ext2_plus": 6560,
+  "Ext2_minus": 23552,
+  "Ext_negative": 0,
+  "gluing_degree_one": {
+   "same k, signs 0->0": {
+    "pairs": 128,
+    "dim": 576,
+    "sym": 0,
+    "anti": 576,
+    "block_dims": [
+     [
+      0,
+      0
+     ],
+     [
+      18,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 288.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 288.0
+   },
+   "same k, signs 0->1": {
+    "pairs": 128,
+    "dim": 4352,
+    "sym": 4352,
+    "anti": 0,
+    "block_dims": [
+     [
+      4,
+      4
+     ],
+     [
+      64,
+      64
+     ]
+    ],
+    "dim_on_KmxY": 2176.0,
+    "sym_on_KmxY": 2176.0,
+    "anti_on_KmxY": 0.0
+   },
+   "other k, signs 0->0": {
+    "pairs": 896,
+    "dim": 0,
+    "sym": 0,
+    "anti": 0,
+    "block_dims": [
+     [
+      0,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 0.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 0.0
+   },
+   "other k, signs 0->1": {
+    "pairs": 896,
+    "dim": 896,
+    "sym": 896,
+    "anti": 0,
+    "block_dims": [
+     [
+      1,
+      1
+     ]
+    ],
+    "dim_on_KmxY": 448.0,
+    "sym_on_KmxY": 448.0,
+    "anti_on_KmxY": 0.0
+   },
+   "same k, signs 1->0": {
+    "pairs": 128,
+    "dim": 0,
+    "sym": 0,
+    "anti": 0,
+    "block_dims": [
+     [
+      0,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 0.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 0.0
+   },
+   "same k, signs 1->1": {
+    "pairs": 128,
+    "dim": 576,
+    "sym": 0,
+    "anti": 576,
+    "block_dims": [
+     [
+      0,
+      0
+     ],
+     [
+      18,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 288.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 288.0
+   },
+   "other k, signs 1->0": {
+    "pairs": 896,
+    "dim": 0,
+    "sym": 0,
+    "anti": 0,
+    "block_dims": [
+     [
+      0,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 0.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 0.0
+   },
+   "other k, signs 1->1": {
+    "pairs": 896,
+    "dim": 0,
+    "sym": 0,
+    "anti": 0,
+    "block_dims": [
+     [
+      0,
+      0
+     ]
+    ],
+    "dim_on_KmxY": 0.0,
+    "sym_on_KmxY": 0.0,
+    "anti_on_KmxY": 0.0
+   }
+  },
+  "cross_pair_intersections(dimW,e,m,n_c,n_f)": [
+   [
+    14,
+    0,
+    2,
+    1,
+    1
+   ]
+  ]
+ }
+}

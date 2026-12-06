@@ -1,0 +1,37 @@
+validation on the signed threefolds of E_0^6 passed: [224, 1344, 7456, 10624, 7456, 1344, 224] [32, 1152, 2784, 2304, 2784, 1152, 32]
+split lamp done
+Witt index one lamp done
+
+== split lamp on S x B (Witt index two) target 46
+ pieces on A x Y: 16  induced pieces on Km(A) x Y: 8
+ Ext^k, k = -1 .. 7
+  dims      [0, 40, 224, 664, 960, 664, 224, 40, 0]
+  symmetric [0, 8, 176, 344, 352, 344, 176, 8, 0]
+  antisym   [0, 32, 48, 320, 608, 320, 48, 32, 0]
+ Ext^2 = 664, Ext^2_+ = 344, Ext^2_- = 320; Ext^{<0} = 0; chi = 0, chi_iota = 0
+  gluing other k, signs 0->0 : on Km(A)xY dim 0, symmetric 0, antisymmetric 0; block (dim,sym) [(0, 0)]
+  gluing other k, signs 0->1 : on Km(A)xY dim 16, symmetric 16, antisymmetric 0; block (dim,sym) [(1, 1)]
+  gluing other k, signs 1->0 : on Km(A)xY dim 0, symmetric 0, antisymmetric 0; block (dim,sym) [(0, 0)]
+  gluing other k, signs 1->1 : on Km(A)xY dim 0, symmetric 0, antisymmetric 0; block (dim,sym) [(0, 0)]
+  gluing same k, signs 0->0 : on Km(A)xY dim 24, symmetric 0, antisymmetric 24; block (dim,sym) [(0, 0), (6, 0)]
+  gluing same k, signs 0->1 : on Km(A)xY dim 160, symmetric 160, antisymmetric 0; block (dim,sym) [(4, 4), (16, 16)]
+  gluing same k, signs 1->0 : on Km(A)xY dim 0, symmetric 0, antisymmetric 0; block (dim,sym) [(0, 0)]
+  gluing same k, signs 1->1 : on Km(A)xY dim 24, symmetric 0, antisymmetric 24; block (dim,sym) [(0, 0), (6, 0)]
+ cross-pair intersections (dim W, excess, m, components, fixed): [(2, 0, 2, 1, 1)]
+
+== lamp on S x C x C^vee (Witt index one) target 514
+ pieces on A x Y: 64  induced pieces on Km(A) x Y: 32
+ Ext^k, k = -1 .. 19
+  dims      [0, 160, 3200, 30112, 176128, 715392, 2139648, 4880512, 8679424, 12199616, 13654784, 12199616, 8679424, 4880512, 2139648, 715392, 176128, 30112, 3200, 160, 0]
+  symmetric [0, 32, 2624, 6560, 126720, 249344, 1259776, 2259712, 4329728, 6397248, 6388096, 6397248, 4329728, 2259712, 1259776, 249344, 126720, 6560, 2624, 32, 0]
+  antisym   [0, 128, 576, 23552, 49408, 466048, 879872, 2620800, 4349696, 5802368, 7266688, 5802368, 4349696, 2620800, 879872, 466048, 49408, 23552, 576, 128, 0]
+ Ext^2 = 30112, Ext^2_+ = 6560, Ext^2_- = 23552; Ext^{<0} = 0; chi = 0, chi_iota = 0
+  gluing other k, signs 0->0 : on Km(A)xY dim 0, symmetric 0, antisymmetric 0; block (dim,sym) [(0, 0)]
+  gluing other k, signs 0->1 : on Km(A)xY dim 448, symmetric 448, antisymmetric 0; block (dim,sym) [(1, 1)]
+  gluing other k, signs 1->0 : on Km(A)xY dim 0, symmetric 0, antisymmetric 0; block (dim,sym) [(0, 0)]
+  gluing other k, signs 1->1 : on Km(A)xY dim 0, symmetric 0, antisymmetric 0; block (dim,sym) [(0, 0)]
+  gluing same k, signs 0->0 : on Km(A)xY dim 288, symmetric 0, antisymmetric 288; block (dim,sym) [(0, 0), (18, 0)]
+  gluing same k, signs 0->1 : on Km(A)xY dim 2176, symmetric 2176, antisymmetric 0; block (dim,sym) [(4, 4), (64, 64)]
+  gluing same k, signs 1->0 : on Km(A)xY dim 0, symmetric 0, antisymmetric 0; block (dim,sym) [(0, 0)]
+  gluing same k, signs 1->1 : on Km(A)xY dim 288, symmetric 0, antisymmetric 288; block (dim,sym) [(0, 0), (18, 0)]
+ cross-pair intersections (dim W, excess, m, components, fixed): [(14, 0, 2, 1, 1)]

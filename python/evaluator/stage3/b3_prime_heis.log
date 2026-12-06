@@ -1,0 +1,19 @@
+[    0.4s] translates: invariant-part defects 3.8e-15 (L^3), 9.0e-15 (L^8), 9.3e-15 (T', L^12); |T0 - theta^12| = 5.2e-16
+[   40.0s] (P,Q,R) = (G(1),G(1),G(1)) invariant dims {'entry': 2, 'exit': 6, 'fall': 38, 'step': 2}
+[  160.4s]    V0 b terms 64 staircase ranks (13, 4)
+[  160.4s] (P,Q,R) = (G(1),G(1),G(1)) V0 {'H1': ('1.261e-16', 0), 'N': ('3.498e-15', 0)}
+[  271.2s]    V1 b terms 64 staircase ranks (24, 4)
+[  376.0s]    V1 b terms 128 staircase ranks (13, 4)
+[  376.0s] (P,Q,R) = (G(1),G(1),G(1)) V1 {'H1': ('9.209e-02', 1), 'N': ('3.000e+00', 1)}
+[  421.5s] (P,Q,R) = (G(1),G(1),G(-1)) invariant dims {'entry': 2, 'exit': 6, 'fall': 4, 'step': 2}
+[  544.9s]    V0 b terms 64 staircase ranks (13, 4)
+[  544.9s] (P,Q,R) = (G(1),G(1),G(-1)) V0 {'H1': ('1.211e-27', 0), 'N': ('4.868e-26', 0)}
+--- rerun of the second configuration alone (the first run was stopped by the memory limit after V0) ---
+[    0.2s] translates: invariant-part defects 3.8e-15 (L^3), 9.0e-15 (L^8), 9.3e-15 (T', L^12); |T0 - theta^12| = 5.2e-16
+[   42.7s] (P,Q,R) = (G(1),G(1),G(-1)) invariant dims {'entry': 2, 'exit': 6, 'fall': 4, 'step': 2}
+[  153.0s]    V0 b terms 64 staircase ranks (13, 4)
+[  153.0s] (P,Q,R) = (G(1),G(1),G(-1)) V0 {'H1': ('7.410e-28', 0), 'N': ('2.577e-26', 0)}
+[  265.3s]    V1 b terms 64 staircase ranks (24, 4)
+[  366.3s]    V1 b terms 128 staircase ranks (13, 4)
+[  366.3s] (P,Q,R) = (G(1),G(1),G(-1)) V1 {'H1': ('2.999e-02', 1), 'N': ('9.769e-01', 1)}
+[  366.3s] done

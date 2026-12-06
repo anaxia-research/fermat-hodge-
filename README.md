@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-339_theorems-7c5cff" alt="Lean 4: 339 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-348_theorems-7c5cff" alt="Lean 4: 348 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -81,6 +81,7 @@ Lean 4 formalization and machine checks for the paper
 | The Bhattacharjee reshuffle: exchanging B₂ and B₃ commutes with ℚ(i), carries the sector (3,0,3) to (3,3,0), and preserves θ_h exactly when h₂ = h₃, h₅ = h₆ (so for h = 1 and the non-split h = (3,1,1,1,1,1)); with p′ at the root the blocks have 19 968 and 18 176 trees but the same 384 configurations, matched one to one, over 144 realisations (4 fixed); the counts differ only through the order of the Künneth homotopy, so only (3,0,3) is evaluated and the bump system splits into even and odd halves. The Bhattacharjee bump-nullification test (Remark H.73) decides the first obstruction on the paths of type 8A at h = 1; on one curve the generator of μ₄ is the inverse discrete Fourier transform, so the character multiplicities are (⌊d/4⌋+1, ⌊(d+1)/4⌋, ⌊(d+2)/4⌋, ⌊(d−1)/4⌋). The test has not been run; no cancellation is claimed | none | proved; computed (Proposition H.72, Remark H.73; [`python/entry/reshuffle.py`](python/entry/reshuffle.py), [`python/entry/irotation.py`](python/entry/irotation.py)) |
 | One gluing decides a component: the mirror-stamp condition (Ext^{<0} = 0, dim Ext²₊ = r₀, sector by sector) is Zariski open on the space of invariant twisting cochains, so one gluing with full-size minors, or the leading terms of the trees along one curve (the Heisenberg pencil), decides a whole component; it does not reach other forms θ_h or the spreading of algebraicity from CM points, which is (F2). The root p′ is implemented (dual cone and transposition): a chain map to 10⁻¹⁵, equal to p_ε on cohomology to 10⁻¹⁶ | none | proved (Lemma H.74, Remark H.75); computed ([`python/evaluator/test_root.py`](python/evaluator/test_root.py)); new mathematics, not formalised in Lean; the gluing or curve itself is not exhibited |
 | The Bhattacharjee lock-and-dial construction: locks (flat Hodge classes, with integer and smooth faces; Weil locks with brand K, size n, form θ_h, N ≠ 0), openings, the dial (discrete settings D¹, gluings D²), master keys (mirror stamps), lamps and wires; openings add and multiply and are closed under correspondences; opening configurations are Zariski open; one master key lights a series (Thm 8.16); the lit lamps are the bases of countably many wires. Three problems left: a smooth dial (all forms), keys for other brands and sizes, wires from lit CM lamps, which is (F2) itself (Thm 1.2(ii)); by the no-go proposition, keys for Weil locks alone do not reach (F2) | none | proved (Definition H.77, Proposition H.78, Remark H.79); new mathematics, not formalised in Lean; closes no case by itself |
+| The smooth face and the integer face of a Weil lock: for every imaginary quadratic field, every form and every point, a polarised Weil 2n-fold is the standard model after a ℂ-linear change of coordinates that keeps θ and rescales the Weil class, so the contraction ranks r_k (the ladder, its strata, the rank count r₂ = 7n² − 2n) depend only on n and the shape: (1,8,24,8,1), (1,12,57,112,57,12,1), (1,16,104,304,480,304,104,16,1), (1,20,165,640,1420,2004,1420,640,165,20,1) for n = 2,…,5. By Landherr’s theorem one family decides each discriminant class [−m]; over ℚ(i) the classes are m squarefree with primes ≡ 3 mod 4 (1, 3 settled; next 7), over ℚ(√−3) primes ≡ 2 mod 3 (1, 2 settled; next 5). Problem (3), the Mumford classes, is untouched | none | proved (Proposition H.80, Corollary H.81; [`python/smooth_face.py`](python/smooth_face.py); Lean `SmoothFace.*`); the master keys for m = 7 over ℚ(i) and m = 5 over ℚ(√−3) are not constructed |
 | The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among images of mixed complexes through a correspondence with E₀ × E₀ | Buskin, Huybrechts, Imai | proved (Proposition H.61); the stamp is not constructed |
 | What a lamp stamp must contain: on S × C × C^∨ every line bundle is an exterior product (H¹(S, O) = 0), and every complex built from exterior products F ⊠ G has Chern character with no component in T(S) ⊗ H*(C × C^∨), where the Kuga–Satake class has one; so no complex of line bundles or exterior products is a lamp stamp, anywhere in the family. The candidates at σ₀ are images, under the Fourier–Mukai functor of a correspondence with A = E₀ × E₀, of complexes of line bundles on A × C₀ × C₀^∨ that use divisors mixing the factors | none | proved (Proposition H.62; counts in Lean `LampMust.lamp_counts`); the Ext groups of the candidates are not computed |
 
@@ -113,15 +114,15 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 44 sections |
-| Theorems | 339 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 49 sections |
+| Theorems | 348 |
 | Definitions | 505 |
 | Lines | about 4,100 |
-| Theorems audited | 629 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 637 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
-| Python | 106 programs in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface), the equivariant ladder in [`python/eqladder/`](python/eqladder), the decisive terms in [`python/block/`](python/block) and the third surface factor in [`python/entry/`](python/entry) |
+| Python | 112 programs and 13 test files in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface), the equivariant ladder in [`python/eqladder/`](python/eqladder), the decisive terms in [`python/block/`](python/block) and the third surface factor in [`python/entry/`](python/entry) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -219,6 +220,7 @@ main theorems.
 | 46. Block (3,0,3) | The census 8 · 48 = 384 trees and the surfaces that kill them, 192 + 96 + 96 (`Block303.census`) |
 | 47. Heisenberg staircases | 368 + 16 = 384 trees and the orders 1 + 1 + 0 = 2 of the leading term (`Heisenberg.survivors`, `Heisenberg.leading_order`) |
 | 48. Reshuffle | The exchange σ of B₂ and B₃ is an involution keeping the two blocks of coordinates, preserves θ_h exactly when h₂ = h₃ and h₅ = h₆ (`Reshuffle.preserves_iff`), with discriminants −1 and −3 in the two cases used, and carries the sector (3,0,3) to (3,3,0) (`Reshuffle.sectors`); the character multiplicities on one curve add up to d, split as J² requires and reproduce the Gauss sum (`Reshuffle.mult_trace`), and match the computed values for d ≤ 8 (`Reshuffle.mult_table`) |
+| 49. Smooth face | The four ladders have 2n + 1 rungs, are symmetric, start 1, 4n and have r₂ = 7n² − 2n (`SmoothFace.ladder_shape`), each rung at most C(4n, k) (`SmoothFace.ladder_le_binom`); the discriminant class m(h) of θ_h over ℚ(i) and ℚ(√−3) (`SmoothFace.theta_classes`), unchanged under scaling (`SmoothFace.scale_invariant`), and the first classes 1, 3, 7, 11 and 1, 2, 5, 10 (`SmoothFace.first_classes`) |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -267,6 +269,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | Heisenberg staircases and the blow-up of the space of staircases along the zero locus of the block (his global covering and resolution picture) | `Heisenberg.survivors`, `Heisenberg.leading_order`; [`python/entry/heisen.py`](python/entry/heisen.py) | Proposition H.70, Remark H.71 |
 | Deep Bhattacharjee | The Bhattacharjee reshuffle of the blocks (3,0,3) and (3,3,0) and the Bhattacharjee bump-nullification test, with the frequencies of theta functions on one curve | `Reshuffle.preserves_iff`, `Reshuffle.sectors`, `Reshuffle.mult_trace`; [`python/entry/reshuffle.py`](python/entry/reshuffle.py), [`python/entry/irotation.py`](python/entry/irotation.py) | Proposition H.72, Remark H.73 |
 | Deep Bhattacharjee | The Bhattacharjee lock-and-dial construction (his locks, dials, keys and lamps): the four faces of a lock, the dial of gluings, master keys, lamps and wires, with the commutative diagrams K⁰, K², the wire square and the master-key triangle | new mathematics, not formalised in Lean; proved in the paper | Definition H.77, Proposition H.78, Remark H.79 |
+| Deep Bhattacharjee | The Monster Dial question: whether one master key per discriminant class opens every Weil lock of a given size; answered by the smooth face of every lock being the same | `SmoothFace.ladder_shape`, `SmoothFace.first_classes`; [`python/smooth_face.py`](python/smooth_face.py) | Proposition H.80, Corollary H.81 |
 | Deep Bhattacharjee | The decisive terms on one path: the trees of the three decisive blocks and their surface factors; the second edge on B₃ | `Decisive.decisive_degrees`; [`python/block/`](python/block) | Proposition H.63, Remark H.64 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
 

@@ -4075,6 +4075,97 @@ theorem class_chars : 2 + 0 + 2 + 0 = 4 ∧ 2 + 0 + 1 + 0 = 3 ∧ (2 + 0, 0 + 1,
 
 end Reshuffle
 
+
+/-! ## Section 49: the smooth face and the integer face of a Weil lock
+(Proposition m:prop-smoothface, Corollary m:cor-integerface) -/
+
+namespace SmoothFace
+
+/-- The generic ladders `(r₀, …, r_{2n})` of a polarised shape on a Weil `2n`-fold, `n = 2, 3, 4, 5`, as computed
+modulo `2^61 - 1` (`python/smooth_face.py`). By the proposition they hold for every field, form and point. -/
+def ladder : Nat → List Nat
+  | 2 => [1, 8, 24, 8, 1]
+  | 3 => [1, 12, 57, 112, 57, 12, 1]
+  | 4 => [1, 16, 104, 304, 480, 304, 104, 16, 1]
+  | 5 => [1, 20, 165, 640, 1420, 2004, 1420, 640, 165, 20, 1]
+  | _ => []
+
+/-- Each ladder has `2n + 1` entries, is symmetric under `k ↦ 2n - k`, starts `1, 4n` (`dim V = 4n`), and has
+`r₂ = 7n² - 2n`, the rank count of the polarised criterion. -/
+theorem ladder_shape :
+    [2, 3, 4, 5].all (fun n =>
+      (ladder n).length == 2 * n + 1 && (ladder n).reverse == ladder n &&
+      (ladder n).getD 0 0 == 1 && (ladder n).getD 1 0 == 4 * n &&
+      (ladder n).getD 2 0 == 7 * n * n - 2 * n) = true := by decide
+
+/-- Row `N` of Pascal's triangle, built row by row. -/
+def pascal : Nat → List Nat
+  | 0 => [1]
+  | N + 1 => List.zipWith (· + ·) (0 :: pascal N) (pascal N ++ [0])
+
+theorem pascal_eight : pascal 8 = [1, 8, 28, 56, 70, 56, 28, 8, 1] := by decide
+
+/-- Every rung is at most the dimension `C(4n, k)` of `Λᵏ V`. -/
+theorem ladder_le_binom :
+    [2, 3, 4, 5].all (fun n =>
+      (List.range (2 * n + 1)).all (fun k => decide ((ladder n).getD k 0 ≤ (pascal (4 * n)).getD k 0))) = true := by
+  decide
+
+/-- The `n = 3` ladder is the one of Proposition m:prop-ladder(iii). -/
+theorem ladder_three : ladder 3 = [1, 12, 57, 112, 57, 12, 1] ∧ (ladder 3).getD 2 0 = 57 := by decide
+
+/-- `p`-adic valuation by repeated division (with fuel). -/
+def vpAux : Nat → Nat → Nat → Nat
+  | 0, _, _ => 0
+  | f + 1, p, x => if 2 ≤ p ∧ 0 < x ∧ x % p = 0 then vpAux f p (x / p) + 1 else 0
+def vp (p x : Nat) : Nat := vpAux x p x
+
+/-- The class `m(x)`: the product of the primes `p` with `inert p` that divide `x` to an odd power, by trial division
+(fuel `x`). Over `ℚ(i)` the inert primes are `p ≡ 3 (mod 4)`; over `ℚ(√-3)` they are `p ≡ 2 (mod 3)`. -/
+def mAux (inert : Nat → Bool) : Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, acc => acc
+  | f + 1, p, x, acc =>
+    if x ≤ 1 then acc
+    else if x < p * p then (if inert x then acc * x else acc)
+    else if x % p = 0 then
+      mAux inert f (p + 1) (x / p ^ vp p x) (if inert p && vp p x % 2 == 1 then acc * p else acc)
+    else mAux inert f (p + 1) x acc
+def mclass (inert : Nat → Bool) (x : Nat) : Nat := mAux inert x 2 x 1
+
+def inertI (p : Nat) : Bool := p % 4 == 3
+def inertE (p : Nat) : Bool := p % 3 == 2
+
+/-- Sample values over `ℚ(i)`: `2`, `5`, `9` are norms; `3`, `7`, `11`, `21` give their own class. -/
+theorem mclass_I :
+    [1, 2, 3, 5, 6, 7, 9, 10, 11, 21, 27, 63, 77, 231].map (mclass inertI) =
+      [1, 1, 3, 1, 3, 7, 1, 1, 11, 21, 3, 7, 77, 231] := by decide
+
+/-- Sample values over `ℚ(√-3)`: `3`, `7`, `13` are norms up to squares; `2`, `5`, `10`, `11` give their own class. -/
+theorem mclass_E :
+    [1, 2, 3, 4, 5, 7, 10, 11, 13, 20, 50].map (mclass inertE) = [1, 2, 1, 1, 5, 1, 10, 11, 1, 5, 2] := by decide
+
+/-- The forms `θ_h` at `E₀⁶`: `h = 1` is split, `(3,1,…)` has class `[-3]`, `(7,1,…)` has `[-7]`, `(3,3,1,…)` is
+split again, `(3,7,1,…)` has `[-21]`. -/
+theorem theta_classes :
+    [[1, 1, 1, 1, 1, 1], [3, 1, 1, 1, 1, 1], [7, 1, 1, 1, 1, 1], [3, 3, 1, 1, 1, 1], [3, 7, 1, 1, 1, 1],
+        [2, 1, 1, 1, 1, 1]].map (fun h => mclass inertI (h.foldl (· * ·) 1)) = [1, 3, 7, 1, 21, 1] := by decide
+
+/-- Scaling the form by `λ` multiplies the determinant by `λ⁶`, which does not change the class (checked for
+`x < 30`, `λ ∈ {2, 3}`, over both fields). -/
+theorem scale_invariant :
+    (List.range 30).all (fun x => [2, 3].all (fun l =>
+      mclass inertI (l ^ 6 * (x + 1)) == mclass inertI (x + 1) &&
+      mclass inertE (l ^ 6 * (x + 1)) == mclass inertE (x + 1))) = true := by decide
+
+/-- The classes `[-m]` in increasing order begin `1, 3, 7, 11` over `ℚ(i)` and `1, 2, 5, 10` over `ℚ(√-3)`.
+The first two are settled in each case (Markman and Severn; the split class and `G₃₂`), so the first class not
+settled is `m = 7` over `ℚ(i)` and `m = 5` over `ℚ(√-3)`. -/
+theorem first_classes :
+    (List.range 12).filter (fun m => decide (1 ≤ m) && mclass inertI m == m) = [1, 3, 7, 11] ∧
+      (List.range 11).filter (fun m => decide (1 ≤ m) && mclass inertE m == m) = [1, 2, 5, 10] := by decide
+
+end SmoothFace
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

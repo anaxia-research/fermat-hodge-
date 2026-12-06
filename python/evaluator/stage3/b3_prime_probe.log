@@ -1,0 +1,5 @@
+[   20.8s] (P,Q,R) = (G(1),G(-1),G(1)) invariant dims {'entry': 2, 'exit': 6, 'fall': 4, 'step': 4}
+[   36.6s]     staircase rank 16
+[  833.5s] (P,Q,R) = (G(1),G(-1),G(1)) theta15 eps {'N': ('5.417e-15', 0)}
+[  833.5s] (P,Q,R) = (G(1),G(-1),G(1)) theta15 prime {'N': ('5.417e-15', 0)}
+[  845.7s]     staircase rank 30

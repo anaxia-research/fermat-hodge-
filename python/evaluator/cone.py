@@ -158,7 +158,7 @@ ROOTKEY = {
     'prime': {(-1, -1, 0): 'O', (-1, 0, 0): 'N', (-1, -1, 1): 'H1'},
 }
 
-def root_product(z, x, P, pts, proj='prime'):
+def root_product(z, x, P, pts, proj='prime', cache=None):
     """root projection (p_eps or p') of the product z.x in End(P), P a cone, without forming the product.
     Parts: 'O' (H^0(O_Gamma), degree 0), 'N' (H^0(N_Gamma)) and 'H1' (H^1(O_Gamma)), degree 1; each a list of
     (labels, array[..., point]), the values on the lines of Gamma at pts after the torus mean along them.
@@ -177,11 +177,18 @@ def root_product(z, x, P, pts, proj='prime'):
                     if u.deg + u2.deg != 0: continue                  # d xi-bar of the normal coordinate restricts to 0
                     sgn = c * c2 * (-1) ** (b.deg * a2.deg) * (-1) ** ((j - i) * (a2.deg + b2.deg))
                     lu = B.union(u.labels, u2.labels)
-                    val = B.align(B.values(u, pts), u.labels, lu, 1) * B.align(B.values(u2, pts), u2.labels, lu, 1)
+                    val = B.align(_vals(u, pts, cache), u.labels, lu, 1) * B.align(_vals(u2, pts, cache), u2.labels, lu, 1)
                     m = B.mean2(v, v2); lv = B.union(v.labels, v2.labels); lt = B.union(lu, lv)
                     arr = B.align(val, lu, lt, 1) * B.align(m, lv, lt, 0)[..., None]
                     _collect(parts, key, lt, sgn * arr)
     return parts
+
+def _vals(u, pts, cache):
+    """values at the points, cached by object identity when a cache dict is given (the caller keeps the objects alive)"""
+    if cache is None: return B.values(u, pts)
+    k = id(u)
+    if k not in cache: cache[k] = (u, B.values(u, pts))
+    return cache[k][1]
 
 def root(phi, P, pts, proj='prime'):
     """root projection of one element of End(P): same parts as root_product."""

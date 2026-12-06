@@ -1,0 +1,188 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{orcidlink}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Fii}{\textup{(F2)}}
+\newcommand{\MP}{\cite{BB26}}
+
+\begin{document}
+
+\title[The root $p'$ and the class $-7$]{The Root $p'$ at $E_{0}^{6}$ and Torsion-Free Reflection Lattices for the Class $-7$}
+
+\author{Deep Bhattacharjee\,\orcidlink{0000-0003-0466-750X}}
+\address{Formerly, Electro-Gravitational Space Propulsion Laboratory (EGSPL), Bhubaneswar, Odisha 751030, India; Formerly, University of Calcutta (Heramba Chandra College), 23/49 Gariahat Road, Golpark, Kolkata 700029, West Bengal, India}
+\email{d.bhattacharjee@erl-forschung.de}
+\email{itsdeep@live.com}
+
+\author{Ushashi Bhattacharya\,\orcidlink{0009-0002-2254-3914}}
+\address{Formerly, National Taiwan University, Taipei 106319, Taiwan}
+\email{rai.bhattacharya.in@gmail.com}
+
+\date{December 6, 2026}
+\subjclass[2020]{14C30 (primary); 14K20, 14H30, 20F55, 11E39}
+\keywords{Hodge conjecture, Weil classes, abelian sixfolds, Galois covers, complex reflection groups, discriminant}
+
+\begin{abstract}
+We prove that at every prime $p\ge7$ inert in $\QQ(i)$ every element $g$ of a Weyl group twisted by $\mu_{4}$, in any rank, and of a monomial complex reflection group over $\QQ(i)$ acts on its natural lattice with $F/(1-g)F$ free of $p$-torsion, the lattice being unimodular at $p$ except in the types $A_{n}$ with $p\mid n+1$. With the local formula for the discriminant this gives a uniform proof, valid in every rank, that Galois covers of the line with these groups yield Weil sixfolds over $\QQ(i)$ only of the classes $-1$ and $-3$, the outcome that the companion paper ``Hodge Conjecture for Abelian Varieties and Algebraic Weil Classes'' obtains by enumerating the data. A group reaching the next class $-7$ must contain an element of order seven acting with an odd number of summands $\ZZ_{7}[i][\zeta_{7}]$ on a lattice unimodular at $7$; by the companion paper such a group is primitive, contains no reflection, and has all branch points of codimension at least three. We also evaluate the root projection $p'$ on the decisive block of the cancellation matrix at $E_{0}^{6}$: it agrees with $p_{\varepsilon}$ on cohomology, it reads the components leaving the slot $-1$, so it differs from $p_{\varepsilon}$ in degree zero and in the part $H^{1}(\cO_{\Gamma})$, which every one of the $19\,968$ trees of the block allows on some surface, and on the term that decided the earlier root it reads the same component and vanishes on the staircases of powers of $\vartheta_{L}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+This paper continues ``Hodge Conjecture for Abelian Varieties and Algebraic Weil Classes'' \MP{}, cited below as the main paper. There the Hodge conjecture is reduced to two statements, \Fii{} for abelian varieties and \textup{(F3$'$)} for the rest, and \Fii{} is approached through Weil classes. The Weil classes of a polarised Weil sixfold over an imaginary quadratic field $K$ are algebraic for the discriminant classes reached so far: the split class by Markman's secant sheaves \cite{Mar25}, the class $-3$ over $\QQ(i)$ by Severn's covers with group $W(E_{8})\cdot\mu_{4}$ \cite{Sev26}, and the class $-2$ over $\QQ(\sqrt{-3})$ by the same method with the Shephard--Todd group $G_{32}$ (main paper, Proposition~C.11). The discriminant classes over $\QQ(i)$ are the classes of $-m$ modulo norms, with $m$ a squarefree product of primes $p\equiv3\pmod4$: $1,3,7,11,19,21,\dots$; over $\QQ(\sqrt{-3})$ they are $1,2,5,10,11,\dots$, with $m$ a product of primes $p\equiv2\pmod3$.
+
+Whether Severn's method reaches the next class, $m=7$ over $\QQ(i)$, is decided in the main paper for the Shephard--Todd groups, the twisted symmetric groups and the imprimitive groups, by counts and enumerations (Remark~C.17, Propositions~C.19 and~C.20): none of them does, and a family for $-7$ would have to come from a primitive group without reflections whose branch points all have codimension at least three. Theorem~\ref{thm:main} gives a uniform reason for the Weyl and monomial groups in every rank. By the main paper's Lemma~C.10 the local symbol of the discriminant at an inert prime $p$ is the parity of a sum of $p$-torsion lengths at the branch points, and these lengths vanish for every element once $p\ge7$, independently of the data. Proposition~\ref{prop:need} states what a group reaching $m=7$ must have.
+
+Section~\ref{sec:root} reports the first evaluations of the root projection $p'$ of the main paper's Lemma~H.45 on the block $(3,0,3)$ of the cancellation matrix. Section~\ref{sec:remains} lists what is still open on the way from these results to \Fii{}. No case of \Fii{} beyond those of the main paper is proved here.
+
+\section{The discriminant is decided at the inert primes}\label{sec:local}
+
+Let $K$ be an imaginary quadratic field, $G\subset\GL_{d}(K)$ a finite group, $\sigma$ its natural representation on $V_{\sigma}=K^{d}$ with an invariant positive Hermitian form $h_{V}$, and $C\to\mathbb{P}^{1}$ a $G$-cover branched at $r$ points with local monodromies $g_{1},\dots,g_{r}$, $g_{1}\cdots g_{r}=1$. Write $c(g)=\rk(g-1)$ for the codimension of the fixed space. When the $\sigma$-part of the Jacobian is a Weil sixfold with both Hodge numbers three, $\sum_{j}c(g_{j})=2d+6$ (main paper, Lemma~C.2), and its discriminant $d(S)$ is constant on each component $S$ of the Hurwitz space. The class of $d(S)$ in $\QQ^{\times}/N(K^{\times})$ is fixed by its local symbols, by the Hasse norm theorem; the symbol at infinity is fixed by the signature, the symbols at split primes are trivial, and the symbol at the ramified primes follows from the others by the product formula. So the class is determined by the symbols at the inert primes.
+
+For a prime $p$ inert in $K$, let $\cO$ be the localisation of $\cO_{K}$ at $p$ and $F\subset V_{\sigma}$ a $G$-stable $\cO$-lattice. For $g\in G$ let $\ell_{p}(g)$ be the length of the torsion submodule of $F/(1-g)F$. The main paper's Lemma~C.10 states: if $h_{V}$ is unimodular on $F$ and no nonzero vector of $F/pF$ is fixed by $G$, then for every cover
+\begin{equation}\label{eq:local}
+v_{p}(\det h)\equiv\sum_{j=1}^{r}\ell_{p}(g_{j})\pmod2 ,
+\end{equation}
+so the local symbol of $d(S)$ at $p$ is the parity of $\sum_{j}\ell_{p}(g_{j})$, the same on every component. An element without eigenvalues of $p$-power order other than $1$ has $\ell_{p}=0$.
+
+\section{The \texorpdfstring{$p$}{p}-torsion of reflection lattices}\label{sec:torsion}
+
+\begin{lemma}\label{lem:reduce}
+Let $F$ be a free $\cO$-module of finite rank, $p$ odd, and $g$ an automorphism of finite order with Jordan decomposition $g=g_{p}g_{p'}$ into commuting powers of $g$ of $p$-power and prime-to-$p$ order. Then the torsion of $F/(1-g)F$ is isomorphic to the torsion of $F_{1}/(1-g_{p})F_{1}$, where $F_{1}=F^{g_{p'}}$, and it vanishes when $F/(1-g_{p})F$ is torsion free.
+\end{lemma}
+
+\begin{proof}
+The order $m$ of $g_{p'}$ is a unit in $\cO$, so $e=m^{-1}\sum_{k<m}g_{p'}^{k}$ is an idempotent commuting with $g$, and $F=F_{1}\oplus F_{2}$ with $F_{1}=eF=F^{g_{p'}}$ and $F_{2}=(1-e)F$, both $g$-stable. On $F_{1}$, $g=g_{p}$. On $F_{2}\otimes K$ every eigenvalue of $g$ is $\zeta\lambda$ with $\zeta$ of $p$-power order and $\lambda\ne1$ of order prime to $p$, so $\zeta\lambda$ does not have $p$-power order and $1-\zeta\lambda$ is a unit at $p$; hence $\det(1-g\mid F_{2})$ is a unit and $1-g$ is invertible on $F_{2}$. So $F/(1-g)F\cong F_{1}/(1-g_{p})F_{1}$. Since $g_{p}$ preserves the decomposition, $F_{1}/(1-g_{p})F_{1}$ is a direct summand of $F/(1-g_{p})F$, and so torsion free when the latter is.
+\end{proof}
+
+\begin{lemma}\label{lem:perm}
+If $g$ permutes a basis of $F$, then $F/(1-g)F$ is free, of rank the number of orbits.
+\end{lemma}
+
+\begin{proof}
+$F$ is the direct sum of the permutation modules of the orbits, and on the module of an orbit of length $L$ the map $1-g$ has image the vectors with coordinate sum zero, a direct summand of corank one.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $p\ge7$ be a prime inert in $\QQ(i)$, so $p\equiv3\pmod4$, and let $(G,F)$ be one of the following, with $F$ an $\cO$-lattice:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em,itemsep=2pt]
+\item $G=\langle W,i\rangle$ with $W$ a Weyl group of type $B_{n}$, $D_{n}$, $E_{6}$, $E_{7}$, $E_{8}$, or $A_{n}$ with $p\nmid n+1$, and $F$ the root lattice tensored with $\cO$ (for $B_{n}$ the lattice $\ZZ^{n}$);
+\item $G$ a monomial group $G(4,q,n)$ or $G(2,q,n)$ with $F=\cO^{n}$;
+\end{enumerate}
+or a direct product of these acting on the direct sum. Then $h_{V}$ can be taken unimodular on $F$, and $\ell_{p}(g)=0$ for every $g\in G$.
+\end{theorem}
+
+\begin{proof}
+\emph{Unimodularity.} The root lattices have discriminants $n+1$, $1$, $4$, $3$, $2$, $1$ for $A_{n}$, $B_{n}$ (as $\ZZ^{n}$), $D_{n}$, $E_{6}$, $E_{7}$, $E_{8}$, all prime to $p$ under the hypotheses, and $\cO^{n}$ is unimodular for the standard form.
+
+\emph{Torsion.} By Lemma~\ref{lem:reduce} it suffices to show that $F/(1-g_{p})F$ is torsion free for every element $g_{p}$ of $p$-power order; such an element lies in $W$ in case (a), since $i$ is central of order four. In case (b) an element of odd order of a monomial group is conjugate, by a diagonal matrix of units preserving $F$, to a permutation matrix: on each cycle of length $L$, a power of $p$, the product of the entries is a fourth root of unity $\varepsilon$ with $\varepsilon^{p^{k}}=1$, so $\varepsilon=1$. Lemma~\ref{lem:perm} applies. In case (a) the same argument covers $B_{n}$; $D_{n}\otimes\ZZ_{p}=\ZZ_{p}^{n}$ because the index two is prime to $p$; and for $A_{n}$ with $p\nmid n+1$, $\ZZ_{p}^{n+1}$ is the direct sum of $A_{n}\otimes\ZZ_{p}$ and the line of $(1,\dots,1)$, both stable under $S_{n+1}$, so $A_{n}\otimes\ZZ_{p}$ is a direct summand of a permutation module and Lemma~\ref{lem:perm} applies to the sum. The orders of $W(E_{6})$, $W(E_{7})$, $W(E_{8})$ are $2^{7}3^{4}5$, $2^{10}3^{4}5\cdot7$ and $2^{14}3^{5}5^{2}7$; only $p=7$ divides any of them, and then exactly once, so the elements of $7$-power order of $W(E_{7})$ and $W(E_{8})$ are the powers of one element of order seven up to conjugacy. For a generator, with characteristic polynomial $\Phi_{7}(x)(x-1)^{n-6}$, the Smith normal form of $1-g$ on the root lattice is $\operatorname{diag}(1,1,1,1,1,1,0,\dots,0)$, so $F/(1-g)F$ is free. For a power $g^{k}$, $7\nmid k$, the element $u=1+g+\dots+g^{k-1}$ of the local ring $\ZZ_{7}[i][\langle g\rangle]$ maps to $k\ne0$ in its residue field, so it is a unit, and $(1-g^{k})F=(1-g)uF=(1-g)F$. For a direct product the lattice and the quotients are direct sums.
+\end{proof}
+
+The Smith normal forms used in the proof, and the corresponding ones for the other types as a check of Lemma~\ref{lem:perm}, are in Table~\ref{tab:smith}. The lattice $A_{6}$, of discriminant $7$, is the one case where $\ell_{7}\ne0$, and it is not unimodular at $7$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+lattice & discriminant & characteristic polynomial of $g$ & $\ell_{7}(g)$\\
+\midrule
+$A_{6}$ & $7$ & $\Phi_{7}$ & $1$\\
+$A_{7},\dots,A_{11}$ & $8,\dots,12$ & $\Phi_{7}(x-1)^{n-6}$ & $0$\\
+$\ZZ^{7},\dots,\ZZ^{10}$ ($B_{n}$) & $1$ & $\Phi_{7}(x-1)^{n-6}$ & $0$\\
+$D_{7},D_{8},D_{9}$ & $4$ & $\Phi_{7}(x-1)^{n-6}$ & $0$\\
+$E_{7}$, $E_{8}$ & $2$, $1$ & $\Phi_{7}(x-1)$, $\Phi_{7}(x-1)^{2}$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{The $7$-torsion of $F/(1-g)F$ for elements $g$ of order seven of Weyl groups on root lattices, from the Smith normal form of $1-g$.}\label{tab:smith}
+\end{table}
+
+\begin{corollary}\label{cor:severn}
+Let $G$ and $F$ be as in Theorem~\textup{\ref{thm:main}} for every inert prime $p\ge7$, with $G$ containing an element without fixed vectors modulo every inert prime $p\ge7$ (for instance the scalar $i$). Then every Weil sixfold over $\QQ(i)$ obtained as the $\sigma$-part of the Jacobian of a $G$-cover of the line has discriminant class $-1$ or $-3$. In particular:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt]
+\item on the data of Severn's shape (main paper, Lemma~C.9: $G=\langle W,i\rangle$, $4\le n\le8$, $r\ge12$), only the classes $-1$ and $-3$ occur, which the main paper found by drawing covers for every datum (Section~C.7) and by counts (Remark~C.17);
+\item no such cover reaches the class $-7$, or any class $-m$ with $m$ divisible by an inert prime $p\ge7$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main} and \eqref{eq:local}, the local symbol at every inert $p\ge7$ is trivial, so only the symbol at $3$ can be nontrivial; the class is $-1$ or $-3$. For (i) the types $A_{n}$ with $7\mid n+1$ and $4\le n\le8$ reduce to $A_{6}$, which admits no datum of Severn's shape: an element $i^{a}w$, $a$ odd, outside $\pm W(A_{6})$ fixes the eigenspace of $w$ for $\mp i$, of dimension at most one, since an element of $S_{7}$ has at most one cycle of length divisible by four; so the two points outside $\pm W$ have codimension at least five each, and with at least ten further branch points $\sum_{j}c(g_{j})\ge20>2\cdot6+6$. For $A_{n}$ with $11\mid n+1$, $n\le8$ does not occur.
+\end{proof}
+
+\begin{remark}
+For Severn's own datum the same count explains why the class is $-3$: the element $ix_{2}$ has eigenvalues of order three and $\ell_{3}(ix_{2})=1$ on the $E_{8}$ lattice (main paper, after Lemma~C.10). Order-three eigenvalues cost only codimension two, which the budget $2d+6$ allows; an eigenvalue of order seven costs six, since $\Phi_{7}$ is irreducible over $\QQ(i)$, and in the groups of Theorem~\ref{thm:main} it never comes with $7$-torsion.
+\end{remark}
+
+\begin{proposition}\label{prop:need}
+Suppose a $G$-cover of the line, with $G\subset\GL_{d}(\QQ(i))$ and a $G$-stable lattice $F$ unimodular at $7$ as in \eqref{eq:local}, has a Weil sixfold of class $-7$ as its $\sigma$-part. Then some branch point $g_{j}$ has a $7$-part $g_{7}$ such that $F^{g_{7'}}\otimes\ZZ_{7}[i]$, as a module over $\ZZ_{7}[i][\langle g_{7}\rangle]$, has an odd total number of summands isomorphic to $\ZZ_{7}[i][\zeta_{7}]$; $g_{j}$ has codimension at least $6$, so $d\ge6$; and $G$ is not one of the groups of Theorem~\textup{\ref{thm:main}}.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:local} some $\ell_{7}(g_{j})$ is odd. By Lemma~\ref{lem:reduce} it is the torsion length of $F_{1}/(1-g_{7})F_{1}$, $F_{1}=F^{g_{7'}}$. Over the complete discrete valuation ring $\ZZ_{7}[i]$, which is unramified over $\ZZ_{7}$, a lattice for a cyclic group of order seven is a sum of copies of the trivial module, of $\ZZ_{7}[i][\zeta_{7}]$ and of the free module (the indecomposable lattices of a cyclic group of prime order \cite{CR62}); the trivial and free summands contribute no torsion, and each $\ZZ_{7}[i][\zeta_{7}]$ contributes $\ZZ_{7}[i][\zeta_{7}]/(1-\zeta_{7})\cong\mathbb{F}_{49}$, of length one. An element of order seven has a primitive seventh root of unity as an eigenvalue, hence all six, since $\Phi_{7}$ stays irreducible over $\QQ(i)$; so $c(g_{j})\ge6$. With $r\ge12$ branch points and $\sum_{j}c(g_{j})=2d+6$ this gives $2d+6\ge6+11$, so $d\ge6$. The last assertion is Theorem~\ref{thm:main}.
+\end{proof}
+
+So a cover reaching $m=7$ needs a lattice on which an element of order seven acts like the Coxeter element on $A_{6}$, with an odd number of such pieces, while the whole lattice stays unimodular at $7$; where the lattice is not unimodular, the main paper's Lemma~C.18 replaces \eqref{eq:local}. The root lattice $A_{6}$ itself is not unimodular at $7$, and the larger lattices of the Weyl groups glue such pieces into free modules (Table~\ref{tab:smith}, $E_{7}$ and $E_{8}$). Together with the main paper's Remark~C.17 this leaves, for $m=7$, the primitive groups without reflections whose branch points all have codimension at least three, so $d\ge15$; the first of them are the symmetric groups twisted by $\mu_{4}$ on the representations $(n-2,2)$, $n\ge20$, and $(n-2,1,1)$, $n\ge21$. On $(18,2)$ of $S_{20}$, of dimension $170$, a seven-cycle fixes a subspace of dimension $80$, so a point of order seven that is untwisted has codimension $90$, more than the count leaves beside two twisted points and nine transpositions; the eigenvalue of order seven would have to sit at a point twisted by $-1$ or by $\pm i$, through an element with an eigenvalue of order $14$ or $28$. Whether such a datum exists, and its $\ell_{7}$ by Lemma~C.18, is not decided here.
+
+\section{The root \texorpdfstring{$p'$}{p'} on the block \texorpdfstring{$(3,0,3)$}{(3,0,3)}}\label{sec:root}
+
+The rank test of the main paper's Remark~H.73 is to be read with the root projection $p'$ of Lemma~H.45: $p_{\varepsilon}$ of the transposed endomorphism on the dual cone. On the Koszul cone $C=[L^{k}(-\Gamma)\to L^{k}]$ of a curve it reads the components leaving $L^{k}(-\Gamma)$: the component to $L^{k}(-\Gamma)$ for $H^{0}(\cO_{\Gamma})$ and $H^{1}(\cO_{\Gamma})$, and the component to $L^{k}$ for $H^{0}(N_{\Gamma})$, the last shared with $p_{\varepsilon}$. By the main paper's Lemma~H.74 one gluing at which the trees have full rank decides a whole component of the space of gluings.
+
+\begin{proposition}\label{prop:root}
+On the diagonal curves $\Gamma(\pm1)$ of $E_{0}\times E_{0}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt]
+\item $p'$ kills boundaries in every part to $1.3\cdot10^{-15}$, and on the classes of $\End(C)$, four in degree $0$ and eight in degree $1$ on the cover, $c\mapsto p'(i'c)$ has full rank and equals $c\mapsto p_{\varepsilon}(i'c)$ to $1.3\cdot10^{-16}$;
+\item of the $19\,968$ trees of the block $(3,0,3)$ with $p'$ at the root, $15\,872$ allow the part $H^{1}(\cO_{\Gamma})$ at the root on $B_{1}$ and $B_{3}$, $3\,328$ on $B_{1}$ only and $768$ on $B_{3}$ only; on $B_{2}$, where the root has degree zero, $p'$ reads the component from $L^{k}(-\Gamma)$ to itself where $p_{\varepsilon}$ reads the one from $L^{k}$ to itself;
+\item on the term $p(h_{3}(x_{1}h_{1}(x_{2}h_{1}(x_{3}h_{2}(x_{4}h_{2}(x_{5}h_{3}(x_{6}x_{7}))))))x_{8})$ of the main paper's Proposition~H.67, whose root on $B_{3}$ has only the component of $H^{0}(N_{\Gamma})$, $p'$ and $p_{\varepsilon}$ coincide; at the staircase of powers of $\vartheta_{L}$, with $(\Gamma_{P},\Gamma_{Q},\Gamma_{R})=(\Gamma(1),\Gamma(-1),\Gamma(1))$ on $B_{3}$ and the step running over its four invariant classes, the factor on $B_{3}$ has norm $5.4\cdot10^{-15}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is Lemma~H.45 checked numerically: $p'$ is the restriction to $\Gamma$ of the components from the slot $-1$ followed by the torus mean along $\Gamma$, and on those components the terms of $\delta'$ carry $s_{\Gamma}$, which vanishes on $\Gamma$. (ii) is read off the recorded trees. (iii) In $z\cdot x_{8}$ the step enters through its component into the slot $-1$ of $P$, and the tree gives no component of form degree one from the slot $-1$ to the slot $-1$; the value is the computation of Proposition~H.67(iii) of the main paper, with the reflection fixing $\Gamma_{P}$ acting by $-1$ on $H^{0}(N_{\Gamma})$.
+\end{proof}
+
+These parts are where $p'$ goes beyond the computations of the main paper. Their first evaluation, a factor on $B_{3}$ with the homotopy $h'(x_{5}\,h'(x_{6}x_{7}))$ of degree $-26$, exceeded the eight gigabytes of the workspace in which these computations were run; the evaluator is being restructured to stream the root over the terms of the staircase.
+
+\section{What remains}\label{sec:remains}
+
+In the order of the main paper's Remark~H.79, four steps separate these results from \Fii{}.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.4em,itemsep=2pt]
+\item One mirror stamp at $E_{0}^{6}$ for $\QQ(i)$ and $h=1$: the rank test of Remark~H.73 at one gluing (Lemma~H.74), with the gluing equation; not run.
+\item All forms $\theta_{h}$ over $\QQ(i)$: a family of stamps of constant combinatorics with a uniform rank, for instance in the large-polarisation limit of Remark~H.76(b); not constructed.
+\item All imaginary quadratic fields and all dimensions. The main paper's Remark~C.17 and Theorem~\ref{thm:main} close the route through reflection groups for $-7$ over $\QQ(i)$, and the main paper does the same for $-5$ and $-10$ over $\QQ(\sqrt{-3})$. A primitive group without reflections satisfying Proposition~\ref{prop:need}, or a method other than covers, is needed.
+\item The Hodge classes that are not Weil classes, beginning with the exceptional classes of a Mumford fourfold, which no combination of divisor classes, Weil classes and homomorphisms reaches (main paper, Proposition~6.95); by the main paper's Theorem~4.5, transporting algebraicity from the points of complex multiplication along a family is \Fii{} itself.
+\end{enumerate}
+
+\section*{Data availability}
+The programs and their outputs are in the repository \url{https://github.com/anaxia-research/fermat-hodge-}: the Smith normal forms of Section~\ref{sec:torsion}, and the evaluations of Section~\ref{sec:root}.
+
+\begin{thebibliography}{9}
+\bibitem{BB26} D.~Bhattacharjee and U.~Bhattacharya, \emph{Hodge Conjecture for Abelian Varieties and Algebraic Weil Classes}, preprint, Preprints.org 202602.0462, version of December 2026.
+\bibitem{CR62} C.~W.~Curtis and I.~Reiner, \emph{Representation Theory of Finite Groups and Associative Algebras}, Interscience, New York, 1962.
+\bibitem{Mar25} E.~Markman, \emph{Cycles on abelian $2n$-folds of Weil type from secant sheaves on abelian $n$-folds}, preprint, arXiv:2502.03415 (2025), \href{https://doi.org/10.48550/arXiv.2502.03415}{doi:10.48550/arXiv.2502.03415}.
+\bibitem{Sev26} B.~Severn, \emph{Weil classes on abelian sixfolds of Weil type for $\QQ(i)$ with discriminant $-3$}, preprint, Hexagon 2610.00477v1, October 2026, \url{https://hexagonmath.org/2610.00477v1}.
+\end{thebibliography}
+
+\end{document}

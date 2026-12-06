@@ -1,0 +1,2 @@
+[  385.8s] (P,Q,R) = (G(-1),G(1),G(1)), random_inv      |V| = 1.399e+04  (staircase rank 30)
+[  598.1s] (P,Q,R) = (G(-1),G(1),G(1)), theta15         |V| = 8.612e-10  (staircase rank 16)

@@ -1,0 +1,87 @@
+{
+ "entry": {
+  "dims": [
+   4,
+   12,
+   0
+  ],
+  "rank_in": 4,
+  "rank_out": 0,
+  "sv_gap": [
+   1.8105788689753224,
+   0.0
+  ],
+  "classes": 8,
+  "max_principal_angle_sine_vs_reference": 2.1073424255447017e-08
+ },
+ "exit": {
+  "dims": [
+   12,
+   36,
+   0
+  ],
+  "rank_in": 12,
+  "rank_out": 0,
+  "sv_gap": [
+   1.8105788689753208,
+   0.0
+  ],
+  "classes": 24,
+  "max_principal_angle_sine_vs_reference": 2.9802322387695312e-08
+ },
+ "fall": {
+  "dH_on_K1xK2_relative": 1.0514975220130676e-10,
+  "dH_on_random_relative": 5.575132459686719,
+  "cocycle_|D eta|/|eta|": 8.435534099668201e-08
+ },
+ "step": {
+  "dims": [
+   5,
+   26,
+   5
+  ],
+  "rank_in": 5,
+  "rank_out": 5,
+  "sv_gap": [
+   1.8443213323108754,
+   0.0
+  ],
+  "classes": 16,
+  "cocycle_|D x8|/|x8|": 3.4089303776663023e-10,
+  "w_outside_span(W4,omega0,g4)_relative": 7.367931025855238e-09,
+  "g4_component_relative": 1.2241413385536748e-16,
+  "data_map_singular_values": [
+   2.0000000000000004,
+   2.0,
+   1.9999999999999996,
+   1.999999999998804,
+   1.8305704016538518,
+   1.8305704016538515,
+   1.8305704016538513,
+   1.830570401652757,
+   1.830570401651534,
+   1.8305704016515332,
+   1.8305704016515325,
+   1.8305704016504383,
+   1.5393200886199865,
+   1.5393200886199865,
+   1.5393200886199863,
+   1.5393200886190659
+  ],
+  "Xinv_in_span_of_generic_data": 4.281634956125234e-15
+ },
+ "H1_part_norm": 0.0,
+ "cover_tensor_rel_diff": 1.9999999992687167,
+ "B3_tensor_rel_diff_vs_reference": 1.999999999300767,
+ "line0_norm": 0.740810361645762,
+ "line0_rank": 8,
+ "line0_top_sv": 0.7406034068388574,
+ "reference": {
+  "line0_norm": 0.7408103621637626,
+  "top_sv": 0.7406034073568156
+ },
+ "global_sign_generic_vs_reference": -1,
+ "cover_tensor_rel_diff_after_sign": 7.580120768889991e-10,
+ "B3_tensor_rel_diff_after_sign": 7.30376811442912e-10,
+ "time_s": 272.44449639320374
+}

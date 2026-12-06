@@ -1,0 +1,25 @@
+[    0.0s] entry {'dims': (4, 12, 0), 'rank_in': 4, 'rank_out': 0, 'sv_gap': (1.8105788689753224, 0.0), 'classes': 8, 'max_principal_angle_sine_vs_reference': 2.1073424255447017e-08}
+[    0.2s] exit {'dims': (12, 36, 0), 'rank_in': 12, 'rank_out': 0, 'sv_gap': (1.8105788689753208, 0.0), 'classes': 24, 'max_principal_angle_sine_vs_reference': 2.9802322387695312e-08}
+[    8.2s] fall {'dH_on_K1xK2_relative': 1.0514975220130676e-10, 'dH_on_random_relative': 5.575132459686719}
+[   11.8s] step {'dims': (5, 26, 5), 'rank_in': 5, 'rank_out': 5, 'sv_gap': (1.8443213323108754, 0.0), 'classes': 16}
+[   14.5s] step cocycles: components [(-1, -1), (-1, 0), (0, -1), (0, 0)] |D x8|/|x8| = 3.41e-10
+[   14.7s] step data: residual outside span 7.37e-09, g4 component 1.22e-16
+[   19.2s] fall cocycle components [(-1, -1), (-1, 0), (0, -1), (0, 0)] |D eta|/|eta| = 8.44e-08
+[   29.2s] inner edge a = h'(e eta): components {(0, -1): 2, (0, 0): 2}
+[   29.2s] staircase rank 14
+[   49.2s] r = 0: z components {(-1, -1): 2}, |V_N| so far 3.8533e+02
+[   67.0s] r = 1: z components {(-1, -1): 2}, |V_N| so far 5.9127e+02
+[   83.7s] r = 2: z components {(-1, -1): 2}, |V_N| so far 6.9387e+02
+[  100.2s] r = 3: z components {(-1, -1): 2}, |V_N| so far 8.2631e+02
+[  117.7s] r = 4: z components {(-1, -1): 2}, |V_N| so far 8.2764e+02
+[  134.9s] r = 5: z components {(-1, -1): 2}, |V_N| so far 8.2835e+02
+[  152.0s] r = 6: z components {(-1, -1): 2}, |V_N| so far 8.3024e+02
+[  169.1s] r = 7: z components {(-1, -1): 2}, |V_N| so far 8.3195e+02
+[  186.2s] r = 8: z components {(-1, -1): 2}, |V_N| so far 8.3301e+02
+[  203.1s] r = 9: z components {(-1, -1): 2}, |V_N| so far 8.3383e+02
+[  220.7s] r = 10: z components {(-1, -1): 2}, |V_N| so far 8.3398e+02
+[  238.0s] r = 11: z components {(-1, -1): 2}, |V_N| so far 8.3408e+02
+[  255.5s] r = 12: z components {(-1, -1): 2}, |V_N| so far 8.3409e+02
+[  272.4s] r = 13: z components {(-1, -1): 2}, |V_N| so far 8.3409e+02
+[  272.4s] generic vs reference cover tensor (through the step data): rel diff 2.000e+00
+[  272.4s] H.67 from the general evaluator: line-0 norm 0.740810 (reference 0.740810), rank 8, top singular value 0.740603; B3 tensor rel diff after the global sign -1: 7.30e-10

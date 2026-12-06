@@ -1,0 +1,6 @@
+[  204.0s] (P,Q,R) = (G(1),G(-1),G(1)), odd             |V| = 3.659e+03  (staircase rank 14)
+[  434.5s] (P,Q,R) = (G(1),G(-1),G(1)), theta15         |V| = 3.252e-11  (staircase rank 16)
+[  663.8s] (P,Q,R) = (G(1),G(-1),G(-1)), theta15        |V| = 4.025e-11  (staircase rank 16)
+[  866.7s] (P,Q,R) = (G(1),G(-1),G(-1)), odd            |V| = 3.964e+03  (staircase rank 14)
+[  922.6s] (P,Q,R) = (G(-1),G(1),G(1)), random          |V| = 4.920e+03  (staircase rank 3)
+[  983.1s] (P,Q,R) = (G(-1),G(1),G(-1)), random         |V| = 3.900e-11  (staircase rank 3)

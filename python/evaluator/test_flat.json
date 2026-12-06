@@ -1,0 +1,9 @@
+{
+ "flat: dbar h F - (F - pF)": 8.786298177731191e-17,
+ "sec(4) x sec(-4) -> flat, pointwise": 3.9819143274334587e-11,
+ "sec(4) x sec(-4) -> flat, mean vs zak1d formula": 1.1968204334323474e-12,
+ "sec(6) x sec(-6) -> flat, pointwise": 1.2660195064508875e-11,
+ "sec(6) x sec(-6) -> flat, mean vs zak1d formula": 2.6930351628985395e-12,
+ "flat x sec(4), pointwise": 3.0874913046121146e-11,
+ "flat x sec(-6), pointwise": 1.2406012578671444e-10
+}

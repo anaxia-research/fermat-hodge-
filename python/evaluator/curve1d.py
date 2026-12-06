@@ -90,3 +90,66 @@ def h(d, S):
 def mean(S1, S2, r):
     """torus mean of the product of a degree d section (S1) and a degree -d one (S2): sum_c int w_c(s) w'_{-c}(s) ds."""
     return sum(np.sum(S1[c] * S2[(-c) % r]) * DT for c in S1 if (-c) % r in S2)
+
+# ---------------------------------------------------------------- degree 0 (flat factors)
+# A function on E0 is stored by its Fourier coefficients F[K, n] (array, K in -KM..KM, n in -NM..NM):
+#   f(x + i eta) = sum F[K, n] e^{2 pi i (K x + n eta)}.
+# dbar multiplies the (K, n) mode by pi (i K - n); harmonic part = the (0, 0) mode (constants, or constants
+# times d xi-bar); h = D^+ divides the other modes by pi (i K - n).
+KM, NM = 24, 96
+KS = np.arange(-KM, KM + 1)[:, None]; NS = np.arange(-NM, NM + 1)[None, :]
+_DB = np.pi * (1j * KS - NS)
+
+def flat_dbar(F): return _DB * F
+
+def flat_h(F):
+    W = np.zeros_like(F); m = np.abs(_DB) > 0; W[m] = F[m] / _DB[m]; return W
+
+def flat_p(F):
+    P = np.zeros_like(F); P[KM, NM] = F[KM, NM]; return P
+
+def flat_profile(F, K, eta):
+    """f_K(eta) = sum_n F[K, n] e^{2 pi i n eta}"""
+    return np.exp(2j * np.pi * np.outer(np.atleast_1d(eta), np.arange(-NM, NM + 1))) @ F[K + KM]
+
+def mul_flat_sec(F, d, S):
+    """(flat) x (degree d section) -> degree d section: W_C(s) = sum_K f_K(s - C/d) w_{(C-K) mod |d|}(s - K/d)."""
+    r = abs(d); sp = {c: spline(p) for c, p in S.items()}; out = {}
+    for C in range(r):
+        acc = np.zeros(T.shape, complex)
+        for K in range(-KM, KM + 1):
+            if not np.any(F[K + KM]): continue
+            c2 = (C - K) % r
+            if c2 not in sp: continue
+            acc += flat_profile(F, K, T - C / d) * evalp(sp[c2], T - K / d)
+        out[C] = acc
+    return out
+
+def mul_sec_sec_flat(d, S1, S2):
+    """(degree d) x (degree -d) -> flat: f_K(eta) = sum_k w1_{k mod r}(eta + k/d) w2_{(K-k) mod r}(eta - (K-k)/d)."""
+    r = abs(d); sp1 = {c: spline(p) for c, p in S1.items()}; sp2 = {c: spline(p) for c, p in S2.items()}
+    M = 2 * NM + 1; eta = np.arange(M) / M; F = np.zeros((2 * KM + 1, M), complex)
+    for K in range(-KM, KM + 1):
+        acc = np.zeros(M, complex)
+        for k in range(-int(r * (TM + 2)) - abs(K), int(r * (TM + 2)) + abs(K) + 1):
+            a, b = k / d, -(K - k) / d
+            if abs(a) > TM + 1.5 or abs(b) > TM + 1.5: continue
+            c1, c2 = k % r, (K - k) % r
+            if c1 not in sp1 or c2 not in sp2: continue
+            acc += evalp(sp1[c1], eta + a) * evalp(sp2[c2], eta + b)
+        F[K + KM] = np.fft.fftshift(np.fft.fft(acc)) / M      # coefficients n = -NM..NM
+    return F
+
+def eval_sec(d, S, z):
+    """holomorphic-gauge value at z of a degree-d section given by grid profiles"""
+    x, eta = z.real, z.imag; r = abs(d); val = 0j
+    for c, prof in S.items():
+        sp = spline(prof)
+        for m in range(-int(TM * r) - 3, int(TM * r) + 4):
+            k = c + r * m; tt = eta + k / d
+            if abs(tt) > TM: continue
+            val += evalp(sp, np.array([tt]))[0] * np.exp(2j * np.pi * k * x)
+    return np.exp(np.pi * d * eta * eta) * val
+
+def eval_flat(F, z):
+    return np.sum(F * np.exp(2j * np.pi * (KS * z.real + NS * z.imag)))

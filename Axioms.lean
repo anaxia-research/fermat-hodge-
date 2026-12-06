@@ -200,3 +200,12 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Reshuffle.mult_sum
 #print axioms HodgeClosure.Reshuffle.mult_trace
 #print axioms HodgeClosure.Reshuffle.mult_table
+#print axioms HodgeClosure.SmoothFace.ladder_shape
+#print axioms HodgeClosure.SmoothFace.pascal_eight
+#print axioms HodgeClosure.SmoothFace.ladder_le_binom
+#print axioms HodgeClosure.SmoothFace.ladder_three
+#print axioms HodgeClosure.SmoothFace.mclass_I
+#print axioms HodgeClosure.SmoothFace.mclass_E
+#print axioms HodgeClosure.SmoothFace.theta_classes
+#print axioms HodgeClosure.SmoothFace.scale_invariant
+#print axioms HodgeClosure.SmoothFace.first_classes

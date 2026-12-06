@@ -66,7 +66,13 @@ builds a general evaluator in four checked stages:
    (`test_root.py`, `test_root.json`), on both curves Γ(±1): p′(Dψ) = 0 to 1.3·10⁻¹⁵ in every part; the product
    formula agrees with p′ of the formed product to 2·10⁻¹²; on the classes of End(P) (4 in degree 0, 8 in degree 1
    on the cover) c ↦ p′(i′c) has full rank and equals c ↦ p_ε(i′c) to 1.3·10⁻¹⁶, sign +1, so the two roots are the
-   same isomorphism on cohomology and differ only off the cocycles.
+   same isomorphism on cohomology and differ only off the cocycles. (c) First evaluations with p′ (`stage3/`): the H.67 term reads only H⁰(N) on B₃, so p′ = p_ε there, and it
+   vanishes at θ¹⁵ (5·10⁻¹⁵, `b3_prime_probe.json`). The first H¹-reading tree, B₃ factor p′(x₁ T h′(x₅ h′(x₆x₇)) x₈) with
+   T = x₂x₃x₄ ∈ H⁰(L¹²), is evaluated in bounded memory by `b3_prime_probe3.py` (the products of degree 30 are never
+   formed: point values of the normal factors multiply, the mean along the lines is taken against all SVD terms of T at
+   once; check against `cone.root_product` 2·10⁻¹⁰; 100 s per staircase, 5 GB): the H¹ part needs Γ_P = Γ_Q; for
+   Γ_P = Γ_Q = Γ_R = Γ(1) random invariant sections give |N| = 3.11, |H¹| = 0.0955 (rank 1 each in the step), for Γ_R = Γ(−1)
+   0.255 and 0.0078; at the θ-power staircase both vanish (≤ 4·10⁻¹⁵).
 4. **The rank test** against the mirror count, sector by sector.
 
 The constructions are Deep Bhattacharjee's.

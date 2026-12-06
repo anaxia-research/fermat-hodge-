@@ -1,0 +1,5 @@
+[   31.6s] (P,Q,R) = (G(1),G(-1),G(1)) invariant dims {'entry': 2, 'exit': 6, 'fall': 4, 'step': 4}
+[   53.8s]   check streamed vs root_product: {'N': 2.1326849549896697e-10}
+[ 1390.0s]    theta_powers b terms 64 staircase ranks (13, 4)
+[ 1390.0s] (P,Q,R) = (G(1),G(-1),G(1)) theta_powers {'N': ('2.812e-15', 0)}
+[ 1390.0s] done

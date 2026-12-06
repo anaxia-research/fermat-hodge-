@@ -1,0 +1,15 @@
+[   36.1s] (P,Q,R) = (G(1),G(1),G(1)) invariant dims {'entry': 2, 'exit': 6, 'fall': 38, 'step': 2}
+[   66.3s]     x5 term done, b terms so far 16
+[   90.2s]     x5 term done, b terms so far 32
+[  114.6s]     x5 term done, b terms so far 48
+[  139.1s]     x5 term done, b terms so far 64
+[  139.1s]    theta_powers b terms 64 staircase ranks (13, 4)
+[  139.1s] (P,Q,R) = (G(1),G(1),G(1)) theta_powers {'H1': ('1.261e-16', 0), 'N': ('3.498e-15', 0)}
+[  178.9s] (P,Q,R) = (G(1),G(1),G(-1)) invariant dims {'entry': 2, 'exit': 6, 'fall': 4, 'step': 2}
+[  204.6s]     x5 term done, b terms so far 16
+[  229.7s]     x5 term done, b terms so far 32
+[  256.3s]     x5 term done, b terms so far 48
+[  283.5s]     x5 term done, b terms so far 64
+[  283.5s]    theta_powers b terms 64 staircase ranks (13, 4)
+[  283.5s] (P,Q,R) = (G(1),G(1),G(-1)) theta_powers {'H1': ('1.222e-27', 0), 'N': ('4.838e-26', 0)}
+[  283.5s] done

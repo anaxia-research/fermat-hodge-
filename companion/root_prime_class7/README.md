@@ -1,6 +1,6 @@
 # The Root p′ at E₀⁶ and Torsion-Free Reflection Lattices for the Class −7
 
-Companion to "Hodge Conjecture for Abelian Varieties and Algebraic Weil Classes" (Preprints.org 202602.0462).
+Companion to "Hodge Conjecture for Abelian Varieties and Algebraic Weil Classes" (Preprints.org 202602.0462). Its results are now in the main paper (Lemma C.18, Proposition C.19, Remark H.73).
 The constructions are Deep Bhattacharjee's.
 
 | Result | Program | Status |

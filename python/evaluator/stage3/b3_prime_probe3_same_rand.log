@@ -1,0 +1,19 @@
+[   33.9s] (P,Q,R) = (G(1),G(1),G(1)) invariant dims {'entry': 2, 'exit': 6, 'fall': 38, 'step': 2}
+[   66.4s]     x5 term done, b terms so far 16
+[   89.1s]     x5 term done, b terms so far 32
+[  112.1s]     x5 term done, b terms so far 48
+[  135.8s]     x5 term done, b terms so far 64
+[  159.2s]     x5 term done, b terms so far 80
+[  184.1s]     x5 term done, b terms so far 96
+[  184.1s]    random_inv b terms 96 staircase ranks (24, 6)
+[  184.1s] (P,Q,R) = (G(1),G(1),G(1)) random_inv {'H1': ('9.548e-02', 1), 'N': ('3.110e+00', 1)}
+[  222.2s] (P,Q,R) = (G(1),G(1),G(-1)) invariant dims {'entry': 2, 'exit': 6, 'fall': 4, 'step': 2}
+[  249.3s]     x5 term done, b terms so far 16
+[  275.5s]     x5 term done, b terms so far 32
+[  300.6s]     x5 term done, b terms so far 48
+[  326.8s]     x5 term done, b terms so far 64
+[  354.2s]     x5 term done, b terms so far 80
+[  380.0s]     x5 term done, b terms so far 96
+[  380.0s]    random_inv b terms 96 staircase ranks (24, 6)
+[  380.0s] (P,Q,R) = (G(1),G(1),G(-1)) random_inv {'H1': ('7.838e-03', 1), 'N': ('2.553e-01', 1)}
+[  380.0s] done

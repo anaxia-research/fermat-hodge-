@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="Hodge Classes on Abelian Varieties: Algebraicity of Weil Classes and Reduction to (F2) and (F3′)" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Hodge Conjecture for Abelian Varieties and Algebraic Weil Classes" width="100%"></p>
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
@@ -8,11 +8,11 @@
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-# Hodge Classes on Abelian Varieties: Lean 4 Formalization
+# Hodge Conjecture for Abelian Varieties and Algebraic Weil Classes: Lean 4 Formalization
 
 Lean 4 formalization and machine checks for the paper
 
-**Hodge Classes on Abelian Varieties: Algebraicity of Weil Classes and Reduction to (F2) and (F3′)**
+**Hodge Conjecture for Abelian Varieties and Algebraic Weil Classes**
 
 ## Authors
 

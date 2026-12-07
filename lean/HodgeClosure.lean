@@ -4712,6 +4712,57 @@ theorem belt_kunneth :
 
 end Sheet
 
+/-! ## Section 53: the gear divisor and the gluing index
+(Appendix app:road, Section r:ss-gear: Proposition r:prop-geardiv, Corollary r:cor-maxdet and Figure
+fig:gearindex.) D. Bhattacharjee's blow-up of the gear action, point of largest determinant and gluing index are
+proved in the paper; this section checks the dimension count of the gear divisor, its class, the arrows of the
+gluing index of the mirror copy of the sixfold graft and the bound of the first page. -/
+
+namespace Gear
+
+open Sheet
+
+/-- Proposition r:prop-geardiv(i): on a sixfold the matrices of corank at least `k` have codimension `k²`, so a
+general tooth drops rank on a set of dimension at most `6 - 1 = 5`, by two on a set of dimension at most
+`6 - 4 = 2`, and by three or more nowhere, since `k² > 6` for `k ≥ 3`. -/
+theorem corank_codim :
+    (6 : Int) - 1 * 1 = 5 ∧ (6 : Int) - 2 * 2 = 2 ∧ ∀ k : Nat, 3 ≤ k → 6 < k * k := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro k hk
+  have := Nat.mul_le_mul hk hk
+  omega
+
+/-- Proposition r:prop-geardiv(i): the class of the gear divisor is `c₁(I_c B) - c₁(B) + r c₁(N) = r c₁(N)`,
+because the slid mirror fixes `c₁`. -/
+theorem gear_class (cB cIB r n : Int) (h : cIB = cB) : cIB - cB + r * n = r * n := by
+  subst h; simp
+
+/-- The totals of the symmetric part of the mirror copy of the sixfold graft at order `X`, and their forced
+ranks. -/
+def mu2 : List Int := mu6.map (2 * ·)
+def rho2 : List Int := forced mu2 0
+
+/-- Figure fig:gearindex: the seventeen arrows of the gluing index in degrees `-17, …, -1`. -/
+theorem index_arrows :
+    rho2.take 17 =
+      [235298, 235298, 470596, 1306368, 1541666, 2377438, 3079048, 3914820, 4616430, 4052958, 4754568,
+        4191096, 3232138, 2668666, 1709708, 1465464, 506506] := by
+  decide +kernel
+
+/-- Figure fig:gearindex: in every negative degree the rank brought in and the rank carried on fill the block
+`2μ^q` exactly, and in degree `0` they leave the margin `262 262`. -/
+theorem index_fill :
+    (List.range 17).all (fun i => (0 :: rho2).getD i 0 + rho2.getD i 0 == mu2.getD i 0) = true ∧
+    (0 :: rho2).getD 17 0 + 262262 = mu2.getD 17 0 := by
+  decide +kernel
+
+/-- Corollary r:cor-maxdet(iv): the rank of a gluing is the sum of the ranks on the pages of the `E₂` sheet, all
+nonnegative, so it is at least the rank on the first page. -/
+theorem first_page_bound (l : List Nat) (a : Nat) : a ≤ (a :: l).sum := by
+  simp [List.sum_cons]
+
+end Gear
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

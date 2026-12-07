@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-393_theorems-7c5cff" alt="Lean 4: 393 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-398_theorems-7c5cff" alt="Lean 4: 398 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -101,6 +101,7 @@ Lean 4 formalization and machine checks for the paper
 | The mirror copy, the gear and the belt: a residual gluing R and its slid mirror copy I_cR (ι_c(x) = c − x, ι_c ∘ ι = t_c), exchanged by the mirror, have symmetric Ext groups Ext(R, R) ⊕ Ext(R, I_cR); a symmetric gear ξ = (a, b, ā, b̄) acts by ad_ξ, and its ranks in degrees 1 and 2 decide a mirror stamp; central gears only move the slide; a gear removes only kernel classes of the semiregularity map; near Markman's point Ext^q(B, I_cB ⊗ Q) = 0 for q = 0, 1, 5, 6, so the belt joins different twists; the turning operator, the transpose of ad_ξ under Serre duality, gives H^q₊ ≅ (H^{d−q}₊)^∨; the adjusted belt has the leading terms of the graft, so the mirror copy of every graft passes the matrix test for every field and discriminant | Orlov, Lowen–Van den Bergh, Buchweitz–Flenner | proved (Propositions I.36, I.38, I.39, Remark I.37, Figure 37; Lean `Sheet.slide_identities`, `Sheet.slide_moves`, `Sheet.doubled_profile`) |
 | The E₂ sheet: for any gluing and level function, a spectral sequence whose first page is the global matrix read along the levels, whose first differential is the belt products (Yoneda products with the adjacent components), and which converges to Ext; under a degree function the first page splits into disjoint strands, Serre duality carries the strand κ to the strand g − κ by a half-turn, the ranks of the twisted differential are shared among the pages, and a second page with nothing in negative degrees and r₀ symmetric classes in degree two gives a mirror stamp; for a complex of sheaves of the sixfold graft only the strands 0 and 6 carry terms of leading order, and the profile on the mirror copy is 2ρ^q with margin 262,262 | Adams (the model of the E₂ page), Weibel | proved (Proposition I.40, Figure 38; Lean `Sheet.half_turn`, `Sheet.shared_ranks`, `Sheet.graft6_profile`, `Sheet.doubled_profile`) |
 | The Bhattacharjee Bott–E₁–E₂ stamp-jump index: as the slide moves, the curves of a secant sheaf and of its slid mirror meet exactly on translates of the theta divisor; off them, Ext(I_Z, I_{Z′} ⊗ M) is the kernel and cokernel of one square matrix of size 2(d + 1); its jump locus, when it is not everything, is a divisor of class 2(d + 1)θ̂, the zero set of a theta function of order 2(d + 1), which a general translate of the Abel–Jacobi curve meets in 6(d + 1) points; the belt between equal twists has dimensions j₁j₂, 2j₁j₂, j₁j₂ in degrees 2, 3, 4 | Mukai's transform, Grothendieck–Riemann–Roch | proved (Proposition I.41; Lean `Sheet.genus_three_dims`, `Sheet.jump_chern`, `Sheet.jump_index`, `Sheet.belt_kunneth`) |
+| The gear divisor, the point of largest determinant and the gluing index: a general tooth of a gear between pieces with different twists, a section b of Hom(B, I_c B) ⊗ N′, is an injective map of sheaves and an isomorphism off a divisor D_b of class r·c₁(N), the gear divisor (rank drops by two only in codimension four, never by three); composition with b is injective on homomorphisms and loses in degree q exactly the image of Ext^{q−1}(F, T_b), T_b the cokernel on D_b; the rank of a gluing is decided at one point, an antinode where a minor has its largest determinant, off the nodes where all minors vanish, and a nonzero minor of the first page of the E₂ sheet suffices, the later pages entering with amplitude t^w; the gluing index draws the seventeen ranks of the mirror copy of the sixfold graft as maps | Serre's theorem, Fulton (degeneracy loci), lower semicontinuity of rank | proved (Proposition I.45, Corollary I.46, Figure 41; Lean `Gear.corank_codim`, `Gear.gear_class`, `Gear.index_arrows`, `Gear.index_fill`, `Gear.first_page_bound`) |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -123,11 +124,11 @@ Markman's sheaf, the mirror copy, the E₂ sheet and the stamp-jump index.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 52 sections |
-| Theorems | 393 |
-| Definitions | 534 |
-| Lines | about 4,950 |
-| Theorems audited | 749 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 53 sections |
+| Theorems | 398 |
+| Definitions | 536 |
+| Lines | about 4,960 |
+| Theorems audited | 757 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -233,6 +234,7 @@ main theorems.
 | 50. Compact road | The codimension of the Baily–Borel boundary, the genus of the road, the dimensions of the Hopf directions and the 66 − 9 = 57 count, the mirror counts, the blindness of the Euler characteristic to the ranks, and the forty pieces of the two-twist target with their forced ranks | `CompactRoad.boundary_codim`, `CompactRoad.genus_euler`, `CompactRoad.hopf_dims`, `CompactRoad.sixfold_hopf`, `CompactRoad.mirror_counts`, `CompactRoad.euler_blind`, `CompactRoad.forty_forced`, `CompactRoad.forty_equations` |
 | 51. Grafts | The Künneth square (1 + 6t + 6t² + t³)² and the forced Ext³ = 74; r(γ) values; the two cases of Hankel rank two; the common locus; the Koszul identity in degree seven; the Weil part of a product; the cycles, σ(g) and the forced ranks of the sixfold graft; Serre duality for the surface blocks; the 161 totals, 160 forced ranks and margins of the eightfold graft at D = 1 and D = 3; the binomial window for a = 8δ + 7, δ ≤ 40; the pairs inside one row; the residual expansion for 8 ≤ 8φ ≤ 200 | `Graft.kunneth_square`, `Graft.ext_three_forced`, `Graft.rgamma_values`, `Graft.hankel_two_exp`, `Graft.hankel_two_jordan`, `Graft.common_locus`, `Graft.koszul_degree_seven`, `Graft.weil_part`, `Graft.graft6_matrix_test`, `Graft.surface_serre`, `Graft.graft8_totals`, `Graft.graft8_matrix_test`, `Graft.graft8_margins`, `Graft.window_positive`, `Graft.window_row`, `Graft.residual_moments` |
 | 52. Sheet | The identities of the slide ι_c(x) = c − x; the forced ranks and margin 131,131 of the sixfold graft and their doubles 2ρ^q and 262,262 on the mirror copy; the half-turn (w, q) ↦ (−w, 6 − q) exchanging the strands 0 and 6 of the E₂ sheet, with seventeen classes of negative degree at the levels w ≤ −7; the sharing of ranks among the pages; the numbers of the stamp-jump index: dimensions on a curve of genus three, the product 1 − (d + 1)θ² of the Chern characters for d ≤ 100, the signs of Mukai's transform, the class 2(d + 1)θ̂ and its 6(d + 1) points, the belt dimensions j₁j₂, 2j₁j₂, j₁j₂ | `Sheet.slide_identities`, `Sheet.slide_moves`, `Sheet.graft6_profile`, `Sheet.doubled_profile`, `Sheet.half_turn`, `Sheet.shared_ranks`, `Sheet.genus_three_dims`, `Sheet.jump_chern`, `Sheet.jump_index`, `Sheet.belt_kunneth` |
+| 53. Gear | The dimension count of the gear divisor (corank k in codimension k², so a drop by two only in codimension four and none by three on a sixfold); its class r·c₁(N); the seventeen arrows 235,298, …, 506,506 of the gluing index of the mirror copy, the rank brought in and the rank carried on filling each block 2μ^q, and the margin 262,262 in degree 0; the bound of a rank by its first page | `Gear.corank_codim`, `Gear.gear_class`, `Gear.index_arrows`, `Gear.index_fill`, `Gear.first_page_bound` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -291,6 +293,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The mirror copy, the gear and the belt; what a gear can reach; the turning operator (his valley-to-hill map); the adjusted belt between different twists | `Sheet.slide_identities`, `Sheet.slide_moves`, `Sheet.doubled_profile` | Propositions I.36, I.38, I.39, Remark I.37, Figure 37 |
 | Deep Bhattacharjee | The E₂ sheet: the global matrix as a first page, the belt products as its first differential, the disjoint strands and the half-turn | `Sheet.half_turn`, `Sheet.shared_ranks`, `Sheet.graft6_profile` | Proposition I.40, Figure 38 |
 | Deep Bhattacharjee | The Bhattacharjee Bott–E₁–E₂ stamp-jump index: the square matrix of the slide, its theta divisor of order 2(d + 1) and the belt between equal twists | `Sheet.genus_three_dims`, `Sheet.jump_chern`, `Sheet.jump_index`, `Sheet.belt_kunneth` | Proposition I.41 |
+| Deep Bhattacharjee | The blow-up of the gear action and the gear divisor, the nodes and antinodes of a gluing with the point of largest determinant, the first page as the fundamental tone, and the gluing index | `Gear.corank_codim`, `Gear.gear_class`, `Gear.index_arrows`, `Gear.index_fill`, `Gear.first_page_bound` | Proposition I.45, Corollary I.46, Figure 41 |
 
 ## Scope
 
@@ -307,7 +310,7 @@ enumeration are marked as such there.
 
 ```
 lean/
-  HodgeClosure.lean         the Lean file, Sections 1 to 52
+  HodgeClosure.lean         the Lean file, Sections 1 to 53
   lean-toolchain            toolchain for checking the file on its own
 julia/
   run_all.jl                runs every check program

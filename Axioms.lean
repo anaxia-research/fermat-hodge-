@@ -254,3 +254,8 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Sheet.jump_chern
 #print axioms HodgeClosure.Sheet.jump_index
 #print axioms HodgeClosure.Sheet.belt_kunneth
+#print axioms HodgeClosure.Gear.corank_codim
+#print axioms HodgeClosure.Gear.gear_class
+#print axioms HodgeClosure.Gear.index_arrows
+#print axioms HodgeClosure.Gear.index_fill
+#print axioms HodgeClosure.Gear.first_page_bound

@@ -4609,6 +4609,109 @@ theorem residual_moments :
 
 end Graft
 
+/-! ## Section 52: the mirror copy, the E₂ sheet and the stamp-jump index
+(Appendix app:road: Propositions r:prop-mirrorcopy, r:prop-gearreach, r:prop-adjbelt, r:prop-e2sheet and
+r:prop-jump.) D. Bhattacharjee's mirror copy, gear, adjusted belt, E₂ sheet and Bott–E₁–E₂ stamp-jump index are
+proved in the paper; this section checks the identities of the slide, the doubled profile of the sixfold graft,
+the half-turn of the sheet, the sharing of ranks among the pages, and the numbers of the stamp-jump index. -/
+
+namespace Sheet
+
+/-- Proposition r:prop-mirrorcopy(i), in a model of the group law: `ι_c(x) = c - x` is an involution,
+`ι_c ∘ ι` is the translation by `c`, and `ι_c` is `ι` conjugated by the translation by a half of `c`. -/
+theorem slide_identities (c h x : Int) (hc : 2 * h = c) :
+    c - (c - x) = x ∧ c - (-x) = c + x ∧ h + -(x - h) = c - x := by
+  refine ⟨by omega, by omega, by omega⟩
+
+/-- Proposition r:prop-gearreach(i): moving the slide. At a point `x`, `I_c(t_w^* R)` is `R` at `(c - x) + w`
+and `t_w^* I_{c+2w} R` is `R` at `(c + 2w) - (x + w)`; the two agree, so the mirror of the translate by `w` is the
+translate by `w` of the mirror with slide `c + 2w`. -/
+theorem slide_moves (c w x : Int) : (c - x) + w = (c + 2 * w) - (x + w) := by
+  omega
+
+/-- The totals `μ^q` of the sixfold graft at order `X` in degrees `-17, …, 0` (Table tab:graft6). -/
+def mu6 : List Int :=
+  [117649, 235298, 352947, 888482, 1424017, 1959552, 2728243, 3496934, 4265625, 4334694, 4403763,
+    4472832, 3711617, 2950402, 2189187, 1587586, 985985, 384384]
+
+/-- The forced ranks `ρ^q = μ^q - ρ^{q-1}`, starting from `ρ = 0` below the lowest degree. -/
+def forced : List Int → Int → List Int
+  | [], _ => []
+  | m :: ms, prev => (m - prev) :: forced ms (m - prev)
+
+/-- Table tab:graft6: the forced ranks in degrees `-17, …, -1` and the margin `μ^0 - ρ^{-1} = 131 131`. -/
+theorem graft6_profile :
+    (forced mu6 0).take 17 =
+      [117649, 117649, 235298, 653184, 770833, 1188719, 1539524, 1957410, 2308215, 2026479, 2377284,
+        2095548, 1616069, 1334333, 854854, 732732, 253253] ∧
+    (forced mu6 0).getD 17 0 = 131131 := by
+  decide +kernel
+
+/-- Proposition r:prop-adjbelt(iv) and the paragraph after Proposition r:prop-e2sheet: on the symmetric part of
+the mirror copy the totals double, so the profile of forced ranks doubles, `2ρ^q`, and so does the margin. -/
+theorem doubled_profile :
+    forced (mu6.map (2 * ·)) 0 = (forced mu6 0).map (2 * ·) ∧
+    (forced (mu6.map (2 * ·)) 0).getD 17 0 = 262262 := by
+  decide +kernel
+
+/-- Proposition r:prop-e2sheet(iv) at order `X` for the sixfold graft: the half-turn `(w, q) ↦ (-w, 6 - q)`
+carries the strand `κ = 0` (homomorphisms, `w = q`, `1 ≤ q ≤ 23`) onto the strand `κ = 6` (Serre duals,
+`w = q - 6`, `-17 ≤ q ≤ 5`), and the classes of negative total degree on the strand `κ = 6` are exactly those at the
+levels `w ≤ -7`, seventeen of them. -/
+def strand0 : List (Int × Int) := (List.range 23).map fun (k : Nat) => ((k : Int) + 1, (k : Int) + 1)
+def strand6 : List (Int × Int) := (List.range 23).map fun (k : Nat) => (-((k : Int) + 1), 5 - (k : Int))
+
+theorem half_turn :
+    strand0.map (fun p => (-p.1, 6 - p.2)) = strand6 ∧
+    strand6.all (fun p => p.2 = p.1 + 6) ∧
+    (strand6.filter (fun p => decide (p.2 < 0))).length = 17 ∧
+    strand6.all (fun p => decide (p.2 < 0) == decide (p.1 ≤ -7)) := by
+  decide +kernel
+
+/-- Proposition r:prop-e2sheet(v): the ranks are shared among the pages. If `ε^{q+1} + ε^q = 0` for every `q`
+and `ε` vanishes below the lowest degree, then `ε` vanishes in every degree. -/
+theorem shared_ranks (e : Nat → Int) (h0 : e 0 = 0) (h : ∀ n, e (n + 1) + e n = 0) : ∀ n, e n = 0 := by
+  intro n
+  induction n with
+  | zero => exact h0
+  | succ n ih => have := h n; omega
+
+/-- Proposition r:prop-jump(ii): on a curve of genus three a nontrivial line bundle of degree zero has
+`h⁰ = 0`, `h¹ = 2`, and its twist by the canonical bundle (degree four, `h¹ = 0`) has `h⁰ = 2`; with `d + 1`
+components both sides of the matrix `φ_M` have dimension `2(d + 1)`. -/
+theorem genus_three_dims (d : Nat) :
+    (0 : Int) - (0 + 1 - 3) = 2 ∧ (4 : Int) + 1 - 3 = 2 ∧ (d + 1) * 2 = 2 * (d + 1) := by
+  refine ⟨by decide, by decide, by omega⟩
+
+/-- Proposition r:prop-jump(iii): with `6 ch(I_Z) = 6 - 3(d+1)θ² + 2(d+1)θ³` and its dual
+`6 - 3(d+1)θ² - 2(d+1)θ³`, the product truncated at `θ⁴` is `36(1 - (d+1)θ²)`, for `d ≤ 100`. -/
+theorem jump_chern :
+    (List.range 101).all (fun d =>
+      ((Graft.pmul [6, 0, -3 * ((d : Int) + 1), -2 * ((d : Int) + 1)]
+        [6, 0, -3 * ((d : Int) + 1), 2 * ((d : Int) + 1)]).take 4) == [36, 0, -36 * ((d : Int) + 1), 0]) = true := by
+  decide +kernel
+
+/-- Proposition r:prop-jump(iii): Mukai's transform `Φ(θ^k/k!) = (-1)^{3-k} θ̂^{3-k}/(3-k)!` is the unique
+solution of `Φ(e^{nθ}) = ∑_j (-1)^j n^{3-j} θ̂^j/j!` for all `n`: the coefficient of `n^k` on the right is
+`(-1)^{3-k}`, checked for `n = 1, …, 6`. Then `ch(ℛ) = Φ(1) - 2(d+1)Φ(θ²/2)` has `c₁ = 2(d+1)θ̂`, and a
+general translate of the Abel–Jacobi curve (`θ̂ · Ĉ = 3`) meets the jump divisor in `6(d+1)` points. -/
+theorem jump_index (d : Nat) :
+    ((List.range 6).all fun n => (List.range 4).all fun j =>
+        ((-1 : Int) ^ (3 - (3 - j))) * ((n : Int) + 1) ^ (3 - j) == (-1 : Int) ^ j * ((n : Int) + 1) ^ (3 - j)) = true ∧
+    (-2 : Int) * ((d : Int) + 1) * (-1) = 2 * ((d : Int) + 1) ∧
+    2 * (d + 1) * 3 = 6 * (d + 1) := by
+  refine ⟨by decide +kernel, by omega, by omega⟩
+
+/-- Proposition r:prop-jump(iv): two factors with dimensions `j₁, j₁` and `j₂, j₂` in degrees `1, 2` give the
+belt dimensions `j₁j₂, 2j₁j₂, j₁j₂` in degrees `2, 3, 4`, for `j₁, j₂ ≤ 12`. -/
+theorem belt_kunneth :
+    (List.range 13).all (fun a => (List.range 13).all (fun b =>
+      Graft.pmul [0, (a : Int), (a : Int)] [0, (b : Int), (b : Int)] ==
+        [0, 0, (a : Int) * b, 2 * (a : Int) * b, (a : Int) * b])) = true := by
+  decide +kernel
+
+end Sheet
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

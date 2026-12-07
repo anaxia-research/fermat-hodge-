@@ -1,4 +1,4 @@
-725 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+749 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -197,3 +197,13 @@
 'HodgeClosure.Graft.window_fifteen' does not depend on any axioms
 'HodgeClosure.Graft.window_row' does not depend on any axioms
 'HodgeClosure.Graft.residual_moments' does not depend on any axioms
+'HodgeClosure.Sheet.slide_identities' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Sheet.slide_moves' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Sheet.graft6_profile' does not depend on any axioms
+'HodgeClosure.Sheet.doubled_profile' does not depend on any axioms
+'HodgeClosure.Sheet.half_turn' does not depend on any axioms
+'HodgeClosure.Sheet.shared_ranks' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Sheet.genus_three_dims' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Sheet.jump_chern' does not depend on any axioms
+'HodgeClosure.Sheet.jump_index' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Sheet.belt_kunneth' does not depend on any axioms

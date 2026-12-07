@@ -244,3 +244,13 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Graft.window_fifteen
 #print axioms HodgeClosure.Graft.window_row
 #print axioms HodgeClosure.Graft.residual_moments
+#print axioms HodgeClosure.Sheet.slide_identities
+#print axioms HodgeClosure.Sheet.slide_moves
+#print axioms HodgeClosure.Sheet.graft6_profile
+#print axioms HodgeClosure.Sheet.doubled_profile
+#print axioms HodgeClosure.Sheet.half_turn
+#print axioms HodgeClosure.Sheet.shared_ranks
+#print axioms HodgeClosure.Sheet.genus_three_dims
+#print axioms HodgeClosure.Sheet.jump_chern
+#print axioms HodgeClosure.Sheet.jump_index
+#print axioms HodgeClosure.Sheet.belt_kunneth

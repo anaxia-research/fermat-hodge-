@@ -4310,6 +4310,305 @@ theorem scale_norm (c n : Nat) : c ^ (2 * n) = (c ^ n) ^ 2 := by
 
 end CompactRoad
 
+/-! ## Section 51: the grafts of Markman's sheaf
+(Appendix app:road, Sections r:ss-graft to r:ss-graftmatrices: Lemmas r:lem-markmanext and r:lem-common, Theorem
+r:thm-graft6, Proposition r:prop-scalar, Lemma r:lem-rankone, Theorem r:thm-graft8.) Markman's sheaf, its
+deformation and the geometry of the two families are proved in the paper; this section checks the polynomial
+identities, the counts, the cycles and the leading-order matrix tests that the proofs use. -/
+
+namespace Graft
+
+/-- Sum of two coefficient lists. -/
+def padd : List Int → List Int → List Int
+  | [], b => b
+  | a, [] => a
+  | x :: xs, y :: ys => (x + y) :: padd xs ys
+
+/-- Product of two coefficient lists. -/
+def pmul : List Int → List Int → List Int
+  | [], _ => []
+  | x :: xs, b => padd (b.map (x * ·)) (0 :: pmul xs b)
+
+/-- Lemma r:lem-markmanext(i): the Ext algebra of a secant sheaf on a threefold has Poincaré polynomial
+`1 + 6t + 6t² + t³`, and its Künneth square is `1 + 12t + 48t² + 74t³ + 48t⁴ + 12t⁵ + t⁶`. -/
+theorem kunneth_square : pmul [1, 6, 6, 1] [1, 6, 6, 1] = [1, 12, 48, 74, 48, 12, 1] := by decide +kernel
+
+/-- Lemma r:lem-markmanext(i): with the dimensions `1, 12, 48` in degrees `0, 1, 2` and the same in degrees
+`6, 5, 4`, the Euler characteristic `0` forces `74` in degree three. -/
+theorem ext_three_forced (e : Int) : CompactRoad.alt [1, 12, 48, e, 48, 12, 1] = 0 ↔ e = 74 := by
+  simp only [CompactRoad.alt]; omega
+
+/-- The bound `r(γ) = (4 + ρ) n² - 2n`: at `n = 3` Hankel rank two gives `48` and three gives `57`, and `48`
+forces Hankel rank two (Lemma r:lem-markmanext(iii)); at `n = 4` Hankel rank three gives `104`
+(Theorem r:thm-graft8(ii)). -/
+theorem rgamma_values :
+    (4 + 2) * 9 - 6 = 48 ∧ (4 + 3) * 9 - 6 = 57 ∧ (4 + 3) * 16 - 8 = 104 ∧
+      ∀ ρ : Nat, (4 + ρ) * 9 - 6 = 48 → ρ = 2 :=
+  ⟨by decide, by decide, by decide, fun _ h => by omega⟩
+
+/-- Lemma r:lem-markmanext(iii), first case: if `β₁e^{s₁x} + β₂e^{s₂x}` with `s₁ ≠ s₂` has vanishing
+coefficients of `x` and `x²`, then `β₁s₁ = β₂s₂ = 0`, so the class is constant. -/
+theorem hankel_two_exp (b1 b2 s1 s2 : Int) (hs : s1 ≠ s2)
+    (h1 : b1 * s1 + b2 * s2 = 0) (h2 : b1 * s1 * s1 + b2 * s2 * s2 = 0) :
+    b1 * s1 = 0 ∧ b2 * s2 = 0 := by
+  have e : b1 * s1 * (s1 - s2) = 0 := by grind
+  rcases Int.mul_eq_zero.mp e with h | h
+  · exact ⟨h, by omega⟩
+  · exact absurd (by omega) hs
+
+/-- Lemma r:lem-markmanext(iii), second case: if `(β₁ + β₂x)e^{sx}` has vanishing coefficients of `x` and `x²`
+(that is, `β₁s + β₂ = 0` and `β₁s² + 2β₂s = 0`), then `β₁s = 0` and `β₂ = 0`. -/
+theorem hankel_two_jordan (b1 b2 s : Int) (h1 : b1 * s + b2 = 0) (h2 : b1 * s * s + 2 * b2 * s = 0) :
+    b1 * s = 0 ∧ b2 = 0 := by
+  have e : b1 * s * s = 0 := by grind
+  rcases Int.mul_eq_zero.mp e with h | h
+  · exact ⟨h, by omega⟩
+  · subst h; exact ⟨by simp, by omega⟩
+
+/-- Lemma r:lem-common(ii)–(iii): a `T`-stable positive definite `W = (W ∩ ℓ) ⊕ (W ∩ ℓ^⊥)` of dimension three, with
+`dim ℓ = 1` and `ℓ^⊥` of signature `(2, 3)`, has `W ∩ ℓ = ℓ` and `W ∩ ℓ^⊥` a plane; the tangent space of the
+common locus has dimension `1·0 + 2·3 = 6`, less than the dimension `3·3 = 9` of the split family. -/
+theorem common_locus (p1 p2 : Nat) (h1 : p1 ≤ 1) (h2 : p2 ≤ 2) (h : p1 + p2 = 3) :
+    p1 = 1 ∧ p2 = 2 ∧ p1 * (1 - p1) + p2 * (5 - p2) = 6 ∧ 6 < 3 * 3 := by
+  have : p1 = 1 := by omega
+  have : p2 = 2 := by omega
+  subst_vars; decide +kernel
+
+/-- Lemma r:lem-common(i): `det(sT) = s⁶ det T` and `s⁶ = (s³)²` is a norm, so scaling keeps the class `[m]`. -/
+theorem scale_six (s : Nat) : s ^ 6 = (s ^ 3) ^ 2 := CompactRoad.scale_norm s 3
+
+/-- The binomial coefficients `C(7, i)`. -/
+def binom7 : List Nat := [1, 7, 21, 35, 35, 21, 7, 1]
+
+theorem binom7_pascal : binom7 = SmoothFace.pascal 7 := by decide +kernel
+
+/-- `Σᵢ (-1)ⁱ C(7, i) iᵏ`, the coefficient of `uᵏxᵏ/k!` in `(1 - e^{ux})⁷`. -/
+def koszulMoment (k : Nat) : Int :=
+  ((List.range 8).map (fun i => (-1 : Int) ^ i * (binom7.getD i 0 : Int) * (i : Int) ^ k)).sum
+
+/-- The Koszul identity of Theorem r:thm-graft6(i): `(1 - e^{ux})⁷` starts in degree seven, so adding `t` times it
+to the multiplicities changes no Chern character modulo `x⁷`; in particular the multiplicities still add up to the
+rank of the line-bundle part. Its first nonzero coefficient is `(-1)⁷ 7! = -5040`. -/
+theorem koszul_degree_seven :
+    (List.range 7).all (fun k => koszulMoment k == 0) = true ∧ koszulMoment 7 = -5040 := by decide +kernel
+
+/-- Theorem r:thm-graft6(i): `g(x) = 1 - e^{vx} + e^{2vx}` has `g(0) = 1` and `g'(0) = v ≠ 0`, so the rank is `c/r ≠ 0`
+(Proposition r:prop-scalar) and the first-order Hodge locus is that of `θ_h`. -/
+theorem graft_g (v : Int) (hv : v ≠ 0) : 1 - 1 + 1 = (1 : Int) ∧ 0 * v - 1 * v + 2 * v = v ∧ v ≠ 0 :=
+  ⟨by decide, by omega, hv⟩
+
+/-- The Weil part of a product (Theorem r:thm-graft6(i)): if `ω θ = 0` then `ω f(θ) = ω f(0)` for every polynomial
+`f`, written as its list of coefficients. -/
+def peval {R : Type} [Lean.Grind.CommRing R] : List R → R → R
+  | [], _ => 0
+  | c :: cs, t => c + t * peval cs t
+
+theorem weil_part {R : Type} [Lean.Grind.CommRing R] (w t : R) (h : w * t = 0) :
+    ∀ cs : List R, w * peval cs t = w * peval (cs.take 1) t
+  | [] => by simp [peval]
+  | c :: cs => by
+      simp only [peval, List.take]
+      grind
+
+/-- Proposition r:prop-scalar: if `v⌟` is a derivation with `v⌟ch = λ ch` and `v⌟c₁ = λ r`, then
+`v⌟(e^{-c₁/r}) = -λ e^{-c₁/r}` and `v⌟κ = (λ ch)e^{-c₁/r} + ch(-λ e^{-c₁/r}) = 0`. -/
+theorem kappa_killed {R : Type} [Lean.Grind.CommRing R] (lam f g : R) : (lam * f) * g + f * (-(lam * g)) = 0 := by
+  grind
+
+/-- Theorem r:thm-graft6(ii): with the shifts `s₀ - p`, a rising block between consecutive positions has total degree
+`0 + 1 = 1` and the falling block back across five positions has `6 - 5 = 1`; positions five apart carry different
+twists `i = ⌊p/3⌋`; and every position `p < 24` lies on a cycle `a, …, a + 5` inside `[0, 23]`. -/
+theorem graft6_cycles :
+    ((0 : Int) + 1 = 1 ∧ (6 : Int) + (0 - 5) = 1) ∧
+      (List.range 19).all (fun p => (p + 5) / 3 != p / 3) = true ∧
+      (List.range 24).all (fun p => (List.range 19).any (fun a => decide (a ≤ p ∧ p ≤ a + 5))) = true := by
+  decide +kernel
+
+/-- `σ(g)`: the sum of `C(7, i) C(7, i') (i' - i)⁶` over the pairs of positions `p = 3i + j < p' = 3i' + j'` at
+distance `g` with `i < i'` (Theorem r:thm-graft6(iv)). -/
+def sigma6 (g : Nat) : Nat :=
+  ((List.range 8).map fun i => ((List.range 8).map fun i' =>
+    ((List.range 3).map fun j => ((List.range 3).map fun j' =>
+      if 3 * i' + j' = 3 * i + j + g ∧ i < i' then
+        binom7.getD i 0 * binom7.getD i' 0 * (i' - i) ^ 6 else 0).sum).sum).sum).sum
+
+theorem sigma6_values :
+    (List.range 24).map sigma6 =
+      [0, 3003, 6006, 9009, 134134, 259259, 384384, 985985, 1587586, 2189187, 2950402, 3711617, 4472832,
+        4403763, 4334694, 4265625, 3496934, 2728243, 1959552, 1424017, 888482, 352947, 235298, 117649] := by
+  decide +kernel
+
+/-- The totals `μ^q = σ(6 - q)` in the degrees `q = -17, …, 0` (for `q ≤ 0`, `σ(q) = 0`). -/
+def mu6 : List Nat := (List.range 18).map (fun k => sigma6 (23 - k))
+
+def rho6 : List Nat :=
+  [117649, 117649, 235298, 653184, 770833, 1188719, 1539524, 1957410, 2308215, 2026479, 2377284, 2095548,
+    1616069, 1334333, 854854, 732732, 253253]
+
+/-- Theorem r:thm-graft6(iv) and Table tab:graft6: the totals force the ranks `ρ^q = μ^q - ρ^{q-1}` in degrees
+`-17, …, -1`; they solve `ρ^q + ρ^{q-1} = μ^q` exactly, are positive, each is below the next total, and
+`μ^0 - ρ^{-1} = 131 131`. -/
+theorem graft6_matrix_test :
+    CompactRoad.forced 0 (mu6.take 17) = rho6 ∧
+      List.zipWith (· + ·) rho6 (0 :: rho6.take 16) = mu6.take 17 ∧
+      rho6.all (fun r => decide (0 < r)) = true ∧
+      (List.zipWith (fun r m => decide (r < m)) rho6 (mu6.drop 1)).all id = true ∧
+      mu6.getD 17 0 - rho6.getD 16 0 = 131131 := by
+  decide +kernel
+
+/-! ### The eightfold graft at leading order
+
+Objects on the surface `S = E_K × E_K`: `0, 1, 2` are `O_S, L_S^v, L_S^{2v}`, and `3, 4, 5, 6` the curves
+`C_1, C_{-1}, C_τ, C_{-τ}`. The flag `fam3` selects `D ≡ 3 (mod 4)`, where `O_K = Z[(1 + √-D)/2]`. -/
+
+/-- The norms `N(τ), N(1 + τ), N(1 - τ), N(2τ)` (Corollary r:cor-allfields(iii)). -/
+def norms (D : Nat) (fam3 : Bool) : Nat × Nat × Nat × Nat :=
+  if fam3 then ((D + 1) / 4, (D + 9) / 4, (D + 1) / 4, D + 1) else (D, D + 1, D + 1, 4 * D)
+
+/-- The norm `N(a)` of the curve `C_a`. -/
+def curveNorm (D : Nat) (fam3 : Bool) (c : Nat) : Nat :=
+  if c ≤ 4 then 1 else (norms D fam3).1
+
+/-- The intersection number `N(a - a')` of two distinct curves. -/
+def pairNorm (D : Nat) (fam3 : Bool) (c c' : Nat) : Nat :=
+  let (_, n1p, n1m, n2) := norms D fam3
+  let a := min c c'
+  let b := max c c'
+  if a = 3 ∧ b = 4 then 4 else if a = 3 ∧ b = 5 then n1m else if a = 3 ∧ b = 6 then n1p
+  else if a = 5 ∧ b = 6 then n2 else if a = 4 ∧ b = 5 then n1p else n1m
+
+/-- The dimensions in degrees `0, 1, 2` of `Ext_S(Y_y, Y_{y'})` (Table tab:surfaceblocks with `n = 1`). -/
+def sExtLC (D m v : Nat) (fam3 : Bool) (a c : Nat) : Nat × Nat × Nat :=
+  if a = 0 then (1, 1, 0) else (0, a * v * (m * curveNorm D fam3 c + 1), 0)
+
+def sExt (D m v : Nat) (fam3 : Bool) (y y' : Nat) : Nat × Nat × Nat :=
+  if y < 3 ∧ y' < 3 then
+    (if y < y' then ((y' - y) ^ 2 * v ^ 2 * m, 0, 0)
+     else if y' < y then (0, 0, (y - y') ^ 2 * v ^ 2 * m) else (1, 2, 1))
+  else if y < 3 then sExtLC D m v fam3 y y'
+  else if y' < 3 then
+    (let (x0, x1, x2) := sExtLC D m v fam3 y' y; (x2, x1, x0))
+  else if y = y' then (1, 2, 1) else (0, pairNorm D fam3 y y', 0)
+
+def sDeg (x : Nat × Nat × Nat) : Nat → Nat
+  | 0 => x.1
+  | 1 => x.2.1
+  | _ => x.2.2
+
+/-- Serre duality on the surface: `dim Ext^q(Y, Y') = dim Ext^{2-q}(Y', Y)` for all `49` pairs, at every `D`,
+`m` and `v` of a small grid and for both kinds of field. -/
+theorem surface_serre :
+    [false, true].all (fun f => [1, 2, 3, 7].all (fun D => [1, 2, 3].all (fun m => [1, 2].all (fun v =>
+      (List.range 7).all (fun y => (List.range 7).all (fun y' => (List.range 3).all (fun q =>
+        sDeg (sExt D m v f y y') q == sDeg (sExt D m v f y' y) (2 - q)))))))) = true := by
+  decide +kernel
+
+/-- `H(Δ, s)`: the sum over the rows `φ, φ' = φ + Δ` of the `21` rows `φ = 7e + y - 1` of the dimension of the
+surface block in degree `s`. -/
+def hS (D m v : Nat) (fam3 : Bool) (Δ : Int) (s : Nat) : Nat :=
+  ((List.range 21).map fun (f : Nat) =>
+    let f' := (f : Int) + Δ
+    if 0 ≤ f' ∧ f' < 21 then sDeg (sExt D m v fam3 (f % 7) (f'.toNat % 7)) s else 0).sum
+
+/-- `c(k) = Σᵢ C(7, i) C(7, i + k)`, the weight of the pairs of twists at offset `k` inside two rows. -/
+def cOff (k : Int) : Nat :=
+  ((List.range 8).map fun (i : Nat) =>
+    let i' := (i : Int) + k
+    if 0 ≤ i' ∧ i' < 8 then binom7.getD i 0 * binom7.getD i'.toNat 0 else 0).sum
+
+/-- The total of the eightfold graft in total degree `q`, in units of `X` (Theorem r:thm-graft8(v)). A pair at position
+distance `d = 8Δ + k` lands in degree `d + s` if `d > 0` and `6 + d + s` if `d < 0`, so for each surface degree `s`
+only `d = q - s` (rising) and `d = q - s - 6` (falling) contribute, with `Δ = (d - k)/8`. -/
+def total8 (D m v : Nat) (fam3 : Bool) (q : Int) : Nat :=
+  ((List.range 3).map fun (s : Nat) =>
+    let t := q - s
+    ((List.range 15).map fun (j : Nat) =>
+      let k := (j : Int) - 7
+      (if 0 < t ∧ (t - k) % 8 = 0 then hS D m v fam3 ((t - k) / 8) s * cOff k * t.natAbs ^ 6 else 0) +
+        (if t - 6 < 0 ∧ (t - 6 - k) % 8 = 0 then
+          hS D m v fam3 ((t - 6 - k) / 8) s * cOff k * (t - 6).natAbs ^ 6 else 0)).sum).sum
+
+/-- The totals in degrees `-160, …, 0`. -/
+def tot8 (D m v : Nat) (fam3 : Bool) : List Nat :=
+  (List.range 161).map fun (k : Nat) => total8 D m v fam3 ((k : Int) - 160)
+
+/-- The recursion of the matrix test: `ρ^q = μ^q - ρ^{q-1}` must be positive and below `μ^{q+1}`, and the margin
+`μ^0 - ρ^{-1}` positive; the function returns the margin, or `0` if a condition fails. -/
+def margin : Int → List Int → Int
+  | p, [m0] => if 0 < m0 - p then m0 - p else 0
+  | p, m :: m' :: ms => if 0 < m - p ∧ m - p < m' then margin (m - p) (m' :: ms) else 0
+  | _, [] => 0
+
+def mu8 : List Nat := [21691961596369, 314630536134993, 2129244592960499, 8918445435915379, 25856264365080513, 54961256597824577, 88488203388035451, 109880477049797883, 106149810016701246, 80337817647610300, 50443631374407530, 37338870031943844, 53397755874344518, 95444006157752420, 142469010369033426, 165512853931598460, 149201020792884664, 105137525411556604, 62794296775227640, 50202782983969252, 81108080920451312, 147156454441489444, 214925208161211936, 242119916798339644, 210427304491609062, 141612796620010556, 78025094483728770, 52433006052526372, 75053753847351006, 132999012271197156, 192668954952326650, 215306419587396604, 185383041090474477, 123325480957040303, 66815136000778039, 44139761637276669, 64356357537282629, 117936668439830695, 177148594352476119, 206300147771356653, 186437188353352028, 131303624919130862, 75201131225410036, 47725561669862986, 59618524828955820, 101071504216377646, 145364244171833732, 162352392102080177, 140189333012694088, 94901708034280882, 56497739282884088, 47808836435343438, 74104053690259320, 122344208973641578, 165799484681893832, 177928829202900542, 150961270985647754, 101428539198916652, 56019598558674814, 33345767701913940, 36964993463907866, 57734456435394004, 78911591821149406, 84715447332869767, 70648298745538240, 46010917869647782, 25271566945773120, 17907395914305170, 25024170542957376, 40637250150657974, 54353381861497792, 56817950435478309, 46243587126338951, 29385903776384479, 15601466291741813, 10795983688768005, 15877429880668503, 27324424258377271, 38070557423883373, 40946677698306548, 33964245930235398, 21787374928094428, 11428088505366050, 7318592638238700, 9990336428644222, 16875880155996548, 23335326437831706, 24919026571562932, 20508740545735322, 13033279483222370, 6719205207754494, 4130198788785342, 5534968512492706, 9530776376946602, 13568941846133638, 15017664764085942, 12913660894675082, 8660871604138240, 4732226156334894, 2873635125749752, 3413729297197506, 5479945013795288, 7476734880631622, 7934680552057661, 6514962789382475, 4189090259121509, 2347589753928433, 1834899650883663, 2666762813487395, 4197831762799333, 5435745609762721, 5569583398553980, 4506544755910627, 2883176258501927, 1509278571065769, 834129047607765, 841393780670611, 1217558392804103, 1553722301334113, 1555693083315091, 1206639540080002, 728276085981776, 368583915143766, 238603482248768, 305402920761722, 455908734821320, 559477021255150, 535015965021678, 397053948265782, 229177133911778, 109719865905874, 67303501252806, 87727742316830, 135031476338410, 168003447684378, 160689027110828, 117972730078502, 66634585306236, 30551217721794, 16827413200052, 19573076437278, 28261079136292, 33248901096762, 29980076892524, 20656696067175, 10886337714677, 4594088711653, 2247752469599, 2357450836895, 3193829187341, 3544150943189, 3011187315423, 1953230827896, 968389569874, 379135078952, 151436010726, 107426433688, 104359437506, 84218850504, 49876792905, 21148735662]
+
+def rho8 : List Nat := [21691961596369, 292938574538624, 1836306018421875, 7082139417493504, 18774124947587009, 36187131650237568, 52301071737797883, 57579405312000000, 48570404704701246, 31767412942909054, 18676218431498476, 18662651600445368, 34735104273899150, 60708901883853270, 81760108485180156, 83752745446418304, 65448275346466360, 39689250065090244, 23105046710137396, 27097736273831856, 54010344646619456, 93146109794869988, 121779098366341948, 120340818431997696, 90086486059611366, 51526310560399190, 26498783923329580, 25934222129196792, 49119531718154214, 83879480553042942, 108789474399283708, 106516945188112896, 78866095902361581, 44459385054678722, 22355750946099317, 21784010691177352, 42572346846105277, 75364321593725418, 101784272758750701, 104515875012605952, 81921313340746076, 49382311578384786, 25818819647025250, 21906742022837736, 37711782806118084, 63359721410259562, 82004522761574170, 80347869340506007, 59841463672188081, 35060244362092801, 21437494920791287, 26371341514552151, 47732712175707169, 74611496797934409, 91187987883959423, 86740841318941119, 64220429666706635, 37208109532210017, 18811489026464797, 14534278675449143, 22430714788458723, 35303741646935281, 43607850174214125, 41107597158655642, 29540701586882598, 16470216282765184, 8801350663007936, 9106045251297234, 15918125291660142, 24719124858997832, 29634257002499960, 27183693432978349, 19059893693360602, 10326010083023877, 5275456208717936, 5520527480050069, 10356902400618434, 16967521857758837, 21103035566124536, 19843642132182012, 14120603798053386, 7666771130041042, 3761317375325008, 3557275262913692, 6433061165730530, 10442818990266018, 12892507447565688, 12026519123997244, 8482221421738078, 4551058061484292, 2168147146270202, 1962051642515140, 3572916869977566, 5957859506969036, 7611082339164602, 7406582424921340, 5507078469753742, 3153793134384498, 1578433021950396, 1295202103799356, 2118527193398150, 3361417820397138, 4115317060234484, 3819363491823177, 2695599297559298, 1493490961562211, 854098792366222, 980800858517441, 1685961954969954, 2511869807829379, 2923875801933342, 2645707596620638, 1860837159289989, 1022339099211938, 486939471853831, 347189575753934, 494204204916677, 723354187887426, 830368113446687, 725324969868404, 481314570211598, 246961515770178, 121622399373588, 116981082875180, 188421837886542, 267486896934778, 291990124320372, 243025840701306, 154028107564476, 75149026347302, 34570839558572, 32732661694234, 54995080622596, 80036395715814, 87967051968564, 72721975142264, 45250754936238, 21383830369998, 9167387351796, 7660025848256, 11913050589022, 16348028547270, 16900872549492, 13079204343032, 7577491724143, 3308845990534, 1285242721119, 962509748480, 1394941088415, 1798888098926, 1745262844263, 1265924471160, 687306356736, 281083213138, 98051865814, 53384144912, 54042288776, 50317148730, 33901701774, 15975091131]
+
+/-- Theorem r:thm-graft8(v) at `D = m = v = 1` (`K = Q(i)`, `m = 1`): the totals of the `168` pieces vanish below
+degree `-160`, take the values `mu8` in degrees `-160, …, 0`, and force the ranks `rho8`; these solve
+`ρ^q + ρ^{q-1} = μ^q`, are positive and below the next total, and leave the margin `5 173 644 531` of
+Table tab:graft8. -/
+theorem graft8_totals : tot8 1 1 1 false = mu8 := by decide +kernel
+
+theorem graft8_matrix_test :
+    CompactRoad.forced 0 (mu8.take 160) = rho8 ∧
+      List.zipWith (· + ·) rho8 (0 :: rho8.take 159) = mu8.take 160 ∧
+      margin 0 (mu8.map (fun (x : Nat) => (x : Int))) = 5173644531 := by
+  decide +kernel
+
+/-- Table tab:graft8: the margins at `D = 1` and at `D = 3` (`K = Q(√-3)`, `D ≡ 3 mod 4`), with `m = v = 1`, agree
+with the two polynomials of the table, and the matrix test passes at both points. -/
+theorem graft8_margins :
+    margin 0 ((tot8 3 1 1 true).map (fun (x : Nat) => (x : Int))) = 5411215092 ∧
+      3 * (395950935 * 1 + 548219520 + 158380374 + 158380374 + 463616974) = 5173644531 ∧
+      3 * (395950935 * 3 + 2192878080 + 633521496 + 633521496 + 2567179579) = 4 * 5411215092 := by
+  decide +kernel
+
+
+/-! ### The graft in every dimension (Lemma r:lem-window, Theorem r:thm-graftall) -/
+
+/-- The coefficients of `f_a(x) = ∑_{j ≤ 14} C(14, j) (a - j)⁶ x^j`. -/
+def fWin (a : Nat) : List Int :=
+  (List.range 15).map fun j => ((SmoothFace.pascal 14).getD j 0 : Int) * ((a : Int) - j) ^ 6
+
+/-- Division by `1 + x` from the lowest degree: `q_j = c_j - q_{j-1}`; the last entry is the remainder. -/
+def divOnePlusX : Int → List Int → List Int
+  | _, [] => []
+  | p, c :: cs => (c - p) :: divOnePlusX (c - p) cs
+
+/-- Lemma r:lem-window for `a = 8δ + 7`, `1 ≤ δ ≤ 40`: `f_a` is divisible by `1 + x`, and the quotient has
+fourteen positive coefficients. -/
+theorem window_positive :
+    (List.range 40).all (fun d =>
+      let q := divOnePlusX 0 (fWin (8 * (d + 1) + 7))
+      (q.take 14).all (fun x => decide (0 < x)) && q.getD 14 1 == 0) = true := by
+  decide +kernel
+
+/-- The footnote to Lemma r:lem-window: at `a = 15` the first three coefficients of `f_15 / (1 + x)`. -/
+theorem window_fifteen :
+    (divOnePlusX 0 (fWin 15)).take 3 = [11390625, 94022879, 345216740] := by
+  decide +kernel
+
+/-- The pairs inside one row (`δ = 0`, Theorem r:thm-graftall(v)): `C(14,14) 7⁶ = 117 649` and
+`C(14,13) 6⁶ - 7⁶ = 535 535`. -/
+theorem window_row : 1 * 7 ^ 6 = 117649 ∧ 14 * 6 ^ 6 - 7 ^ 6 = 535535 := by decide
+
+/-- `α_i(N) = ∑_{k=i}^{6} C(N+k-1, k) C(k, i)`, so that `(-1)^i α_i(N)` are the residual multiplicities of a row
+at leading order (Proposition r:prop-residual(iv)). -/
+def binomN (n k : Nat) : Nat := (SmoothFace.pascal n).getD k 0
+
+def alphaRes (N i : Nat) : Nat :=
+  ((List.range 7).map fun k => if i ≤ k then binomN (N + k - 1) k * binomN k i else 0).sum
+
+/-- Proposition r:prop-residual(iv): the polynomial `∑_i (-1)^i α_i(N) y^i` agrees with `y^{-N}` to order seven
+at `y = 1`, that is `∑_i (-1)^i α_i(N) i^p = (-N)^p` for `p ≤ 6`, for `N = 8φ`, `1 ≤ φ ≤ 25`. -/
+theorem residual_moments :
+    (List.range 25).all (fun f => (List.range 7).all (fun p =>
+      ((List.range 7).map fun i => (-1 : Int) ^ i * (alphaRes (8 * (f + 1)) i : Int) * (i : Int) ^ p).sum
+        == (-(8 * ((f : Int) + 1))) ^ p)) = true := by
+  decide +kernel
+
+end Graft
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

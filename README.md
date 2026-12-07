@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-360_theorems-7c5cff" alt="Lean 4: 360 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-383_theorems-7c5cff" alt="Lean 4: 383 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -95,6 +95,9 @@ Lean 4 formalization and machine checks for the paper
 | The compact road: through every fibre of a family of Weil type passes a smooth complete curve of genus ≥ 2 that avoids the boundary of the Baily–Borel compactification (codimension m(2n − 1) ≥ 3), carries the whole monodromy and admits no circle action, no holomorphic vector field on the abelian scheme over it and no continuous family of translation circles; a stamp is a complex on which the 66 pairs of Hopf directions (6 translations, 6 flat circle bundles) go onto Ext² with exactly the 9 directions of the family going to zero, and the stamp condition is local to one fibre | Bertini, the Lefschetz theorem of Hamm–Lê and Goresky–MacPherson, Borel density, Griffiths' curvature | proved (Lemma I.2, Theorem I.4, Proposition I.5, Lemma I.6, Proposition I.7, Corollary I.8; counts in Lean `CompactRoad.boundary_codim`, `boundary_missed`, `genus_euler`, `hopf_dims`, `sixfold_hopf`, `mirror_counts`) |
 | The mirror matrix decides a set of pieces: a symmetric gluing is a mirror stamp exactly when the ranks of its twisted differential take the values that the mirror matrix of the pieces fixes; the stamp locus is Zariski open and defined over a field of definition of the pieces, so a stamp from given pieces, if one exists, exists over the algebraic closure and is found by a Gröbner basis computation; at E₀⁶ the forty pieces of the two-twist target pass the matrix test, with the forced ranks 559 872, 12 255 489, 9 091 089, 1 574 611, 53 979 in degrees −5 to −1; the Euler characteristic does not see the ranks | Kadeishvili's homotopy transfer, the Nullstellensatz | proved (Theorem I.11, Corollary I.12; Lean `CompactRoad.euler_blind`, `forty_forced`, `forty_equations`); the structure constants along the chains are not computed |
 | Stamps move along derived equivalences: an equivalence acts on the Hopf directions HT¹ = Lie(A × Â) through Orlov's isomorphism, preserves the contraction rank and the Ext algebra, and carries stamps (mirror stamps, for the Poincaré bundle) to stamps; a very general Weil fibre is derived equivalent only to isogenous fibres with the same field and discriminant | Orlov, Markman (Sect. 8.3) | proved (Proposition I.13, Remark I.14; Lean `CompactRoad.scale_norm`) |
+| Grafts of Markman's sheaf: at points of the split family that also carry a polarisation of any other discriminant (a six-dimensional locus for each class), twists of Markman's sheaf by both polarisations give 24 pieces of polarised shape with r(γ) = 57 that pass the cycle test and the matrix test (margin 131,131) for every imaginary quadratic field and discriminant; multiplied by k Weil surfaces they give pieces in every even dimension 6 + 2k, and the matrix test there is a division by 1 + x that passes for every k, field, discriminant and twist (binomial window); gluing by sections of line bundles alone never gives a stamp | Markman's secant sheaf (Thms. 1.4.1, 1.5.1), Mumford's index theorem | proved (Lemmas I.22, I.23, I.30, Theorems I.25, I.28, I.31, Proposition I.26, Corollary I.36; Lean `Graft.*`; [`python/graft.py`](python/graft.py), [`python/graft_residual.py`](python/graft_residual.py)); the ranks of the traceless gluing are not computed |
+| Residual trivialisation and the traceless correction: the Koszul part of a graft is exact, so a graft is a gluing of residual pieces whose number does not grow with the Koszul parameter; the residual pieces pass the matrix test in all 264 cases computed (forced ranks at least 16 % of the totals); a start with no negative self-extensions and one class ξ ∈ Ext¹ whose commutators cut Ext² down to r(γ) give a stamp, and only Yoneda products enter | Koszul complexes, the semiregularity square | proved (Proposition I.32, Lemma I.33, Proposition I.34, Remark I.35; Lean `Graft.residual_moments`; [`python/graft_residual.py`](python/graft_residual.py)); a start between rows and the module structure of the sections of End₀(B) ⊗ N are not computed |
+| The hyper-global matrix: at a point of complex multiplication every flat Hodge class, Weil or not, has pieces pulled back from abelian varieties of split Weil type (André) with Chern character Nξ + c g(θ); their global matrix is built from global matrices of Weil type twisted by torsion line bundles, with mixed blocks from Riemann–Roch and Mumford's index theorem | André's theorem, Poincaré reducibility, Mumford | proved (Theorem I.38); the ranks of the gluing are not computed |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -125,15 +128,15 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 50 sections |
-| Theorems | 360 |
-| Definitions | 505 |
-| Lines | about 4,100 |
-| Theorems audited | 671 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 51 sections |
+| Theorems | 383 |
+| Definitions | 530 |
+| Lines | about 4,800 |
+| Theorems audited | 725 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |
-| Python | 112 programs and 13 test files in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface), the equivariant ladder in [`python/eqladder/`](python/eqladder), the decisive terms in [`python/block/`](python/block) and the third surface factor in [`python/entry/`](python/entry) |
+| Python | 114 programs and 13 test files in [`python/`](python), including the surface evaluator in [`python/surface/`](python/surface), the equivariant ladder in [`python/eqladder/`](python/eqladder), the decisive terms in [`python/block/`](python/block) and the third surface factor in [`python/entry/`](python/entry) |
 
 No file contains `sorry`, `admit`, a new `axiom`, `native_decide` or an
 `@[implemented_by]` attribute. Finite enumerations are discharged by
@@ -232,6 +235,8 @@ main theorems.
 | 47. Heisenberg staircases | 368 + 16 = 384 trees and the orders 1 + 1 + 0 = 2 of the leading term (`Heisenberg.survivors`, `Heisenberg.leading_order`) |
 | 48. Reshuffle | The exchange σ of B₂ and B₃ is an involution keeping the two blocks of coordinates, preserves θ_h exactly when h₂ = h₃ and h₅ = h₆ (`Reshuffle.preserves_iff`), with discriminants −1 and −3 in the two cases used, and carries the sector (3,0,3) to (3,3,0) (`Reshuffle.sectors`); the character multiplicities on one curve add up to d, split as J² requires and reproduce the Gauss sum (`Reshuffle.mult_trace`), and match the computed values for d ≤ 8 (`Reshuffle.mult_table`) |
 | 49. Smooth face | The four ladders have 2n + 1 rungs, are symmetric, start 1, 4n and have r₂ = 7n² − 2n (`SmoothFace.ladder_shape`), each rung at most C(4n, k) (`SmoothFace.ladder_le_binom`); the discriminant class m(h) of θ_h over ℚ(i) and ℚ(√−3) (`SmoothFace.theta_classes`), unchanged under scaling (`SmoothFace.scale_invariant`), and the first classes 1, 3, 7, 11 and 1, 2, 5, 10 (`SmoothFace.first_classes`) |
+| 50. Compact road | The codimension of the Baily–Borel boundary, the genus of the road, the dimensions of the Hopf directions and the 66 − 9 = 57 count, the mirror counts, the blindness of the Euler characteristic to the ranks, and the forty pieces of the two-twist target with their forced ranks | `CompactRoad.boundary_codim`, `CompactRoad.genus_euler`, `CompactRoad.hopf_dims`, `CompactRoad.sixfold_hopf`, `CompactRoad.mirror_counts`, `CompactRoad.euler_blind`, `CompactRoad.forty_forced`, `CompactRoad.forty_equations` |
+| 51. Grafts | The Künneth square (1 + 6t + 6t² + t³)² and the forced Ext³ = 74; r(γ) values; the two cases of Hankel rank two; the common locus; the Koszul identity in degree seven; the Weil part of a product; the cycles, σ(g) and the forced ranks of the sixfold graft; Serre duality for the surface blocks; the 161 totals, 160 forced ranks and margins of the eightfold graft at D = 1 and D = 3; the binomial window for a = 8δ + 7, δ ≤ 40; the pairs inside one row; the residual expansion for 8 ≤ 8φ ≤ 200 | `Graft.kunneth_square`, `Graft.ext_three_forced`, `Graft.rgamma_values`, `Graft.hankel_two_exp`, `Graft.hankel_two_jordan`, `Graft.common_locus`, `Graft.koszul_degree_seven`, `Graft.weil_part`, `Graft.graft6_matrix_test`, `Graft.surface_serre`, `Graft.graft8_totals`, `Graft.graft8_matrix_test`, `Graft.graft8_margins`, `Graft.window_positive`, `Graft.window_row`, `Graft.residual_moments` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -285,6 +290,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The Monster Dial question: whether one master key per discriminant class opens every Weil lock of a given size; answered by the smooth face of every lock being the same | `SmoothFace.ladder_shape`, `SmoothFace.first_classes`; [`python/smooth_face.py`](python/smooth_face.py) | Proposition H.80, Corollary H.81 |
 | Deep Bhattacharjee | The decisive terms on one path: the trees of the three decisive blocks and their surface factors; the second edge on B₃ | `Decisive.decisive_degrees`; [`python/block/`](python/block) | Proposition H.63, Remark H.64 |
 | Deep Bhattacharjee | The local formula for the discriminant of a cover and the G32 covers | computed in [`checks/`](checks); proved in the paper | Lemma C.10, Proposition C.11 |
+| Deep Bhattacharjee | The grafts of Markman's sheaf onto the general global matrix in every even dimension, the binomial window, the residual trivialisation, the traceless correction and the hyper-global matrix | `Graft.*`; [`python/graft.py`](python/graft.py), [`python/graft_residual.py`](python/graft_residual.py) | Theorems I.25, I.28, I.31, I.38, Propositions I.32, I.34 |
 
 ## Scope
 

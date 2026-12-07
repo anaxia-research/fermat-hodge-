@@ -4166,6 +4166,150 @@ theorem first_classes :
 
 end SmoothFace
 
+/-! ## Section 50: the compact road, the Hopf directions of a stamp, and the decision by the mirror matrix
+(Appendix app:road: Lemma r:lem-boundary, Theorem r:thm-road, Proposition r:prop-hopfstamp, Theorem r:thm-decide,
+Corollary r:cor-decide-e06, Remark r:rem-smear). The geometric steps (Bertini, the Lefschetz theorem of Hamm–Lê and
+Goresky–MacPherson, Griffiths' curvature) are proved in the paper; this section checks the counts they use. -/
+
+namespace CompactRoad
+
+/-- Lemma r:lem-boundary: the Weil domain of `m` factors has dimension `m n²`, a boundary stratum at most
+`m (n-1)²`, so the boundary has codimension `m (2n-1) ≥ 3` for `n ≥ 2`. -/
+theorem boundary_codim (m n : Nat) (hm : 1 ≤ m) (hn : 2 ≤ n) :
+    m * (n * n) = m * ((n - 1) * (n - 1)) + m * (2 * n - 1) ∧ 3 ≤ m * (2 * n - 1) := by
+  obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+  have h1 : k + 1 - 1 = k := by omega
+  have h2 : 2 * (k + 1) - 1 = 2 * k + 1 := by omega
+  have e : (k + 1) * (k + 1) = k * k + (2 * k + 1) := by
+    simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]; omega
+  rw [h1, h2, e, Nat.mul_add]
+  refine ⟨rfl, ?_⟩
+  calc 3 ≤ 2 * k + 1 := by omega
+    _ = 1 * (2 * k + 1) := (Nat.one_mul _).symm
+    _ ≤ m * (2 * k + 1) := Nat.mul_le_mul_right _ hm
+
+/-- Step 2 of Theorem r:thm-road: `d - 1` general hyperplane sections miss a boundary of dimension at most
+`m (n-1)²`, since `m (n-1)² < d - 1` for `d = m n²`. -/
+theorem boundary_missed (m n : Nat) (hm : 1 ≤ m) (hn : 2 ≤ n) :
+    m * ((n - 1) * (n - 1)) < m * (n * n) - 1 := by
+  have h := boundary_codim m n hm hn
+  omega
+
+/-- Theorem r:thm-road(iv) and Proposition r:prop-nohopf(i): a curve of genus at least two has `χ = 2 - 2g ≤ -2`,
+so it is not the fixed-point set of a circle action (`χ(C) = χ(C^{S¹}) ≥ 0`). -/
+theorem genus_euler (g : Nat) (hg : 2 ≤ g) : (2 : Int) - 2 * g ≤ -2 ∧ (2 : Int) - 2 * g < 0 := by
+  omega
+
+/-- Lemma r:lem-fibrehopf and Proposition r:prop-hopfstamp(iii): on a Weil `2n`-fold the Hopf directions span
+`HT¹ = Lie(A × Â)` of dimension `4n`, `HT² = Λ² HT¹` has dimension `C(4n, 2) = 8n² - 2n`, the annihilator of a
+polarised shape of Hankel rank three is the tangent space of the family, of dimension `n²`, and the rank is
+`7n² - 2n`. The binomial is read off Pascal's triangle, and the rank agrees with the second rung of the ladders of
+Section 49. -/
+theorem hopf_dims :
+    (List.range 6).all (fun j =>
+      let n := j + 1
+      decide (4 * n * (4 * n - 1) / 2 = 8 * n * n - 2 * n) &&
+      decide (8 * n * n - 2 * n - n * n = 7 * n * n - 2 * n)) = true ∧
+    [2, 3, 4, 5].all (fun n =>
+      (SmoothFace.pascal (4 * n)).getD 2 0 == 8 * n * n - 2 * n &&
+      (SmoothFace.ladder n).getD 2 0 == (SmoothFace.pascal (4 * n)).getD 2 0 - n * n) = true := by
+  decide
+
+/-- For Weil sixfolds: six translations and six flat circle bundles, `66` pairs, `9` directions of the family, `57`
+left (Proposition r:prop-hopfstamp(iii)). -/
+theorem sixfold_hopf :
+    6 + 6 = 12 ∧ (SmoothFace.pascal 12).getD 2 0 = 66 ∧ 66 - 9 = 57 ∧ (SmoothFace.ladder 3).getD 2 0 = 57 := by
+  decide
+
+/-- The symmetric, antisymmetric and total mirror counts of the thirty-two signed threefolds, degrees `0` to `6`
+(Theorem m:thm-matrix). -/
+def muPlus : List Nat := [32, 1152, 2784, 2304, 2784, 1152, 32]
+def muMinus : List Nat := [192, 192, 4672, 8320, 4672, 192, 192]
+def muAll : List Nat := [224, 1344, 7456, 10624, 7456, 1344, 224]
+
+/-- Remark r:rem-left and the example after Setting r:setup-pieces: the symmetric and antisymmetric mirror counts of
+the thirty-two signed threefolds add up to the full counts, are symmetric under `q ↦ 6 - q`, and the gluing has to
+remove `2784 - 57 = 2727` symmetric classes in degree two. -/
+theorem mirror_counts :
+    List.zipWith (· + ·) muPlus muMinus = muAll ∧ muPlus.reverse = muPlus ∧ muMinus.reverse = muMinus ∧
+      muPlus.getD 2 0 - 57 = 2727 ∧ muAll.getD 2 0 - 57 = 7399 := by
+  decide
+
+/-- Alternating sums `x₀ - x₁ + x₂ - …`. -/
+def alt : List Int → Int
+  | [] => 0
+  | x :: xs => x - alt xs
+
+/-- The alternating sum of `ρ_q + ρ_{q-1}`, with `ρ_{-1} = p`. -/
+def tele : Int → List Int → Int
+  | _, [] => 0
+  | p, r :: rs => (r + p) - tele r rs
+
+/-- The cohomology dimensions `e_q = μ_q - ρ_q - ρ_{q-1}` of Theorem r:thm-decide(i). -/
+def eSeq : Int → List Int → List Int → List Int
+  | p, m :: ms, r :: rs => (m - r - p) :: eSeq r ms rs
+  | _, _, _ => []
+
+theorem tele_zero (p : Int) (rs : List Int) : tele p (rs ++ [0]) = p := by
+  induction rs generalizing p with
+  | nil => simp [tele]
+  | cons r rs ih => simp only [List.cons_append, tele, ih]; omega
+
+theorem alt_eSeq (p : Int) (ms rs : List Int) (h : ms.length = rs.length) :
+    alt (eSeq p ms rs) = alt ms - tele p rs := by
+  induction ms generalizing p rs with
+  | nil =>
+    cases rs with
+    | nil => simp [eSeq, alt, tele]
+    | cons r rs => simp at h
+  | cons m ms ih =>
+    cases rs with
+    | nil => simp at h
+    | cons r rs =>
+      simp only [List.length_cons, Nat.add_right_cancel_iff] at h
+      simp only [eSeq, alt, tele, ih r rs h]
+      omega
+
+/-- The Euler characteristic is blind to the gluing (after Theorem r:thm-decide; Remark m:rem-eulerblind): for any
+ranks `ρ_q` of a differential on a bounded complex with dimensions `μ_q`, the alternating sum of the cohomology
+dimensions equals that of the `μ_q`. -/
+theorem euler_blind (ms rs : List Int) (h : ms.length = rs.length + 1) :
+    alt (eSeq 0 ms (rs ++ [0])) = alt ms := by
+  rw [alt_eSeq 0 ms (rs ++ [0]) (by simp [h]), tele_zero]
+  simp
+
+/-- The ranks forced from below by `Ext^{<0} = 0`: `ρ_q = μ_q - ρ_{q-1}`. -/
+def forced : Nat → List Nat → List Nat
+  | _, [] => []
+  | p, m :: ms => (m - p) :: forced (m - p) ms
+
+/-- Corollary r:cor-decide-e06(ii): the totals of the forty pieces in degrees `-5, …, -1` force the ranks
+`559 872, 12 255 489, 9 091 089, 1 574 611, 53 979`; each is at most the dimension of the next degree, so the mirror
+matrix does not exclude a stamp, and `60 842 - 53 979 = 6 863`. -/
+theorem forty_forced :
+    forced 0 [559872, 12815361, 21346578, 10665700, 1628590] =
+        [559872, 12255489, 9091089, 1574611, 53979] ∧
+      (List.zipWith (fun r m => decide (r ≤ m)) [559872, 12255489, 9091089, 1574611, 53979]
+          [12815361, 21346578, 10665700, 1628590, 60842]).all id = true ∧
+      (List.zipWith (fun r m => decide (r ≤ m)) [559872, 12255489, 9091089, 1574611, 53979]
+          [559872, 12815361, 21346578, 10665700, 1628590]).all id = true ∧
+      60842 - 53979 = 6863 := by
+  decide
+
+/-- The forced ranks satisfy the equations of Theorem r:thm-decide(ii) in negative degrees:
+`ρ_q + ρ_{q-1} = μ_q`. -/
+theorem forty_equations :
+    List.zipWith (· + ·) [559872, 12255489, 9091089, 1574611, 53979] [0, 559872, 12255489, 9091089, 1574611] =
+      [559872, 12815361, 21346578, 10665700, 1628590] := by
+  decide
+
+/-- Remark r:rem-smear: rescaling a polarisation of a Weil `2n`-fold by `c` multiplies the determinant of the
+Hermitian form by `c^{2n} = (c^n)²`, a norm from `K`, so the discriminant class does not change. -/
+theorem scale_norm (c n : Nat) : c ^ (2 * n) = (c ^ n) ^ 2 := by
+  rw [Nat.mul_comm, Nat.pow_mul]
+
+end CompactRoad
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

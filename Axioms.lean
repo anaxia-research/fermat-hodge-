@@ -209,3 +209,15 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.SmoothFace.theta_classes
 #print axioms HodgeClosure.SmoothFace.scale_invariant
 #print axioms HodgeClosure.SmoothFace.first_classes
+#print axioms HodgeClosure.CompactRoad.boundary_codim
+#print axioms HodgeClosure.CompactRoad.boundary_missed
+#print axioms HodgeClosure.CompactRoad.genus_euler
+#print axioms HodgeClosure.CompactRoad.hopf_dims
+#print axioms HodgeClosure.CompactRoad.sixfold_hopf
+#print axioms HodgeClosure.CompactRoad.mirror_counts
+#print axioms HodgeClosure.CompactRoad.tele_zero
+#print axioms HodgeClosure.CompactRoad.alt_eSeq
+#print axioms HodgeClosure.CompactRoad.euler_blind
+#print axioms HodgeClosure.CompactRoad.forty_forced
+#print axioms HodgeClosure.CompactRoad.forty_equations
+#print axioms HodgeClosure.CompactRoad.scale_norm

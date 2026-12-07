@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-348_theorems-7c5cff" alt="Lean 4: 348 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-360_theorems-7c5cff" alt="Lean 4: 360 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-52_programs-34d399" alt="Julia: 52 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -92,6 +92,9 @@ Lean 4 formalization and machine checks for the paper
 | The root p′ along the Heisenberg pencil: on the first H¹-reading tree V(t) = t V₁ + O(t²), |V₁| = 3.00 (N) and 0.0921 (H¹) for Γ_R = Γ(1), 0.977 and 0.0300 for Γ_R = Γ(−1), rank one each ([`python/evaluator/stage3/b3_prime_heis.py`](python/evaluator/stage3/b3_prime_heis.py)) | none | computed (the other trees of the block remain) |
 | The lamp lit at one point: for T = ⟨1,1,−1,−2,−5,−10⟩, at σ₀ = e₁ + ie₂ the K3 surface is related to Km(E₀×E₀) by an algebraic correspondence, C₀ is isogenous to E₀⁸, and the Kuga–Satake class is algebraic; the lamp stamp is sought among images of mixed complexes through a correspondence with E₀ × E₀ | Buskin, Huybrechts, Imai | proved (Proposition H.61); the stamp is not constructed |
 | What a lamp stamp must contain: on S × C × C^∨ every line bundle is an exterior product (H¹(S, O) = 0), and every complex built from exterior products F ⊠ G has Chern character with no component in T(S) ⊗ H*(C × C^∨), where the Kuga–Satake class has one; so no complex of line bundles or exterior products is a lamp stamp, anywhere in the family. The candidates at σ₀ are images, under the Fourier–Mukai functor of a correspondence with A = E₀ × E₀, of complexes of line bundles on A × C₀ × C₀^∨ that use divisors mixing the factors | none | proved (Proposition H.62; counts in Lean `LampMust.lamp_counts`); the Ext groups of the candidates are not computed |
+| The compact road: through every fibre of a family of Weil type passes a smooth complete curve of genus ≥ 2 that avoids the boundary of the Baily–Borel compactification (codimension m(2n − 1) ≥ 3), carries the whole monodromy and admits no circle action, no holomorphic vector field on the abelian scheme over it and no continuous family of translation circles; a stamp is a complex on which the 66 pairs of Hopf directions (6 translations, 6 flat circle bundles) go onto Ext² with exactly the 9 directions of the family going to zero, and the stamp condition is local to one fibre | Bertini, the Lefschetz theorem of Hamm–Lê and Goresky–MacPherson, Borel density, Griffiths' curvature | proved (Lemma I.2, Theorem I.4, Proposition I.5, Lemma I.6, Proposition I.7, Corollary I.8; counts in Lean `CompactRoad.boundary_codim`, `boundary_missed`, `genus_euler`, `hopf_dims`, `sixfold_hopf`, `mirror_counts`) |
+| The mirror matrix decides a set of pieces: a symmetric gluing is a mirror stamp exactly when the ranks of its twisted differential take the values that the mirror matrix of the pieces fixes; the stamp locus is Zariski open and defined over a field of definition of the pieces, so a stamp from given pieces, if one exists, exists over the algebraic closure and is found by a Gröbner basis computation; at E₀⁶ the forty pieces of the two-twist target pass the matrix test, with the forced ranks 559 872, 12 255 489, 9 091 089, 1 574 611, 53 979 in degrees −5 to −1; the Euler characteristic does not see the ranks | Kadeishvili's homotopy transfer, the Nullstellensatz | proved (Theorem I.11, Corollary I.12; Lean `CompactRoad.euler_blind`, `forty_forced`, `forty_equations`); the structure constants along the chains are not computed |
+| Stamps move along derived equivalences: an equivalence acts on the Hopf directions HT¹ = Lie(A × Â) through Orlov's isomorphism, preserves the contraction rank and the Ext algebra, and carries stamps (mirror stamps, for the Poincaré bundle) to stamps; a very general Weil fibre is derived equivalent only to isogenous fibres with the same field and discriminant | Orlov, Markman (Sect. 8.3) | proved (Proposition I.13, Remark I.14; Lean `CompactRoad.scale_norm`) |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -122,11 +125,11 @@ mirror counts of the Bhattacharjee mirror stamps.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 49 sections |
-| Theorems | 348 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 50 sections |
+| Theorems | 360 |
 | Definitions | 505 |
 | Lines | about 4,100 |
-| Theorems audited | 637 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 671 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 54 check programs in [`julia/`](julia) |

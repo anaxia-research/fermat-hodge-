@@ -1,4 +1,4 @@
-637 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+671 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -162,3 +162,15 @@
 'HodgeClosure.SmoothFace.theta_classes' does not depend on any axioms
 'HodgeClosure.SmoothFace.scale_invariant' does not depend on any axioms
 'HodgeClosure.SmoothFace.first_classes' does not depend on any axioms
+'HodgeClosure.CompactRoad.boundary_codim' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.CompactRoad.boundary_missed' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.CompactRoad.genus_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.CompactRoad.hopf_dims' does not depend on any axioms
+'HodgeClosure.CompactRoad.sixfold_hopf' does not depend on any axioms
+'HodgeClosure.CompactRoad.mirror_counts' does not depend on any axioms
+'HodgeClosure.CompactRoad.tele_zero' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.CompactRoad.alt_eSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.CompactRoad.euler_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.CompactRoad.forty_forced' does not depend on any axioms
+'HodgeClosure.CompactRoad.forty_equations' does not depend on any axioms
+'HodgeClosure.CompactRoad.scale_norm' depends on axioms: [propext]

@@ -1,4 +1,4 @@
-671 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+725 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -174,3 +174,26 @@
 'HodgeClosure.CompactRoad.forty_forced' does not depend on any axioms
 'HodgeClosure.CompactRoad.forty_equations' does not depend on any axioms
 'HodgeClosure.CompactRoad.scale_norm' depends on axioms: [propext]
+'HodgeClosure.Graft.kunneth_square' does not depend on any axioms
+'HodgeClosure.Graft.ext_three_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Graft.rgamma_values' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Graft.hankel_two_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Graft.hankel_two_jordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Graft.common_locus' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Graft.scale_six' depends on axioms: [propext]
+'HodgeClosure.Graft.binom7_pascal' does not depend on any axioms
+'HodgeClosure.Graft.koszul_degree_seven' does not depend on any axioms
+'HodgeClosure.Graft.graft_g' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Graft.weil_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Graft.kappa_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Graft.graft6_cycles' does not depend on any axioms
+'HodgeClosure.Graft.sigma6_values' does not depend on any axioms
+'HodgeClosure.Graft.graft6_matrix_test' does not depend on any axioms
+'HodgeClosure.Graft.surface_serre' does not depend on any axioms
+'HodgeClosure.Graft.graft8_totals' does not depend on any axioms
+'HodgeClosure.Graft.graft8_matrix_test' does not depend on any axioms
+'HodgeClosure.Graft.graft8_margins' does not depend on any axioms
+'HodgeClosure.Graft.window_positive' does not depend on any axioms
+'HodgeClosure.Graft.window_fifteen' does not depend on any axioms
+'HodgeClosure.Graft.window_row' does not depend on any axioms
+'HodgeClosure.Graft.residual_moments' does not depend on any axioms

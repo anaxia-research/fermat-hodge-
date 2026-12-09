@@ -259,3 +259,9 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Gear.index_arrows
 #print axioms HodgeClosure.Gear.index_fill
 #print axioms HodgeClosure.Gear.first_page_bound
+#print axioms HodgeClosure.Pizza.square_counts
+#print axioms HodgeClosure.Pizza.tetrahedra
+#print axioms HodgeClosure.Pizza.exceptional_invariant
+#print axioms HodgeClosure.Pizza.exceptional_minor
+#print axioms HodgeClosure.Pizza.flattenings
+#print axioms HodgeClosure.Pizza.flattening_rank

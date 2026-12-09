@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "Proof of the Hodge Conjecture for All Abelian Varieties under the Stamp Statement: Lean 4 formalization and checks"
+title: "Proof of the Hodge Conjecture for all Abelian Varieties from One Complex per Family: Lean 4 formalization and checks"
 url: "https://github.com/anaxia-research/fermat-hodge-"
 repository-code: "https://github.com/anaxia-research/fermat-hodge-"
 authors:

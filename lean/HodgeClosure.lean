@@ -4763,6 +4763,182 @@ theorem first_page_bound (l : List Nat) (a : Nat) : a ≤ (a :: l).sum := by
 
 end Gear
 
+/-! ## Section 54: the centre of the pizza construction
+(Main paper, Proposition v9:prop-centre and Corollary v9:cor-centre.) At a point of complex multiplication of the
+Shimura curve of a Mumford fourfold `A`, the weights of the maximal torus on `H¹(A) = V₁ ⊗ V₂ ⊗ V₃` are the sign
+vectors `s ∈ {±1}³`, encoded as `w < 8` (bit `j` set when `s_j = -1`); a basis vector of `H¹(A × A) = W ⊕ W` is
+`i < 16`, of weight `i % 8` in copy `i / 8`, and a wedge monomial of degree `k` is an increasing list of `k`
+indices. This section checks the counts of invariant monomials, the two tetrahedra, the invariance of the two
+exceptional classes under the raising and lowering operators of `SL₂³`, their independence modulo products of
+divisor classes, and the three flattening determinants that force four quadrant pieces. -/
+
+namespace Pizza
+
+/-- Bit `j` of `i`. -/
+def bit (i j : Nat) : Bool := i / 2 ^ j % 2 == 1
+
+/-- All increasing lists of `k` elements of `l`. -/
+def subsets : Nat → List Nat → List (List Nat)
+  | 0, _ => [[]]
+  | _ + 1, [] => []
+  | k + 1, x :: xs => (subsets k xs).map (x :: ·) ++ subsets (k + 1) xs
+
+/-- A monomial is invariant under the torus when, in each of the three coordinates, half of its weights are `-1`. -/
+def wt0 (m : List Nat) : Bool :=
+  (List.range 3).all fun j => 2 * (m.filter fun x => bit x j).length == m.length
+
+/-- Two basis vectors have opposite weights. -/
+def opp (a b : Nat) : Bool := (List.range 3).all fun j => bit a j != bit b j
+
+/-- A monomial of degree four is a product of two invariant monomials of degree two. -/
+def factorizable : List Nat → Bool
+  | [a, b, c, d] => (opp a b && opp c d) || (opp a c && opp b d) || (opp a d && opp b c)
+  | _ => false
+
+/-- Proposition v9:prop-centre(ii): `NS(A × A)` has rank `16` at a point of complex multiplication, there are
+`132` invariant monomials of degree four, and exactly `32` of them are not products of two invariant monomials of
+degree two. -/
+theorem square_counts :
+    ((subsets 2 (List.range 16)).filter wt0).length = 16 ∧
+    ((subsets 4 (List.range 16)).filter wt0).length = 132 ∧
+    (((subsets 4 (List.range 16)).filter wt0).filter fun m => !factorizable m).length = 32 := by
+  decide +kernel
+
+/-- Proposition v9:prop-centre(ii): of the four-element sets of weights with sum zero, eight in all, exactly two
+contain no pair of opposite weights; they are the two tetrahedra `T₊ = {s : s₁s₂s₃ = 1}` and `T₋`, the weights of
+even and of odd parity. -/
+theorem tetrahedra :
+    ((subsets 4 (List.range 8)).filter wt0).length = 8 ∧
+    (subsets 4 (List.range 8)).filter (fun m => wt0 m && !factorizable m) = [[0, 3, 5, 6], [1, 2, 4, 7]] := by
+  decide +kernel
+
+/-- Insert into an increasing list. -/
+def ins (a : Nat) : List Nat → List Nat
+  | [] => [a]
+  | b :: l => if a ≤ b then a :: b :: l else b :: ins a l
+
+/-- Replace `i` by `i'` in the monomial `m`, with the sign of the reordering. -/
+def move (m : List Nat) (i i' : Nat) : Option (List Nat × Int) :=
+  if m.contains i' then none
+  else
+    let between := (m.filter fun x => (i' < x && x < i) || (i < x && x < i')).length
+    some (ins i' (m.erase i), if between % 2 == 0 then 1 else -1)
+
+/-- The raising operator of the `j`-th factor `SL₂`, acting as a derivation. -/
+def raise (j : Nat) (m : List Nat) : List (List Nat × Int) :=
+  m.filterMap fun i => if bit i j then move m i (i - 2 ^ j) else none
+
+/-- The lowering operator of the `j`-th factor `SL₂`. -/
+def lower (j : Nat) (m : List Nat) : List (List Nat × Int) :=
+  m.filterMap fun i => if bit i j then none else move m i (i + 2 ^ j)
+
+/-- Apply an operator to a vector given by its terms. -/
+def act (op : List Nat → List (List Nat × Int)) (v : List (List Nat × Int)) : List (List Nat × Int) :=
+  v.flatMap fun t => (op t.1).map fun u => (u.1, u.2 * t.2)
+
+/-- The coefficient of a monomial. -/
+def coeff (v : List (List Nat × Int)) (m : List Nat) : Int :=
+  v.foldl (fun acc t => if t.1 == m then acc + t.2 else acc) 0
+
+/-- A vector is zero when every coefficient vanishes. -/
+def isZero (v : List (List Nat × Int)) : Bool := v.all fun t => coeff v t.1 == 0
+
+/-- The exceptional class `δ₁` in the weight basis. -/
+def d1 : List (List Nat × Int) :=
+  [([0,4,11,15], 2), ([0,5,10,15], -1), ([0,5,11,14], -1), ([0,6,9,15], -1), ([0,6,11,13], -1), ([0,7,9,14], 1), 
+   ([0,7,10,13], 1), ([1,4,10,15], -1), ([1,4,11,14], -1), ([1,5,10,14], 2), ([1,6,8,15], 1), ([1,6,11,12], 1), 
+   ([1,7,8,14], -1), ([1,7,10,12], -1), ([2,4,9,15], -1), ([2,4,11,13], -1), ([2,5,8,15], 1), ([2,5,11,12], 1), 
+   ([2,6,9,13], 2), ([2,7,8,13], -1), ([2,7,9,12], -1), ([3,4,9,14], 1), ([3,4,10,13], 1), ([3,5,8,14], -1), 
+   ([3,5,10,12], -1), ([3,6,8,13], -1), ([3,6,9,12], -1), ([3,7,8,12], 2)]
+
+/-- The exceptional class `δ₂` in the weight basis. -/
+def d2 : List (List Nat × Int) :=
+  [([0,2,13,15], 2), ([0,3,12,15], -1), ([0,3,13,14], -1), ([0,6,9,15], -1), ([0,6,11,13], 1), ([0,7,9,14], 1), 
+   ([0,7,11,12], -1), ([1,2,12,15], -1), ([1,2,13,14], -1), ([1,3,12,14], 2), ([1,6,8,15], 1), ([1,6,10,13], -1), 
+   ([1,7,8,14], -1), ([1,7,10,12], 1), ([2,4,9,15], 1), ([2,4,11,13], -1), ([2,5,9,14], -1), ([2,5,11,12], 1), 
+   ([3,4,8,15], -1), ([3,4,10,13], 1), ([3,5,8,14], 1), ([3,5,10,12], -1), ([4,6,9,11], 2), ([4,7,8,11], -1), 
+   ([4,7,9,10], -1), ([5,6,8,11], -1), ([5,6,9,10], -1), ([5,7,8,10], 2)]
+
+/-- Proposition v8:prop-mumhodge and v9:prop-centre(ii): `δ₁` and `δ₂` are invariant under the torus and are killed
+by the raising and lowering operators of all three factors, so they are invariants of `SL₂³`, Hodge classes on
+every Mumford square. -/
+theorem exceptional_invariant :
+    (d1.all fun t => wt0 t.1) && (d2.all fun t => wt0 t.1) &&
+    (List.range 3).all (fun j =>
+      isZero (act (raise j) d1) && isZero (act (lower j) d1) &&
+      isZero (act (raise j) d2) && isZero (act (lower j) d2)) = true := by
+  decide +kernel
+
+/-- Proposition v9:prop-centre(ii): on two monomials whose weights form the tetrahedron `T₊` the coefficients of
+`δ₁, δ₂` form a matrix of determinant `1`; so the projection onto the non-factorizable monomials has rank two. -/
+theorem exceptional_minor :
+    factorizable [0, 6, 11, 13] = false ∧ factorizable [0, 3, 13, 14] = false ∧
+    coeff d1 [0, 6, 11, 13] * coeff d2 [0, 3, 13, 14] - coeff d2 [0, 6, 11, 13] * coeff d1 [0, 3, 13, 14] = 1 := by
+  decide +kernel
+
+/-- Polynomials in one variable `x` (the second variable `y` set to `1`), by their coefficients. -/
+def padd : List Int → List Int → List Int
+  | [], q => q
+  | p, [] => p
+  | a :: p, b :: q => (a + b) :: padd p q
+
+def pscale (c : Int) (p : List Int) : List Int := p.map (c * ·)
+
+def pmul : List Int → List Int → List Int
+  | [], _ => []
+  | a :: p, q => padd (pscale a q) (0 :: pmul p q)
+
+/-- Determinant by expansion along the first row. -/
+def pdet : Nat → List (List (List Int)) → List Int
+  | 0, _ => [1]
+  | n + 1, rows =>
+    match rows with
+    | [] => [1]
+    | r :: rest =>
+      (List.range (n + 1)).foldl (fun acc k =>
+        let minor := rest.map fun row => row.eraseIdx k
+        padd acc (pmul (pscale (if k % 2 == 0 then 1 else -1) (r.getD k [])) (pdet n minor))) []
+
+/-- The sign of the reordering of a list of distinct numbers into increasing order. -/
+def sortSign (l : List Nat) : Int :=
+  let inv := (List.range l.length).foldl (fun acc a =>
+    acc + ((List.range l.length).filter fun b => a < b && l.getD b 0 < l.getD a 0).length) 0
+  if inv % 2 == 0 then 1 else -1
+
+/-- The tetrahedron `T₊` in the encoding of the classes `d1`, `d2`. -/
+def tplus : List Nat := [0, 3, 5, 6]
+
+/-- The entry of the `T₊`-block of a class at the copies `c`, the weights taken in the order of `tplus`. -/
+def entry (v : List (List Nat × Int)) (c : List Nat) : Int :=
+  let order := (List.range 4).map fun k => c.getD k 0 * 8 + tplus.getD k 0
+  sortSign order * coeff v (order.foldr ins [])
+
+/-- The flattening of `x δ₁ + y δ₂` along a split of the four slots into rows `(a, b)` and columns `(p, q)`. -/
+def flat (a b p q : Nat) : List (List (List Int)) :=
+  (List.range 4).map fun r => (List.range 4).map fun s =>
+    let c := (List.range 4).map fun k =>
+      if k == a then r / 2 else if k == b then r % 2 else if k == p then s / 2 else if k == q then s % 2 else 0
+    [entry d2 c, entry d1 c]
+
+/-- Proposition v9:prop-centre(iii): the three flattening determinants of `x δ₁ + y δ₂` on `T₊`, with `y = 1`:
+`-y³(2x - y)`, `x³(x - 2y)` and `(x - y)³(x + y)`. -/
+theorem flattenings :
+    pdet 4 (flat 0 1 2 3) = [1, -2, 0, 0, 0] ∧
+    pdet 4 (flat 0 2 1 3) = [0, 0, 0, -2, 1] ∧
+    pdet 4 (flat 0 3 1 2) = [-1, 2, 0, -2, 1] := by
+  decide +kernel
+
+/-- Proposition v9:prop-centre(iii): no two of the linear factors `y, 2x - y`; `x, x - 2y`; `x - y, x + y` of the
+three determinants vanish together unless `x = y = 0`, so every nonzero class `x δ₁ + y δ₂` has a flattening of
+rank four on `T₊`. -/
+theorem flattening_rank (x y : Int) (h : x ≠ 0 ∨ y ≠ 0) :
+    ¬ ((y = 0 ∨ 2 * x = y) ∧ (x = 0 ∨ x = 2 * y)) ∧
+    ¬ ((y = 0 ∨ 2 * x = y) ∧ (x = y ∨ x = -y)) ∧
+    ¬ ((x = 0 ∨ x = 2 * y) ∧ (x = y ∨ x = -y)) := by
+  omega
+
+end Pizza
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

@@ -4939,6 +4939,233 @@ theorem flattening_rank (x y : Int) (h : x ≠ 0 ∨ y ≠ 0) :
 
 end Pizza
 
+/-! ## Section 55. The square–circle theorem at the centre
+
+Proposition v9:thm-squarecircle. The permutations of the three coordinates of the cube act on the blocks of the
+exceptional classes `δ₁`, `δ₂` on the tetrahedron `T₊` by three reflections that preserve the form
+`x² - xy + y²`; the classes of norm one and three are the twelve hours, and at each hour exactly one flattening of
+the block is singular, of rank one at norm one and of rank three at norm three. -/
+
+namespace SquareCircle
+
+open Pizza
+
+/-- Exchange the bits `j` and `k` of the weight part of a basis index, keeping the copy. -/
+def swapBit (j k i : Nat) : Nat :=
+  let w := i % 8
+  let bj := w / 2 ^ j % 2
+  let bk := w / 2 ^ k % 2
+  i - bj * 2 ^ j - bk * 2 ^ k + bk * 2 ^ j + bj * 2 ^ k
+
+/-- The permutation of two coordinates of the cube, acting on a class of degree four with the sign of the
+reordering of the wedge product. -/
+def swapV (j k : Nat) (v : List (List Nat × Int)) : List (List Nat × Int) :=
+  v.map fun t =>
+    let img := t.1.map (swapBit j k)
+    (img.foldr Pizza.ins [], Pizza.sortSign img * t.2)
+
+/-- The entry of the block of a class on the tetrahedron `T` at the copies `c`. -/
+def entryOn (T : List Nat) (v : List (List Nat × Int)) (c : List Nat) : Int :=
+  let order := (List.range 4).map fun k => c.getD k 0 * 8 + T.getD k 0
+  Pizza.sortSign order * Pizza.coeff v (order.foldr Pizza.ins [])
+
+/-- The tetrahedron `T₋ = -T₊`, vertex by vertex. -/
+def tminus : List Nat := [7, 4, 2, 1]
+
+/-- The block of a class on `T`, as the list of its sixteen entries. -/
+def block (T : List Nat) (v : List (List Nat × Int)) : List Int :=
+  (List.range 16).map fun r => entryOn T v [r / 8 % 2, r / 4 % 2, r / 2 % 2, r % 2]
+
+/-- The block of `x δ₁ + y δ₂` on `T₊`. -/
+def comb (x y : Int) : List Int :=
+  (List.zip (block Pizza.tplus Pizza.d1) (block Pizza.tplus Pizza.d2)).map fun p => x * p.1 + y * p.2
+
+/-- The same on `T₋`. -/
+def combM (x y : Int) : List Int :=
+  (List.zip (block tminus Pizza.d1) (block tminus Pizza.d2)).map fun p => x * p.1 + y * p.2
+
+/-- The sum of products of entries. -/
+def dot (u v : List Int) : Int := (List.zip u v).foldl (fun acc p => acc + p.1 * p.2) 0
+
+/-- Theorem v9:thm-squarecircle(i): in the encoding, bit `0` is the coordinate `s₃`, bit `1` is `s₂` and bit `2`
+is `s₁`. The exchange of `s₁, s₂` exchanges the blocks of `δ₁` and `δ₂`; the exchange of `s₂, s₃` fixes the block
+of `δ₁` and sends that of `δ₂` to `-δ₁ - δ₂`; the exchange of `s₁, s₃` sends the block of `δ₁` to `-δ₁ - δ₂` and
+fixes that of `δ₂`. The same holds on both tetrahedra, so the images agree with these combinations modulo products
+of divisor classes. -/
+theorem swaps :
+    block Pizza.tplus (swapV 1 2 Pizza.d1) = comb 0 1 ∧ block Pizza.tplus (swapV 1 2 Pizza.d2) = comb 1 0 ∧
+    block Pizza.tplus (swapV 0 1 Pizza.d1) = comb 1 0 ∧ block Pizza.tplus (swapV 0 1 Pizza.d2) = comb (-1) (-1) ∧
+    block Pizza.tplus (swapV 0 2 Pizza.d1) = comb (-1) (-1) ∧ block Pizza.tplus (swapV 0 2 Pizza.d2) = comb 0 1 ∧
+    block tminus (swapV 1 2 Pizza.d1) = combM 0 1 ∧ block tminus (swapV 1 2 Pizza.d2) = combM 1 0 ∧
+    block tminus (swapV 0 1 Pizza.d1) = combM 1 0 ∧ block tminus (swapV 0 1 Pizza.d2) = combM (-1) (-1) ∧
+    block tminus (swapV 0 2 Pizza.d1) = combM (-1) (-1) ∧ block tminus (swapV 0 2 Pizza.d2) = combM 0 1 := by
+  decide +kernel
+
+/-- Theorem v9:thm-squarecircle(i): the Hilbert–Schmidt products of the blocks of `δ₁, δ₂` on `T₊` are
+`4, -2, 4`, so the norm of the block of `x δ₁ + y δ₂` is `4 (x² - xy + y²)`. -/
+theorem gram :
+    dot (comb 1 0) (comb 1 0) = 4 ∧ dot (comb 1 0) (comb 0 1) = -2 ∧ dot (comb 0 1) (comb 0 1) = 4 := by
+  decide +kernel
+
+/-- A `2 × 2` integer matrix `(a, b; c, d)`, acting on the coordinates `(x, y)` of `x δ₁ + y δ₂`. -/
+structure M2 where
+  a : Int
+  b : Int
+  c : Int
+  d : Int
+deriving DecidableEq, Repr
+
+def M2.mul (m n : M2) : M2 :=
+  ⟨m.a * n.a + m.b * n.c, m.a * n.b + m.b * n.d, m.c * n.a + m.d * n.c, m.c * n.b + m.d * n.d⟩
+
+def M2.det (m : M2) : Int := m.a * m.d - m.b * m.c
+
+def M2.app (m : M2) (v : Int × Int) : Int × Int := (m.a * v.1 + m.b * v.2, m.c * v.1 + m.d * v.2)
+
+/-- The form `x² - xy + y²`. -/
+def norm (v : Int × Int) : Int := v.1 * v.1 - v.1 * v.2 + v.2 * v.2
+
+/-- The three reflections, columns the images of `δ₁` and `δ₂` (`swaps`). -/
+def r12 : M2 := ⟨0, 1, 1, 0⟩
+def r23 : M2 := ⟨1, -1, 0, -1⟩
+def r13 : M2 := ⟨-1, 0, -1, 1⟩
+
+def one : M2 := ⟨1, 0, 0, 1⟩
+
+/-- All products of the three reflections, closed up step by step. -/
+def closure : Nat → List M2 → List M2
+  | 0, l => l
+  | n + 1, l =>
+    let l' := (l.flatMap fun m => [m.mul r12, m.mul r23, m.mul r13]).foldl
+      (fun acc m => if acc.contains m then acc else acc ++ [m]) l
+    closure n l'
+
+/-- Theorem v9:thm-squarecircle(i): the three matrices are reflections, of order two and determinant `-1`, and their
+products form a group of order six, the symmetries of a triangle; the rotation `r12 r23` has order three. -/
+theorem dihedral :
+    r12.mul r12 = one ∧ r23.mul r23 = one ∧ r13.mul r13 = one ∧
+    r12.det = -1 ∧ r23.det = -1 ∧ r13.det = -1 ∧
+    (r12.mul r23).mul ((r12.mul r23).mul (r12.mul r23)) = one ∧ r12.mul r23 ≠ one ∧
+    (closure 4 [one]).length = 6 := by
+  decide +kernel
+
+theorem sq_nonneg' (a : Int) : 0 ≤ a * a := by
+  rcases Int.lt_or_le a 0 with h | h
+  · have h2 : 0 ≤ -a := by omega
+    have := Int.mul_nonneg h2 h2
+    rw [Int.neg_mul_neg] at this
+    exact this
+  · exact Int.mul_nonneg h h
+
+theorem norm_identity (x y : Int) : (x - y) * (x - y) + x * x + y * y = 2 * norm (x, y) := by
+  simp only [norm, Int.sub_mul, Int.mul_sub, Int.mul_comm y x]
+  omega
+
+/-- Theorem v9:thm-squarecircle(i): every reflection preserves the form, for all `x, y`. -/
+theorem invariant_form (x y : Int) :
+    norm (r12.app (x, y)) = norm (x, y) ∧ norm (r23.app (x, y)) = norm (x, y) ∧
+    norm (r13.app (x, y)) = norm (x, y) := by
+  simp only [norm, M2.app, r12, r23, r13, Int.zero_mul, Int.one_mul, Int.zero_add, Int.add_zero, Int.neg_mul,
+    Int.add_mul, Int.mul_add, Int.mul_neg, Int.mul_comm y x]
+  omega
+
+theorem sq_ge (y : Int) (h : 3 ≤ y ∨ y ≤ -3) : 9 ≤ y * y := by
+  rcases h with h | h
+  · have := Int.mul_le_mul h h (by decide) (by omega)
+    omega
+  · have h3 : 3 ≤ -y := by omega
+    have := Int.mul_le_mul h3 h3 (by decide) (by omega)
+    rw [Int.neg_mul_neg] at this
+    omega
+
+/-- A class of norm at most three has coordinates in `[-2, 2]`. -/
+theorem small (x y : Int) (h : norm (x, y) ≤ 3) : -2 ≤ x ∧ x ≤ 2 ∧ -2 ≤ y ∧ y ≤ 2 := by
+  have e := norm_identity x y
+  have h1 := sq_nonneg' (x - y)
+  have h2 := sq_nonneg' x
+  have h3 := sq_nonneg' y
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+  · apply Classical.byContradiction; intro hc
+    first
+    | (have := sq_ge x (by omega); omega)
+    | (have := sq_ge y (by omega); omega)
+
+/-- The six classes of norm one and the six of norm three. -/
+def unitHours : List (Int × Int) := [(1, 0), (1, 1), (0, 1), (-1, 0), (-1, -1), (0, -1)]
+def oddHours : List (Int × Int) := [(2, 1), (1, 2), (-1, 1), (-2, -1), (-1, -2), (1, -1)]
+
+/-- Theorem v9:thm-squarecircle(ii): the classes `x δ₁ + y δ₂` of norm one are exactly the six of `unitHours`,
+the classes of norm three exactly the six of `oddHours`, and no class has norm two. -/
+theorem hexagonal (x y : Int) :
+    (norm (x, y) = 1 ↔ (x, y) ∈ unitHours) ∧ (norm (x, y) = 3 ↔ (x, y) ∈ oddHours) ∧ norm (x, y) ≠ 2 := by
+  by_cases h : norm (x, y) ≤ 3
+  · have hs := small x y h
+    have hx : x = -2 ∨ x = -1 ∨ x = 0 ∨ x = 1 ∨ x = 2 := by omega
+    have hy : y = -2 ∨ y = -1 ∨ y = 0 ∨ y = 1 ∨ y = 2 := by omega
+    rcases hx with rfl | rfl | rfl | rfl | rfl <;>
+    rcases hy with rfl | rfl | rfl | rfl | rfl <;> decide
+  · have hu : (x, y) ∉ unitHours := by
+      intro hm
+      have : ∀ p ∈ unitHours, norm p = 1 := by decide
+      have := this _ hm
+      omega
+    have ho : (x, y) ∉ oddHours := by
+      intro hm
+      have : ∀ p ∈ oddHours, norm p = 3 := by decide
+      have := this _ hm
+      omega
+    exact ⟨⟨fun e => by omega, fun m => absurd m hu⟩, ⟨fun e => by omega, fun m => absurd m ho⟩, by omega⟩
+
+/-- Theorem v9:thm-squarecircle(ii): each reflection fixes one class of norm one and reverses one class of norm
+three: `r12` fixes `δ₁ + δ₂` and reverses `δ₁ - δ₂`, `r23` fixes `δ₁` and reverses `δ₁ + 2δ₂`, `r13` fixes `δ₂`
+and reverses `2δ₁ + δ₂`. -/
+theorem mirrors :
+    r12.app (1, 1) = (1, 1) ∧ r12.app (1, -1) = (-1, 1) ∧
+    r23.app (1, 0) = (1, 0) ∧ r23.app (1, 2) = (-1, -2) ∧
+    r13.app (0, 1) = (0, 1) ∧ r13.app (2, 1) = (-2, -1) := by
+  decide
+
+/-- Determinant of an integer matrix by expansion along the first row. -/
+def idet : Nat → List (List Int) → Int
+  | 0, _ => 1
+  | n + 1, rows =>
+    match rows with
+    | [] => 1
+    | r :: rest =>
+      (List.range (n + 1)).foldl (fun acc k =>
+        acc + (if k % 2 == 0 then 1 else -1) * r.getD k 0 * idet n (rest.map fun row => row.eraseIdx k)) 0
+
+/-- The submatrix on the rows `R` and columns `C`. -/
+def sub (m : List (List Int)) (R C : List Nat) : List (List Int) :=
+  R.map fun i => C.map fun j => (m.getD i []).getD j 0
+
+/-- The rank of a `4 × 4` integer matrix: the largest size of a nonzero minor. -/
+def rank4 (m : List (List Int)) : Nat :=
+  (List.range 5).foldl (fun r k =>
+    if (Pizza.subsets k [0, 1, 2, 3]).any (fun R => (Pizza.subsets k [0, 1, 2, 3]).any fun C => idet k (sub m R C) != 0)
+    then k else r) 0
+
+/-- The flattening of a block given by its sixteen entries, rows the slots `a, b`, columns the slots `p, q`. -/
+def flatB (v : List Int) (a b p q : Nat) : List (List Int) :=
+  (List.range 4).map fun r => (List.range 4).map fun s =>
+    let c := (List.range 4).map fun k =>
+      if k == a then r / 2 else if k == b then r % 2 else if k == p then s / 2 else if k == q then s % 2 else 0
+    v.getD (8 * c.getD 0 0 + 4 * c.getD 1 0 + 2 * c.getD 2 0 + c.getD 3 0) 0
+
+/-- The ranks of the three flattenings `12|34`, `13|24`, `14|23` of the block of `x δ₁ + y δ₂`. -/
+def ranks (p : Int × Int) : List Nat :=
+  [rank4 (flatB (comb p.1 p.2) 0 1 2 3), rank4 (flatB (comb p.1 p.2) 0 2 1 3),
+   rank4 (flatB (comb p.1 p.2) 0 3 1 2)]
+
+/-- Theorem v9:thm-squarecircle(iii): at each class of norm one exactly one flattening is singular, of rank one,
+and at each class of norm three exactly one is singular, of rank three; the other two have rank four. -/
+theorem hour_ranks :
+    unitHours.map ranks = [[1, 4, 4], [4, 4, 1], [4, 1, 4], [1, 4, 4], [4, 4, 1], [4, 1, 4]] ∧
+    oddHours.map ranks = [[4, 3, 4], [3, 4, 4], [4, 4, 3], [4, 3, 4], [3, 4, 4], [4, 4, 3]] := by
+  decide +kernel
+
+end SquareCircle
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

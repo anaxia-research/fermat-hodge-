@@ -276,3 +276,13 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.SquareCircle.hexagonal
 #print axioms HodgeClosure.SquareCircle.mirrors
 #print axioms HodgeClosure.SquareCircle.hour_ranks
+#print axioms HodgeClosure.Pieces.kunneth_dims
+#print axioms HodgeClosure.Pieces.four_pieces
+#print axioms HodgeClosure.Pieces.margin
+#print axioms HodgeClosure.Pieces.page_bound
+#print axioms HodgeClosure.Pieces.chern_blind
+#print axioms HodgeClosure.Pieces.galois_tetrahedra
+#print axioms HodgeClosure.Pieces.tetra_monomials
+#print axioms HodgeClosure.Pieces.vandermonde
+#print axioms HodgeClosure.Pieces.shear
+#print axioms HodgeClosure.Pieces.symmetric_blind

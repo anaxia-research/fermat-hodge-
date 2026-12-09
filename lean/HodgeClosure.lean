@@ -5166,6 +5166,168 @@ theorem hour_ranks :
 
 end SquareCircle
 
+/-! ## 56. Pieces
+
+The Chern-data count and the quadrant pieces at the centre (Propositions v9:prop-chern and v9:prop-pieces): the
+self-extensions of a pulled-back piece, the first page of four pieces, the bound of the spectral sequence, the
+example that the Chern character cannot see, the Galois action on the two tetrahedra, the tetrahedral monomials,
+the sixteen monomials that make the pieces a basis, and the isogeny between two pieces. -/
+
+namespace Pieces
+
+/-- Binomial coefficients by Pascal's rule. -/
+def ch : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => ch n k + ch n (k + 1)
+
+/-- `dim Ext^n(P, P)` for a piece pulled back along `A × A → A` from a simple semihomogeneous bundle on the
+fourfold `A`: `Σ_{a+b=n} dim H^a(A, 𝒪) · dim ⋀^b ℂ⁴`. -/
+def ext (n : Nat) : Nat := (List.range (n + 1)).foldl (fun acc a => acc + ch 4 a * ch 4 (n - a)) 0
+
+/-- Proposition v9:prop-pieces(iv) with Proposition v9:prop-chern(iii): the self-extensions of one piece have the
+dimensions of `⋀ⁿ ℂ⁸`. -/
+theorem kunneth_dims :
+    (List.range 9).map ext = [1, 8, 28, 56, 70, 56, 28, 8, 1] ∧
+    (List.range 9).map ext = (List.range 9).map (ch 8) := by
+  decide
+
+/-- The paragraph after Proposition v9:prop-chern: four pieces in one shift give `e₁ ≥ 32`, `e₂ ≥ 112`,
+`e₃ ≥ 224` from the diagonal, and `112 - 32 - 224 = -144`. -/
+theorem four_pieces :
+    4 * ext 1 = 32 ∧ 4 * ext 2 = 112 ∧ 4 * ext 3 = 224 ∧
+    ((4 * ext 2 : Nat) : Int) - (4 * ext 1 : Nat) - (4 * ext 3 : Nat) = -144 := by
+  decide
+
+/-- With seams `s₁, s₂, s₃` in total degrees one, two and three, the lower bound in degree two exceeds `r`
+exactly when `s₂ - s₁ - s₃ > 144 + r`. -/
+theorem margin (s₁ s₂ s₃ r : Int) :
+    (112 + s₂) - (32 + s₁) - (224 + s₃) > r ↔ s₂ - s₁ - s₃ > 144 + r := by
+  omega
+
+/-- Proposition v9:prop-chern(i): if the differentials remove `i` dimensions from total degree `n` by maps from
+degree `n - 1` and `o` by maps to degree `n + 1`, each dimension of the first page used at most once, then
+`e_n - e_{n-1} - e_{n+1} ≤ dim Ext^n ≤ e_n`. -/
+theorem page_bound (e₁ e₂ e₃ i o d : Int) (hi : 0 ≤ i) (hi' : i ≤ e₁) (ho : 0 ≤ o) (ho' : o ≤ e₃)
+    (hd : d = e₂ - i - o) : e₂ - e₁ - e₃ ≤ d ∧ d ≤ e₂ := by
+  omega
+
+/-- Proposition v9:prop-chern(iv): `𝒪 ⊕ 𝒪` and `P_ξ ⊕ P_{-ξ}` have second self-extensions of dimensions
+`4 C(g, 2)` and `2 C(g, 2)`; on the fourfold and on `A × A` these are `24, 12` and `112, 56`, and the two differ in
+every dimension `g ≥ 2`. -/
+theorem chern_blind :
+    (4 * ch 4 2, 2 * ch 4 2) = (24, 12) ∧ (4 * ch 8 2, 2 * ch 8 2) = (112, 56) ∧
+    (List.range 31).all (fun g => g < 2 || 2 * ch g 2 < 4 * ch g 2) = true := by
+  decide
+
+/-- The tetrahedra `T₊` (weights of even parity) and `T₋`. -/
+def tplus : List Nat := [0, 3, 5, 6]
+def tminus : List Nat := [1, 2, 4, 7]
+
+/-- The bit permutations of the three coordinates of the cube. -/
+def perms : List (List Nat) := [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
+
+/-- The signed permutation with bit permutation `p` and sign mask `m`, applied to a weight `w`. -/
+def act (p : List Nat) (m w : Nat) : Nat :=
+  let b := fun j => w / 2 ^ (p.getD j 0) % 2
+  let f := fun j => m / 2 ^ j % 2
+  (b 0 + f 0) % 2 + 2 * ((b 1 + f 1) % 2) + 4 * ((b 2 + f 2) % 2)
+
+/-- Same elements. -/
+def sameSet (u v : List Nat) : Bool := u.length == v.length && u.all (v.contains ·) && v.all (u.contains ·)
+
+/-- Parity of a sign mask. -/
+def oddMask (m : Nat) : Bool := (m % 2 + m / 2 % 2 + m / 4 % 2) % 2 == 1
+
+/-- Proposition v9:prop-pieces(ii): each of the `48` signed permutations of the coordinates maps `T₊` onto `T₊`
+or onto `T₋`, onto `T₋` exactly when it changes an odd number of signs; and neither tetrahedron contains two
+opposite weights. -/
+theorem galois_tetrahedra :
+    perms.all (fun p => (List.range 8).all fun m =>
+      if oddMask m then sameSet (tplus.map (act p m)) tminus && sameSet (tminus.map (act p m)) tplus
+      else sameSet (tplus.map (act p m)) tplus && sameSet (tminus.map (act p m)) tminus) = true ∧
+    [tplus, tminus].all (fun T => T.all fun a => T.all fun b => !Pizza.opp a b) = true := by
+  decide
+
+/-- A monomial of degree four on `A × A` is tetrahedral on `T` when its four weights are the four vertices of `T`
+(the basis vector `i` has weight `i mod 8` and lies in copy `i / 8`). -/
+def isTetra (T m : List Nat) : Bool :=
+  m.length == 4 && T.all fun w => (m.filter fun i => i % 8 == w).length == 1
+
+/-- Proposition v9:prop-pieces(i)–(iii): sixteen tetrahedral monomials on each tetrahedron, and the invariant
+monomials of degree four that are not products of two invariant monomials of degree two are exactly these `32`. -/
+theorem tetra_monomials :
+    ((Pizza.subsets 4 (List.range 16)).filter (isTetra tplus)).length = 16 ∧
+    ((Pizza.subsets 4 (List.range 16)).filter (isTetra tminus)).length = 16 ∧
+    ((Pizza.subsets 4 (List.range 16)).filter Pizza.wt0).filter (fun m => !Pizza.factorizable m) =
+      (Pizza.subsets 4 (List.range 16)).filter (fun m => isTetra tplus m || isTetra tminus m) := by
+  decide +kernel
+
+/-- Find the first row whose leading entry is nonzero. -/
+def pivot : Nat → List (List Int) → Option Nat
+  | _, [] => none
+  | k, r :: rs => if r.headD 0 != 0 then some k else pivot (k + 1) rs
+
+/-- Fraction-free (Bareiss) determinant of an `n × n` integer matrix, with previous pivot `p`. -/
+def bdet : Nat → Int → List (List Int) → Int
+  | 0, _, _ => 1
+  | n + 1, p, rows =>
+    match pivot 0 rows with
+    | none => 0
+    | some k =>
+      let r := rows.getD k []
+      let rest := rows.eraseIdx k
+      let a := r.headD 0
+      let sgn : Int := if k % 2 == 0 then 1 else -1
+      match n with
+      | 0 => sgn * a
+      | n' + 1 =>
+        sgn * bdet (n' + 1) a (rest.map fun row =>
+          List.zipWith (fun x y => (a * x - row.headD 0 * y) / p) row.tail r.tail)
+
+/-- The matrix of the sixteen monomials `∏_{k ∈ S} x_k`, `S ⊆ {1, 2, 3, 4}`, at the sixteen points of `{1, 2}⁴`. -/
+def vmat : List (List Int) :=
+  (List.range 16).map fun i => (List.range 16).map fun S =>
+    (List.range 4).foldl (fun acc k =>
+      if S / 2 ^ k % 2 == 1 then acc * (1 + ((i / 2 ^ k % 2 : Nat) : Int)) else acc) 1
+
+/-- Proposition v9:prop-pieces(ii): the sixteen monomials `∏_{k ∈ S} σ_{s_k}(α)` are linearly independent
+functions: their determinant at the points of `{1, 2}⁴` is `1`, so the determinant of the blocks of
+`φ_{α_1}^* w₀, …, φ_{α_16}^* w₀` is not identically zero. -/
+theorem vandermonde : bdet 16 1 vmat = 1 := by
+  decide +kernel
+
+/-- Proposition v9:prop-pieces(iv): composing `(φ_{α_i}, φ_{α_j})`, of matrix `[[α_i, 1], [α_j, 1]]`, with
+`(u, v) ↦ (u - v, v)` gives `[[α_i - α_j, 0], [α_j, 1]]`, so its determinant, and that of the isogeny, is
+`α_i - α_j`. -/
+theorem shear (a b : Int) :
+    SquareCircle.M2.mul ⟨1, -1, 0, 1⟩ ⟨a, 1, b, 1⟩ = ⟨a - b, 0, b, 1⟩ ∧
+    SquareCircle.M2.det ⟨a, 1, b, 1⟩ = a - b ∧ SquareCircle.M2.det ⟨a - b, 0, b, 1⟩ = a - b := by
+  simp only [SquareCircle.M2.mul, SquareCircle.M2.det]
+  refine ⟨?_, by omega, by omega⟩
+  congr 1 <;> omega
+
+/-- The number of slots of a block entry that lie in the second copy. -/
+def popcount (r : Nat) : Nat := r % 2 + r / 2 % 2 + r / 4 % 2 + r / 8 % 2
+
+/-- The sum of the entries of a block whose index has `w` slots in the second copy: the pairing of the block with
+the symmetric tensor of weight `w`. -/
+def classSum (v : List Int) (w : Nat) : Int :=
+  ((List.range 16).filter fun r => popcount r == w).foldl (fun acc r => acc + v.getD r 0) 0
+
+/-- Remark v9:rem-specialresidual: the blocks of `δ₁` and `δ₂` on `T₊` and on `T₋` pair to zero with every symmetric
+tensor, while they are nonzero. So the exceptional plane meets the symmetric tensors, which are the blocks of the
+pull-backs along endomorphisms in `E`, only in zero. -/
+theorem symmetric_blind :
+    (List.range 5).map (classSum (SquareCircle.comb 1 0)) = [0, 0, 0, 0, 0] ∧
+    (List.range 5).map (classSum (SquareCircle.comb 0 1)) = [0, 0, 0, 0, 0] ∧
+    (List.range 5).map (classSum (SquareCircle.combM 1 0)) = [0, 0, 0, 0, 0] ∧
+    (List.range 5).map (classSum (SquareCircle.combM 0 1)) = [0, 0, 0, 0, 0] ∧
+    SquareCircle.comb 1 0 ≠ List.replicate 16 0 ∧ SquareCircle.comb 0 1 ≠ List.replicate 16 0 := by
+  decide +kernel
+
+end Pieces
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p

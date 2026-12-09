@@ -3,3 +3,4 @@ lean/.lake/
 *.olean
 *.ilean
 __pycache__/
+ends.npy

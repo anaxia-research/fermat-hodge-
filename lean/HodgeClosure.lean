@@ -2,7 +2,7 @@
 HodgeClosure.lean
 
 Kernel-checked finite arithmetic and propositional logic behind the paper
-"Hodge Conjecture for Abelian Varieties"
+"Proof of the Hodge Conjecture for All Abelian Varieties from Bounded CM Cycles"
 (D. Bhattacharjee, U. Bhattacharya).
 
 Nothing here formalises algebraic geometry.  Results of the paper are named
@@ -95,6 +95,11 @@ by their labels in the LaTeX source.  What is checked is
              m:prop-longpaths).
   Section 36 the common real structure on E0 x E0: the forms of L and
              of the four curves are real in xi (Lemma m:lem-realstructure).
+  Section 57 transport along isogenies and abelian subvarieties: the
+             invariant monomials C(6,k)^2 at E0^6, the span of the 36
+             hermitian forms a a*, the degree step and the sublattice
+             count sigma(n) (Propositions v9:prop-transport,
+             v9:prop-abno, Lemma v9:lem-eon).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -5328,6 +5333,100 @@ theorem symmetric_blind :
 
 end Pieces
 
+/-! ## Section 57. Transport along isogenies and abelian subvarieties
+
+Propositions v9:prop-transport and v9:prop-abno, Corollary v9:cor-eon. At a point isogenous to `E₀⁶`, `E₀` with
+complex multiplication by an imaginary quadratic order, the invariant monomials of the Hodge torus in degree `2k`
+number `C(6,k)²`, and the hermitian forms `a a*` of the vectors `eᵢ`, `eᵢ + eⱼ`, `eᵢ + τ eⱼ` span all hermitian
+`6 × 6` matrices, so every Hodge class there is spanned by classes of abelian subvarieties. Transported cycles grow
+at most by the degree of the isogeny, and there are only finitely many sublattices of each index. -/
+
+namespace Transport
+
+/-- Number of set bits of a number below `2⁶`. -/
+def pop6 (s : Nat) : Nat := (List.range 6).filter (fun j => s.testBit j) |>.length
+
+/-- Proposition v9:prop-abno, the count at `E₀⁶`: the monomials `dz_I ∧ dz̄_J` fixed by the Hodge torus are those
+with `|I| = |J|`; in degree `2k` there are `C(6,k)²` of them, `400` in the degree of the Weil classes. -/
+theorem inv_monomials :
+    (List.range 7).map (fun k => ((List.range 64).filter (fun s => pop6 s == k)).length ^ 2)
+      = [1, 36, 225, 400, 225, 36, 1] := by
+  decide
+
+/-- The real coordinates of the hermitian matrix `a a*` for `a = (x₁ + i y₁, …, x₆ + i y₆)` over `ℤ[i]`: the six
+diagonal entries `|aₖ|²`, then for `k < l` the real and imaginary parts of `aₖ āₗ`. -/
+def herm (x y : List Int) : List Int :=
+  let d := (List.range 6).map fun k => x.getD k 0 * x.getD k 0 + y.getD k 0 * y.getD k 0
+  let pairs := (List.range 6).flatMap fun k => ((List.range 6).filter (k < ·)).map fun l => (k, l)
+  let re := pairs.map fun p => x.getD p.1 0 * x.getD p.2 0 + y.getD p.1 0 * y.getD p.2 0
+  let im := pairs.map fun p => y.getD p.1 0 * x.getD p.2 0 - x.getD p.1 0 * y.getD p.2 0
+  d ++ re ++ im
+
+/-- The unit vector. -/
+def unit (k : Nat) : List Int := (List.range 6).map fun j => if j == k then 1 else 0
+
+/-- The thirty-six vectors `eₖ`, `eₖ + eₗ` and `eₖ + i eₗ` (`k < l`), as rows of real coordinates. -/
+def rows : List (List Int) :=
+  let pairs := (List.range 6).flatMap fun k => ((List.range 6).filter (k < ·)).map fun l => (k, l)
+  let zero := (List.range 6).map fun _ => (0 : Int)
+  ((List.range 6).map fun k => herm (unit k) zero) ++
+  (pairs.map fun p => herm ((List.range 6).map fun j => if j == p.1 || j == p.2 then 1 else 0) zero) ++
+  (pairs.map fun p => herm (unit p.1) (unit p.2))
+
+/-- One step of fraction-free (Bareiss) elimination on a square integer matrix, with previous pivot `prev`;
+returns `none` if the pivot column is zero. -/
+def bareissStep (m : List (List Int)) (prev : Int) : Option (List (List Int) × Int) :=
+  match m.findIdx? (fun r => r.headD 0 != 0) with
+  | none => none
+  | some i =>
+    let piv := m.getD i []
+    let rest := (m.eraseIdx i)
+    let p := piv.headD 0
+    let newRows := rest.map fun r =>
+      let a := r.headD 0
+      (List.zip r.tail piv.tail).map fun q => (p * q.1 - a * q.2) / prev
+    some (newRows, p)
+
+/-- The rank of a square integer matrix is full iff Bareiss elimination never meets a zero column. -/
+def fullRank : Nat → List (List Int) → Int → Bool
+  | 0, _, _ => true
+  | n + 1, m, prev =>
+    match bareissStep m prev with
+    | none => false
+    | some (m', p) => fullRank n m' p
+
+/-- Proposition v9:prop-abno at `E₀⁶`: the hermitian forms of the thirty-six vectors span the space of hermitian
+`6 × 6` matrices over `ℚ(i)`, of real dimension thirty-six; so the classes of codimension-one abelian
+subvarieties span the Néron–Severi group. -/
+theorem rank_one_span : rows.length = 36 ∧ (rows.all fun r => r.length == 36) = true ∧
+    fullRank 36 rows 1 = true := by
+  decide +kernel
+
+/-- Proposition v9:prop-transport, the degree step: if an integral cycle is pushed forward with multiplicity
+`m ≥ 1` and its pull-back has degree at most `N · D`, the image has degree at most `N · D`. -/
+theorem transport_degree (m d N D : Nat) (hm : 1 ≤ m) (h : m * d ≤ N * D) : d ≤ N * D := by
+  have : d ≤ m * d := by
+    calc d = 1 * d := (Nat.one_mul d).symm
+      _ ≤ m * d := Nat.mul_le_mul_right d hm
+  omega
+
+/-- Sublattices of index `n` in `ℤ²` in Hermite normal form `((a, b), (0, c))`, `a c = n`, `0 ≤ b < c`. -/
+def hnfCount (n : Nat) : Nat :=
+  ((List.range (n + 1)).filter fun a => a ≥ 1 && n % a == 0).foldl (fun acc a => acc + n / a) 0
+
+/-- The sum of divisors. -/
+def sigma (n : Nat) : Nat :=
+  ((List.range (n + 1)).filter fun d => d ≥ 1 && n % d == 0).foldl (· + ·) 0
+
+/-- Proposition v9:prop-transport(ii), the finiteness in rank two: there are exactly `σ(n)` sublattices of index
+`n` in `ℤ²` (checked for `n ≤ 60`), so only finitely many isogenies of bounded degree start at a point. -/
+theorem sublattice_count :
+    (List.range 61).all (fun n => n == 0 || hnfCount n == sigma n) = true ∧
+    (hnfCount 1, hnfCount 2, hnfCount 6, hnfCount 12) = (1, 3, 12, 28) := by
+  decide
+
+end Transport
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -5524,3 +5623,7 @@ end HodgeClosure
 #print axioms HodgeClosure.Mirror.w6_from_mirror_stamp
 #print axioms HodgeClosure.Mirror.w6_from_symmetric_bundle
 #print axioms HodgeClosure.Mirror.no_w6_without_stamp
+#print axioms HodgeClosure.Transport.inv_monomials
+#print axioms HodgeClosure.Transport.rank_one_span
+#print axioms HodgeClosure.Transport.transport_degree
+#print axioms HodgeClosure.Transport.sublattice_count

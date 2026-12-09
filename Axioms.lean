@@ -286,3 +286,9 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Pieces.vandermonde
 #print axioms HodgeClosure.Pieces.shear
 #print axioms HodgeClosure.Pieces.symmetric_blind
+
+-- Section 57: transport along isogenies and abelian subvarieties
+#print axioms HodgeClosure.Transport.inv_monomials
+#print axioms HodgeClosure.Transport.rank_one_span
+#print axioms HodgeClosure.Transport.transport_degree
+#print axioms HodgeClosure.Transport.sublattice_count

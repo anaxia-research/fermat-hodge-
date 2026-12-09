@@ -1,4 +1,4 @@
-817 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+844 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -229,3 +229,17 @@
 'HodgeClosure.SquareCircle.hexagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeClosure.SquareCircle.mirrors' does not depend on any axioms
 'HodgeClosure.SquareCircle.hour_ranks' does not depend on any axioms
+'HodgeClosure.Pieces.kunneth_dims' does not depend on any axioms
+'HodgeClosure.Pieces.four_pieces' does not depend on any axioms
+'HodgeClosure.Pieces.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Pieces.page_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Pieces.chern_blind' does not depend on any axioms
+'HodgeClosure.Pieces.galois_tetrahedra' does not depend on any axioms
+'HodgeClosure.Pieces.tetra_monomials' does not depend on any axioms
+'HodgeClosure.Pieces.vandermonde' does not depend on any axioms
+'HodgeClosure.Pieces.shear' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Pieces.symmetric_blind' does not depend on any axioms
+'HodgeClosure.Transport.inv_monomials' depends on axioms: [propext]
+'HodgeClosure.Transport.rank_one_span' does not depend on any axioms
+'HodgeClosure.Transport.transport_degree' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Transport.sublattice_count' does not depend on any axioms

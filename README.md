@@ -1,18 +1,18 @@
-<p align="center"><img src="assets/banner.svg" alt="Proof of Hodge Conjecture for all Abelian Varieties from One Complex per Family" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Proof of the Hodge Conjecture for All Abelian Varieties from Bounded CM Cycles" width="100%"></p>
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-415_theorems-7c5cff" alt="Lean 4: 415 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-429_theorems-7c5cff" alt="Lean 4: 429 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-# Proof of Hodge Conjecture for all Abelian Varieties from One Complex per Family: Lean 4 Formalization
+# Proof of the Hodge Conjecture for All Abelian Varieties from Bounded CM Cycles: Lean 4 Formalization
 
 Lean 4 formalization and machine checks for the paper
 
-**Proof of Hodge Conjecture for all Abelian Varieties from One Complex per Family**
+**Proof of the Hodge Conjecture for All Abelian Varieties from Bounded CM Cycles**
 
 ## Authors
 
@@ -104,6 +104,8 @@ Lean 4 formalization and machine checks for the paper
 | The gear divisor, the point of largest determinant and the gluing index: a general tooth of a gear between pieces with different twists, a section b of Hom(B, I_c B) ⊗ N′, is an injective map of sheaves and an isomorphism off a divisor D_b of class r·c₁(N), the gear divisor (rank drops by two only in codimension four, never by three); composition with b is injective on homomorphisms and loses in degree q exactly the image of Ext^{q−1}(F, T_b), T_b the cokernel on D_b; the rank of a gluing is decided at one point, an antinode where a minor has its largest determinant, off the nodes where all minors vanish, and a nonzero minor of the first page of the E₂ sheet suffices, the later pages entering with amplitude t^w; the gluing index draws the seventeen ranks of the mirror copy of the sixfold graft as maps | Serre's theorem, Fulton (degeneracy loci), lower semicontinuity of rank | proved (Proposition I.45, Corollary I.46, Figure 43; Lean `Gear.corank_codim`, `Gear.gear_class`, `Gear.index_arrows`, `Gear.index_fill`, `Gear.first_page_bound`) |
 | The centre of the Bhattacharjee pizza construction (main paper Proposition 7.19, Corollary 7.20, Proposition 7.21, Figure 15): at a point of complex multiplication of the Mumford curve the Hodge group of the fourfold is a maximal torus of rank three, whose eight weights on H¹ form a cube (D. Bhattacharjee's house of eight rooms); the two tetrahedra T₊, T₋ (s₁s₂s₃ = ±1) are the eigenspaces of an imaginary quadratic field, with signature (2,2); on the square, 132 invariant monomials of degree four, of which the 32 on the tetrahedra are not products of divisor classes, and the eight flat Hodge classes project onto them with rank two and kernel the six divisorial ones, so the exceptional classes stay off the divisor classes although NS grows to rank 16; on T₊ their blocks fill the plane of the matching tensors ε₁₂ε₃₄, ε₁₃ε₂₄, ε₁₄ε₂₃ (the vertical, horizontal and diagonal pairings of four quadrants), whose flattening determinants (a − b)(a + b)³, −b³(2a + b), −a³(a + 2b) never vanish two at a time, so the tensor rank is at least four: a complex carrying them needs pieces pulled back along at least four homomorphisms from abelian fourfolds, and the semiregularity map of a direct sum vanishes on the mixed second extensions. The Bhattacharjee weld: each such piece bends along the curve to first order, no direct sum of them is semiregular even when the mixed extensions vanish, and the welds of a semiregular gluing absorb the bends | Markman (Weil fourfolds), Huybrechts–Thomas, Buchweitz–Flenner | proved (Proposition 7.19, Corollary 7.20, Proposition 7.21; Lean `Pizza.square_counts`, `Pizza.tetrahedra`, `Pizza.exceptional_invariant`, `Pizza.exceptional_minor`, `Pizza.flattenings`, `Pizza.flattening_rank`); a semiregular gluing itself is not constructed |
 | The Bhattacharjee square–circle theorem, quasi heat flow and seams (main paper Theorem 7.22, Figure 16, Propositions 7.23 and 7.24): the exchanges of the coordinates of the cube act on the exceptional classes xδ₁ + yδ₂ at the centre, modulo divisor classes, by three reflections that generate the symmetries of a triangle and preserve the norm 4(x² − xy + y²) of the block on T₊; so ℤδ₁ + ℤδ₂ is the hexagonal lattice. Its twelve hours, ±δ₁, ±δ₂, ±(δ₁ + δ₂) of norm one (the matching tensors) and ±(δ₁ − δ₂), ±(2δ₁ + δ₂), ±(δ₁ + 2δ₂) of norm three, are exactly the classes fixed or reversed by a reflection and exactly the classes where a flattening of the block is singular, of rank one at norm one and rank three at norm three; the six of norm one have tensor rank four. The quasi heat flow δᵢⱼ ↦ e^{−(j−i)τ}δᵢⱼ on gluings keeps each complex and ends at the direct sum of the pieces, which has the most self-extensions of every degree and at the centre is never semiregular; the conditions of a stamp hold on no point or on a dense open set of each component of gluings. For pieces pulled back along homomorphisms fᵢ, fⱼ with (fᵢ, fⱼ) an isogeny φ, the seams are Ext^k(fᵢ*Fᵢ, fⱼ*Fⱼ) = ⊕ over ker φ̂ of ⊕_{a+b=k} Hᵃ(Fᵢ^∨ ⊗ P_ξ) ⊗ Hᵇ(Fⱼ ⊗ P_η), with Euler characteristic deg φ · χ(Fᵢ^∨)χ(Fⱼ) | Conway–Sloane, Fejes Tóth, Mumford, Mukai | proved (Theorem 7.22 with Lean `SquareCircle.swaps`, `SquareCircle.gram`, `SquareCircle.dihedral`, `SquareCircle.invariant_form`, `SquareCircle.hexagonal`, `SquareCircle.mirrors`, `SquareCircle.hour_ranks`; Propositions 7.23 and 7.24 in the paper) |
+| The count from the Chern data, the Bhattacharjee quadrant pieces and the residual at the special points (main paper Propositions 7.25 and 7.26, Remark 7.27): the first page of a gluing bounds its self-extensions from both sides, e_n − e_{n−1} − e_{n+1} ≤ dim Extⁿ ≤ e_n, and always exceeds r in degree two, so the Chern data can exclude a choice of pieces but never certify a stamp (𝒪 ⊕ 𝒪 and P_ξ ⊕ P_{−ξ} have one Chern character and 4·C(g,2), 2·C(g,2) second extensions); a piece pulled back along A × A → A from a simple semihomogeneous bundle has the self-extensions of ⋀*ℂ⁸, so four pieces give 32, 112, 224 and need a margin 144 + r from the seams; at the centre every Hodge class is, modulo products of divisor classes, a sum of at most sixteen pull-backs of Weil classes of the fourfold along (x, y) ↦ α(x) + y, two of them meeting along an isogeny of degree N_{K/ℚ}(αᵢ − αⱼ); the residual is trivial at every point of complex multiplication, spreading from these dense points needs bounded degree, and pull-backs along endomorphisms in E give symmetric blocks, which meet the exceptional plane only in zero | Mukai, Markman (Weil fourfolds), Buchweitz–Flenner | proved (Propositions 7.25, 7.26 and Remark 7.27; Lean `Pieces.kunneth_dims`, `Pieces.four_pieces`, `Pieces.margin`, `Pieces.page_bound`, `Pieces.chern_blind`, `Pieces.galois_tetrahedra`, `Pieces.tetra_monomials`, `Pieces.vandermonde`, `Pieces.shear`, `Pieces.symmetric_blind`); the cohomology of the pieces, the welds and the ranks are not supplied |
+| Where the bound of (D) cannot come from (main paper Section 8.7, Propositions 8.13 and 8.14, Lemma 8.15, Corollary 8.16): transport along an isogeny of degree d multiplies the degree of a cycle by at most d, and from one point only finitely many points are reached by isogenies of bounded degree; in a family whose very general member is simple, the points where a flat Hodge class is a combination of abelian subvarieties of degree at most D lie in a proper closed subset; every Hodge class on an abelian variety isogenous to E₀^m is a combination of abelian subvarieties (C(m,k)² invariant monomials, 400 at m = 6, k = 3; the 36 hermitian forms a a* span), so at the dense Hecke orbit of E₀^{2n} in a Weil family the Weil classes are carried by abelian subvarieties, with degrees that leave every proper closed subset | Imai, Grothendieck (Hilbert schemes) | proved (Propositions 8.13, 8.14, Lemma 8.15, Corollary 8.16; Lean `Transport.inv_monomials`, `Transport.rank_one_span`, `Transport.transport_degree`, `Transport.sublattice_count`); statement (D) itself is not proved |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -123,15 +125,16 @@ the exterior algebra on E₀⁸, the contraction ranks of Markman's route, the
 counts and inequalities of the Bhattacharjee route, the mirror matrix and
 mirror counts of the Bhattacharjee mirror stamps, the compact road, the grafts of
 Markman's sheaf, the mirror copy, the E₂ sheet, the stamp-jump index, the gear divisor, the centre of
-the pizza construction and the square–circle theorem.
+the pizza construction, the square–circle theorem and the transport of
+cycles along isogenies.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 55 sections |
-| Theorems | 415 |
-| Definitions | 583 |
-| Lines | about 5,360 |
-| Theorems audited | 817 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 57 sections |
+| Theorems | 429 |
+| Definitions | 605 |
+| Lines | about 5,630 |
+| Theorems audited | 844 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -240,6 +243,8 @@ main theorems.
 | 53. Gear | The dimension count of the gear divisor (corank k in codimension k², so a drop by two only in codimension four and none by three on a sixfold); its class r·c₁(N); the seventeen arrows 235,298, …, 506,506 of the gluing index of the mirror copy, the rank brought in and the rank carried on filling each block 2μ^q, and the margin 262,262 in degree 0; the bound of a rank by its first page | `Gear.corank_codim`, `Gear.gear_class`, `Gear.index_arrows`, `Gear.index_fill`, `Gear.first_page_bound` |
 | 54. Pizza | The centre of the pizza construction: in H⁴ of the square of a Mumford fourfold at a point of complex multiplication, 16 invariant monomials of degree two, 132 of degree four and 32 of these not products of invariant monomials of degree two; the eight four-element sets of weights with sum zero, of which exactly the two tetrahedra contain no opposite pair; the invariance of the two exceptional classes under the raising and lowering operators of all three factors of SL₂³; a minor of determinant 1 on two tetrahedral monomials; the three flattening determinants of xδ₁ + yδ₂ on T₊, −y³(2x − y), x³(x − 2y), (x − y)³(x + y), and that no two of them vanish together unless x = y = 0 | `Pizza.square_counts`, `Pizza.tetrahedra`, `Pizza.exceptional_invariant`, `Pizza.exceptional_minor`, `Pizza.flattenings`, `Pizza.flattening_rank` |
 | 55. SquareCircle | The square–circle theorem at the centre: the three exchanges of coordinates of the cube act on the blocks of δ₁, δ₂ on both tetrahedra by integer matrices; the Hilbert–Schmidt products 4, −2, 4 of the blocks on T₊; the three matrices are reflections generating a group of order six and preserve x² − xy + y² for all integers; the classes of norm one and three are the twelve hours and no class has norm two; the line fixed and the line reversed by each reflection; and the ranks of the three flattenings at each hour, one or three on one flattening and four on the other two | `SquareCircle.swaps`, `SquareCircle.gram`, `SquareCircle.dihedral`, `SquareCircle.invariant_form`, `SquareCircle.hexagonal`, `SquareCircle.mirrors`, `SquareCircle.hour_ranks`, with the lemmas `SquareCircle.sq_nonneg'`, `SquareCircle.norm_identity`, `SquareCircle.sq_ge`, `SquareCircle.small` |
+| 56. Pieces | The count from the Chern data and the quadrant pieces at the centre: the dimensions 1, 8, 28, 56, 70, 56, 28, 8, 1 of ⋀ⁿℂ⁸ as Künneth sums of the self-extensions of a pulled-back piece; 32, 112, 224 and −144 for four pieces and the margin 144 + r; the two-sided bound of the first page; the dimensions 4·C(g,2) and 2·C(g,2) of 𝒪 ⊕ 𝒪 and P_ξ ⊕ P_{−ξ}; the 48 signed permutations of the cube map each tetrahedron onto a tetrahedron, and neither tetrahedron contains opposite weights; the invariant monomials that are not products of divisor monomials are exactly the 16 + 16 tetrahedral ones; the determinant 1 of the sixteen monomials ∏_{k∈S} x_k at the points of {1, 2}⁴ (fraction-free elimination); the shear that gives the isogeny degree α_i − α_j; the blocks of δ₁, δ₂ on both tetrahedra pair to zero with every symmetric tensor | `Pieces.kunneth_dims`, `Pieces.four_pieces`, `Pieces.margin`, `Pieces.page_bound`, `Pieces.chern_blind`, `Pieces.galois_tetrahedra`, `Pieces.tetra_monomials`, `Pieces.vandermonde`, `Pieces.shear`, `Pieces.symmetric_blind` |
+| 57. Transport | Transport along isogenies and abelian subvarieties: the C(6,k)² = 1, 36, 225, 400, 225, 36, 1 monomials fixed by the Hodge torus of E₀⁶; the 36 hermitian forms of eₖ, eₖ + eₗ, eₖ + i eₗ have full rank 36 (fraction-free elimination); the degree step of transport; σ(n) sublattices of index n in ℤ² for n ≤ 60 | `Transport.inv_monomials`, `Transport.rank_one_span`, `Transport.transport_degree`, `Transport.sublattice_count` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -301,6 +306,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | The blow-up of the gear action and the gear divisor, the nodes and antinodes of a gluing with the point of largest determinant, the first page as the fundamental tone, and the gluing index | `Gear.corank_codim`, `Gear.gear_class`, `Gear.index_arrows`, `Gear.index_fill`, `Gear.first_page_bound` | Proposition I.45, Corollary I.46, Figure 43 |
 | Deep Bhattacharjee | The Bhattacharjee pizza construction and its centre: the cube of eight rooms, the four quadrants with their vertical, horizontal and diagonal pairings, the four quadrant pieces and the Bhattacharjee weld | `Pizza.square_counts`, `Pizza.tetrahedra`, `Pizza.exceptional_invariant`, `Pizza.exceptional_minor`, `Pizza.flattenings`, `Pizza.flattening_rank` | Proposition 7.19, Corollary 7.20, Proposition 7.21, Figure 15 |
 | Deep Bhattacharjee | The Bhattacharjee square–circle theorem (the square of four quadrants and the circle of the hexagonal lattice) and the quasi heat flow on gluings | `SquareCircle.swaps`, `SquareCircle.gram`, `SquareCircle.dihedral`, `SquareCircle.invariant_form`, `SquareCircle.hexagonal`, `SquareCircle.mirrors`, `SquareCircle.hour_ranks` | Theorem 7.22, Figure 16, Proposition 7.23 |
+| Deep Bhattacharjee | The count from the Chern data and the Bhattacharjee quadrant pieces at the centre, pulled back along (x, y) ↦ α(x) + y | `Pieces.kunneth_dims`, `Pieces.four_pieces`, `Pieces.chern_blind`, `Pieces.tetra_monomials`, `Pieces.vandermonde`, `Pieces.shear` | Propositions 7.25 and 7.26 |
 
 ## Scope
 
@@ -317,7 +323,7 @@ enumeration are marked as such there.
 
 ```
 lean/
-  HodgeClosure.lean         the Lean file, Sections 1 to 53
+  HodgeClosure.lean         the Lean file, Sections 1 to 56
   lean-toolchain            toolchain for checking the file on its own
 julia/
   run_all.jl                runs every check program
@@ -359,7 +365,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 ```bibtex
 @misc{Bhattacharjee2026Hodge,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi},
-  title        = {Proof of Hodge Conjecture for all Abelian Varieties from One Complex per Family},
+  title        = {Proof of the Hodge Conjecture for All Abelian Varieties from Bounded CM Cycles},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/fermat-hodge-}

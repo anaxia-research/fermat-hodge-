@@ -2,7 +2,7 @@
 HodgeClosure.lean
 
 Kernel-checked finite arithmetic and propositional logic behind the paper
-"Hodge Conjecture for Abelian Varieties"
+"Proof of the Hodge Conjecture for All Abelian Varieties from Bounded CM Cycles"
 (D. Bhattacharjee, U. Bhattacharya).
 
 Nothing here formalises algebraic geometry.  Results of the paper are named
@@ -95,6 +95,11 @@ by their labels in the LaTeX source.  What is checked is
              m:prop-longpaths).
   Section 36 the common real structure on E0 x E0: the forms of L and
              of the four curves are real in xi (Lemma m:lem-realstructure).
+  Section 57 transport along isogenies and abelian subvarieties: the
+             invariant monomials C(6,k)^2 at E0^6, the span of the 36
+             hermitian forms a a*, the degree step and the sublattice
+             count sigma(n) (Propositions v9:prop-transport,
+             v9:prop-abno, Lemma v9:lem-eon).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -5166,6 +5171,262 @@ theorem hour_ranks :
 
 end SquareCircle
 
+/-! ## 56. Pieces
+
+The Chern-data count and the quadrant pieces at the centre (Propositions v9:prop-chern and v9:prop-pieces): the
+self-extensions of a pulled-back piece, the first page of four pieces, the bound of the spectral sequence, the
+example that the Chern character cannot see, the Galois action on the two tetrahedra, the tetrahedral monomials,
+the sixteen monomials that make the pieces a basis, and the isogeny between two pieces. -/
+
+namespace Pieces
+
+/-- Binomial coefficients by Pascal's rule. -/
+def ch : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => ch n k + ch n (k + 1)
+
+/-- `dim Ext^n(P, P)` for a piece pulled back along `A × A → A` from a simple semihomogeneous bundle on the
+fourfold `A`: `Σ_{a+b=n} dim H^a(A, 𝒪) · dim ⋀^b ℂ⁴`. -/
+def ext (n : Nat) : Nat := (List.range (n + 1)).foldl (fun acc a => acc + ch 4 a * ch 4 (n - a)) 0
+
+/-- Proposition v9:prop-pieces(iv) with Proposition v9:prop-chern(iii): the self-extensions of one piece have the
+dimensions of `⋀ⁿ ℂ⁸`. -/
+theorem kunneth_dims :
+    (List.range 9).map ext = [1, 8, 28, 56, 70, 56, 28, 8, 1] ∧
+    (List.range 9).map ext = (List.range 9).map (ch 8) := by
+  decide
+
+/-- The paragraph after Proposition v9:prop-chern: four pieces in one shift give `e₁ ≥ 32`, `e₂ ≥ 112`,
+`e₃ ≥ 224` from the diagonal, and `112 - 32 - 224 = -144`. -/
+theorem four_pieces :
+    4 * ext 1 = 32 ∧ 4 * ext 2 = 112 ∧ 4 * ext 3 = 224 ∧
+    ((4 * ext 2 : Nat) : Int) - (4 * ext 1 : Nat) - (4 * ext 3 : Nat) = -144 := by
+  decide
+
+/-- With seams `s₁, s₂, s₃` in total degrees one, two and three, the lower bound in degree two exceeds `r`
+exactly when `s₂ - s₁ - s₃ > 144 + r`. -/
+theorem margin (s₁ s₂ s₃ r : Int) :
+    (112 + s₂) - (32 + s₁) - (224 + s₃) > r ↔ s₂ - s₁ - s₃ > 144 + r := by
+  omega
+
+/-- Proposition v9:prop-chern(i): if the differentials remove `i` dimensions from total degree `n` by maps from
+degree `n - 1` and `o` by maps to degree `n + 1`, each dimension of the first page used at most once, then
+`e_n - e_{n-1} - e_{n+1} ≤ dim Ext^n ≤ e_n`. -/
+theorem page_bound (e₁ e₂ e₃ i o d : Int) (hi : 0 ≤ i) (hi' : i ≤ e₁) (ho : 0 ≤ o) (ho' : o ≤ e₃)
+    (hd : d = e₂ - i - o) : e₂ - e₁ - e₃ ≤ d ∧ d ≤ e₂ := by
+  omega
+
+/-- Proposition v9:prop-chern(iv): `𝒪 ⊕ 𝒪` and `P_ξ ⊕ P_{-ξ}` have second self-extensions of dimensions
+`4 C(g, 2)` and `2 C(g, 2)`; on the fourfold and on `A × A` these are `24, 12` and `112, 56`, and the two differ in
+every dimension `g ≥ 2`. -/
+theorem chern_blind :
+    (4 * ch 4 2, 2 * ch 4 2) = (24, 12) ∧ (4 * ch 8 2, 2 * ch 8 2) = (112, 56) ∧
+    (List.range 31).all (fun g => g < 2 || 2 * ch g 2 < 4 * ch g 2) = true := by
+  decide
+
+/-- The tetrahedra `T₊` (weights of even parity) and `T₋`. -/
+def tplus : List Nat := [0, 3, 5, 6]
+def tminus : List Nat := [1, 2, 4, 7]
+
+/-- The bit permutations of the three coordinates of the cube. -/
+def perms : List (List Nat) := [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
+
+/-- The signed permutation with bit permutation `p` and sign mask `m`, applied to a weight `w`. -/
+def act (p : List Nat) (m w : Nat) : Nat :=
+  let b := fun j => w / 2 ^ (p.getD j 0) % 2
+  let f := fun j => m / 2 ^ j % 2
+  (b 0 + f 0) % 2 + 2 * ((b 1 + f 1) % 2) + 4 * ((b 2 + f 2) % 2)
+
+/-- Same elements. -/
+def sameSet (u v : List Nat) : Bool := u.length == v.length && u.all (v.contains ·) && v.all (u.contains ·)
+
+/-- Parity of a sign mask. -/
+def oddMask (m : Nat) : Bool := (m % 2 + m / 2 % 2 + m / 4 % 2) % 2 == 1
+
+/-- Proposition v9:prop-pieces(ii): each of the `48` signed permutations of the coordinates maps `T₊` onto `T₊`
+or onto `T₋`, onto `T₋` exactly when it changes an odd number of signs; and neither tetrahedron contains two
+opposite weights. -/
+theorem galois_tetrahedra :
+    perms.all (fun p => (List.range 8).all fun m =>
+      if oddMask m then sameSet (tplus.map (act p m)) tminus && sameSet (tminus.map (act p m)) tplus
+      else sameSet (tplus.map (act p m)) tplus && sameSet (tminus.map (act p m)) tminus) = true ∧
+    [tplus, tminus].all (fun T => T.all fun a => T.all fun b => !Pizza.opp a b) = true := by
+  decide
+
+/-- A monomial of degree four on `A × A` is tetrahedral on `T` when its four weights are the four vertices of `T`
+(the basis vector `i` has weight `i mod 8` and lies in copy `i / 8`). -/
+def isTetra (T m : List Nat) : Bool :=
+  m.length == 4 && T.all fun w => (m.filter fun i => i % 8 == w).length == 1
+
+/-- Proposition v9:prop-pieces(i)–(iii): sixteen tetrahedral monomials on each tetrahedron, and the invariant
+monomials of degree four that are not products of two invariant monomials of degree two are exactly these `32`. -/
+theorem tetra_monomials :
+    ((Pizza.subsets 4 (List.range 16)).filter (isTetra tplus)).length = 16 ∧
+    ((Pizza.subsets 4 (List.range 16)).filter (isTetra tminus)).length = 16 ∧
+    ((Pizza.subsets 4 (List.range 16)).filter Pizza.wt0).filter (fun m => !Pizza.factorizable m) =
+      (Pizza.subsets 4 (List.range 16)).filter (fun m => isTetra tplus m || isTetra tminus m) := by
+  decide +kernel
+
+/-- Find the first row whose leading entry is nonzero. -/
+def pivot : Nat → List (List Int) → Option Nat
+  | _, [] => none
+  | k, r :: rs => if r.headD 0 != 0 then some k else pivot (k + 1) rs
+
+/-- Fraction-free (Bareiss) determinant of an `n × n` integer matrix, with previous pivot `p`. -/
+def bdet : Nat → Int → List (List Int) → Int
+  | 0, _, _ => 1
+  | n + 1, p, rows =>
+    match pivot 0 rows with
+    | none => 0
+    | some k =>
+      let r := rows.getD k []
+      let rest := rows.eraseIdx k
+      let a := r.headD 0
+      let sgn : Int := if k % 2 == 0 then 1 else -1
+      match n with
+      | 0 => sgn * a
+      | n' + 1 =>
+        sgn * bdet (n' + 1) a (rest.map fun row =>
+          List.zipWith (fun x y => (a * x - row.headD 0 * y) / p) row.tail r.tail)
+
+/-- The matrix of the sixteen monomials `∏_{k ∈ S} x_k`, `S ⊆ {1, 2, 3, 4}`, at the sixteen points of `{1, 2}⁴`. -/
+def vmat : List (List Int) :=
+  (List.range 16).map fun i => (List.range 16).map fun S =>
+    (List.range 4).foldl (fun acc k =>
+      if S / 2 ^ k % 2 == 1 then acc * (1 + ((i / 2 ^ k % 2 : Nat) : Int)) else acc) 1
+
+/-- Proposition v9:prop-pieces(ii): the sixteen monomials `∏_{k ∈ S} σ_{s_k}(α)` are linearly independent
+functions: their determinant at the points of `{1, 2}⁴` is `1`, so the determinant of the blocks of
+`φ_{α_1}^* w₀, …, φ_{α_16}^* w₀` is not identically zero. -/
+theorem vandermonde : bdet 16 1 vmat = 1 := by
+  decide +kernel
+
+/-- Proposition v9:prop-pieces(iv): composing `(φ_{α_i}, φ_{α_j})`, of matrix `[[α_i, 1], [α_j, 1]]`, with
+`(u, v) ↦ (u - v, v)` gives `[[α_i - α_j, 0], [α_j, 1]]`, so its determinant, and that of the isogeny, is
+`α_i - α_j`. -/
+theorem shear (a b : Int) :
+    SquareCircle.M2.mul ⟨1, -1, 0, 1⟩ ⟨a, 1, b, 1⟩ = ⟨a - b, 0, b, 1⟩ ∧
+    SquareCircle.M2.det ⟨a, 1, b, 1⟩ = a - b ∧ SquareCircle.M2.det ⟨a - b, 0, b, 1⟩ = a - b := by
+  simp only [SquareCircle.M2.mul, SquareCircle.M2.det]
+  refine ⟨?_, by omega, by omega⟩
+  congr 1 <;> omega
+
+/-- The number of slots of a block entry that lie in the second copy. -/
+def popcount (r : Nat) : Nat := r % 2 + r / 2 % 2 + r / 4 % 2 + r / 8 % 2
+
+/-- The sum of the entries of a block whose index has `w` slots in the second copy: the pairing of the block with
+the symmetric tensor of weight `w`. -/
+def classSum (v : List Int) (w : Nat) : Int :=
+  ((List.range 16).filter fun r => popcount r == w).foldl (fun acc r => acc + v.getD r 0) 0
+
+/-- Remark v9:rem-specialresidual: the blocks of `δ₁` and `δ₂` on `T₊` and on `T₋` pair to zero with every symmetric
+tensor, while they are nonzero. So the exceptional plane meets the symmetric tensors, which are the blocks of the
+pull-backs along endomorphisms in `E`, only in zero. -/
+theorem symmetric_blind :
+    (List.range 5).map (classSum (SquareCircle.comb 1 0)) = [0, 0, 0, 0, 0] ∧
+    (List.range 5).map (classSum (SquareCircle.comb 0 1)) = [0, 0, 0, 0, 0] ∧
+    (List.range 5).map (classSum (SquareCircle.combM 1 0)) = [0, 0, 0, 0, 0] ∧
+    (List.range 5).map (classSum (SquareCircle.combM 0 1)) = [0, 0, 0, 0, 0] ∧
+    SquareCircle.comb 1 0 ≠ List.replicate 16 0 ∧ SquareCircle.comb 0 1 ≠ List.replicate 16 0 := by
+  decide +kernel
+
+end Pieces
+
+/-! ## Section 57. Transport along isogenies and abelian subvarieties
+
+Propositions v9:prop-transport and v9:prop-abno, Corollary v9:cor-eon. At a point isogenous to `E₀⁶`, `E₀` with
+complex multiplication by an imaginary quadratic order, the invariant monomials of the Hodge torus in degree `2k`
+number `C(6,k)²`, and the hermitian forms `a a*` of the vectors `eᵢ`, `eᵢ + eⱼ`, `eᵢ + τ eⱼ` span all hermitian
+`6 × 6` matrices, so every Hodge class there is spanned by classes of abelian subvarieties. Transported cycles grow
+at most by the degree of the isogeny, and there are only finitely many sublattices of each index. -/
+
+namespace Transport
+
+/-- Number of set bits of a number below `2⁶`. -/
+def pop6 (s : Nat) : Nat := (List.range 6).filter (fun j => s.testBit j) |>.length
+
+/-- Proposition v9:prop-abno, the count at `E₀⁶`: the monomials `dz_I ∧ dz̄_J` fixed by the Hodge torus are those
+with `|I| = |J|`; in degree `2k` there are `C(6,k)²` of them, `400` in the degree of the Weil classes. -/
+theorem inv_monomials :
+    (List.range 7).map (fun k => ((List.range 64).filter (fun s => pop6 s == k)).length ^ 2)
+      = [1, 36, 225, 400, 225, 36, 1] := by
+  decide
+
+/-- The real coordinates of the hermitian matrix `a a*` for `a = (x₁ + i y₁, …, x₆ + i y₆)` over `ℤ[i]`: the six
+diagonal entries `|aₖ|²`, then for `k < l` the real and imaginary parts of `aₖ āₗ`. -/
+def herm (x y : List Int) : List Int :=
+  let d := (List.range 6).map fun k => x.getD k 0 * x.getD k 0 + y.getD k 0 * y.getD k 0
+  let pairs := (List.range 6).flatMap fun k => ((List.range 6).filter (k < ·)).map fun l => (k, l)
+  let re := pairs.map fun p => x.getD p.1 0 * x.getD p.2 0 + y.getD p.1 0 * y.getD p.2 0
+  let im := pairs.map fun p => y.getD p.1 0 * x.getD p.2 0 - x.getD p.1 0 * y.getD p.2 0
+  d ++ re ++ im
+
+/-- The unit vector. -/
+def unit (k : Nat) : List Int := (List.range 6).map fun j => if j == k then 1 else 0
+
+/-- The thirty-six vectors `eₖ`, `eₖ + eₗ` and `eₖ + i eₗ` (`k < l`), as rows of real coordinates. -/
+def rows : List (List Int) :=
+  let pairs := (List.range 6).flatMap fun k => ((List.range 6).filter (k < ·)).map fun l => (k, l)
+  let zero := (List.range 6).map fun _ => (0 : Int)
+  ((List.range 6).map fun k => herm (unit k) zero) ++
+  (pairs.map fun p => herm ((List.range 6).map fun j => if j == p.1 || j == p.2 then 1 else 0) zero) ++
+  (pairs.map fun p => herm (unit p.1) (unit p.2))
+
+/-- One step of fraction-free (Bareiss) elimination on a square integer matrix, with previous pivot `prev`;
+returns `none` if the pivot column is zero. -/
+def bareissStep (m : List (List Int)) (prev : Int) : Option (List (List Int) × Int) :=
+  match m.findIdx? (fun r => r.headD 0 != 0) with
+  | none => none
+  | some i =>
+    let piv := m.getD i []
+    let rest := (m.eraseIdx i)
+    let p := piv.headD 0
+    let newRows := rest.map fun r =>
+      let a := r.headD 0
+      (List.zip r.tail piv.tail).map fun q => (p * q.1 - a * q.2) / prev
+    some (newRows, p)
+
+/-- The rank of a square integer matrix is full iff Bareiss elimination never meets a zero column. -/
+def fullRank : Nat → List (List Int) → Int → Bool
+  | 0, _, _ => true
+  | n + 1, m, prev =>
+    match bareissStep m prev with
+    | none => false
+    | some (m', p) => fullRank n m' p
+
+/-- Proposition v9:prop-abno at `E₀⁶`: the hermitian forms of the thirty-six vectors span the space of hermitian
+`6 × 6` matrices over `ℚ(i)`, of real dimension thirty-six; so the classes of codimension-one abelian
+subvarieties span the Néron–Severi group. -/
+theorem rank_one_span : rows.length = 36 ∧ (rows.all fun r => r.length == 36) = true ∧
+    fullRank 36 rows 1 = true := by
+  decide +kernel
+
+/-- Proposition v9:prop-transport, the degree step: if an integral cycle is pushed forward with multiplicity
+`m ≥ 1` and its pull-back has degree at most `N · D`, the image has degree at most `N · D`. -/
+theorem transport_degree (m d N D : Nat) (hm : 1 ≤ m) (h : m * d ≤ N * D) : d ≤ N * D := by
+  have : d ≤ m * d := by
+    calc d = 1 * d := (Nat.one_mul d).symm
+      _ ≤ m * d := Nat.mul_le_mul_right d hm
+  omega
+
+/-- Sublattices of index `n` in `ℤ²` in Hermite normal form `((a, b), (0, c))`, `a c = n`, `0 ≤ b < c`. -/
+def hnfCount (n : Nat) : Nat :=
+  ((List.range (n + 1)).filter fun a => a ≥ 1 && n % a == 0).foldl (fun acc a => acc + n / a) 0
+
+/-- The sum of divisors. -/
+def sigma (n : Nat) : Nat :=
+  ((List.range (n + 1)).filter fun d => d ≥ 1 && n % d == 0).foldl (· + ·) 0
+
+/-- Proposition v9:prop-transport(ii), the finiteness in rank two: there are exactly `σ(n)` sublattices of index
+`n` in `ℤ²` (checked for `n ≤ 60`), so only finitely many isogenies of bounded degree start at a point. -/
+theorem sublattice_count :
+    (List.range 61).all (fun n => n == 0 || hnfCount n == sigma n) = true ∧
+    (hnfCount 1, hnfCount 2, hnfCount 6, hnfCount 12) = (1, 3, 12, 28) := by
+  decide
+
+end Transport
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -5362,3 +5623,7 @@ end HodgeClosure
 #print axioms HodgeClosure.Mirror.w6_from_mirror_stamp
 #print axioms HodgeClosure.Mirror.w6_from_symmetric_bundle
 #print axioms HodgeClosure.Mirror.no_w6_without_stamp
+#print axioms HodgeClosure.Transport.inv_monomials
+#print axioms HodgeClosure.Transport.rank_one_span
+#print axioms HodgeClosure.Transport.transport_degree
+#print axioms HodgeClosure.Transport.sublattice_count

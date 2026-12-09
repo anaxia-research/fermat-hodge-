@@ -265,3 +265,14 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Pizza.exceptional_minor
 #print axioms HodgeClosure.Pizza.flattenings
 #print axioms HodgeClosure.Pizza.flattening_rank
+#print axioms HodgeClosure.SquareCircle.swaps
+#print axioms HodgeClosure.SquareCircle.gram
+#print axioms HodgeClosure.SquareCircle.dihedral
+#print axioms HodgeClosure.SquareCircle.sq_nonneg'
+#print axioms HodgeClosure.SquareCircle.norm_identity
+#print axioms HodgeClosure.SquareCircle.invariant_form
+#print axioms HodgeClosure.SquareCircle.sq_ge
+#print axioms HodgeClosure.SquareCircle.small
+#print axioms HodgeClosure.SquareCircle.hexagonal
+#print axioms HodgeClosure.SquareCircle.mirrors
+#print axioms HodgeClosure.SquareCircle.hour_ranks

@@ -1,4 +1,4 @@
-757 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+817 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -212,3 +212,20 @@
 'HodgeClosure.Gear.index_arrows' does not depend on any axioms
 'HodgeClosure.Gear.index_fill' does not depend on any axioms
 'HodgeClosure.Gear.first_page_bound' depends on axioms: [propext]
+'HodgeClosure.Pizza.square_counts' does not depend on any axioms
+'HodgeClosure.Pizza.tetrahedra' does not depend on any axioms
+'HodgeClosure.Pizza.exceptional_invariant' does not depend on any axioms
+'HodgeClosure.Pizza.exceptional_minor' does not depend on any axioms
+'HodgeClosure.Pizza.flattenings' does not depend on any axioms
+'HodgeClosure.Pizza.flattening_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.SquareCircle.swaps' does not depend on any axioms
+'HodgeClosure.SquareCircle.gram' does not depend on any axioms
+'HodgeClosure.SquareCircle.dihedral' does not depend on any axioms
+'HodgeClosure.SquareCircle.sq_nonneg'' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.SquareCircle.norm_identity' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.SquareCircle.invariant_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.SquareCircle.sq_ge' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.SquareCircle.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.SquareCircle.hexagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.SquareCircle.mirrors' does not depend on any axioms
+'HodgeClosure.SquareCircle.hour_ranks' does not depend on any axioms

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-429_theorems-7c5cff" alt="Lean 4: 429 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-451_theorems-7c5cff" alt="Lean 4: 451 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -125,16 +125,17 @@ the exterior algebra on E₀⁸, the contraction ranks of Markman's route, the
 counts and inequalities of the Bhattacharjee route, the mirror matrix and
 mirror counts of the Bhattacharjee mirror stamps, the compact road, the grafts of
 Markman's sheaf, the mirror copy, the E₂ sheet, the stamp-jump index, the gear divisor, the centre of
-the pizza construction, the square–circle theorem and the transport of
-cycles along isogenies.
+the pizza construction, the square–circle theorem, the transport of
+cycles along isogenies, the cubic loci of the [−7] family, the cyclic K3 surface
+and the counts of the lamp on all powers.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 57 sections |
-| Theorems | 429 |
-| Definitions | 605 |
-| Lines | about 5,630 |
-| Theorems audited | 844 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 58 sections |
+| Theorems | 451 |
+| Definitions | 621 |
+| Lines | about 5,830 |
+| Theorems audited | 867 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -245,6 +246,7 @@ main theorems.
 | 55. SquareCircle | The square–circle theorem at the centre: the three exchanges of coordinates of the cube act on the blocks of δ₁, δ₂ on both tetrahedra by integer matrices; the Hilbert–Schmidt products 4, −2, 4 of the blocks on T₊; the three matrices are reflections generating a group of order six and preserve x² − xy + y² for all integers; the classes of norm one and three are the twelve hours and no class has norm two; the line fixed and the line reversed by each reflection; and the ranks of the three flattenings at each hour, one or three on one flattening and four on the other two | `SquareCircle.swaps`, `SquareCircle.gram`, `SquareCircle.dihedral`, `SquareCircle.invariant_form`, `SquareCircle.hexagonal`, `SquareCircle.mirrors`, `SquareCircle.hour_ranks`, with the lemmas `SquareCircle.sq_nonneg'`, `SquareCircle.norm_identity`, `SquareCircle.sq_ge`, `SquareCircle.small` |
 | 56. Pieces | The count from the Chern data and the quadrant pieces at the centre: the dimensions 1, 8, 28, 56, 70, 56, 28, 8, 1 of ⋀ⁿℂ⁸ as Künneth sums of the self-extensions of a pulled-back piece; 32, 112, 224 and −144 for four pieces and the margin 144 + r; the two-sided bound of the first page; the dimensions 4·C(g,2) and 2·C(g,2) of 𝒪 ⊕ 𝒪 and P_ξ ⊕ P_{−ξ}; the 48 signed permutations of the cube map each tetrahedron onto a tetrahedron, and neither tetrahedron contains opposite weights; the invariant monomials that are not products of divisor monomials are exactly the 16 + 16 tetrahedral ones; the determinant 1 of the sixteen monomials ∏_{k∈S} x_k at the points of {1, 2}⁴ (fraction-free elimination); the shear that gives the isogeny degree α_i − α_j; the blocks of δ₁, δ₂ on both tetrahedra pair to zero with every symmetric tensor | `Pieces.kunneth_dims`, `Pieces.four_pieces`, `Pieces.margin`, `Pieces.page_bound`, `Pieces.chern_blind`, `Pieces.galois_tetrahedra`, `Pieces.tetra_monomials`, `Pieces.vandermonde`, `Pieces.shear`, `Pieces.symmetric_blind` |
 | 57. Transport | Transport along isogenies and abelian subvarieties: the C(6,k)² = 1, 36, 225, 400, 225, 36, 1 monomials fixed by the Hodge torus of E₀⁶; the 36 hermitian forms of eₖ, eₖ + eₗ, eₖ + i eₗ have full rank 36 (fraction-free elimination); the degree step of transport; σ(n) sublattices of index n in ℤ² for n ≤ 60 | `Transport.inv_monomials`, `Transport.rank_one_span`, `Transport.transport_degree`, `Transport.sublattice_count` |
+| 58. Cubic loci, cyclic K3, lamp powers | The element c = θ² + 9θ + 27 of ℚ(ζ₇)⁺ (θ³ + θ² − 2θ − 1 = 0): its factorisation (2 − θ)(7θ² + 20θ + 17), norm 7·43², characteristic polynomial x³ − 77x² + 1806x − 12943, the splitting of 43 and the vanishing of the second factor at two of its three primes, the Hilbert-symbol data and ramification of (−1, c), the dimension counts of the loci Z_c and the degree bound; for y^n = x(x − 1)(x − λ), n = 7, 9: the genera by Riemann–Hurwitz, the eigenspace dimensions of the holomorphic forms, their totals and signatures, p_g = 1 and the numerics of the K3 surface (Noether, ρ = 13), the strictness of the signatures and the degree of the field; for the lamp on all powers: the counts of the invariants, Cauchy’s formula for ⋀⁴(W ⊗ M) with dim W = 4, dim M = 2 and the Kuga–Satake dimensions | `CubicLoci.c_factor`, `CubicLoci.norms`, `CubicLoci.c_charpoly`, `CubicLoci.split_43`, `CubicLoci.symbols`, `CubicLoci.ramification`, `CubicLoci.zc_counts`, `CubicLoci.lie_dims`, `CubicLoci.degree_bound`, `CyclicK3.genera`, `CyclicK3.eigen7`, `CyclicK3.eigen9`, `CyclicK3.totals`, `CyclicK3.signatures`, `CyclicK3.pg_one`, `CyclicK3.k3_numerics`, `CyclicK3.strict7`, `CyclicK3.strict9`, `CyclicK3.degree_rho`, `LampPowers.counts`, `LampPowers.cauchy`, `LampPowers.ks_dims` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

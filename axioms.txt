@@ -1,4 +1,4 @@
-844 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+867 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -243,3 +243,25 @@
 'HodgeClosure.Transport.rank_one_span' does not depend on any axioms
 'HodgeClosure.Transport.transport_degree' depends on axioms: [propext, Quot.sound]
 'HodgeClosure.Transport.sublattice_count' does not depend on any axioms
+'HodgeClosure.CubicLoci.c_factor' does not depend on any axioms
+'HodgeClosure.CubicLoci.norms' does not depend on any axioms
+'HodgeClosure.CubicLoci.c_charpoly' does not depend on any axioms
+'HodgeClosure.CubicLoci.split_43' does not depend on any axioms
+'HodgeClosure.CubicLoci.symbols' does not depend on any axioms
+'HodgeClosure.CubicLoci.ramification' does not depend on any axioms
+'HodgeClosure.CubicLoci.zc_counts' does not depend on any axioms
+'HodgeClosure.CubicLoci.lie_dims' does not depend on any axioms
+'HodgeClosure.CubicLoci.degree_bound' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.CyclicK3.genera' depends on axioms: [propext]
+'HodgeClosure.CyclicK3.eigen7' does not depend on any axioms
+'HodgeClosure.CyclicK3.eigen9' does not depend on any axioms
+'HodgeClosure.CyclicK3.totals' does not depend on any axioms
+'HodgeClosure.CyclicK3.signatures' does not depend on any axioms
+'HodgeClosure.CyclicK3.pg_one' does not depend on any axioms
+'HodgeClosure.CyclicK3.k3_numerics' does not depend on any axioms
+'HodgeClosure.CyclicK3.strict7' does not depend on any axioms
+'HodgeClosure.CyclicK3.strict9' does not depend on any axioms
+'HodgeClosure.CyclicK3.degree_rho' does not depend on any axioms
+'HodgeClosure.LampPowers.counts' does not depend on any axioms
+'HodgeClosure.LampPowers.cauchy' does not depend on any axioms
+'HodgeClosure.LampPowers.ks_dims' does not depend on any axioms

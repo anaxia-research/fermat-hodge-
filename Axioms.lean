@@ -292,3 +292,27 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Transport.rank_one_span
 #print axioms HodgeClosure.Transport.transport_degree
 #print axioms HodgeClosure.Transport.sublattice_count
+
+-- Section 58: cubic loci, the cyclic K3 surface and the lamp for every Witt index
+#print axioms HodgeClosure.CubicLoci.c_factor
+#print axioms HodgeClosure.CubicLoci.norms
+#print axioms HodgeClosure.CubicLoci.c_charpoly
+#print axioms HodgeClosure.CubicLoci.split_43
+#print axioms HodgeClosure.CubicLoci.symbols
+#print axioms HodgeClosure.CubicLoci.ramification
+#print axioms HodgeClosure.CubicLoci.zc_counts
+#print axioms HodgeClosure.CubicLoci.lie_dims
+#print axioms HodgeClosure.CubicLoci.degree_bound
+#print axioms HodgeClosure.CyclicK3.genera
+#print axioms HodgeClosure.CyclicK3.eigen7
+#print axioms HodgeClosure.CyclicK3.eigen9
+#print axioms HodgeClosure.CyclicK3.totals
+#print axioms HodgeClosure.CyclicK3.signatures
+#print axioms HodgeClosure.CyclicK3.pg_one
+#print axioms HodgeClosure.CyclicK3.k3_numerics
+#print axioms HodgeClosure.CyclicK3.strict7
+#print axioms HodgeClosure.CyclicK3.strict9
+#print axioms HodgeClosure.CyclicK3.degree_rho
+#print axioms HodgeClosure.LampPowers.counts
+#print axioms HodgeClosure.LampPowers.cauchy
+#print axioms HodgeClosure.LampPowers.ks_dims

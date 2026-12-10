@@ -100,6 +100,11 @@ by their labels in the LaTeX source.  What is checked is
              hermitian forms a a*, the degree step and the sublattice
              count sigma(n) (Propositions v9:prop-transport,
              v9:prop-abno, Lemma v9:lem-eon).
+  Section 58 cubic loci, the cyclic K3 surface and the lamp: the
+             arithmetic of c = theta^2 + 9 theta + 27 in Q(zeta7)^+
+             (Theorem v10:thm-zcseven), genera, eigenspaces and K3
+             numerics of y^n = x(x-1)(x-lambda) (Theorems thm:zkjacobian,
+             thm:cyclick3), and the counts of Theorem m:thm-lamppowers.
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -5427,6 +5432,182 @@ theorem sublattice_count :
 
 end Transport
 
+/-! ## Section 58. Cubic loci, the cyclic K3 surface and the lamp for every Witt index
+
+Theorem v10:thm-zcseven and Propositions v10:prop-zc, v10:prop-zcmax: the arithmetic of `c = θ² + 9θ + 27` in
+`ℚ(ζ₇)⁺` (factorisation, norms, total positivity, splitting of `43`, the Hilbert symbols of `(-1, c)`), and the
+dimension counts. Lemma lem:cycliceigen and Theorems thm:zkjacobian, thm:cyclick3: genera, holomorphic forms by
+eigenspace, signatures, `p_g = 1` and the numerics of the K3 surface `C^(2)/μₙ`. Theorem m:thm-lamppowers and
+Proposition m:prop-ksone: the representation counts of the proof. -/
+
+namespace CubicLoci
+
+/-- Elements `a + b θ + c θ²` of `ℤ[θ]`, `θ = ζ₇ + ζ₇⁻¹`, `θ³ = -θ² + 2θ + 1`. -/
+abbrev Z3 := Int × Int × Int
+
+/-- Multiplication in `ℤ[θ]`. -/
+def mul (x y : Z3) : Z3 :=
+  let (a0, a1, a2) := x
+  let (b0, b1, b2) := y
+  -- coefficients of the product before reduction, degrees 0..4
+  let c0 := a0 * b0
+  let c1 := a0 * b1 + a1 * b0
+  let c2 := a0 * b2 + a1 * b1 + a2 * b0
+  let c3 := a1 * b2 + a2 * b1
+  let c4 := a2 * b2
+  -- θ³ = 1 + 2θ - θ², θ⁴ = θ·θ³ = θ + 2θ² - θ³ = -1 - θ + 3θ²
+  (c0 + c3 - c4, c1 + 2 * c3 - c4, c2 - c3 + 3 * c4)
+
+/-- The matrix of multiplication by `x` in the basis `1, θ, θ²` (columns are `x`, `xθ`, `xθ²`). -/
+def mulMat (x : Z3) : List (List Int) :=
+  let col (y : Z3) : List Int := [y.1, y.2.1, y.2.2]
+  let c0 := col x
+  let c1 := col (mul x (0, 1, 0))
+  let c2 := col (mul x (0, 0, 1))
+  [[c0.getD 0 0, c1.getD 0 0, c2.getD 0 0],
+   [c0.getD 1 0, c1.getD 1 0, c2.getD 1 0],
+   [c0.getD 2 0, c1.getD 2 0, c2.getD 2 0]]
+
+def det3 (m : List (List Int)) : Int :=
+  let e (i j : Nat) := (m.getD i []).getD j 0
+  e 0 0 * (e 1 1 * e 2 2 - e 1 2 * e 2 1) - e 0 1 * (e 1 0 * e 2 2 - e 1 2 * e 2 0)
+    + e 0 2 * (e 1 0 * e 2 1 - e 1 1 * e 2 0)
+
+def tr3 (m : List (List Int)) : Int :=
+  let e (i j : Nat) := (m.getD i []).getD j 0
+  e 0 0 + e 1 1 + e 2 2
+
+/-- Sum of the principal 2 × 2 minors. -/
+def minors2 (m : List (List Int)) : Int :=
+  let e (i j : Nat) := (m.getD i []).getD j 0
+  (e 0 0 * e 1 1 - e 0 1 * e 1 0) + (e 0 0 * e 2 2 - e 0 2 * e 2 0) + (e 1 1 * e 2 2 - e 1 2 * e 2 1)
+
+def c : Z3 := (27, 9, 1)
+def alpha : Z3 := (2, -1, 0)
+def gamma : Z3 := (17, 20, 7)
+
+/-- Theorem v10:thm-zcseven: `c = θ² + 9θ + 27 = (2 - θ)(7θ² + 20θ + 17)`. -/
+theorem c_factor : mul alpha gamma = c := by decide
+
+/-- The norms: `N(2 - θ) = 7`, `N(7θ² + 20θ + 17) = 43²`, `N(c) = 7 · 43²`. -/
+theorem norms : det3 (mulMat alpha) = 7 ∧ det3 (mulMat gamma) = 43 ^ 2 ∧
+    det3 (mulMat c) = 7 * 43 ^ 2 := by decide
+
+/-- Total positivity of `c`: its characteristic polynomial is `x³ - 77 x² + 1806 x - 12943`, with coefficients of
+alternating sign; since `F` is totally real the roots are real, hence all positive. -/
+theorem c_charpoly : tr3 (mulMat c) = 77 ∧ minors2 (mulMat c) = 1806 ∧ det3 (mulMat c) = 12943 := by decide
+
+/-- `43` splits completely in `F`: the minimal polynomial has the three roots `8, 15, 19` modulo `43`; the factor
+`7θ² + 20θ + 17` vanishes at `15` and `19` and not at `8`. -/
+theorem split_43 :
+    ((List.range 43).filter fun a => (a ^ 3 + a ^ 2 + 41 * a + 42) % 43 == 0) = [8, 15, 19] ∧
+    ([8, 15, 19].map fun a => (7 * a ^ 2 + 20 * a + 17) % 43) = [23, 0, 0] := by decide
+
+/-- `-1` is a non-square modulo `7` and modulo `43` (Euler's criterion), and `2` has order `3` modulo `7`, so the
+prime `2` is inert in `F`. Hence `(-1, c)_F` ramifies at the primes above `7`, at `𝔮₁₅`, `𝔮₁₉`, and at `2`. -/
+theorem symbols : 6 ^ 3 % 7 = 6 ∧ 42 ^ 21 % 43 = 42 ∧ 2 ^ 3 % 7 = 1 ∧ 2 % 7 ≠ 1 ∧ 2 ^ 2 % 7 ≠ 1 := by decide
+
+/-- Parity of the ramification: three odd places, so the prime above `2` ramifies too; four in all, and the
+invariants `½, ½, 0` above `43` are not all equal, so no quaternion algebra over `ℚ` lies inside. -/
+theorem ramification : (3 + 1) % 2 = 0 ∧ ([1, 1, 0] : List Nat).eraseDups.length = 2 := by decide
+
+/-- Proposition v10:prop-zc(iii): the invariant alternating forms `⊕_τ ⋀²St_τ ⊗ S²ℂ²` have dimension `3 · 1 · 3`;
+the commutant `⊕_τ End(ℂ²)` has dimension `12`; `H_c` has signature `(3, 3)`. -/
+theorem zc_counts : 3 * (1 * 3) = 9 ∧ 3 * 4 = 12 ∧ 3 * 1 = 3 := by decide
+
+/-- Proposition v10:prop-zcmax: as an `𝔰𝔩₂³`-module, `𝔰𝔩₆ = 𝔰𝔩₂³ ⊕ ℂ² ⊕ ⊕_{a<b} (St_a ⊗ St_b) ⊗ ℂ²`
+(`35 = 9 + 2 + 3 · 4 · 2`), and `𝔰𝔭₆` has dimension `21 = 9 + 3 · 4`. -/
+theorem lie_dims : 6 * 6 - 1 = 9 + 2 + 3 * 4 * 2 ∧ 6 * 7 / 2 = 21 ∧ 21 = 9 + 3 * 4 := by decide
+
+/-- The explicit degree bound on one locus: `27 · (2m)³ = 216 m³`. -/
+theorem degree_bound (m : Nat) : 27 * (2 * m) ^ 3 = 216 * m ^ 3 := by
+  rw [Nat.mul_pow]; omega
+
+end CubicLoci
+
+namespace CyclicK3
+
+/-- Riemann–Hurwitz for `y^n = x(x-1)(x-λ)`: `2g - 2 = -2n + Σ (n - n / gcd(n, aᵢ))`, exponents `1, 1, 1, n - 3`. -/
+def twoGminus2 (n : Nat) : Int :=
+  -2 * (n : Int) + ([1, 1, 1, n - 3].map fun a => (n : Int) - (Nat.gcd n a : Nat)).foldl (· + ·) 0
+
+theorem genera : twoGminus2 7 = 2 * 6 - 2 ∧ twoGminus2 9 = 2 * 7 - 2 := by decide
+
+/-- Lemma lem:cycliceigen, `n = 7`: the forms `x^b dx / y^j` that are holomorphic (orders `7b + 6 - j`, `6 - j`,
+`3j - 7b - 8` nonnegative), counted by `j`. -/
+def hol7 (j : Nat) : Nat :=
+  ((List.range 3).filter fun b =>
+    decide (j ≤ 7 * b + 6) && decide (j ≤ 6) && decide (7 * b + 8 ≤ 3 * j)).length
+
+theorem eigen7 : (List.range 7).tail.map hol7 = [0, 0, 1, 1, 2, 2] := by decide
+
+/-- `n = 9`: orders `9b + 8 - j`, `8 - j`, `j - 3b - 4` at each of the three points over `∞`. -/
+def hol9 (j : Nat) : Nat :=
+  ((List.range 3).filter fun b =>
+    decide (j ≤ 9 * b + 8) && decide (j ≤ 8) && decide (3 * b + 4 ≤ j)).length
+
+theorem eigen9 : (List.range 9).tail.map hol9 = [0, 0, 0, 1, 1, 1, 2, 2] := by decide
+
+/-- The genera are the totals: `6` and `7`. -/
+theorem totals : ((List.range 7).tail.map hol7).foldl (· + ·) 0 = 6 ∧
+    ((List.range 9).tail.map hol9).foldl (· + ·) 0 = 7 := by decide
+
+/-- Theorem thm:zkjacobian: for `n = 7` the pair `{3, 4}` has signature `(1, 1)` and the pairs `{1, 6}`, `{2, 5}`
+are definite; for `n = 9` the pair `{4, 5}` has signature `(1, 1)`. -/
+theorem signatures : (hol7 3, hol7 4, hol7 1, hol7 6, hol7 2, hol7 5) = (1, 1, 0, 2, 0, 2) ∧
+    (hol9 4, hol9 5, hol9 1, hol9 8, hol9 2, hol9 7) = (1, 1, 0, 2, 0, 2) := by decide
+
+/-- Theorem thm:cyclick3: `p_g = h₃ h₄ = 1` (`n = 7`) and `h₄ h₅ + h₃ h₆ = 1` (`n = 9`). -/
+theorem pg_one : hol7 3 * hol7 4 = 1 ∧ hol9 4 * hol9 5 + hol9 3 * hol9 6 = 1 := by decide
+
+/-- Theorem thm:cyclick3, numerics. Noether `12 χ = K² + e` with `χ = 2`: `(K², e) = (-8, 32)` and `(-10, 34)`;
+eight, respectively ten, contractions of `(-1)`-curves give `K² = 0` and `e = 24`. -/
+theorem k3_numerics : (12 * 2 : Int) = -8 + 32 ∧ (12 * 2 : Int) = -10 + 34 ∧
+    (-8 + 8 : Int) = 0 ∧ 32 - 8 = 24 ∧ (-10 + 10 : Int) = 0 ∧ 34 - 10 = 24 := by decide
+
+/-- Self-intersections of the strict transforms for `n = 7`, times `7`: `1 - 2 - 4 - 2 = -7` for `Ã_i`,
+`1 - 6 - 2 = -7` for `Ã_∞`, `-2 - 3 - 2 = -7` for `B̃`; and the corrected `K²`: `75 - 3·25 - 7·8 = -56`. -/
+theorem strict7 : (1 - 2 - 4 - 2 : Int) = -7 ∧ (1 - 6 - 2 : Int) = -7 ∧ (-2 - 3 - 2 : Int) = -7 ∧
+    (75 - 3 * 25 - 7 * 8 : Int) = -8 * 7 := by decide
+
+/-- The same for `n = 9`, times `9`: `1 - 2 - 2 - 6 = -9` for `Ã_i` and `-3 - 3 - 3 = -9` for `B̃`; the
+canonical chain `3Ã + 2E' + E''` and `B̃` give `K² = -1 + 3 · (-3) = -10`. -/
+theorem strict9 : (1 - 2 - 2 - 6 : Int) = -9 ∧ (-3 - 3 - 3 : Int) = -9 ∧ (-1 + 3 * (-3) : Int) = -10 := by decide
+
+/-- The rational map `C × C ⇢ S'` has degree `2n`, and `ρ(S') = 22 - 9 = 13`. -/
+theorem degree_rho : 2 * 7 = 14 ∧ 2 * 9 = 18 ∧ 22 - 9 = 13 := by decide
+
+end CyclicK3
+
+namespace LampPowers
+
+/-- `dim ⋀ʳ` and `dim Sʳ` of a space of dimension `d`. -/
+def binom : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => binom n k + binom n (k + 1)
+def ext (d r : Nat) : Nat := binom d r
+def sym (d r : Nat) : Nat := binom (d + r - 1) r
+def fact : Nat → Nat
+  | 0 => 1
+  | n + 1 => (n + 1) * fact n
+
+/-- Theorem m:thm-lamppowers. `T_ℂ ≅ ⋀²W` has dimension `6`, `⋀⁴W` is a line, and for `dim M = 2` the invariants
+`⋀⁴W ⊗ S⁴M` have dimension `5`; `dim S²M = 3` gives the Hodge morphisms; the constant of Step 2 is `4!`. -/
+theorem counts : ext 4 2 = 6 ∧ ext 4 4 = 1 ∧ sym 2 4 = 5 ∧ ext 4 4 * sym 2 4 = 5 ∧ sym 2 2 = 3 ∧
+    fact 4 = 24 := by decide
+
+/-- Cauchy's formula in degree four for `W ⊗ M`, `dim W = 4`, `dim M = 2`: the partitions of `4` with at most
+two columns contribute `dim S_λ W · dim S_λ' M`, namely `(1⁴): 1 · 5`, `(2,1,1): 15 · 3`, `(2,2): 20 · 1`,
+summing to `dim ⋀⁴(ℂ⁸) = 70`. -/
+theorem cauchy : 1 * 5 + 15 * 3 + 20 * 1 = ext 8 4 := by decide
+
+/-- Proposition m:prop-ksone: `dim C⁺(T) = 2⁵ = 32 = 2 · 16`, two copies of the simple module `D²` of
+`ℚ`-dimension `16`, so `C` is an eightfold. -/
+theorem ks_dims : 2 ^ 5 = 32 ∧ 32 = 2 * 16 ∧ 16 / 2 = 8 := by decide
+
+end LampPowers
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -5627,3 +5808,27 @@ end HodgeClosure
 #print axioms HodgeClosure.Transport.rank_one_span
 #print axioms HodgeClosure.Transport.transport_degree
 #print axioms HodgeClosure.Transport.sublattice_count
+
+-- Section 58: cubic loci, the cyclic K3 surface and the lamp for every Witt index
+#print axioms HodgeClosure.CubicLoci.c_factor
+#print axioms HodgeClosure.CubicLoci.norms
+#print axioms HodgeClosure.CubicLoci.c_charpoly
+#print axioms HodgeClosure.CubicLoci.split_43
+#print axioms HodgeClosure.CubicLoci.symbols
+#print axioms HodgeClosure.CubicLoci.ramification
+#print axioms HodgeClosure.CubicLoci.zc_counts
+#print axioms HodgeClosure.CubicLoci.lie_dims
+#print axioms HodgeClosure.CubicLoci.degree_bound
+#print axioms HodgeClosure.CyclicK3.genera
+#print axioms HodgeClosure.CyclicK3.eigen7
+#print axioms HodgeClosure.CyclicK3.eigen9
+#print axioms HodgeClosure.CyclicK3.totals
+#print axioms HodgeClosure.CyclicK3.signatures
+#print axioms HodgeClosure.CyclicK3.pg_one
+#print axioms HodgeClosure.CyclicK3.k3_numerics
+#print axioms HodgeClosure.CyclicK3.strict7
+#print axioms HodgeClosure.CyclicK3.strict9
+#print axioms HodgeClosure.CyclicK3.degree_rho
+#print axioms HodgeClosure.LampPowers.counts
+#print axioms HodgeClosure.LampPowers.cauchy
+#print axioms HodgeClosure.LampPowers.ks_dims

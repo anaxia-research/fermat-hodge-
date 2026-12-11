@@ -1,4 +1,4 @@
-918 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+942 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -300,3 +300,24 @@
 'HodgeClosure.Ranks.twelve_has_two_backward' does not depend on any axioms
 'HodgeClosure.Ranks.eight_has_one_backward' does not depend on any axioms
 'HodgeClosure.Ranks.gamma_i_meets_gamma_one' does not depend on any axioms
+'HodgeClosure.GraftSeven.ext1_cover' does not depend on any axioms
+'HodgeClosure.GraftSeven.cover' does not depend on any axioms
+'HodgeClosure.GraftSeven.twist_one' does not depend on any axioms
+'HodgeClosure.GraftSeven.twist_two' does not depend on any axioms
+'HodgeClosure.GraftSeven.isotypic_sum' does not depend on any axioms
+'HodgeClosure.GraftSeven.volume' does not depend on any axioms
+'HodgeClosure.GraftSeven.volume_binom' does not depend on any axioms
+'HodgeClosure.GraftSeven.volume_at_one' does not depend on any axioms
+'HodgeClosure.GraftSeven.not_two_squares' does not depend on any axioms
+'HodgeClosure.GraftSeven.minus_one_nonsquare_mod7' does not depend on any axioms
+'HodgeClosure.GraftSeven.worst_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.GraftSeven.quotient_identity' does not depend on any axioms
+'HodgeClosure.GraftSeven.quartic_invariants' does not depend on any axioms
+'HodgeClosure.GraftSeven.ramification_disc' does not depend on any axioms
+'HodgeClosure.GraftSeven.channels' does not depend on any axioms
+'HodgeClosure.GraftSeven.channels_pd4' does not depend on any axioms
+'HodgeClosure.GraftSeven.first_page' does not depend on any axioms
+'HodgeClosure.GraftSeven.ann_dim' does not depend on any axioms
+'HodgeClosure.GraftSeven.cyclic_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.GraftSeven.negative_ext' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.GraftSeven.surfaces' does not depend on any axioms

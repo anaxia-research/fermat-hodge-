@@ -599,3 +599,11 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Crossing.sink_threefold_degrees
 #print axioms HodgeClosure.Crossing.inv_dims
 #print axioms HodgeClosure.Crossing.complement_dim
+
+-- Section 73: Bhattacharjee's Wick rotation of the shifts
+#print axioms HodgeClosure.Wick.conj_exponent
+#print axioms HodgeClosure.Wick.same_parity
+#print axioms HodgeClosure.Wick.even_double
+#print axioms HodgeClosure.Wick.move
+#print axioms HodgeClosure.Wick.example_shift
+#print axioms HodgeClosure.Wick.i_squared

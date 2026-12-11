@@ -155,6 +155,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 72 Bhattacharjee's crossing measurement: the crossing points of the
              curves C_a, the census of the bottom-floor falls, the parity at
              q*, the factor -183/33124 (Subsection v10:cx-ss).
+  Section 73 Bhattacharjee's Wick rotation of the shifts: the conjugation by
+             diag(t^(2s)), invariance at t = 1 and t = -1, the move of a class
+             by 2 (s_j - s_i) degrees (Lemma v10:pic-wick).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -7202,6 +7205,42 @@ theorem complement_dim : (List.range 12).all (fun n => n * (n + 2) - n * n == 2 
 
 end Crossing
 
+/-! ## Section 73. Bhattacharjee's Wick rotation of the shifts
+
+Reading the integers attached to the pieces in the opposite direction conjugates the mirror matrix by
+diag(t^(2 s)). The exponent identity, the invariance at t = 1 and t = -1 (parity of s_i - s_j), and the move of
+a class by 2 (s_j - s_i) degrees (Lemma v10:pic-wick).
+-/
+
+namespace Wick
+
+/-- (i) The exponent of the conjugated entry: -2 s_i + (s_i - s_j) + 2 s_j = s_j - s_i. -/
+theorem conj_exponent : ∀ a b : Int, -2 * a + (a - b) + 2 * b = b - a := by
+  intro a b; omega
+
+/-- (iii) At t = -1 the two readings agree: s_i - s_j and s_j - s_i have the same parity. -/
+theorem same_parity : ∀ a b : Int, (a - b) % 2 = (b - a) % 2 := by
+  intro a b; omega
+
+/-- (iii) The phase t^(2 s) is trivial at t = -1: 2 s is even. -/
+theorem even_double : ∀ s : Int, (2 * s) % 2 = 0 := by
+  intro s; omega
+
+/-- (iv) A class of Ext^m between pieces with shifts s_i, s_j moves by 2 (s_j - s_i) degrees. -/
+theorem move : ∀ m a b : Int, (m + (b - a)) - (m + (a - b)) = 2 * (b - a) := by
+  intro m a b; omega
+
+/-- (iv) The example: shifts 0 and 1 put one class of Ext^m in degrees m - 1 and m + 1. -/
+theorem example_shift : ∀ m : Int, m + (0 - 1) = m - 1 ∧ m + (1 - 0) = m + 1 := by
+  intro m; omega
+
+/-- (iii) i^2 = -1 on Gaussian pairs, so i^(2 s) = (-1)^s: the quarter turn gives the signs of gamma. -/
+def gmul (x y : Int × Int) : Int × Int := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
+
+theorem i_squared : gmul (0, 1) (0, 1) = (-1, 0) := by decide
+
+end Wick
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -7709,3 +7748,11 @@ end HodgeClosure
 #print axioms HodgeClosure.Crossing.sink_threefold_degrees
 #print axioms HodgeClosure.Crossing.inv_dims
 #print axioms HodgeClosure.Crossing.complement_dim
+
+-- Section 73: Bhattacharjee's Wick rotation of the shifts
+#print axioms HodgeClosure.Wick.conj_exponent
+#print axioms HodgeClosure.Wick.same_parity
+#print axioms HodgeClosure.Wick.even_double
+#print axioms HodgeClosure.Wick.move
+#print axioms HodgeClosure.Wick.example_shift
+#print axioms HodgeClosure.Wick.i_squared

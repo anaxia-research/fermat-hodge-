@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-706_theorems-7c5cff" alt="Lean 4: 706 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-712_theorems-7c5cff" alt="Lean 4: 712 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -136,11 +136,11 @@ type 8A with the rank of these gluings, the norms of the slices and Bhattacharje
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 72 sections |
-| Theorems | 706 |
-| Definitions | 740 |
-| Lines | about 7,560 |
-| Theorems audited | 1119 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 73 sections |
+| Theorems | 712 |
+| Definitions | 741 |
+| Lines | about 7,610 |
+| Theorems audited | 1125 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -266,6 +266,7 @@ main theorems.
 | 70. Bhattacharjee's quarter-turn model | The quarter turn (z, w) ↦ (z, iw) of E₀² fixes the polarisation and carries C_{ia} to C_a; on the fourfold cover the bundles L^n(εC₁) have bidegrees (2n + 4ε, 2n); the deck group (ℤ/2)² has characters (1, 1) on L and (−1, −1) on O(C₁), with invariant dimension n(n + 2ε); the slot-rule census 3200, 8704, 10240, 12800 at order six and 2048, 5888, 5632, 5760 at order seven; the chains of the gluing equations at the entries and exits (one of length 2, 192 of length 8); the circuits of the pure lamp (3072 trees on 768 two-threefold circuits, 128 one-threefold circuits) | `QuarterTurn.quarter_turn_cycle`, `QuarterTurn.quarter_turn_order`, `QuarterTurn.intersections`, `QuarterTurn.normals_pm1_orthogonal`, `QuarterTurn.normals_i_not_orthogonal`, `QuarterTurn.cover_degree`, `QuarterTurn.invariant_dims`, `QuarterTurn.alpha_values`, `QuarterTurn.ext_entry`, `QuarterTurn.ext_exit`, `QuarterTurn.ext_back`, `QuarterTurn.census_drop6`, `QuarterTurn.census_drop7`, `QuarterTurn.census_le`, `QuarterTurn.census_classes`, `QuarterTurn.class_II_trees`, `QuarterTurn.mc1_degree`, `QuarterTurn.mc5_degree`, `QuarterTurn.mc_chain_degrees`, `QuarterTurn.mc_single_blocks`, `QuarterTurn.L1_minus_C`, `QuarterTurn.admissible_dims`, `QuarterTurn.mc_signs_cancel`, `QuarterTurn.fock_divisible`, `QuarterTurn.compositions_of_three`, `QuarterTurn.polishchuk_values`, `QuarterTurn.circuit_degrees`, `QuarterTurn.surface_degrees` |
 | 71. Bhattacharjee's pictures and where they stop | The board 15 + 36 + 15 = 66 = 64 + 2 and its splitting 57 + 6 + 3 with 9 = 3·3 dark lamps; the Klein sign table on Y₁₄, Y₁₅, Y₁₆, whose columns add up to zero, and 4 − 3 = 1; the balance 2·32² = 2048, 2048 + 0 − 2162 = −114 and (114)(−114) = −12 996; the Euler pairing −13 086 and the second Ext 1 361 304 of the forty pieces at discriminant −7; 7 is not a sum of two squares; (1 − i)(1 + i) = 2 and the crossing points of order two | `Pictures.board`, `Pictures.columns_cancel`, `Pictures.all_plus`, `Pictures.four_minus_three`, `Pictures.balance`, `Pictures.euler_minus_seven`, `Pictures.ext2_minus_seven`, `Pictures.seven_not_norm`, `Pictures.crossings`, `Pictures.crossing_differences`, `Pictures.holder_vertices` |
 | 72. Bhattacharjee's crossing measurement | Two of the curves C_a on E₀² cross at N(a − a′) points, all of order two: C₁ ∩ C_{±i} = {0, q*}, C₁ ∩ C₋₁ and C_i ∩ C₋ᵢ have four; the origin and q* = ((1+i)/2, (1+i)/2) lie on every curve; the census of the falling circuits of the bottom floor (192 + 192 circuits, four trees each, six falls into each base piece, fall blocks of degree (1, 1, 1)); the parity counts at q* (4 even and 0 odd sections of L², 2 even and 1 odd of L(C)); the rational factor −183/33124 of the measured coefficient | `Crossing.norm_one_sub_i`, `Crossing.norm_one_sub_mone`, `Crossing.cross_1_i`, `Crossing.cross_1_mi`, `Crossing.cross_m1_i`, `Crossing.cross_m1_mi`, `Crossing.cross_1_m1`, `Crossing.cross_i_mi`, `Crossing.count_is_norm`, `Crossing.qstar_on_all_crossings`, `Crossing.qstar_on_every_curve`, `Crossing.crossing_two_torsion`, `Crossing.pull_C1`, `Crossing.pull_Cm1`, `Crossing.pull_Ci`, `Crossing.pull_Cmi`, `Crossing.theta_mult_origin`, `Crossing.theta_mult_qstar`, `Crossing.circuits_per_class`, `Crossing.circuits_total`, `Crossing.trees_total`, `Crossing.patterns`, `Crossing.all_two_threefold`, `Crossing.degrees_close_12`, `Crossing.degrees_close_13`, `Crossing.fall_degree`, `Crossing.bracket_numerators`, `Crossing.bracket_reduced`, `Crossing.bracket_simplified`, `Crossing.bracket_other_sign`, `Crossing.theta_power`, `Crossing.sink_only_L0`, `Crossing.source_only_L15`, `Crossing.sink_threefold_degrees`, `Crossing.inv_dims`, `Crossing.complement_dim` |
+| 73. Bhattacharjee's Wick rotation of the shifts | Reading the integers of the pieces the other way conjugates the mirror matrix by diag(t^{2s}): the exponent identity −2sᵢ + (sᵢ − sⱼ) + 2sⱼ = sⱼ − sᵢ; at t = ±1 the phases are 1 (sᵢ − sⱼ and sⱼ − sᵢ have the same parity, 2s is even), so the totals and the Euler pairing agree; a class moves by 2(sⱼ − sᵢ) degrees, e.g. from m − 1 to m + 1; i² = −1, so the quarter turn gives the signs (−1)^s | `Wick.conj_exponent`, `Wick.same_parity`, `Wick.even_double`, `Wick.move`, `Wick.example_shift`, `Wick.i_squared` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

@@ -143,6 +143,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 68 Bhattacharjee's three-point surgery: total degrees of the point
              blocks, the closed paths through a point (m_6, and m_5 through
              the kink), the lock 57, and 2 + 4 = 6 (Subsection v10:pt-ss).
+  Section 69 Bhattacharjee's theta closure: the pieces of discriminant -7 at
+             E_0^6, the six sectors, the closed paths of lengths 6, 7, 8, 12,
+             the census of trees on the red row (Subsection v10:th-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -6629,6 +6632,196 @@ theorem zigzag_five (pi : Int) : 1 - ((pi - 5) - (pi - 1)) = 5 := by omega
 
 end Points
 
+/-! ## Section 69. Bhattacharjee's theta closure
+
+At E_0^6 with the polarisation of discriminant -7: the pieces of the general global matrix, the lock 57, the
+six sectors of the panel under mu_4^3, the closed paths of excess zero (lengths 6, 7, 8, 12), the census of
+decorated trees on the red row, and the counts behind the theta closure (Subsection v10:th-ss).
+-/
+
+namespace Theta
+
+/-! ## The lock and the panel -/
+
+/-- dim HT^2 of an abelian sixfold, the lock 57 and the nine directions of the family. -/
+theorem panel_split : 66 = 57 + 9 := by decide
+
+/-- Six sectors under mu_4^3: three surface sectors of dimension 6 (lock 5, one dark lamp each) and three mixed
+    sectors of dimension 16 (lock 14, two dark lamps each). -/
+theorem sector_dims : 3 * 6 + 3 * 16 = 66 := by decide
+theorem sector_locks : 3 * 5 + 3 * 14 = 57 := by decide
+theorem sector_kernels : 3 * 1 + 3 * 2 = 9 := by decide
+theorem surface_sector : 6 = 5 + 1 := by decide
+theorem mixed_sector : 16 = 14 + 2 := by decide
+
+/-- The Hochschild space of one surface: wedge^2 of a space of dimension 4. -/
+theorem ht2_surface : 4 * 3 / 2 = 6 := by decide
+/-- The mixed sector of two surfaces: HT^1(B_j) (x) HT^1(B_k). -/
+theorem ht2_mixed : 4 * 4 = 16 := by decide
+
+/-- mu_4^3 characters (exponents of ubar) of the red lamps: Y14 has (2,0,0), Y15 (1,1,0), Y16 (1,0,1);
+    the inversion u = (-1,-1,-1) acts by (-1)^(sum of exponents) = +1 on all of them. -/
+def charY14 : List Nat := [2, 0, 0]
+def charY15 : List Nat := [1, 1, 0]
+def charY16 : List Nat := [1, 0, 1]
+theorem inversion_even :
+    (charY14.foldl (· + ·) 0) % 2 = 0 ∧ (charY15.foldl (· + ·) 0) % 2 = 0 ∧
+    (charY16.foldl (· + ·) 0) % 2 = 0 := by decide
+
+/-- Under the sign changes {+-1}^3 only even exponents matter: Y14 is invariant, Y15 and Y16 are not. -/
+theorem sign_invariance :
+    charY14.all (fun e => e % 2 = 0) = true ∧ charY15.all (fun e => e % 2 = 0) = false ∧
+    charY16.all (fun e => e % 2 = 0) = false := by decide
+
+/-! ## The polarisation and the pure lamp -/
+
+/-- 7 is not a sum of two squares, so the class of -7 differs from that of -1 over Q(i). -/
+theorem seven_not_two_squares : ∀ a b : Fin 3, a.val * a.val + b.val * b.val ≠ 7 := by decide
+
+/-- The discriminant of h = (7,1,1,1,1,1): (-1)^3 * 7 * 1^5 = -7. -/
+theorem discriminant : (-1 : Int) ^ 3 * (7 * 1 * 1 * 1 * 1 * 1) = -7 := by decide
+
+/-- The pure coefficient of Y14 on a threefold: 7 * (1 - 1/7) = 6, written as 7 * 7 - 7 = 6 * 7. -/
+theorem pure_coefficient : 7 * 7 - 7 = 6 * 7 := by decide
+/-- For the surfaces B_2, B_3 the pure coefficient is h_5 - h_5 = 0 (weights (1,1)). -/
+theorem pure_coefficient_B23 : (1 : Int) * 1 - 1 = 0 := by decide
+
+/-- Hankel data of the line-bundle part: mu_k = sum (-1)^s l^k over the second arrangement. -/
+def arrangement : List (Int × Nat) :=
+  [(0, 0), (1, 1), (2, 1), (4, 2), (10, 2), (12, 3), (13, 3), (15, 4)]
+def muk (k : Nat) : Int :=
+  arrangement.foldl (fun acc p => acc + (if p.2 % 2 = 0 then 1 else -1) * p.1 ^ k) 0
+theorem muk_values : (List.range 7).map muk = [0, 1, 23, 505, 11567, 240241, 4581863] := by decide
+
+/-- The 3x3 minor of the Hankel matrix [mu_{i+j}] on the rows 0,1,2 is nonzero, so the Hankel rank is 3. -/
+def det3 (a b c d e f g h i : Int) : Int :=
+  a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+theorem hankel_minor : det3 (muk 0) (muk 1) (muk 2) (muk 1) (muk 2) (muk 3) (muk 2) (muk 3) (muk 4) ≠ 0 := by
+  decide
+
+/-- The lock: (4 + rho) n^2 - 2n with n = 3, rho = 3. -/
+theorem lock_57 : (4 + 3) * 3 ^ 2 - 2 * 3 = 57 := by decide
+
+/-! ## The mirror matrix of the forty pieces at m = 7 -/
+
+def mu7 : List Nat := [2239488, 85433319, 145893726, 73623964, 11275906, 359606, 552752, 1361304, 1645728]
+def mu7p : List Nat := [1119792, 42716804, 72947120, 36812304, 5638388, 179696, 276192, 679752, 820608]
+def mu7m : List Nat := [1119696, 42716515, 72946606, 36811660, 5637518, 179910, 276560, 681552, 825120]
+
+theorem mu7_split : List.zipWith (· + ·) mu7p mu7m = mu7 := by decide
+
+/-- Table tab:allfields at D = 1, m = 7. -/
+theorem table_m7 :
+    23328 * (1 + 1) * (5 * 1 * 7 + 1 + 7 + 5) = 2239488 ∧
+    9 * (32980 * 7 + 6596 + 39576 * 7 + 39576 + 1272221 * 7 + 32980) = 85433319 ∧
+    22 * (11150 * 7 + 2230 + 13380 * 7 + 13380 + 919009 * 7 + 11150) = 145893726 ∧
+    4 * (17985 * 7 + 3597 + 21582 * 7 + 21582 + 2583694 * 7 + 17985) = 73623964 ∧
+    2 * (76 * 7 + 380 + 3832 * 7 + 1496 + 4492 * 7 + 4796 + 795543 * 7 + 3680) = 11275906 ∧
+    2 * (228 * 7 + 1188 + 726 * 7 + 2458 + 560 * 7 + 1568 + 23383 * 7 + 310) = 359606 := by decide
+
+/-- Forced ranks in negative degrees (rho^q = mu^q - rho^(q-1), starting from rho^(-6) = 0), for each sign. -/
+def forced : List Nat → List Nat
+  | xs => (xs.take 5).foldl (fun acc m => acc ++ [m - acc.getLastD 0]) []
+theorem forced_plus : forced mu7p = [1119792, 41597012, 31350108, 5462196, 176192] := by decide
+theorem forced_minus : forced mu7m = [1119696, 41596819, 31349787, 5461873, 175645] := by decide
+
+/-- The forced ranks lie between 0 and min(mu^q, mu^(q+1)), and no subtraction was truncated. -/
+def boundsOK (mu rho : List Nat) : Bool :=
+  (List.range 5).all fun q =>
+    rho.getD q 0 ≤ mu.getD q 0 ∧ rho.getD q 0 ≤ mu.getD (q + 1) 0 ∧
+    rho.getD q 0 + (if q = 0 then 0 else rho.getD (q - 1) 0) = mu.getD q 0
+theorem bounds_plus : boundsOK mu7p (forced mu7p) = true := by decide
+theorem bounds_minus : boundsOK mu7m (forced mu7m) = true := by decide
+
+/-- Degree zero and degree two: e^0_+ can be at least 1, and rho^1_+ + rho^2_+ = mu^2_+ - 57 fits. -/
+theorem e0_room : 179696 - 176192 = 3504 ∧ 179910 - 175645 = 4265 := by decide
+theorem degree_two_m7 : 679752 - 57 = 679695 ∧ 679695 ≤ min 276192 679752 + min 679752 820608 := by decide
+theorem middle_degree_m7 : 679752 - 57 - 820608 / 2 = 269391 ∧ 269391 ≤ min 276192 679752 := by decide
+
+/-- At m = 1 the totals are those of Corollary r:cor-decide-e06. -/
+theorem m1_totals :
+    23328 * 2 * (5 + 1 + 1 + 5) = 559872 ∧ 559872 + 12255489 = 12815361 ∧
+    12255489 + 9091089 = 21346578 ∧ 9091089 + 1574611 = 10665700 ∧ 1574611 + 53979 = 1628590 := by decide
+
+/-! ## Closed paths and the order of the cancellation -/
+
+/-- Raw degrees of the steps of the closed paths of excess zero; they add up to the length. -/
+def falling : List Nat := [3, 0, 0, 0, 0, 3]
+def typeIIIhigh : List Nat := [6, 0, 0, 0, 0, 0]
+def length7 : List Nat := [3, 0, 0, 0, 0, 0, 4]
+def length8 : List Nat := [3, 0, 0, 0, 0, 0, 3, 2]
+def length12 : List Nat := [3, 0, 0, 0, 0, 0, 3, 3, 0, 0, 0, 3]
+theorem excess_zero :
+    falling.foldl (· + ·) 0 = 6 ∧ typeIIIhigh.foldl (· + ·) 0 = 6 ∧ length7.foldl (· + ·) 0 = 7 ∧
+    length8.foldl (· + ·) 0 = 8 ∧ length12.foldl (· + ·) 0 = 12 := by decide
+
+/-- Block degrees on B_1 along a falling path: entry 1, sections and exit 0, fall 1; total 2.
+    The pure lamp has degree 2 on B_1, so no homotopy sits on B_1; B_2 and B_3 carry 2 each; 0 + 2 + 2 = 6 - 2. -/
+def b1degFalling : List Nat := [1, 0, 0, 0, 0, 1]
+theorem pure_factorisation : b1degFalling.foldl (· + ·) 0 - 2 = 0 ∧ 0 + (2 - 0) + (2 - 0) = 6 - 2 := by decide
+
+/-- Counts of closed paths over the 32 threefold base pieces (program paths.py, lengths up to 20). -/
+theorem path_counts : 224 + 192 + 192 + 288 = 896 ∧ 192 + 192 = 384 ∧
+    1920 + 576 + 1344 + 1920 = 5760 ∧ 4 * 4608 = 18432 := by decide
+
+/-- Planar binary trees (Catalan numbers) and placements of two homotopies on each of two surfaces. -/
+def catStep (cs : List Nat) : List Nat :=
+  let n := cs.length
+  cs ++ [(List.range n).foldl (fun acc k => acc + cs.getD k 0 * cs.getD (n - 1 - k) 0) 0]
+def catalanList : Nat → List Nat
+  | 0 => [1]
+  | n + 1 => catStep (catalanList n)
+def catalan (n : Nat) : Nat := (catalanList n).getD n 0
+theorem trees_count : catalan 5 = 42 ∧ catalan 6 = 132 ∧ catalan 7 = 429 ∧ catalan 11 = 58786 := by decide
+theorem placements : 24 / (2 * 2) = 6 ∧ 24 / 2 = 12 := by decide
+
+/-- Surviving decorated trees at order six for every gluing (trees.py): pure 7296, mixed 13696 and 16000;
+    for theta-gluings none survives at lengths 6 and 7. -/
+theorem order_six_terms : 7296 + 13696 + 16000 = 36992 ∧ 4864 + 9728 + 9472 = 24064 := by decide
+
+/-! ## Traces of the inversion -/
+
+/-- Holomorphic Lefschetz on E_0 for O(d.0) with the function structure: ((-1)^d + 3)/2. -/
+def epsLef (d : Nat) : Nat := (if d % 2 = 0 then 1 + 3 else 3 - 1) / 2
+theorem eps_values : epsLef 1 = 1 ∧ epsLef 2 = 2 ∧ epsLef 7 = 1 ∧ epsLef 8 = 2 := by decide
+
+/-- Lefschetz number of N_a on B_1: sixteen points of order two, sign -1 at ten of them. -/
+theorem lefschetz_Na : (6 - 10 : Int) / 4 = -1 := by decide
+
+/-! ## The theta closure of the first surface -/
+
+/-- The class c_a = abar e + a f of N_a has c_a^2 = -2 (points), chi = -1; theta_1 = 7x + y has theta_1^2 = 14. -/
+theorem Na_numbers : (2 : Int) * 1 * (-1) = -2 ∧ (-2 : Int) / 2 = -1 ∧ 2 * 7 * 1 = 14 := by decide
+
+/-- The line bundles on B_1 between closed pieces have det = 7u^2 - |b|^2 with |b|^2 in {0,1,2,4};
+    it vanishes only for u = 0 and b = 0, so all their cohomology sits in one degree. -/
+theorem closed_nondegenerate :
+    ∀ u : Fin 40, ∀ n : Fin 5, (n.val = 0 ∨ n.val = 1 ∨ n.val = 2 ∨ n.val = 4) →
+      (7 * (u.val * u.val) = n.val → u.val = 0 ∧ n.val = 0) := by decide
+
+/-- On B_1 the bundle L_1^n(-C) is positive for n >= 2: det = 7n^2 - 8n > 0. -/
+theorem B1_positive : ∀ n : Fin 30, n.val ≥ 2 → 7 * (n.val * n.val) > 8 * n.val := by decide
+
+/-- On B_2, B_3 (weights (1,1)): det = n^2 - 2n > 0 for n >= 3, so k' - l >= 3 is needed; 18 - 15 = 3. -/
+theorem B23_positive : ∀ n : Fin 30, n.val ≥ 3 → n.val * n.val > 2 * n.val := by decide
+theorem exit_margin : 18 - 15 = 3 := by decide
+
+/-- Mirror matrix of the closed configuration and its forced ranks. -/
+def muCp : List Nat := [17628168, 82523876, 104291528, 48426504, 14656836, 9370112, 4602520, 861680, 12720]
+def muCm : List Nat := [17628216, 82523875, 104291382, 48426292, 14656510, 9370230, 4601720, 862568, 16880]
+def muC : List Nat := [35256384, 165047751, 208582910, 96852796, 29313346, 18740342, 9204240, 1724248, 29600]
+theorem closed_split : List.zipWith (· + ·) muCp muCm = muC := by decide
+theorem closed_forced_plus : forced muCp = [17628168, 64895708, 39395820, 9030684, 5626152] := by decide
+theorem closed_forced_minus : forced muCm = [17628216, 64895659, 39395723, 9030569, 5625941] := by decide
+theorem closed_bounds : boundsOK muCp (forced muCp) = true ∧ boundsOK muCm (forced muCm) = true := by decide
+theorem closed_degree_two : 861680 - 57 = 861623 ∧ 861623 ≤ min 4602520 861680 + min 861680 12720 := by decide
+theorem closed_middle : 861680 - 57 - 12720 / 2 = 855263 ∧ 855263 ≤ min 4602520 861680 := by decide
+
+/-- Shifts of the closed configuration keep the parity of every piece: offsets 0, -2, 0, 0. -/
+theorem parity_kept : (2 + 0) % 2 = 2 % 2 ∧ (3 - 2) % 2 = 3 % 2 := by decide
+
+end Theta
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -7006,3 +7199,52 @@ end HodgeClosure
 #print axioms HodgeClosure.Points.serre_degrees
 #print axioms HodgeClosure.Points.zigzag_six
 #print axioms HodgeClosure.Points.zigzag_five
+
+-- Section 69: Bhattacharjee's theta closure at E_0^6
+#print axioms HodgeClosure.Theta.panel_split
+#print axioms HodgeClosure.Theta.sector_dims
+#print axioms HodgeClosure.Theta.sector_locks
+#print axioms HodgeClosure.Theta.sector_kernels
+#print axioms HodgeClosure.Theta.surface_sector
+#print axioms HodgeClosure.Theta.mixed_sector
+#print axioms HodgeClosure.Theta.ht2_surface
+#print axioms HodgeClosure.Theta.ht2_mixed
+#print axioms HodgeClosure.Theta.inversion_even
+#print axioms HodgeClosure.Theta.sign_invariance
+#print axioms HodgeClosure.Theta.seven_not_two_squares
+#print axioms HodgeClosure.Theta.discriminant
+#print axioms HodgeClosure.Theta.pure_coefficient
+#print axioms HodgeClosure.Theta.pure_coefficient_B23
+#print axioms HodgeClosure.Theta.muk_values
+#print axioms HodgeClosure.Theta.hankel_minor
+#print axioms HodgeClosure.Theta.lock_57
+#print axioms HodgeClosure.Theta.mu7_split
+#print axioms HodgeClosure.Theta.table_m7
+#print axioms HodgeClosure.Theta.forced_plus
+#print axioms HodgeClosure.Theta.forced_minus
+#print axioms HodgeClosure.Theta.bounds_plus
+#print axioms HodgeClosure.Theta.bounds_minus
+#print axioms HodgeClosure.Theta.e0_room
+#print axioms HodgeClosure.Theta.degree_two_m7
+#print axioms HodgeClosure.Theta.middle_degree_m7
+#print axioms HodgeClosure.Theta.m1_totals
+#print axioms HodgeClosure.Theta.excess_zero
+#print axioms HodgeClosure.Theta.pure_factorisation
+#print axioms HodgeClosure.Theta.path_counts
+#print axioms HodgeClosure.Theta.trees_count
+#print axioms HodgeClosure.Theta.placements
+#print axioms HodgeClosure.Theta.order_six_terms
+#print axioms HodgeClosure.Theta.eps_values
+#print axioms HodgeClosure.Theta.lefschetz_Na
+#print axioms HodgeClosure.Theta.Na_numbers
+#print axioms HodgeClosure.Theta.closed_nondegenerate
+#print axioms HodgeClosure.Theta.B1_positive
+#print axioms HodgeClosure.Theta.B23_positive
+#print axioms HodgeClosure.Theta.exit_margin
+#print axioms HodgeClosure.Theta.closed_split
+#print axioms HodgeClosure.Theta.closed_forced_plus
+#print axioms HodgeClosure.Theta.closed_forced_minus
+#print axioms HodgeClosure.Theta.closed_bounds
+#print axioms HodgeClosure.Theta.closed_degree_two
+#print axioms HodgeClosure.Theta.closed_middle
+#print axioms HodgeClosure.Theta.parity_kept

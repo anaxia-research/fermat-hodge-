@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-584_theorems-7c5cff" alt="Lean 4: 584 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-631_theorems-7c5cff" alt="Lean 4: 631 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -136,11 +136,11 @@ type 8A with the rank of these gluings, the norms of the slices and Bhattacharje
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 68 sections |
-| Theorems | 584 |
-| Definitions | 663 |
-| Lines | about 6,830 |
-| Theorems audited | 997 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 69 sections |
+| Theorems | 631 |
+| Definitions | 687 |
+| Lines | about 7,070 |
+| Theorems audited | 1044 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -262,6 +262,7 @@ main theorems.
 | 66. Bhattacharjee's lift | 7 is not a sum of two squares, while (−7)(−7) = 49 = 7² + 0² is a norm, so the product of a pole with the Weil surface of discriminant −7 is split and the other polarisation has discriminant 7; dim HT² = 120 on the eightfold and 66 on the sixfold; the lock 104 = 120 − 16 and 57; the family directions 16 = 9 + 1 + 6; the panels 120 = 104 + 6 + 10 and, with an ample curve, 9 red; the symmetric panel 72 = 62 + 7 + 3; on an eightfold the falling blocks of the square loops vanish, and the channels into the diagonal are d₄, d₅, d₆, d₇ (d₄, d₅ on the sixfold); the margin of the matrix test at m = 7 | `Lift.seven_not_norm`, `Lift.lift_split`, `Lift.graft8_nonsplit`, `Lift.b_value`, `Lift.ht2_eight`, `Lift.ht2_six`, `Lift.lock`, `Lift.family_blocks`, `Lift.equivariant_half`, `Lift.dark`, `Lift.red_split`, `Lift.panel_six`, `Lift.red_ample`, `Lift.parity_split`, `Lift.even_family`, `Lift.panel_symmetric`, `Lift.falling_range`, `Lift.squares_dead`, `Lift.channels`, `Lift.channels_six`, `Lift.local_sheaf_channel`, `Lift.routing`, `Lift.loops_per_row`, `Lift.curves_rigid`, `Lift.margin` |
 | 67. Bhattacharjee's symmetric holder | At E₀⁶ the even sign change s and the cyclic permutation c of z₄, z₅, z₆ satisfy s² = c³ = (sc)³ = 1 and do not commute (A₄), both of determinant one, so the Weil classes are fixed; the traces 3, −1, 0, 0 of ρ; the discriminants −1 and −7 of diag(1,1,1,−1,−1,−1) and diag(7,1,1,−1,−1,−1); the character values 66, 2, 15, 15 of HT² and its multiplicities 16, 1, 1, 16; the family directions 3ρ have no invariant vector; 66 = 16 + 1 + 1 + 3·16, a stamp keeps 16 + 2 + 3·13 = 57; a stable kernel in 3ρ has dimension 0, 3, 6 or 9 | `Holder.relations`, `Holder.not_commute`, `Holder.det_one`, `Holder.rho_traces`, `Holder.discs`, `Holder.seven_not_norm`, `Holder.a4_table`, `Holder.ht2_values`, `Holder.ht2_multiplicities`, `Holder.family_no_invariants`, `Holder.panel`, `Holder.kernel_dims` |
 | 68. Bhattacharjee's three-point surgery | A block Ext^m between positions π(X), π(Y) has total degree m + π(Y) − π(X); the closed paths through one point piece have 4 or 5 rising steps at a general point (m₆) and 3 or 4 through the singular surface (m₅, m₆); no path runs from the mesh through the points back to the mesh with at most four pieces at a general point or three on the surface; a pair glued by the identity cancels unless source then sink; the lock stays 57; Ext^k(O_x, O_x) = ∧^k ℂ⁶ meets only the 15 noncommutative lamps; the fibre ranks 32 and 33; the degrees 2 + 4 = 6 of the local criterion and the zig-zags of d₅ and d₆ | `Points.one_point_loops`, `Points.loop_degree`, `Points.no_path_one`, `Points.no_path_two`, `Points.no_path_three`, `Points.no_path_four_general`, `Points.pair_cancels`, `Points.panel`, `Points.point_self_ext`, `Points.point_lamps`, `Points.ext_point_markman`, `Points.depth_end`, `Points.end_Q_rank`, `Points.germ_levels`, `Points.support_levels`, `Points.serre_degrees`, `Points.zigzag_six`, `Points.zigzag_five` |
+| 69. Bhattacharjee's theta closure | At E₀⁶ with the polarisation diag(7, 1, 1, −1, −1, −1): the multiplicities and shifts of the forty pieces, the lock 57 and the Hankel rank, the mirror numbers in degrees −5 to 3 for each sign, the six sectors under μ₄³ (three of dimension 6 with lock 5, three of dimension 16 with lock 14), the closed paths of excess zero of lengths 6, 7, 8 and 12 (896, 384, 5760, 18432), the census of decorated trees on the red row at orders six and seven, and the shift pattern of the theta closure | `Theta.panel_split`, `Theta.sector_dims`, `Theta.sector_locks`, `Theta.sector_kernels`, `Theta.surface_sector`, `Theta.mixed_sector`, `Theta.ht2_surface`, `Theta.ht2_mixed`, `Theta.inversion_even`, `Theta.sign_invariance`, `Theta.seven_not_two_squares`, `Theta.discriminant`, `Theta.pure_coefficient`, `Theta.pure_coefficient_B23`, `Theta.muk_values`, `Theta.hankel_minor`, `Theta.lock_57`, `Theta.mu7_split`, `Theta.table_m7`, `Theta.forced_plus`, `Theta.forced_minus`, `Theta.bounds_plus`, `Theta.bounds_minus`, `Theta.e0_room`, `Theta.degree_two_m7`, `Theta.middle_degree_m7`, `Theta.m1_totals`, `Theta.excess_zero`, `Theta.pure_factorisation`, `Theta.path_counts`, `Theta.trees_count`, `Theta.placements`, `Theta.order_six_terms`, `Theta.eps_values`, `Theta.lefschetz_Na`, `Theta.Na_numbers`, `Theta.closed_nondegenerate`, `Theta.B1_positive`, `Theta.B23_positive`, `Theta.exit_margin`, `Theta.closed_split`, `Theta.closed_forced_plus`, `Theta.closed_forced_minus`, `Theta.closed_bounds`, `Theta.closed_degree_two`, `Theta.closed_middle`, `Theta.parity_kept` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

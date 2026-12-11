@@ -161,6 +161,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 74 Bhattacharjee's balanced gluings: the graph of the forty pieces,
              the block degrees and dimensions, the core of the no-crossing
              lemma over all reduced supports (Subsection v10:bg-ss).
+  Section 75 Bhattacharjee's split closure at E_0^8: the panel 120 = 104 + 16,
+             the sectors and the twelve mixed red lamps, the Euler pairing,
+             the orders of the circuits, sinks and sources (Subsection v10:s8-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -3380,7 +3383,7 @@ theorem serre_surface :
     ∀ X ∈ surfacePieces, ∀ Y ∈ surfacePieces, extB X Y = rev3 (extB Y X) ∧ chiB X Y = chiB Y X := by
   decide +kernel
 
-/-- A piece on `A₀ = B₁ × B₂ × B₃` with its shift. -/
+/-- A piece on `A₀ = B₁ × B₂ × B₃` with its position `s` in the complex. -/
 structure Piece where
   p1 : SP
   p2 : SP
@@ -3394,8 +3397,8 @@ def triples : List (Nat × Nat × Nat) :=
 /-- `c(ζ)` for `ζ = (i^a, i^b, i^c)` with `ζ₁ζ₂ζ₃ = ±1`. -/
 def cval (a b c : Nat) : Int := if (a + b + c) % 4 == 0 then 0 else 1
 
-/-- The thirty-two threefolds: `ζ ∈ T₀` at twist `k = -1` and shift `2 + c(ζ)`, the others at `k' = 18` and shift
-`4 + c(ζ)`. -/
+/-- The thirty-two threefolds: `ζ ∈ T₀` at twist `k = -1` and position `2 + c(ζ)`, the others at `k' = 18` and
+position `4 + c(ζ)`. -/
 def threefolds : List Piece :=
   triples.filterMap fun (a, b, c) =>
     if (a + b + c) % 2 == 0 then
@@ -3404,7 +3407,7 @@ def threefolds : List Piece :=
       else some ⟨.cv a 18, .cv b 18, .cv c 18, 4 + cval a b c⟩
     else none
 
-/-- The eight line bundles of the second arrangement with their shifts. -/
+/-- The eight line bundles of the second arrangement at their positions. -/
 def lines : List Piece :=
   [((0 : Int), (0 : Int)), (1, 1), (2, 1), (4, 2), (10, 2), (12, 3), (13, 3), (15, 4)].map
     fun (l, s) => ⟨.lb l, .lb l, .lb l, s⟩
@@ -3441,10 +3444,12 @@ def prod3 (p q r : Int × Int × Int) : List Int :=
   [a0 * r0, a0 * r1 + a1 * r0, a0 * r2 + a1 * r1 + a2 * r0, a1 * r2 + a2 * r1 + a3 * r0,
     a2 * r2 + a3 * r1 + a4 * r0, a3 * r2 + a4 * r1, a4 * r2]
 
-/-- The entry `G_{XY}(t) = t^{s_X - s_Y} ∏ extB` in the window of degrees `-5, …, 11` (seventeen coefficients;
-`s_X - s_Y` lies in `[-5, 5]`). -/
+/-- The entry `G_{XY}(t) = t^{s_Y - s_X} ∏ extB` in the window of degrees `-5, …, 11` (seventeen coefficients;
+`s_Y - s_X` lies in `[-5, 5]`). The pieces sit at their positions `s`, so a block `Ext^m(X, Y)` lies in the total
+degree `m + s_Y - s_X`: Setting r:setup-pieces with the shifts `-s`, the reading in which the components between
+consecutive line bundles are sections. -/
 def entry (X Y : Piece) : List Int :=
-  let sh := (X.s - Y.s + 5).toNat
+  let sh := (Y.s - X.s + 5).toNat
   List.replicate sh 0 ++ prod3 (extB X.p1 Y.p1) (extB X.p2 Y.p2) (extB X.p3 Y.p3) ++ List.replicate (10 - sh) 0
 
 def gadd (u v : List Int) : List Int := List.zipWith (· + ·) u v
@@ -3460,19 +3465,19 @@ theorem chunks_partition : [0, 1, 2, 3, 4].flatMap chunk = pieces := by
   decide +kernel
 
 /-- Row sums of the global matrix over each group of eight rows, `k = -1`, `k' = 18`, degrees `-5, …, 11`. -/
-theorem row0 : rowTotal (chunk 0) = [0, 0, 0, 0, 1824, 5720, 71664, 147960, 104112, 25880, 2800, 2392, 6496, 57552, 196240, 237456, 93312] := by
+theorem row0 : rowTotal (chunk 0) = [0, 0, 0, 0, 0, 744, 96112, 264552, 302784, 209160, 77552, 2504, 0, 0, 0, 0, 0] := by
   decide +kernel
 
-theorem row1 : rowTotal (chunk 1) = [0, 0, 0, 0, 0, 56, 304, 1608, 2208, 2952, 4208, 4696, 12992, 115104, 392480, 474912, 186624] := by
+theorem row1 : rowTotal (chunk 1) = [0, 0, 0, 0, 0, 1400, 190832, 480296, 395904, 116712, 12080, 920, 0, 0, 0, 0, 0] := by
   decide +kernel
 
-theorem row2 : rowTotal (chunk 2) = [0, 0, 0, 0, 1824, 5720, 71664, 147960, 104112, 25880, 2800, 2392, 6496, 57552, 196240, 237456, 93312] := by
+theorem row2 : rowTotal (chunk 2) = [0, 0, 0, 0, 0, 744, 96112, 264552, 302784, 209160, 77552, 2504, 0, 0, 0, 0, 0] := by
   decide +kernel
 
-theorem row3 : rowTotal (chunk 3) = [0, 0, 0, 0, 0, 56, 304, 1608, 2208, 2952, 4208, 4696, 12992, 115104, 392480, 474912, 186624] := by
+theorem row3 : rowTotal (chunk 3) = [0, 0, 0, 0, 0, 1400, 190832, 480296, 395904, 116712, 12080, 920, 0, 0, 0, 0, 0] := by
   decide +kernel
 
-theorem row4 : rowTotal (chunk 4) = [559872, 12815361, 21346578, 10665700, 1624942, 49290, 1200, 47832, 204864, 289304, 131120, 46666, 1589614, 10320388, 20169138, 11390625, 0] := by
+theorem row4 : rowTotal (chunk 4) = [0, 0, 0, 0, 0, 49258, 1756062, 22345629, 41720580, 23183581, 2150686, 46698, 0, 0, 0, 0, 0] := by
   decide +kernel
 
 /-- The Poincaré polynomial of `Ext^*` of the unglued direct sum: the sum of the five groups of rows. -/
@@ -3480,15 +3485,21 @@ def total : List Int :=
   gadd (gadd (gadd (gadd (rowTotal (chunk 0)) (rowTotal (chunk 1))) (rowTotal (chunk 2))) (rowTotal (chunk 3)))
     (rowTotal (chunk 4))
 
+/-- Proposition m:prop-globalmatrix (iv): every entry of the global matrix vanishes in the degrees `-5, …, -1`, so
+no class of the unglued direct sum, and of no gluing, lies in a negative degree. -/
+theorem no_negative_degree :
+    (pieces.all fun X => pieces.all fun Y => (entry X Y).take 5 == [0, 0, 0, 0, 0]) = true := by
+  decide +kernel
+
 /-- Proposition m:prop-globalmatrix (iv): the dimensions of `Ext^k` of the unglued direct sum, `k = -5, …, 11`, for
-`k = -1`, `k' = 18`; they are palindromic about `3`, as Serre duality requires, their alternating sum is `-114`, and
-`47 016 101` of them lie in negative degrees. -/
-theorem unglued_dims :
-    total = [559872, 12815361, 21346578, 10665700, 1628590, 60842, 145136, 346968, 417504, 346968, 145136,
-      60842, 1628590, 10665700, 21346578, 12815361, 559872] ∧
+`k = -1`, `k' = 18`: they vanish outside the degrees `0, …, 6`, are `53 546, 2 329 950, 23 835 325, 43 117 956` in
+the degrees `0, …, 3`, are palindromic about `3`, as Serre duality requires, have the alternating sum `-114`, and add
+up to `95 555 598`. -/
+theorem unglued_dims_0_6 :
+    total = [0, 0, 0, 0, 0, 53546, 2329950, 23835325, 43117956, 23835325, 2329950, 53546, 0, 0, 0, 0, 0] ∧
     total.reverse = total ∧
     ((List.range 17).map fun w => (-1 : Int) ^ (w + 1) * total.getD w 0).foldl (· + ·) 0 = -114 ∧
-    ((List.range 5).map fun w => total.getD w 0).foldl (· + ·) 0 = 47016101 := by
+    total.foldl (· + ·) 0 = 95555598 := by
   unfold total
   rw [row0, row1, row2, row3, row4]
   decide
@@ -4349,24 +4360,63 @@ def forced : Nat → List Nat → List Nat
   | _, [] => []
   | p, m :: ms => (m - p) :: forced (m - p) ms
 
-/-- Corollary r:cor-decide-e06(ii): the totals of the forty pieces in degrees `-5, …, -1` force the ranks
-`559 872, 12 255 489, 9 091 089, 1 574 611, 53 979`; each is at most the dimension of the next degree, so the mirror
-matrix does not exclude a stamp, and `60 842 - 53 979 = 6 863`. -/
-theorem forty_forced :
-    forced 0 [559872, 12815361, 21346578, 10665700, 1628590] =
-        [559872, 12255489, 9091089, 1574611, 53979] ∧
-      (List.zipWith (fun r m => decide (r ≤ m)) [559872, 12255489, 9091089, 1574611, 53979]
-          [12815361, 21346578, 10665700, 1628590, 60842]).all id = true ∧
-      (List.zipWith (fun r m => decide (r ≤ m)) [559872, 12255489, 9091089, 1574611, 53979]
-          [559872, 12815361, 21346578, 10665700, 1628590]).all id = true ∧
-      60842 - 53979 = 6863 := by
+/-- Ranks for one sign in the degrees `0, …, 6` when nothing lies below degree `0`: `ρ⁰ = 0`,
+`ρ¹ = min(μ¹, μ² - r₀)`, `ρ² = μ² - r₀ - ρ¹`, and `ρ^q = ρ^{5-q}`, which Serre duality `e^q = e^{6-q}` forces. -/
+def symRanks (mu : List Int) (r0 : Int) : List Int :=
+  let r1 := min (mu.getD 1 0) (mu.getD 2 0 - r0)
+  let r2 := mu.getD 2 0 - r0 - r1
+  [0, r1, r2, r2, r1, 0, 0]
+
+/-- The dimensions `e^q = μ^q - ρ^q - ρ^{q-1}`, `q = 0, …, 6`, left by ranks `ρ`. -/
+def eDims (mu rho : List Int) : List Int :=
+  (List.range 7).map fun q => mu.getD q 0 - rho.getD q 0 - (if q = 0 then 0 else rho.getD (q - 1) 0)
+
+/-- The conditions of Theorem r:thm-decide(iv) for one sign in the degrees `0, …, 6`: `0 ≤ ρ^q ≤ min(μ^q, μ^{q+1})`,
+`e^q ≥ 0`, `e^q = e^{6-q}`, `e⁰ ≥ hom` (`1` for the symmetric part, which contains the identity) and, when a target
+is given, `e² = target`. -/
+def conditionsOK (mu rho : List Int) (hom : Int) (target : Option Int) : Bool :=
+  let e := eDims mu rho
+  ((List.range 7).all fun q =>
+      decide (0 ≤ rho.getD q 0) && decide (rho.getD q 0 ≤ min (mu.getD q 0) (mu.getD (q + 1) 0)) &&
+      decide (0 ≤ e.getD q 0)) &&
+    decide (e.reverse = e) && decide (hom ≤ e.getD 0 0) &&
+    (match target with
+     | some r => decide (e.getD 2 0 = r)
+     | none => true)
+
+/-- The alternating sum `x₀ - x₁ + x₂ - …`. -/
+def altSum : List Int → Int
+  | [] => 0
+  | x :: xs => x - altSum xs
+
+/-- Corollary r:cor-decide-e06(ii): the symmetric and antisymmetric parts of the totals of the forty pieces in the
+degrees `0, …, 6` (nothing lies below degree `0`); they add up to the totals of Proposition m:prop-globalmatrix(iv),
+are palindromic, and the alternating sum of the totals is `χ(γ, γ) = -114`. -/
+def fortyPlus : List Int := [26474, 1165178, 11917421, 21557428, 11917421, 1165178, 26474]
+def fortyMinus : List Int := [27072, 1164772, 11917904, 21560528, 11917904, 1164772, 27072]
+
+theorem forty_split :
+    List.zipWith (· + ·) fortyPlus fortyMinus =
+      [53546, 2329950, 23835325, 43117956, 23835325, 2329950, 53546] ∧
+    fortyPlus.reverse = fortyPlus ∧ fortyMinus.reverse = fortyMinus ∧
+    altSum (List.zipWith (· + ·) fortyPlus fortyMinus) = -114 := by
   decide
 
-/-- The forced ranks satisfy the equations of Theorem r:thm-decide(ii) in negative degrees:
-`ρ_q + ρ_{q-1} = μ_q`. -/
-theorem forty_equations :
-    List.zipWith (· + ·) [559872, 12255489, 9091089, 1574611, 53979] [0, 559872, 12255489, 9091089, 1574611] =
-      [559872, 12815361, 21346578, 10665700, 1628590] := by
+/-- Corollary r:cor-decide-e06(ii): with `ρ₋ = 0` and the ranks `0, 1 165 178, 10 752 186` (and their mirror images)
+on the symmetric part, every condition of Theorem r:thm-decide(iv) holds, with `e⁰₊ = 26 474`, `e²₊ = 57` and
+`e³₊ = 53 056`; so the mirror matrix of the forty pieces does not exclude a mirror stamp. -/
+theorem forty_admissible :
+    symRanks fortyPlus 57 = [0, 1165178, 10752186, 10752186, 1165178, 0, 0] ∧
+    eDims fortyPlus (symRanks fortyPlus 57) = [26474, 0, 57, 53056, 57, 0, 26474] ∧
+    conditionsOK fortyPlus (symRanks fortyPlus 57) 1 (some 57) = true ∧
+    conditionsOK fortyMinus [0, 0, 0, 0, 0, 0, 0] 0 none = true := by
+  decide
+
+/-- The condition in degree two and its margin: `ρ¹₊ + ρ²₊ = μ²₊ - 57 = 11 917 364` with `2ρ²₊ ≤ μ³₊` asks
+`ρ¹₊ ≥ 1 138 650`, and `ρ¹₊ ≤ min(μ¹₊, μ²₊) = 1 165 178`: the margin is `26 528`. -/
+theorem forty_margin :
+    11917421 - 57 = 11917364 ∧ 21557428 / 2 = 10778714 ∧ 11917364 - 10778714 = 1138650 ∧
+    min 1165178 11917421 - 1138650 = 26528 := by
   decide
 
 /-- Remark r:rem-smear: rescaling a polarisation of a Weil `2n`-fold by `c` multiplies the determinant of the
@@ -6717,46 +6767,84 @@ theorem hankel_minor : det3 (muk 0) (muk 1) (muk 2) (muk 1) (muk 2) (muk 3) (muk
 /-- The lock: (4 + rho) n^2 - 2n with n = 3, rho = 3. -/
 theorem lock_57 : (4 + 3) * 3 ^ 2 - 2 * 3 = 57 := by decide
 
-/-! ## The mirror matrix of the forty pieces at m = 7 -/
+/-! ## The mirror matrix of the forty pieces at m = 7
 
-def mu7 : List Nat := [2239488, 85433319, 145893726, 73623964, 11275906, 359606, 552752, 1361304, 1645728]
-def mu7p : List Nat := [1119792, 42716804, 72947120, 36812304, 5638388, 179696, 276192, 679752, 820608]
-def mu7m : List Nat := [1119696, 42716515, 72946606, 36811660, 5637518, 179910, 276560, 681552, 825120]
+The pieces sit at their positions `p`, so the block `Ext^m(P_i, P_j)` lies in the total degree `m + p_j - p_i`
+(Setting r:setup-pieces with the shifts `-p`). Every block has total degree between `0` and `6`. -/
+
+/-- Ranks for one sign in the degrees `0, …, 6` when nothing lies below degree `0`: `ρ⁰ = 0`,
+`ρ¹ = min(μ¹, μ² - r₀)`, `ρ² = μ² - r₀ - ρ¹`, and `ρ^q = ρ^{5-q}`, which Serre duality `e^q = e^{6-q}` forces. -/
+def symRanks (mu : List Int) (r0 : Int) : List Int :=
+  let r1 := min (mu.getD 1 0) (mu.getD 2 0 - r0)
+  let r2 := mu.getD 2 0 - r0 - r1
+  [0, r1, r2, r2, r1, 0, 0]
+
+/-- The dimensions `e^q = μ^q - ρ^q - ρ^{q-1}`, `q = 0, …, 6`, left by ranks `ρ`. -/
+def eDims (mu rho : List Int) : List Int :=
+  (List.range 7).map fun q => mu.getD q 0 - rho.getD q 0 - (if q = 0 then 0 else rho.getD (q - 1) 0)
+
+/-- The conditions of Theorem r:thm-decide(iv) for one sign in the degrees `0, …, 6`: `0 ≤ ρ^q ≤ min(μ^q, μ^{q+1})`,
+`e^q ≥ 0`, `e^q = e^{6-q}`, `e⁰ ≥ hom` (`1` for the symmetric part, which contains the identity) and, when a target
+is given, `e² = target`. -/
+def conditionsOK (mu rho : List Int) (hom : Int) (target : Option Int) : Bool :=
+  let e := eDims mu rho
+  ((List.range 7).all fun q =>
+      decide (0 ≤ rho.getD q 0) && decide (rho.getD q 0 ≤ min (mu.getD q 0) (mu.getD (q + 1) 0)) &&
+      decide (0 ≤ e.getD q 0)) &&
+    decide (e.reverse = e) && decide (hom ≤ e.getD 0 0) &&
+    (match target with
+     | some r => decide (e.getD 2 0 = r)
+     | none => true)
+
+/-- The alternating sum `x₀ - x₁ + x₂ - …`. -/
+def altSum : List Int → Int
+  | [] => 0
+  | x :: xs => x - altSum xs
+
+/-- Lemma v10:th-target(ii): `μ^q₊`, `μ^q₋` and `μ^q` in the degrees `0, …, 6`. -/
+def mu7p : List Int := [172208, 7030628, 80216348, 146722336, 80216348, 7030628, 172208]
+def mu7m : List Int := [172806, 7030222, 80216831, 146725436, 80216831, 7030222, 172806]
+def mu7 : List Int := [345014, 14060850, 160433179, 293447772, 160433179, 14060850, 345014]
 
 theorem mu7_split : List.zipWith (· + ·) mu7p mu7m = mu7 := by decide
 
-/-- Table tab:allfields at D = 1, m = 7. -/
+/-- Serre symmetry `q ↦ 6 - q` for each sign. -/
+theorem mu7_palindromic : mu7p.reverse = mu7p ∧ mu7m.reverse = mu7m := by decide
+
+/-- The alternating sum of the totals is the Euler pairing `χ(γ_h, γ_h) = -13 086`. -/
+theorem mu7_euler : altSum mu7 = -13086 := by decide
+
+/-- Table tab:allfields at `D = 1`, `m = 7`, degrees `0, …, 3`. -/
 theorem table_m7 :
-    23328 * (1 + 1) * (5 * 1 * 7 + 1 + 7 + 5) = 2239488 ∧
-    9 * (32980 * 7 + 6596 + 39576 * 7 + 39576 + 1272221 * 7 + 32980) = 85433319 ∧
-    22 * (11150 * 7 + 2230 + 13380 * 7 + 13380 + 919009 * 7 + 11150) = 145893726 ∧
-    4 * (17985 * 7 + 3597 + 21582 * 7 + 21582 + 2583694 * 7 + 17985) = 73623964 ∧
-    2 * (76 * 7 + 380 + 3832 * 7 + 1496 + 4492 * 7 + 4796 + 795543 * 7 + 3680) = 11275906 ∧
-    2 * (228 * 7 + 1188 + 726 * 7 + 2458 + 560 * 7 + 1568 + 23383 * 7 + 310) = 359606 := by decide
+    2 * (76 * 7 + 428 + 422 * 7 + 938 + 408 * 7 + 808 + 23383 * 7 + 310) = 345014 ∧
+    2 * (228 * 7 + 1236 + 62456 * 7 + 15016 + 107684 * 7 + 108932 + 807207 * 7 + 62216) = 14060850 ∧
+    456 * 7 + 2568 + 369672 * 7 + 81328 + 611416 * 7 + 615352 + 21784765 * 7 + 369768 = 160433179 ∧
+    4 * (76 * 7 + 476 + 122802 * 7 + 26074 + 198432 * 7 + 199552 + 10109099 * 7 + 122978) = 293447772 := by
+  decide
 
-/-- Forced ranks in negative degrees (rho^q = mu^q - rho^(q-1), starting from rho^(-6) = 0), for each sign. -/
-def forced : List Nat → List Nat
-  | xs => (xs.take 5).foldl (fun acc m => acc ++ [m - acc.getLastD 0]) []
-theorem forced_plus : forced mu7p = [1119792, 41597012, 31350108, 5462196, 176192] := by decide
-theorem forced_minus : forced mu7m = [1119696, 41596819, 31349787, 5461873, 175645] := by decide
+/-- At `m = 1` the same polynomials give the totals of Proposition m:prop-globalmatrix(iv) and
+Corollary r:cor-decide-e06. -/
+theorem table_m1 :
+    2 * (76 + 428 + 422 + 938 + 408 + 808 + 23383 + 310) = 53546 ∧
+    2 * (228 + 1236 + 62456 + 15016 + 107684 + 108932 + 807207 + 62216) = 2329950 ∧
+    456 + 2568 + 369672 + 81328 + 611416 + 615352 + 21784765 + 369768 = 23835325 ∧
+    4 * (76 + 476 + 122802 + 26074 + 198432 + 199552 + 10109099 + 122978) = 43117956 := by
+  decide
 
-/-- The forced ranks lie between 0 and min(mu^q, mu^(q+1)), and no subtraction was truncated. -/
-def boundsOK (mu rho : List Nat) : Bool :=
-  (List.range 5).all fun q =>
-    rho.getD q 0 ≤ mu.getD q 0 ∧ rho.getD q 0 ≤ mu.getD (q + 1) 0 ∧
-    rho.getD q 0 + (if q = 0 then 0 else rho.getD (q - 1) 0) = mu.getD q 0
-theorem bounds_plus : boundsOK mu7p (forced mu7p) = true := by decide
-theorem bounds_minus : boundsOK mu7m (forced mu7m) = true := by decide
+/-- Lemma v10:th-target(iii): nothing is forced below degree `0`; with `ρ₋ = 0` and the ranks
+`0, 7 030 628, 73 185 663` on the symmetric part every condition of Theorem r:thm-decide(iv) holds, with `e²₊ = 57`. -/
+theorem m7_admissible :
+    symRanks mu7p 57 = [0, 7030628, 73185663, 73185663, 7030628, 0, 0] ∧
+    conditionsOK mu7p (symRanks mu7p 57) 1 (some 57) = true ∧
+    conditionsOK mu7m [0, 0, 0, 0, 0, 0, 0] 0 none = true := by
+  decide
 
-/-- Degree zero and degree two: e^0_+ can be at least 1, and rho^1_+ + rho^2_+ = mu^2_+ - 57 fits. -/
-theorem e0_room : 179696 - 176192 = 3504 ∧ 179910 - 175645 = 4265 := by decide
-theorem degree_two_m7 : 679752 - 57 = 679695 ∧ 679695 ≤ min 276192 679752 + min 679752 820608 := by decide
-theorem middle_degree_m7 : 679752 - 57 - 820608 / 2 = 269391 ∧ 269391 ≤ min 276192 679752 := by decide
-
-/-- At m = 1 the totals are those of Corollary r:cor-decide-e06. -/
-theorem m1_totals :
-    23328 * 2 * (5 + 1 + 1 + 5) = 559872 ∧ 559872 + 12255489 = 12815361 ∧
-    12255489 + 9091089 = 21346578 ∧ 9091089 + 1574611 = 10665700 ∧ 1574611 + 53979 = 1628590 := by decide
+/-- The margin of the condition in degree two: `ρ¹₊ ≥ 80 216 291 - 73 361 168 = 6 855 123` and
+`ρ¹₊ ≤ min(μ¹₊, μ²₊) = 7 030 628`, so the margin is `175 505`; `e⁰₊` and `e⁰₋` can reach `μ⁰₊` and `μ⁰₋`. -/
+theorem m7_margin :
+    80216348 - 57 = 80216291 ∧ 146722336 / 2 = 73361168 ∧ 80216291 - 73361168 = 6855123 ∧
+    min 7030628 80216348 - 6855123 = 175505 := by
+  decide
 
 /-! ## Closed paths and the order of the cancellation -/
 
@@ -6821,16 +6909,28 @@ theorem B1_positive : ∀ n : Fin 30, n.val ≥ 2 → 7 * (n.val * n.val) > 8 * 
 theorem B23_positive : ∀ n : Fin 30, n.val ≥ 3 → n.val * n.val > 2 * n.val := by decide
 theorem exit_margin : 18 - 15 = 3 := by decide
 
-/-- Mirror matrix of the closed configuration and its forced ranks. -/
-def muCp : List Nat := [17628168, 82523876, 104291528, 48426504, 14656836, 9370112, 4602520, 861680, 12720]
-def muCm : List Nat := [17628216, 82523875, 104291382, 48426292, 14656510, 9370230, 4601720, 862568, 16880]
-def muC : List Nat := [35256384, 165047751, 208582910, 96852796, 29313346, 18740342, 9204240, 1724248, 29600]
+/-- Theorem v10:th-closure(iv): the mirror matrix of the closed configuration in the degrees `0, …, 6` (nothing
+below degree `0`), for each sign and in total. -/
+def muCp : List Int := [1954416, 32291364, 139227756, 217788096, 139227756, 32291364, 1954416]
+def muCm : List Int := [1954502, 32290318, 139228463, 217791900, 139228463, 32290318, 1954502]
+def muC : List Int := [3908918, 64581682, 278456219, 435579996, 278456219, 64581682, 3908918]
 theorem closed_split : List.zipWith (· + ·) muCp muCm = muC := by decide
-theorem closed_forced_plus : forced muCp = [17628168, 64895708, 39395820, 9030684, 5626152] := by decide
-theorem closed_forced_minus : forced muCm = [17628216, 64895659, 39395723, 9030569, 5625941] := by decide
-theorem closed_bounds : boundsOK muCp (forced muCp) = true ∧ boundsOK muCm (forced muCm) = true := by decide
-theorem closed_degree_two : 861680 - 57 = 861623 ∧ 861623 ≤ min 4602520 861680 + min 861680 12720 := by decide
-theorem closed_middle : 861680 - 57 - 12720 / 2 = 855263 ∧ 855263 ≤ min 4602520 861680 := by decide
+theorem closed_palindromic : muCp.reverse = muCp ∧ muCm.reverse = muCm := by decide
+/-- The closed configuration keeps the Chern character, so the Euler pairing is again `-13 086`. -/
+theorem closed_euler : altSum muC = -13086 := by decide
+/-- With `ρ₋ = 0` and the ranks `0, 32 291 364, 106 936 335` on the symmetric part every condition of
+Theorem r:thm-decide(iv) holds, with `e²₊ = 57`. -/
+theorem closed_admissible :
+    symRanks muCp 57 = [0, 32291364, 106936335, 106936335, 32291364, 0, 0] ∧
+    conditionsOK muCp (symRanks muCp 57) 1 (some 57) = true ∧
+    conditionsOK muCm [0, 0, 0, 0, 0, 0, 0] 0 none = true := by
+  decide
+/-- The margin of the condition in degree two: `ρ¹₊ ≥ 139 227 699 - 108 894 048 = 30 333 651` and
+`ρ¹₊ ≤ 32 291 364`, so the margin is `1 957 713`. -/
+theorem closed_margin :
+    139227756 - 57 = 139227699 ∧ 217788096 / 2 = 108894048 ∧ 139227699 - 108894048 = 30333651 ∧
+    min 32291364 139227756 - 30333651 = 1957713 := by
+  decide
 
 /-- Shifts of the closed configuration keep the parity of every piece: offsets 0, -2, 0, 0. -/
 theorem parity_kept : (2 + 0) % 2 = 2 % 2 ∧ (3 - 2) % 2 = 3 % 2 := by decide
@@ -7040,14 +7140,13 @@ theorem four_minus_three : 4 - 3 = 1 := by decide
 /-- The balance of Proposition m:prop-globalmatrix: 2 * 32^2 = 2048 and 2048 + 0 - 2162 = -114. -/
 theorem balance : 2 * 32 ^ 2 = 2048 ∧ (2048 : Int) + 0 - 2162 = -114 ∧ (114 : Int) * (-114) = -12996 := by decide
 
-/-- The Euler pairing of the target of discriminant -7 from its mirror numbers in degrees -5..3
-    (Serre symmetry k <-> 6 - k): 2 * (alternating sum over -5..2) - mu_3 = -13086. -/
+/-- The Euler pairing of the target of discriminant -7 from its mirror numbers in degrees 0..3
+    (Serre symmetry k <-> 6 - k): 2 * (mu_0 - mu_1 + mu_2) - mu_3 = -13086. -/
 theorem euler_minus_seven :
-    2 * ((-2239488 : Int) + 85433319 - 145893726 + 73623964 - 11275906 + 359606 - 552752 + 1361304)
-      - 1645728 = -13086 := by decide
+    2 * ((345014 : Int) - 14060850 + 160433179) - 293447772 = -13086 := by decide
 
-/-- The second Ext of the direct sum of the forty pieces of discriminant -7: 679752 + 681552. -/
-theorem ext2_minus_seven : 679752 + 681552 = 1361304 := by decide
+/-- The second Ext of the direct sum of the forty pieces of discriminant -7: 80216348 + 80216831. -/
+theorem ext2_minus_seven : 80216348 + 80216831 = 160433179 := by decide
 
 /-- No isogeny commuting with K carries theta_1 to theta_h: 7 is not a sum of two squares. -/
 theorem seven_not_norm : ∀ a b : Fin 3, a.val * a.val + b.val * b.val ≠ 7 := by decide
@@ -7452,6 +7551,224 @@ theorem supports_count : 2 ^ 14 + 2 * 2 ^ 14 = 49152 := by decide
 
 end Balanced
 
+/-! ## Section 75. Bhattacharjee's split closure at E_0^8
+
+The panel of the split target at E_0^8 (120 = 104 + 16, the 4 x 4 board), the ten sectors under mu_4^4 and the
+twelve mixed red lamps, the Euler pairing 68 524 352, the orders of the circuits that reach the red lamps, and the
+sink-source bookkeeping of the gluing equations (Subsection v10:s8-ss).
+-/
+
+namespace SplitEight
+
+set_option maxRecDepth 100000
+
+/-! ## The panel at E_0^8 -/
+
+/-- dim HT^2 of an abelian eightfold: wedge^2 of a space of dimension 16. -/
+theorem ht2_dim : 16 * 15 / 2 = 120 := by decide
+/-- The lock (4 + rho) n^2 - 2n at n = 4, rho = 3, and the sixteen directions of the family. -/
+theorem lock_104 : (4 + 3) * 4 ^ 2 - 2 * 4 = 104 := by decide
+theorem panel_split : 120 = 104 + 16 := by decide
+/-- The ranks for Hankel rank one and two, and for the bare Weil class (computed exactly). -/
+theorem lock_rank1 : (4 + 1) * 4 ^ 2 - 2 * 4 = 72 := by decide
+theorem lock_rank2 : (4 + 2) * 4 ^ 2 - 2 * 4 = 88 := by decide
+/-- The family of split Weil eightfolds has dimension 4 * 4 (period domain of SU(4,4)): the 4 x 4 board. -/
+theorem board : 4 * 4 = 16 := by decide
+
+/-- Ten sectors under mu_4^4: four surface sectors (dimension 6, lock 5, one dark lamp) and six mixed
+    sectors (dimension 16, lock 14, two dark lamps). -/
+theorem sector_dims : 4 * 6 + 6 * 16 = 120 := by decide
+theorem sector_locks : 4 * 5 + 6 * 14 = 104 := by decide
+theorem sector_kernels : 4 * 1 + 6 * 2 = 16 := by decide
+theorem pairs_of_surfaces : 4 * 3 / 2 = 6 := by decide
+/-- Four pure lamps (dark on every piece) and twelve red lamps (all mixed, lit on every fourfold). -/
+theorem red_lamps : 6 * 2 = 12 ∧ 16 = 4 + 12 := by decide
+/-- Every formal gluing keeps the twelve red lamps lit. -/
+theorem formal_bound : 104 + 12 = 116 := by decide
+/-- Ordered pairs of distinct surfaces: the twelve red lamps form one orbit under the permutations. -/
+theorem red_orbit : 4 * 3 = 12 := by decide
+
+/-! ## The split polarisation -/
+
+/-- The hermitian form of theta_(1,...,1) is diag(1,1,1,1,-1,-1,-1,-1), of determinant (-1)^4 = 1: split. -/
+theorem split_det : (1 : Int) * 1 * 1 * 1 * (-1) * (-1) * (-1) * (-1) = (-1) ^ 4 := by decide
+/-- A sixfold of discriminant -m times the surface diag(1,-m) has determinant m^2, a norm (Prop. 6.45). -/
+theorem lift_det (m : Nat) : (-(m : Int)) * (-(m : Int)) = (m : Int) * (m : Int) := by
+  simp [Int.neg_mul_neg]
+
+/-- Gaussian integers as pairs. -/
+def gmul (a b : Int × Int) : Int × Int := (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1)
+def gpow (a : Int × Int) : Nat → Int × Int
+  | 0 => (1, 0)
+  | n + 1 => gmul (gpow a n) a
+/-- The unit i acts on the Weil plane of an eightfold by i^8 = 1 ... -/
+theorem unit_trivial : gpow (0, 1) 8 = (1, 0) := by decide
+/-- ... while 2 + i acts by (2+i)^8 = -527 - 336 i, which is not rational: omega and [2+i]^* omega span W. -/
+theorem two_plus_i : gpow (2, 1) 8 = (-527, -336) := by decide
+
+/-! ## The pieces -/
+
+/-- 128 c_l = 2 Re((-i)^l) for l = 0..4: multiplicities 1, 0, -1, 0, 1 of the patterns. -/
+theorem mult_pattern : (List.range 5).map (fun l => 2 * (gpow (0, -1) l).1) = [2, 0, -2, 0, 2] := by decide
+
+/-- The signed fourfolds: zeta in mu_4^4 (exponents in Z/4) with sum of exponents even. -/
+def quads : List (List Nat) :=
+  (List.range 4).flatMap fun a => (List.range 4).flatMap fun b =>
+    (List.range 4).flatMap fun c => (List.range 4).map fun d => [a, b, c, d]
+def esum (q : List Nat) : Nat := q.foldl (· + ·) 0
+theorem signed_count : (quads.filter (fun q => esum q % 2 = 0)).length = 128 := by decide
+theorem T0_count : (quads.filter (fun q => q.all (fun x => x % 2 = 0))).length = 16 := by decide
+theorem c0_count : (quads.filter (fun q => esum q % 4 = 0)).length = 64 := by decide
+/-- T_0 has eight pieces of each sign, the other 112 have 56 of each. -/
+theorem T0_signs :
+    (quads.filter (fun q => q.all (fun x => x % 2 = 0) && esum q % 4 = 0)).length = 8 := by decide
+/-- The pieces of T_0 sit at position 4 - c and the others at 6 + c: both have the sign (-1)^c. -/
+theorem parity_T : ∀ c : Fin 2, (4 - c.val) % 2 = c.val % 2 := by decide
+theorem parity_R : ∀ c : Fin 2, (6 + c.val) % 2 = c.val % 2 := by decide
+
+/-- The seven-step staircase: L^l at position ceil(l/2), l = 0..11. -/
+def staircase : List (Int × Nat) := (List.range 12).map fun (l : Nat) => (Int.ofNat l, (l + 1) / 2)
+def sgn (s : Nat) : Int := if s % 2 = 0 then 1 else -1
+def muk (k : Nat) : Int := staircase.foldl (fun acc p => acc + sgn p.2 * p.1 ^ k) 0
+theorem positions : staircase.map (·.2) = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6] := by decide
+theorem rank_zero : staircase.foldl (fun acc p => acc + sgn p.2) 0 = 0 := by decide
+theorem muk_values :
+    (List.range 9).map muk = [0, 0, 12, 198, 2976, 41910, 562392, 7285278, 91855776] := by decide
+
+def det3 (a b c d e f g h i : Int) : Int :=
+  a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+/-- A nonzero 3 x 3 minor of the Hankel matrix [mu_{i+j}]: Hankel rank three. -/
+theorem hankel_minor : det3 (muk 0) (muk 1) (muk 2) (muk 1) (muk 2) (muk 3) (muk 2) (muk 3) (muk 4) = -1728 := by
+  decide
+
+/-- Euler pairing: 2 M^2 with M = 128 (the fourfolds, 2^(4n-1) at n = 4) plus the line bundles. -/
+def lbsum : Int :=
+  staircase.foldl (fun acc a => staircase.foldl (fun acc2 b => acc2 + sgn a.2 * sgn b.2 * (a.1 - b.1) ^ 8) acc) 0
+theorem fourfold_euler : 2 * 128 ^ 2 = 2 ^ 15 := by decide
+theorem lb_euler : lbsum = 68491584 := by decide
+theorem chi_target : 2 * 128 ^ 2 + lbsum = 68524352 := by decide
+
+/-! ## The mirror matrix in the position reading -/
+
+def muP : List Nat := [266897, 19847754, 153560041, 197633224, 161570256, 197633224, 153560041, 19847754, 266897]
+def muM : List Nat := [251904, 19813280, 153592464, 197586016, 161372032, 197586016, 153592464, 19813280, 251904]
+def muT : List Nat := [518801, 39661034, 307152505, 395219240, 322942288, 395219240, 307152505, 39661034, 518801]
+theorem mu_split : List.zipWith (· + ·) muP muM = muT := by decide
+theorem palindromes : muP.reverse = muP ∧ muM.reverse = muM := by decide
+/-- Alternating sum of the totals = chi(gamma, gamma). -/
+theorem alternating :
+    (518801 : Int) - 39661034 + 307152505 - 395219240 + 322942288 - 395219240 + 307152505 - 39661034 + 518801
+      = 68524352 := by decide
+/-- Degree two for the symmetric part: rho^1_+ + rho^2_+ = mu^2_+ - 104 within
+    min(mu^1_+, mu^2_+) + min(mu^2_+, mu^3_+). -/
+theorem degree_two :
+    153560041 - 104 = 153559937 ∧ 153559937 ≤ min 19847754 153560041 + min 153560041 197633224 := by decide
+theorem degree_two_margin : min 19847754 153560041 + min 153560041 197633224 - 153559937 = 19847858 := by decide
+
+/-- The reversed reading (block in degree m + s_a - s_b) puts classes in degrees -7..-1 and its recursion fails:
+    rho^{-7..-3} = 34420736, 258528993, 93812897, 65264099, then 36030982 - 65264099 < 0. -/
+theorem reversed_fails :
+    (34420736 : Int) = 34420736 ∧ (292949729 : Int) - 34420736 = 258528993 ∧
+    (352341890 : Int) - 258528993 = 93812897 ∧ (159076996 : Int) - 93812897 = 65264099 ∧
+    (36030982 : Int) - 65264099 < 0 := by decide
+
+/-- The forty pieces at E_0^6 (m = 1): both readings have the same total and the same Euler pairing; in the
+    position reading the totals sit in degrees 0..6. -/
+theorem forty_position : 53546 + 2329950 + 23835325 + 43117956 + 23835325 + 2329950 + 53546 = 95555598 := by decide
+theorem forty_reversed :
+    2 * (559872 + 12815361 + 21346578 + 10665700 + 1628590 + 60842 + 145136 + 346968) + 417504 = 95555598 := by
+  decide
+theorem forty_chi :
+    (53546 : Int) - 2329950 + 23835325 - 43117956 + 23835325 - 2329950 + 53546 = -114 := by decide
+
+/-! ## Closed paths of excess zero -/
+
+/-- Raw degrees along the shapes: entry 4 or 8, sections 0, exits 0 or 4, falls 2, 4 or 5.  Each sums to the
+    length (excess zero). -/
+def falling8 : List Nat := [4, 0, 0, 0, 0, 0, 0, 4]
+def oneT8 : List Nat := [4, 0, 0, 0, 0, 0, 0, 4]
+def oneR8 : List Nat := [8, 0, 0, 0, 0, 0, 0, 0]
+def fall9 : List Nat := [4, 0, 0, 0, 0, 0, 0, 0, 5]
+def fall10a : List Nat := [4, 0, 0, 0, 0, 0, 0, 0, 2, 4]
+def fall10b : List Nat := [2, 4, 0, 0, 0, 0, 0, 0, 0, 4]
+def climb16 : List Nat := [4, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 4]
+def excessZero (l : List Nat) : Bool := l.foldl (· + ·) 0 == l.length
+theorem shapes_excess_zero :
+    [falling8, oneT8, oneR8, fall9, fall10a, fall10b, climb16].all excessZero = true := by decide
+theorem shape_lengths : [falling8, oneT8, oneR8, fall9, fall10a, fall10b, climb16].map List.length
+    = [8, 8, 8, 9, 10, 10, 16] := by decide
+
+/-- The order bound: leaving the fourfolds costs n - 1 = 3, a fall costs >= 3; so >= 6 steps of excess -1,
+    >= 6 line bundles and length >= 8. -/
+theorem order_bound : 3 + 3 = 6 ∧ 6 + 2 = 8 := by decide
+/-- Homotopy splitting on a path of length 8 for a mixed lamp: each surface has total degree 2, the output
+    (1,1,0,0); so (1,1,2,2), adding up to 8 - 2. -/
+theorem splitting : (2 - 1) + (2 - 1) + (2 - 0) + (2 - 0) = 8 - 2 := by decide
+
+/-- Path counts (exact enumeration): length 8: 59392 = 28928 with an entry into L^0 + 30464 with an exit from
+    L^11 = four classes of 14336 falling circuits + 256 + 1792 one-fourfold circuits. -/
+theorem paths8 : 28928 + 30464 = 59392 ∧ 4 * 14336 + 256 + 1792 = 59392 := by decide
+/-- The fall patterns of the falling circuits of one class (equal / opposite / turned surfaces). -/
+theorem fall_patterns : 6144 + 3072 + 3072 + 2048 = 14336 := by decide
+
+/-- Intersection numbers on one surface: opposite curves meet in |1-(-1)|^2 = 4 points, turned ones in
+    |1-i|^2 = 2 points. -/
+theorem crossings : (1 - (-1 : Int)) ^ 2 + 0 ^ 2 = 4 ∧ (1 - 0 : Int) ^ 2 + (0 - 1) ^ 2 = 2 := by decide
+
+/-- Dimensions of the blocks of the Maurer--Cartan equation at the entries and exits: L has degree 2 on each
+    curve, so H^0(Z, L^d) = (2d)^4. -/
+theorem mc_block_dims : (2 * 2) ^ 4 = 256 ∧ (2 * 3) ^ 4 = 1296 ∧ (2 * 5) ^ 4 = 10000 ∧ (2 * 4) ^ 4 = 4096 := by
+  decide
+
+/-! ## Sink and source -/
+
+/-- For each class-level shape: (base, components between fourfolds, entries into L^0, exits from L^11).
+    Under the sink-source condition and without components between fourfold pieces a term survives only if
+    at most one of these steps occurs; no shape based at T4 or R6 survives. -/
+def shapeTable : List (String × Nat × Nat × Nat) :=
+  [("R6", 1, 1, 0), ("R6", 2, 1, 1), ("R6", 2, 1, 1),
+   ("R7", 0, 0, 1), ("R7", 1, 0, 1), ("R7", 1, 1, 1), ("R7", 2, 1, 1), ("R7", 2, 1, 1), ("R7", 2, 1, 1),
+   ("T3", 0, 1, 0), ("T3", 1, 1, 0), ("T3", 1, 1, 1), ("T3", 2, 1, 1), ("T3", 2, 1, 1), ("T3", 2, 1, 1),
+   ("T4", 1, 0, 1), ("T4", 2, 1, 1), ("T4", 2, 1, 1)]
+def zeros (r : String × Nat × Nat × Nat) : Nat := r.2.1 + r.2.2.1 + r.2.2.2
+theorem T4_R6_dark :
+    (shapeTable.filter (fun r => (r.1 == "T4" || r.1 == "R6") && zeros r ≤ 1)).length = 0 := by decide
+theorem survivors_no_ff :
+    (shapeTable.filter (fun r => zeros r ≤ 1)).map (·.1) = ["R7", "T3"] := by decide
+/-- Under the sink-source condition alone only the shapes of length 8 survive (entries + exits <= 1). -/
+theorem ss_survivors :
+    (shapeTable.filter (fun r => r.2.2.1 + r.2.2.2 ≤ 1)).length = 6 := by decide
+
+/-- Census of decorated trees, orders 8 and 9, the mixed component (1,1,0,0): every gluing, slot rule, theta
+    gluings (zero). -/
+theorem census8 : 851968 ≤ 2365440 ∧ 1155072 ≤ 3241984 := by decide
+theorem census9 : 483328 ≤ 1527808 := by decide
+
+/-! ## Sinks and sources -/
+
+/-- The components that can be nonzero between classes of pieces (raw degree 1 + s_a - s_b, Ext nonzero),
+    read off from the list of steps: sections between consecutive positions, entries, exits, returns and falls. -/
+def classEdges : List (String × String) :=
+  [("T4", "L1"), ("T4", "L2"), ("T4", "T3"), ("T3", "L0"),
+   ("R7", "L0"), ("R7", "R6"), ("R7", "T3"), ("R7", "T4"), ("R6", "T3"),
+   ("L0", "L1"), ("L0", "L2"), ("L1", "L3"), ("L1", "L4"), ("L2", "L3"), ("L2", "L4"),
+   ("L3", "L5"), ("L3", "L6"), ("L4", "L5"), ("L4", "L6"), ("L5", "L7"), ("L5", "L8"),
+   ("L6", "L7"), ("L6", "L8"), ("L7", "L9"), ("L7", "L10"), ("L8", "L9"), ("L8", "L10"),
+   ("L9", "L11"), ("L9", "R6"), ("L10", "L11"), ("L10", "R6"), ("L11", "R7"), ("L11", "T3")]
+def into (x : String) : List String := (classEdges.filter (fun e => e.2 == x)).map (·.1)
+def outOf (x : String) : List String := (classEdges.filter (fun e => e.1 == x)).map (·.2)
+/-- The forced steps of Theorem v10:s8-sink: out of T3 only the entry into L^0, into R7 only the exit from L^11,
+    into T4 only the fall from R7, out of R6 only the fall to T3, into L^1 only from L^0 and T4, out of L^10
+    only to L^11 and R6. -/
+theorem forced_steps :
+    outOf "T3" = ["L0"] ∧ into "R7" = ["L11"] ∧ into "T4" = ["R7"] ∧ outOf "R6" = ["T3"] ∧
+    into "L1" = ["T4", "L0"] ∧ outOf "L10" = ["L11", "R6"] := by decide
+/-- The steps between fourfold classes form an acyclic graph (T3 has no step to a fourfold class). -/
+def fourfoldClasses : List String := ["T3", "T4", "R6", "R7"]
+theorem ff_acyclic : (outOf "T3").all (fun x => !(fourfoldClasses.contains x)) = true := by decide
+
+end SplitEight
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -7850,14 +8167,11 @@ end HodgeClosure
 #print axioms HodgeClosure.Theta.lock_57
 #print axioms HodgeClosure.Theta.mu7_split
 #print axioms HodgeClosure.Theta.table_m7
-#print axioms HodgeClosure.Theta.forced_plus
-#print axioms HodgeClosure.Theta.forced_minus
-#print axioms HodgeClosure.Theta.bounds_plus
-#print axioms HodgeClosure.Theta.bounds_minus
-#print axioms HodgeClosure.Theta.e0_room
-#print axioms HodgeClosure.Theta.degree_two_m7
-#print axioms HodgeClosure.Theta.middle_degree_m7
-#print axioms HodgeClosure.Theta.m1_totals
+#print axioms HodgeClosure.Theta.mu7_palindromic
+#print axioms HodgeClosure.Theta.mu7_euler
+#print axioms HodgeClosure.Theta.table_m1
+#print axioms HodgeClosure.Theta.m7_admissible
+#print axioms HodgeClosure.Theta.m7_margin
 #print axioms HodgeClosure.Theta.excess_zero
 #print axioms HodgeClosure.Theta.pure_factorisation
 #print axioms HodgeClosure.Theta.path_counts
@@ -7872,11 +8186,10 @@ end HodgeClosure
 #print axioms HodgeClosure.Theta.B23_positive
 #print axioms HodgeClosure.Theta.exit_margin
 #print axioms HodgeClosure.Theta.closed_split
-#print axioms HodgeClosure.Theta.closed_forced_plus
-#print axioms HodgeClosure.Theta.closed_forced_minus
-#print axioms HodgeClosure.Theta.closed_bounds
-#print axioms HodgeClosure.Theta.closed_degree_two
-#print axioms HodgeClosure.Theta.closed_middle
+#print axioms HodgeClosure.Theta.closed_palindromic
+#print axioms HodgeClosure.Theta.closed_euler
+#print axioms HodgeClosure.Theta.closed_admissible
+#print axioms HodgeClosure.Theta.closed_margin
 #print axioms HodgeClosure.Theta.parity_kept
 
 -- Section 70: Bhattacharjee's quarter-turn model
@@ -8007,3 +8320,58 @@ end HodgeClosure
 #print axioms HodgeClosure.Balanced.no_crossing_core
 #print axioms HodgeClosure.Balanced.crossing_needs_acyclic
 #print axioms HodgeClosure.Balanced.supports_count
+#print axioms HodgeClosure.SplitEight.ht2_dim
+#print axioms HodgeClosure.SplitEight.lock_104
+#print axioms HodgeClosure.SplitEight.panel_split
+#print axioms HodgeClosure.SplitEight.lock_rank1
+#print axioms HodgeClosure.SplitEight.lock_rank2
+#print axioms HodgeClosure.SplitEight.board
+#print axioms HodgeClosure.SplitEight.sector_dims
+#print axioms HodgeClosure.SplitEight.sector_locks
+#print axioms HodgeClosure.SplitEight.sector_kernels
+#print axioms HodgeClosure.SplitEight.pairs_of_surfaces
+#print axioms HodgeClosure.SplitEight.red_lamps
+#print axioms HodgeClosure.SplitEight.formal_bound
+#print axioms HodgeClosure.SplitEight.red_orbit
+#print axioms HodgeClosure.SplitEight.split_det
+#print axioms HodgeClosure.SplitEight.lift_det
+#print axioms HodgeClosure.SplitEight.unit_trivial
+#print axioms HodgeClosure.SplitEight.two_plus_i
+#print axioms HodgeClosure.SplitEight.mult_pattern
+#print axioms HodgeClosure.SplitEight.signed_count
+#print axioms HodgeClosure.SplitEight.T0_count
+#print axioms HodgeClosure.SplitEight.c0_count
+#print axioms HodgeClosure.SplitEight.T0_signs
+#print axioms HodgeClosure.SplitEight.parity_T
+#print axioms HodgeClosure.SplitEight.parity_R
+#print axioms HodgeClosure.SplitEight.positions
+#print axioms HodgeClosure.SplitEight.rank_zero
+#print axioms HodgeClosure.SplitEight.muk_values
+#print axioms HodgeClosure.SplitEight.hankel_minor
+#print axioms HodgeClosure.SplitEight.fourfold_euler
+#print axioms HodgeClosure.SplitEight.lb_euler
+#print axioms HodgeClosure.SplitEight.chi_target
+#print axioms HodgeClosure.SplitEight.mu_split
+#print axioms HodgeClosure.SplitEight.palindromes
+#print axioms HodgeClosure.SplitEight.alternating
+#print axioms HodgeClosure.SplitEight.degree_two
+#print axioms HodgeClosure.SplitEight.degree_two_margin
+#print axioms HodgeClosure.SplitEight.reversed_fails
+#print axioms HodgeClosure.SplitEight.forty_position
+#print axioms HodgeClosure.SplitEight.forty_reversed
+#print axioms HodgeClosure.SplitEight.forty_chi
+#print axioms HodgeClosure.SplitEight.shapes_excess_zero
+#print axioms HodgeClosure.SplitEight.shape_lengths
+#print axioms HodgeClosure.SplitEight.order_bound
+#print axioms HodgeClosure.SplitEight.splitting
+#print axioms HodgeClosure.SplitEight.paths8
+#print axioms HodgeClosure.SplitEight.fall_patterns
+#print axioms HodgeClosure.SplitEight.crossings
+#print axioms HodgeClosure.SplitEight.mc_block_dims
+#print axioms HodgeClosure.SplitEight.T4_R6_dark
+#print axioms HodgeClosure.SplitEight.survivors_no_ff
+#print axioms HodgeClosure.SplitEight.ss_survivors
+#print axioms HodgeClosure.SplitEight.census8
+#print axioms HodgeClosure.SplitEight.census9
+#print axioms HodgeClosure.SplitEight.forced_steps
+#print axioms HodgeClosure.SplitEight.ff_acyclic

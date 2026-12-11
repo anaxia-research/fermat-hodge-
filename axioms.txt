@@ -105,7 +105,8 @@
 'HodgeClosure.GlobalMatrix.serre_surface' does not depend on any axioms
 'HodgeClosure.GlobalMatrix.blocks' does not depend on any axioms
 'HodgeClosure.GlobalMatrix.chunks_partition' does not depend on any axioms
-'HodgeClosure.GlobalMatrix.unglued_dims' does not depend on any axioms
+'HodgeClosure.GlobalMatrix.no_negative_degree' does not depend on any axioms
+'HodgeClosure.GlobalMatrix.unglued_dims_0_6' does not depend on any axioms
 'HodgeClosure.GlobalMatrix.scaled' does not depend on any axioms
 'HodgeClosure.PairsCurves.phi_orbit' does not depend on any axioms
 'HodgeClosure.PairsCurves.intersections' does not depend on any axioms
@@ -171,8 +172,9 @@
 'HodgeClosure.CompactRoad.tele_zero' depends on axioms: [propext, Quot.sound]
 'HodgeClosure.CompactRoad.alt_eSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeClosure.CompactRoad.euler_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HodgeClosure.CompactRoad.forty_forced' does not depend on any axioms
-'HodgeClosure.CompactRoad.forty_equations' does not depend on any axioms
+'HodgeClosure.CompactRoad.forty_split' does not depend on any axioms
+'HodgeClosure.CompactRoad.forty_admissible' does not depend on any axioms
+'HodgeClosure.CompactRoad.forty_margin' does not depend on any axioms
 'HodgeClosure.CompactRoad.scale_norm' depends on axioms: [propext]
 'HodgeClosure.Graft.kunneth_square' does not depend on any axioms
 'HodgeClosure.Graft.ext_three_forced' depends on axioms: [propext, Classical.choice, Quot.sound]

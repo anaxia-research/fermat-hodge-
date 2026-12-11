@@ -348,3 +348,14 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.SliceNorm.integrality
 #print axioms HodgeClosure.SliceNorm.rate_constants
 #print axioms HodgeClosure.SliceNorm.ideal_bound
+
+-- Section 62: the rank of the u^2 gluings on the paths of type 8A
+#print axioms HodgeClosure.Ranks.cover_degrees
+#print axioms HodgeClosure.Ranks.negative_for_all_twists
+#print axioms HodgeClosure.Ranks.source_cone_positive
+#print axioms HodgeClosure.Ranks.node_degrees
+#print axioms HodgeClosure.Ranks.step_splits
+#print axioms HodgeClosure.Ranks.exits_by_twist
+#print axioms HodgeClosure.Ranks.twelve_has_two_backward
+#print axioms HodgeClosure.Ranks.eight_has_one_backward
+#print axioms HodgeClosure.Ranks.gamma_i_meets_gamma_one

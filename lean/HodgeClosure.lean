@@ -120,6 +120,11 @@ by their labels in the LaTeX source.  What is checked is
              a, b Gaussian integers, the data of theta_h, and the degree
              bounds 1/42 and 1/6 on a slice (Corollary v10:sl-cor-norm,
              Proposition v10:sl-prop-rate).
+  Section 62 the rank of the u^2 gluings on the paths of type 8A: degrees
+             on the split cover, the twist condition k' >= 18 for the
+             exits, two backward steps on the paths of length twelve and
+             the intersection points (Lemma v10:rk-tensor, Propositions
+             v10:rk-one, v10:rk-two, Corollary v10:rk-cor, Remark v10:rk-reach).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -5897,6 +5902,129 @@ theorem ideal_bound (e N : Nat) (hd : N ∣ e ^ 2) : 6 * e * N ≤ 6 * e ^ 3 := 
 
 end SliceNorm
 
+/-! ## Section 62. The rank of the u^2 gluings on the paths of type 8A
+
+Finite facts behind Lemma v10:rk-tensor, Propositions v10:rk-one, v10:rk-two, Corollary v10:rk-cor and
+Remark v10:rk-reach.  Nothing here formalises the Dolbeault complexes; what is checked is the bookkeeping of
+degrees on the split cover, the twist condition for the exits, the order argument for the paths of length twelve
+and the intersection points.  The degrees of the last step and the count of trees are `Maze.step_degrees`,
+`Maze.census` and `Maze.tree_count` of Section 60.  No Mathlib; every theorem is closed by `decide`.
+-/
+
+namespace Ranks
+
+/-! ### Degrees on the split cover
+
+On the cover `E₀ × E₀` the bundle `L^a` is `𝓛_{2a} ⊠ 𝓛_{2a}`, and a cone of twist `k` has `𝓛_{2k-4}` (slot `-1`)
+and `𝓛_{2k}` (slot `0`) in its normal coordinate.  So `Hom(L^a, P)` carries, in the coordinate without a cone,
+the Dolbeault complex of `𝓛_{2k-2a}`, and in the normal coordinate `𝓛_{2k-2a-4}` and `𝓛_{2k-2a}`. -/
+
+/-- Degree of `Hom(𝓛_{2a}, 𝓛_{2k})` and of the slot `-1` part of `Hom(𝓛_{2a}, C_{2k})`. -/
+def lineDeg (k a : Int) : Int := 2 * k - 2 * a
+def slotDeg (k a : Int) : Int := 2 * k - 2 * a - 4
+
+/-- For the twist `k = -1` of the computations: `𝓛_{-26}`, `𝓛_{-32}`, `𝓛_{-38}` and the slot bundles
+`𝓛_{-30}`, `𝓛_{-36}`, `𝓛_{-42}` of `Hom(L^12, ·)`, `Hom(L^15, ·)`, `Hom(L^18, ·)`. -/
+theorem cover_degrees :
+    lineDeg (-1) 12 = -26 ∧ lineDeg (-1) 15 = -32 ∧ lineDeg (-1) 18 = -38 ∧
+    slotDeg (-1) 12 = -30 ∧ slotDeg (-1) 15 = -36 ∧ slotDeg (-1) 18 = -42 := by decide
+
+/-- Every bundle met by the projections is negative for all twists `-20 ≤ k ≤ -1` (only `k < 12` matters):
+harmonic forms are `(0,1)`-forms, and the projection kills functions (Lemma v10:rk-tensor (iii), (v)). -/
+theorem negative_for_all_twists :
+    ((List.range 20).map fun (j : Nat) => ((-1 : Int) - (j : Int))).all
+      (fun k => [12, 15, 18].all fun a => decide (lineDeg k a < 0) && decide (slotDeg k a < 0)) = true := by
+  decide
+
+/-- `Hom(C_n, 𝓛_{n'})` with `n = n' = 2k`: the slot `-1` part has degree `n' - n + 4 = 4 > 0`, so its harmonic
+forms are functions of total degree `1` and there is no harmonic element in degree `2`
+(Lemma v10:rk-tensor (iv)). -/
+theorem source_cone_positive :
+    ((List.range 20).map fun (j : Nat) => ((-1 : Int) - (j : Int))).all (fun k => decide (2 * k - 2 * k + 4 > 0)) = true := by
+  decide
+
+/-! ### The node: the degree that meets the line-bundle projection
+
+In every case of Propositions v10:rk-one and v10:rk-two the factor that meets the harmonic projection of a line
+bundle of negative degree is either `κ · i'(u)` or `h'(Z) · i'(u)`, of degree `-1 + deg u` with `deg u ∈ {0, 1}`,
+or a product of degree `deg u` of a boundary with a closed element.  Degree `≤ 0` means zero or a function. -/
+
+def factorDeg (du : Nat) : Int := -1 + (du : Int)
+
+theorem node_degrees : [0, 1].all (fun du => decide (factorDeg du ≤ 0)) = true := by decide
+
+/-- The step has total degree one, split as `deg u + deg v = 1` between the two coordinates. -/
+theorem step_splits :
+    ((List.range 2).flatMap fun du => ((List.range 2).filter fun dv => du + dv == 1).map fun dv => (du, dv)) =
+      [(0, 1), (1, 0)] := by decide
+
+/-! ### The exits: holomorphic in the slot `0` exactly for `k' ≥ 18`
+
+`L^n(-Γ)` has eigenvalues `n, n - 2` (Proposition m:prop-surface (iii)); its cohomology sits in degree `0` only when
+both are positive, that is `n = k' - 15 ≥ 3`. -/
+
+def exitHolomorphic (kp : Nat) : Bool := decide (kp > 15) && decide ((kp : Int) - 15 - 2 > 0)
+
+theorem exits_by_twist :
+    exitHolomorphic 16 = false ∧ exitHolomorphic 17 = false ∧ exitHolomorphic 18 = true ∧
+    ((List.range 30).map (· + 18)).all exitHolomorphic = true := by decide
+
+/-! ### The paths of length twelve have two backward steps
+
+Order of Proposition v10:prop-u2 (iii): the eight line bundles first (positions `0..7` for
+`L⁰, L¹, L², L⁴, L¹⁰, L¹², L¹³, L¹⁵`), then the threefold classes by decreasing shift: `(k',5) ↦ 8`, `(k',4) ↦ 9`,
+`(k,3) ↦ 10`, `(k,2) ↦ 11`.  A term of `d_δ(y)` has at most one backward step (the step `y`). -/
+
+def backward (cyc : List Nat) : Nat :=
+  match cyc with
+  | [] => 0
+  | a :: _ => ((cyc.zip (cyc.drop 1 ++ [a])).filter fun p => p.2 < p.1).length
+
+/-- Positions of `L^b`, `L^c`, `L^d` for `b ∈ {1,2}`, `c ∈ {4,10}`, `d ∈ {12,13}`. -/
+def bpos (b : Nat) : Nat := if b = 1 then 1 else 2
+def cpos (c : Nat) : Nat := if c = 4 then 3 else 4
+def dpos (d : Nat) : Nat := if d = 12 then 5 else 6
+
+/-- The paths of length twelve of Proposition m:prop-allpaths (iii), with `{b,b'} = {1,2}`, `{c,c'} = {4,10}`,
+`{d,d'} = {12,13}`. -/
+def path12 (b c d : Nat) : List Nat :=
+  let b' := if b = 1 then 2 else 1
+  let c' := if c = 4 then 10 else 4
+  let d' := if d = 12 then 13 else 12
+  [11, 0, bpos b, cpos c, dpos d, 7, 8, 10, bpos b', cpos c', dpos d', 9]
+
+/-- The paths of length eight of type 8A: `(k,2) → L⁰ → L^b → L^c → L^d → L¹⁵ → (k',5) → (k,3) → (k,2)`. -/
+def path8 (b c d : Nat) : List Nat := [11, 0, bpos b, cpos c, dpos d, 7, 8, 10]
+
+theorem twelve_has_two_backward :
+    [1, 2].all (fun b => [4, 10].all fun c => [12, 13].all fun d => backward (path12 b c d) == 2) = true := by
+  decide
+
+theorem eight_has_one_backward :
+    [1, 2].all (fun b => [4, 10].all fun c => [12, 13].all fun d => backward (path8 b c d) == 1) = true := by
+  decide
+
+/-! ### Intersection points
+
+A point `z = (a + b i)/8` of `E₀` is the pair `(a, b)` mod `8`.  `Γ(ζ) = {w = -ζ̄ z}`: `Γ(1) = {w = -z}`,
+`Γ(-1) = {w = z}`, `Γ(i) = {w = i z}`, `Γ(-i) = {w = -i z}`.  On this grid `Γ(± i) ∩ Γ(1)` is
+`{(0,0), (h,h)}`, `h = (1+i)/2`, and both points lie on `Γ(-1)`. -/
+
+def neg8 (p : Nat × Nat) : Nat × Nat := ((8 - p.1) % 8, (8 - p.2) % 8)
+def mulI (p : Nat × Nat) : Nat × Nat := ((8 - p.2) % 8, p.1 % 8)
+def grid : List (Nat × Nat) := (List.range 8).flatMap fun a => (List.range 8).map fun b => (a, b)
+
+/-- `z` with `(z, w) ∈ Γ(i) ∩ Γ(1)`: `i z = -z`. -/
+def capI1 : List (Nat × Nat) := grid.filter fun z => mulI z == neg8 z
+/-- `z` with `(z, w) ∈ Γ(-i) ∩ Γ(1)`: `-i z = -z`. -/
+def capMinusI1 : List (Nat × Nat) := grid.filter fun z => neg8 (mulI z) == neg8 z
+
+theorem gamma_i_meets_gamma_one :
+    capI1 = [(0, 0), (4, 4)] ∧ capMinusI1 = [(0, 0), (4, 4)] ∧
+    (capI1.all fun z => neg8 z == z) = true := by decide
+
+end Ranks
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -6153,3 +6281,14 @@ end HodgeClosure
 #print axioms HodgeClosure.SliceNorm.integrality
 #print axioms HodgeClosure.SliceNorm.rate_constants
 #print axioms HodgeClosure.SliceNorm.ideal_bound
+
+-- Section 62: the rank of the u^2 gluings on the paths of type 8A
+#print axioms HodgeClosure.Ranks.cover_degrees
+#print axioms HodgeClosure.Ranks.negative_for_all_twists
+#print axioms HodgeClosure.Ranks.source_cone_positive
+#print axioms HodgeClosure.Ranks.node_degrees
+#print axioms HodgeClosure.Ranks.step_splits
+#print axioms HodgeClosure.Ranks.exits_by_twist
+#print axioms HodgeClosure.Ranks.twelve_has_two_backward
+#print axioms HodgeClosure.Ranks.eight_has_one_backward
+#print axioms HodgeClosure.Ranks.gamma_i_meets_gamma_one

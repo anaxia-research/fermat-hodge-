@@ -105,9 +105,15 @@ by their labels in the LaTeX source.  What is checked is
              (Theorem v10:thm-zcseven), genera, eigenspaces and K3
              numerics of y^n = x(x-1)(x-lambda) (Theorems thm:zkjacobian,
              thm:cyclick3), and the counts of Theorem m:thm-lamppowers.
+  Section 59 the stacked squares at E0^6: the shifts of the two
+             arrangements, the twelve steps and four diagonals, the eight
+             diamonds and the sign choice that makes each anticommute, the
+             switch and u^2 potentials, the thirty-two threefolds, the theta
+             characters, and the numbers 57 = 66 - 9 and 119 = 120 - 1 of the
+             lock (Propositions v10:prop-cube to v10:prop-u2).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
-Sections 6, 9, 17 and 21 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
+Sections 6, 9, 17, 21 and 59 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
 and integers and the omega tactic; `native_decide` is not
 used.  The block at the end prints the axioms of each one.
 -/
@@ -5608,6 +5614,125 @@ theorem ks_dims : 2 ^ 5 = 32 ∧ 32 = 2 * 16 ∧ 16 / 2 = 8 := by decide
 
 end LampPowers
 
+
+/-! ## Section 59. The stacked squares at E_0^6 and the number of the lock
+
+Sections 8.16 and 8.17 of the paper and the Bhattacharjee--Bhattacharya number. The eight line bundles are the
+corners of the cube `{0,1}^3` in binary order; the first arrangement has shift `e1 + e2 + e3`, the second
+(the stacked squares, exponents `0,1,2,4,10,12,13,15`) has shift `e1 + e2 + 2 e3`. A step joins corners whose
+shifts differ by one. Everything below is a finite check by `decide`.
+-/
+
+namespace StackedSquares
+
+/-- The binary digit `k` of `i`. -/
+def bit (i k : Nat) : Nat := (i / 2 ^ k) % 2
+/-- Shift in the first arrangement (Proposition v10:prop-cube(i)). -/
+def cubeShift (i : Nat) : Nat := bit i 0 + bit i 1 + bit i 2
+/-- Shift in the second arrangement (Proposition v10:prop-partner(i)). -/
+def sqShift (i : Nat) : Nat := bit i 0 + bit i 1 + 2 * bit i 2
+/-- The exponents of the second arrangement, in binary order of the corners. -/
+def expo : List Nat := [0, 1, 2, 4, 10, 12, 13, 15]
+def ex (i : Nat) : Nat := expo.getD i 0
+
+/-- Proposition v10:prop-cube(i): the shifts of the first arrangement are the Hamming weights. -/
+theorem cube_shifts : (List.range 8).map cubeShift = [0, 1, 1, 2, 1, 2, 2, 3] := by decide
+
+/-- Proposition v10:prop-partner(i): the shifts of the stacked squares. -/
+theorem stacked_shifts : (List.range 8).map sqShift = [0, 1, 1, 2, 2, 3, 3, 4] := by decide
+
+/-- The steps: ordered pairs of corners whose shifts differ by one. -/
+def steps : List (Nat × Nat) :=
+  (List.range 8).flatMap fun a =>
+    ((List.range 8).filter fun b => sqShift b == sqShift a + 1).map fun b => (a, b)
+
+def isStep (a b : Nat) : Bool := steps.any fun p => p.1 == a && p.2 == b
+
+/-- Twelve steps, and the exponents increase along every step. -/
+theorem twelve_steps : steps.length = 12 ∧ steps.all (fun p => decide (ex p.1 < ex p.2)) = true := by decide +kernel
+
+/-- The steps that change the leading digit are the four diagonals `1→10, 2→10, 4→12, 4→13`. -/
+theorem four_diagonals :
+    (steps.filter fun p => bit p.1 2 != bit p.2 2).map (fun p => (ex p.1, ex p.2)) =
+      [(1, 10), (2, 10), (4, 12), (4, 13)] := by decide +kernel
+
+/-- The middle corners of a pair two shifts apart. -/
+def mids (a c : Nat) : List Nat := (List.range 8).filter fun b => isStep a b && isStep b c
+
+/-- The diamonds: pairs of corners two shifts apart. -/
+def diamonds : List (Nat × Nat) :=
+  (List.range 8).flatMap fun a =>
+    ((List.range 8).filter fun c => sqShift c == sqShift a + 2).map fun c => (a, c)
+
+/-- Proposition v10:prop-partner(i): eight diamonds, each with exactly two staircases. -/
+theorem eight_diamonds :
+    diamonds.length = 8 ∧ diamonds.all (fun p => (mids p.1 p.2).length == 2) = true := by decide +kernel
+
+/-- The sign choice of Proposition v10:prop-partner(iii): `-1` on `2→4, 2→10, 10→12, 10→13, 13→15`. -/
+def negSteps : List (Nat × Nat) := [(2, 4), (2, 10), (10, 12), (10, 13), (13, 15)]
+def eps (a b : Nat) : Int :=
+  if negSteps.any (fun p => p.1 == ex a && p.2 == ex b) then -1 else 1
+
+def anticommutes (p : Nat × Nat) : Bool :=
+  match mids p.1 p.2 with
+  | [b, b'] => eps p.1 b * eps b p.2 == -(eps p.1 b' * eps b' p.2)
+  | _ => false
+
+/-- Every diamond anticommutes with this sign choice. -/
+theorem signs_anticommute : diamonds.all anticommutes = true := by decide +kernel
+
+/-- Exponent vectors of monomials in `(ϑ, g, h, f, S)`, of degrees `1, 2, 7, 2, 2`. -/
+def deg (v : List Nat) : Nat :=
+  v.getD 0 0 + 2 * v.getD 1 0 + 7 * v.getD 2 0 + 2 * v.getD 3 0 + 2 * v.getD 4 0
+def divides (u v : List Nat) : Bool := (List.range 5).all fun k => decide (u.getD k 0 ≤ v.getD k 0)
+
+/-- Proposition v10:prop-partner(iv): the potentials of the three switch sections
+`(1, ϑ, g, ϑ²g, ϑgh, ϑ³gh, ϑ²ghf, ϑ⁴ghf)`. -/
+def switchPot : List (List Nat) :=
+  [[0, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [2, 1, 0, 0, 0],
+   [1, 1, 1, 0, 0], [3, 1, 1, 0, 0], [2, 1, 1, 1, 0], [4, 1, 1, 1, 0]]
+
+/-- Proposition v10:prop-u2(i): the potentials of the `u²` gluings
+`(1, ϑ, g, ϑ²g, ϑgh, ϑ³gh, ϑ⁴gh, ϑ⁴ghS)`. -/
+def u2Pot : List (List Nat) :=
+  [[0, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [2, 1, 0, 0, 0],
+   [1, 1, 1, 0, 0], [3, 1, 1, 0, 0], [4, 1, 1, 0, 0], [4, 1, 1, 0, 1]]
+
+/-- Both families have the right degrees and divide along every step, so their quotients are
+sections and both staircases of a diamond have the same product. -/
+theorem potentials :
+    switchPot.map deg = expo ∧ u2Pot.map deg = expo ∧
+    steps.all (fun p => divides (switchPot.getD p.1 []) (switchPot.getD p.2 [])) = true ∧
+    steps.all (fun p => divides (u2Pot.getD p.1 []) (u2Pot.getD p.2 [])) = true := by decide +kernel
+
+/-- The thirty-two threefolds: `ζ = (i^a, i^b, i^c)` with `ζ₁ζ₂ζ₃ = ±1`, that is `a + b + c` even. -/
+def threefolds : List (Nat × Nat × Nat) :=
+  (List.range 4).flatMap fun a => (List.range 4).flatMap fun b =>
+    ((List.range 4).filter fun c => (a + b + c) % 2 == 0).map fun c => (a, b, c)
+
+/-- Proposition v10:prop-u2(ii): every threefold has a coordinate `±1`, so `S` vanishes on all of them. -/
+theorem threefolds_have_pm_one :
+    threefolds.length = 32 ∧
+    threefolds.all (fun t => t.1 % 2 == 0 || t.2.1 % 2 == 0 || t.2.2 % 2 == 0) = true := by decide +kernel
+
+/-- Proposition v10:prop-symtop(i): the character multiplicities `(2,0,2,0)` of `H⁰(L²)` and `(2,2,3,2)` of
+`H⁰(L³)` on `E₀ × E₀` agree with the counts `(n^g ± 2^g)/2` and `(n^g ± 1)/2` of even and odd theta functions. -/
+theorem character_counts :
+    2 + 0 + 2 + 0 = 2 ^ 2 ∧ 2 + 2 = (2 ^ 2 + 2 ^ 2) / 2 ∧
+    2 + 2 + 3 + 2 = 3 ^ 2 ∧ 2 + 3 = (3 ^ 2 + 1) / 2 ∧ 2 + 2 = (3 ^ 2 - 1) / 2 := by decide
+
+/-- `dim HT² = dim H⁰(⋀²T) + dim H¹(T) + dim H²(O)` for an abelian variety of dimension `n`. -/
+def ht2 (n : Nat) : Nat := n * (n - 1) / 2 + n * n + n * (n - 1) / 2
+
+/-- The Bhattacharjee--Bhattacharya number: `119 = 120 - 1` on a Mumford square (the free direction is the
+Mumford curve), and `57 = 66 - 9` at `E₀⁶` (the Weil family has dimension `9`). On `A × A` the Hodge group gives
+`3` divisor classes, whose `6` products leave `8 - 6 = 2` exceptional classes in `H⁴`. -/
+theorem lock_numbers :
+    ht2 8 = 120 ∧ ht2 8 - 1 = 119 ∧ ht2 6 = 66 ∧ ht2 6 - 9 = 57 ∧ 3 * (3 + 1) / 2 = 6 ∧ 8 - 6 = 2 := by
+  decide
+
+end StackedSquares
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -5832,3 +5957,15 @@ end HodgeClosure
 #print axioms HodgeClosure.LampPowers.counts
 #print axioms HodgeClosure.LampPowers.cauchy
 #print axioms HodgeClosure.LampPowers.ks_dims
+
+-- Section 59: the stacked squares at E_0^6 and the number of the lock
+#print axioms HodgeClosure.StackedSquares.cube_shifts
+#print axioms HodgeClosure.StackedSquares.stacked_shifts
+#print axioms HodgeClosure.StackedSquares.twelve_steps
+#print axioms HodgeClosure.StackedSquares.four_diagonals
+#print axioms HodgeClosure.StackedSquares.eight_diamonds
+#print axioms HodgeClosure.StackedSquares.signs_anticommute
+#print axioms HodgeClosure.StackedSquares.potentials
+#print axioms HodgeClosure.StackedSquares.threefolds_have_pm_one
+#print axioms HodgeClosure.StackedSquares.character_counts
+#print axioms HodgeClosure.StackedSquares.lock_numbers

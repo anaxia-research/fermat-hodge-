@@ -316,3 +316,15 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.LampPowers.counts
 #print axioms HodgeClosure.LampPowers.cauchy
 #print axioms HodgeClosure.LampPowers.ks_dims
+
+-- Section 59: the stacked squares at E_0^6 and the number of the lock
+#print axioms HodgeClosure.StackedSquares.cube_shifts
+#print axioms HodgeClosure.StackedSquares.stacked_shifts
+#print axioms HodgeClosure.StackedSquares.twelve_steps
+#print axioms HodgeClosure.StackedSquares.four_diagonals
+#print axioms HodgeClosure.StackedSquares.eight_diamonds
+#print axioms HodgeClosure.StackedSquares.signs_anticommute
+#print axioms HodgeClosure.StackedSquares.potentials
+#print axioms HodgeClosure.StackedSquares.threefolds_have_pm_one
+#print axioms HodgeClosure.StackedSquares.character_counts
+#print axioms HodgeClosure.StackedSquares.lock_numbers

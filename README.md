@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-486_theorems-7c5cff" alt="Lean 4: 486 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-507_theorems-7c5cff" alt="Lean 4: 507 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -108,6 +108,7 @@ Lean 4 formalization and machine checks for the paper
 | Where the bound of (D) cannot come from (main paper Section 8.7, Propositions 8.13 and 8.14, Lemma 8.15, Corollary 8.16): transport along an isogeny of degree d multiplies the degree of a cycle by at most d, and from one point only finitely many points are reached by isogenies of bounded degree; in a family whose very general member is simple, the points where a flat Hodge class is a combination of abelian subvarieties of degree at most D lie in a proper closed subset; every Hodge class on an abelian variety isogenous to E₀^m is a combination of abelian subvarieties (C(m,k)² invariant monomials, 400 at m = 6, k = 3; the 36 hermitian forms a a* span), so at the dense Hecke orbit of E₀^{2n} in a Weil family the Weil classes are carried by abelian subvarieties, with degrees that leave every proper closed subset | Imai, Grothendieck (Hilbert schemes) | proved (Propositions 8.13, 8.14, Lemma 8.15, Corollary 8.16; Lean `Transport.inv_monomials`, `Transport.rank_one_span`, `Transport.transport_degree`, `Transport.sublattice_count`); statement (D) itself is not proved |
 | The u² gluings on the paths of type 8A (main paper Propositions 8.89–8.94, Corollary 8.95, Lemma 8.97, Propositions 8.98, 8.99, Corollary 8.100): Bhattacharjee's slot lemma; the trees of the first and third shapes (768 and 128) vanish on B₁ for every realisation; in every shape the step x₈ enters through its Künneth component of degrees (1,1,0); a tree of the second shape vanishes on B₁ unless P, Q and R have the same curve there, which removes 704 of its 768 trees, and the 64 left vanish on B₂; so every tree of the blocks (3,0,3) and (3,3,0) on these paths vanishes on every u² gluing (19 968 = 18 304 + 896 + 768 with the root p′), and the u² gluings fail the bump-nullification test on the paths of type 8A; on the split cover the node of the second shape is zero on B₁ and on B₂ (Lemma 8.97, Propositions 8.98, 8.99), so the corollary needs no numerical evaluation (Corollary 8.100), and every term along the paths of length twelve vanishes, since they have two backward steps | none | proved (Propositions 8.89–8.92, 8.98, 8.99, Corollary 8.100; the earlier evaluations of Propositions 8.93(iii) and 8.94 agree); counts and degrees in Lean `Maze.*` and `Ranks.*`; the twists k′ ∈ {16, 17}, the gluings that are not invariant under G and other orders are not reached |
 | The norm of a slice (main paper Subsection 8.13, Definition 8.40, Lemma 8.41, Corollary 8.42, Propositions 8.43, 8.44): only finitely many odd slices have norm below a given bound, so a bound on infinitely many slices is a bound on slices of arbitrarily large norm; through s₀ = (A₀, θ_h), h = (7,1,1,1,1,1), every positive integer is the norm of an odd slice (Lagrange's four-square theorem); on a slice of norm n every prime divisor whose class is not a multiple of θ_h has degree at least (n/42)∫θ_h⁶, and B_v has degree (n/6)∫θ_h⁶; along every sequence of distinct maximal special loci these degrees leave every bound | Borel–Harish-Chandra, the André–Oort theorem | proved (the norms n ≤ 200 and the degree arithmetic in Lean `SliceNorm.*`); statement (D) is not proved |
+| Bhattacharjee's [−7] graft (main paper, Bhattacharjee's poles and mesh, the lemma on the blocks of the mesh, the proposition that a gluing of the mesh is a complex, the theorem on the channels and the corollary that the first page cannot decide degree two): at every Bhattacharjee pole of the family of discriminant −7 over ℚ(i), with volume polynomial (x + 7y)(x + y)⁵ and all twists ample or antiample for u > 14v, every gluing of the mesh is a complex of sheaves, Ext(I_Z, I_Z) = (1, 3n + 3, 3n + 3, 1), the classes that carry the family are nonzero on every term, and a gluing whose differential only joins neighbouring positions leaves dim Ext² ≥ 60 > 57, so it is not a stamp; whether the channels d₃, d₄, d₅ remove the three remaining classes is open | Markman's secant sheaves, Mumford's index theorem | proved (the arithmetic in Lean `GraftSeven.*`); the channels are open |
 
 The decisive inputs named above are published theorems, cited in the paper.
 The statement (CM) on abelian varieties of CM type, announced in two unrefereed
@@ -130,14 +131,15 @@ Markman's sheaf, the mirror copy, the E₂ sheet, the stamp-jump index, the gear
 the pizza construction, the square–circle theorem, the transport of
 cycles along isogenies, the cubic loci of the [−7] family, the cyclic K3 surface,
 the counts of the lamp on all powers, the trees of the u² gluings on the paths of
-type 8A with the rank of these gluings, and the norms of the slices.
+type 8A with the rank of these gluings, the norms of the slices and Bhattacharjee's
+[−7] graft.
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 62 sections |
-| Theorems | 486 |
-| Definitions | 648 |
-| Lines | about 6,280 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 63 sections |
+| Theorems | 507 |
+| Definitions | 650 |
+| Lines | about 6,430 |
 | Theorems audited | 918 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
@@ -254,6 +256,7 @@ main theorems.
 | 60. The u² trees on the paths of type 8A | The kernels of 1 ± i on E₀[2] are {0, (1 + i)/2}, so Γ(± i) meets Γ(1) and Γ(−1) in two of their four common points; Γ(ζ)·Γ(ζ′) = \|ζ − ζ′\|²; with the homotopies 2, 3, 1 times on B₁, B₂, B₃ only the degrees (1,1,0) of x₈ reach the block (3,0,3); the census 384 + 384, 384 + 384, 64 + 64 = 1664; 18 304 + 896 + 768 = 19 968, 896 = 768 + 128, 768 = 704 + 64; the class counts 24, 12 and 8 on the cover | `Maze.kernel_in_two_torsion`, `Maze.meeting_points`, `Maze.intersections`, `Maze.step_degrees`, `Maze.census`, `Maze.tree_count`, `Maze.class_counts` |
 | 61. The norm of a slice | Every n with 1 ≤ n ≤ 200 is 1 + \|a\|² + \|b\|² with a, b ∈ ℤ[i] (explicit table), the norm of the primitive vector (0,0,0,1,a,b); the elementary divisors of θ_h (ten equal to 1, two equal to 7, e = 7, ∫θ_h⁶ = 5040); θ⁶ = 6θ₁θ₂⁵ and θ₁θ⁵ = θ₁θ₂⁵, so aθ₁ + bθ₂ has degree (a + 5b)/6; the signs, integrality and ideal steps; the constants 1/42 and 1/6 and the bound 1/(6e³) | `SliceNorm.four_square_table`, `SliceNorm.every_norm`, `SliceNorm.theta_h_data`, `SliceNorm.degree_split`, `SliceNorm.degree_ge_gap`, `SliceNorm.lower_bound`, `SliceNorm.integrality`, `SliceNorm.rate_constants`, `SliceNorm.ideal_bound` |
 | 62. The rank of the u² gluings | On the split cover Hom(L^a, P) carries 𝓛_{2k−2a} and 𝓛_{2k−2a−4}, of degrees −26, −32, −38 and −30, −36, −42 at k = −1 and negative for every −20 ≤ k ≤ −1; the slot −1 part of Hom(C_n, 𝓛_{n′}) has degree 4 > 0; the factor met by the projection has degree −1 + deg u ≤ 0; the step splits as (0,1) or (1,0); the exits are holomorphic in the slot 0 exactly for k′ ≥ 18; in the order of Proposition 8.83(iii) the eight paths of length twelve have two backward steps and the paths of type 8A one; on the grid E₀[8], Γ(± i) ∩ Γ(1) = {0, (1 + i)/2}, both on Γ(−1) | `Ranks.cover_degrees`, `Ranks.negative_for_all_twists`, `Ranks.source_cone_positive`, `Ranks.node_degrees`, `Ranks.step_splits`, `Ranks.exits_by_twist`, `Ranks.twelve_has_two_backward`, `Ranks.eight_has_one_backward`, `Ranks.gamma_i_meets_gamma_one` |
+| 63. Bhattacharjee's [−7] graft | (x + 7y)(x + y)⁵ = Σ C(6,k)(k + 1)x^{6−k}y^k and its value 256 at x = y = 1; the worst rising twist is ample for u > 14v; 3, 7 and 21 are not sums of two squares and −1 is not a square modulo 7; the plane quartic and its quotient s² = x⁴ − y⁴ (I = −12, J = 0, j = 1728, discriminant −400 of the branch quartic); Ext¹(I_Z, I_Z) = 3·5 + 3 = 18 and the isotypic parts 1 + 8 + 16 of (1 + 18t + 18t² + t³)²; the sources of the channels r ∈ {3, 4, 5} (all of 1, …, 5 in projective dimension four); dim HT² = 15 + 36 + 15 = 66, 66 − 6 = 60 > 57 = 7·9 − 6; cyclic products of total degree three and gluings across two or more positions in negative degree; 5² = 25 twisted surfaces | `GraftSeven.ext1_cover`, `GraftSeven.cover`, `GraftSeven.twist_one`, `GraftSeven.twist_two`, `GraftSeven.isotypic_sum`, `GraftSeven.volume`, `GraftSeven.volume_binom`, `GraftSeven.volume_at_one`, `GraftSeven.not_two_squares`, `GraftSeven.minus_one_nonsquare_mod7`, `GraftSeven.worst_twist`, `GraftSeven.quotient_identity`, `GraftSeven.quartic_invariants`, `GraftSeven.ramification_disc`, `GraftSeven.channels`, `GraftSeven.channels_pd4`, `GraftSeven.first_page`, `GraftSeven.ann_dim`, `GraftSeven.cyclic_degree`, `GraftSeven.negative_ext`, `GraftSeven.surfaces` (with `Graft.kunneth_square` and `Graft.graft6_matrix_test` of Section 51 for T₀₀ and the margin 131,131) |
 
 All theorem names lie in the `HodgeClosure` namespace.
 
@@ -319,6 +322,7 @@ All theorem names lie in the `HodgeClosure` namespace.
 | Deep Bhattacharjee | Bhattacharjee's slot lemma and Bhattacharjee's vanishing shapes: the first and third shapes of the u² trees vanish on B₁ for every realisation, all classes and all staircases | new mathematics, proved in the paper; not formalized in Lean (the degrees of the last step and the census: `Maze.step_degrees`, `Maze.census`) | Propositions 8.89–8.91 |
 | Deep Bhattacharjee | Bhattacharjee's second shape on the first and on the second surface, and the u² gluings on the paths of type 8A | `Maze.kernel_in_two_torsion`, `Maze.meeting_points`, `Maze.intersections`, `Maze.tree_count`, `Maze.class_counts`, `Ranks.node_degrees`, `Ranks.exits_by_twist`, `Ranks.twelve_has_two_backward`; the vanishing of the node on the split cover is new mathematics, proved in the paper; not formalized in Lean | Propositions 8.93, 8.94, 8.98, 8.99, Corollaries 8.95, 8.100 |
 | Deep Bhattacharjee | Bhattacharjee's slice norm and the divisors on a slice | `SliceNorm.every_norm`, `SliceNorm.theta_h_data`, `SliceNorm.lower_bound`, `SliceNorm.integrality`, `SliceNorm.rate_constants`, `SliceNorm.ideal_bound`; the finiteness of slices of bounded norm (Borel–Harish-Chandra) and Proposition 8.44 (André–Oort) are new mathematics, proved in the paper; not formalized in Lean | Definition 8.40, Lemma 8.41, Corollary 8.42, Propositions 8.43, 8.44 |
+| Deep Bhattacharjee | Bhattacharjee's [−7] graft: Bhattacharjee's poles and mesh at discriminant −7 over ℚ(i), and the theorem on the channels | `GraftSeven.volume`, `GraftSeven.worst_twist`, `GraftSeven.quotient_identity`, `GraftSeven.isotypic_sum`, `GraftSeven.channels`, `GraftSeven.first_page`; that a gluing of the mesh is a complex and the channels themselves are new mathematics, proved in the paper; not formalized in Lean | Bhattacharjee's poles and mesh, the theorem on the channels |
 
 ## Scope
 
@@ -335,7 +339,7 @@ enumeration are marked as such there.
 
 ```
 lean/
-  HodgeClosure.lean         the Lean file, Sections 1 to 62
+  HodgeClosure.lean         the Lean file, Sections 1 to 63
   lean-toolchain            toolchain for checking the file on its own
 julia/
   run_all.jl                runs every check program

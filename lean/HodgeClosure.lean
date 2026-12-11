@@ -125,6 +125,11 @@ by their labels in the LaTeX source.  What is checked is
              exits, two backward steps on the paths of length twelve and
              the intersection points (Lemma v10:rk-tensor, Propositions
              v10:rk-one, v10:rk-two, Corollary v10:rk-cor, Remark v10:rk-reach).
+  Section 63 Bhattacharjee's [-7] graft over Q(i): the volume polynomial
+             (x+7y)(x+y)^5, the ampleness of the twists for u > 14v, the
+             explicit pole, Ext(I_Z, I_Z) = (1, 3n+3, 3n+3, 1), the isotypic
+             parts on the cover, the channels, and the second page with at
+             least 66 - 6 = 60 > 57 classes in degree two.
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -6025,6 +6030,113 @@ theorem gamma_i_meets_gamma_one :
 
 end Ranks
 
+/-! ## Section 63. Bhattacharjee's [-7] graft: poles and mesh at discriminant -7 over Q(i)
+
+Bhattacharjee's poles and mesh, the lemma on the blocks of the mesh, the proposition that a gluing of the mesh is a
+complex, the theorem on the channels (where the discriminant -7 enters the mesh) and the corollary that the first page
+cannot decide degree two. Checked: the volume polynomial (x + 7y)(x + y)^5 and the ampleness of the twists for
+u > 14v; the classes [-1], [-3], [-7], [-21] over Q(i) and the Hilbert symbol (-1, 7)_7; the explicit pole (the plane
+quartic, its quotient s^2 = x^4 - y^4 of j-invariant 1728, the four fixed points); Ext(I_Z, I_Z) = (1, 3n+3, 3n+3, 1)
+for n = 5 and the isotypic parts of Ext(E, E) on the cover; the degrees of the channels; and the second page, which
+keeps at least 66 - 6 = 60 > 57 classes in degree two. The Kuenneth square T_00 = (1 + 6t + 6t^2 + t^3)^2 and the margin
+131131 of Table tab:graft6 are `Graft.kunneth_square` and `Graft.graft6_matrix_test` of Section 51. Nothing here
+formalises the spectral sequence, Markman's sheaf or the semiregularity square.
+-/
+
+namespace GraftSeven
+
+/-- Coefficient list of the product of two polynomials given by coefficient lists. -/
+def conv (a b : List Nat) : List Nat :=
+  (List.range (a.length + b.length - 1)).map fun k =>
+    (List.range (k + 1)).foldl (fun s i => s + a.getD i 0 * b.getD (k - i) 0) 0
+
+/-- Markman's d = 4 for Q(i): five translates, Ext^1(I_Z,I_Z) = 3*5+3 = 18; invariant part 3+3. -/
+theorem ext1_cover : 3 * 5 + 3 = 18 ∧ 3 + 3 = 6 := by decide
+
+/-- The cover: Ext(E,E) has Poincaré polynomial (1+18t+18t^2+t^3)^2. -/
+theorem cover : conv [1, 18, 18, 1] [1, 18, 18, 1] = [1, 36, 360, 650, 360, 36, 1] := by decide
+
+/-- The torsion twists: one nontrivial character, and two. -/
+theorem twist_one : conv [1, 6, 6, 1] [0, 3, 3, 0] = [0, 3, 21, 36, 21, 3, 0] := by decide
+theorem twist_two : conv [0, 3, 3, 0] [0, 3, 3, 0] = [0, 0, 9, 18, 9, 0, 0] := by decide
+
+/-- The 25 characters add up to the cover: 1 * T00 + 8 * (one) + 16 * (two). -/
+theorem isotypic_sum :
+    List.zipWith (· + ·) [1, 12, 48, 74, 48, 12, 1]
+      (List.zipWith (fun b c => 8 * b + 16 * c) [0, 3, 21, 36, 21, 3, 0] [0, 0, 9, 18, 9, 0, 0])
+      = [1, 36, 360, 650, 360, 36, 1] := by decide
+
+/-- Binomial coefficients by Pascal's rule (core Lean has no `Nat.choose`). -/
+def binom : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => binom n k + binom n (k + 1)
+
+/-- Volume polynomial (x+7y)(x+y)^5 = sum binom(6,k)(k+1) x^(6-k) y^k. -/
+theorem volume : conv [1, 7] [1, 5, 10, 10, 5, 1] = [1, 12, 45, 80, 75, 36, 7] := by decide
+theorem volume_binom :
+    [1, 12, 45, 80, 75, 36, 7] = (List.range 7).map (fun k => binom 6 k * (k + 1)) := by decide
+
+/-- The determinant identity sqrt(det_Q(x+yT)) at x = y = 1: 8 * 2^5 = 256. -/
+theorem volume_at_one : (1 + 7) * (1 + 1) ^ 5 = 256 := by decide
+
+/-- 3, 7 and 21 are not sums of two squares, so [-1], [-3], [-7], [-21] are distinct over Q(i). -/
+theorem not_two_squares :
+    ∀ a < 5, ∀ b < 5, a * a + b * b ≠ 3 ∧ a * a + b * b ≠ 7 ∧ a * a + b * b ≠ 21 := by decide
+
+/-- Hilbert symbol (-1,7)_7: -1 is not a square modulo 7. -/
+theorem minus_one_nonsquare_mod7 : ∀ x < 7, (x * x) % 7 ≠ 6 := by decide
+
+/-- Ampleness of the worst rising twist (a,b) = (1,-2) when u > 14 v. -/
+theorem worst_twist (u v : Int) (hv : 1 ≤ v) (h : 14 * v < u) : 0 < u - 14 * v ∧ 0 < u - 2 * v := by
+  omega
+
+/-- The explicit quartic: (2z^2+xy)^2 - (x^4-y^4) = 4z^4+4xyz^2+x^2y^2-x^4+y^4 on a 5x5x5 grid
+    (a polynomial identity of degree at most four in each variable). -/
+theorem quotient_identity : ∀ x : Fin 5, ∀ y : Fin 5, ∀ z : Fin 5,
+    let X : Int := x.val - 2; let Y : Int := y.val - 2; let Z : Int := z.val - 2
+    (2 * Z ^ 2 + X * Y) ^ 2 - (X ^ 4 - Y ^ 4)
+      = 4 * Z ^ 4 + 4 * X * Y * Z ^ 2 + X ^ 2 * Y ^ 2 - X ^ 4 + Y ^ 4 := by decide
+
+/-- Invariants of x^4 - y^4 (a=1,b=c=d=0,e=-1): I = -12, J = 0, so j = 1728. -/
+theorem quartic_invariants :
+    (12 * 1 * (-1) - 3 * 0 * 0 + 0 ^ 2 : Int) = -12 ∧
+    (72 * 1 * 0 * (-1) + 9 * 0 * 0 * 0 - 27 * 1 * 0 ^ 2 - 27 * (-1) * 0 ^ 2 - 2 * 0 ^ 3 : Int) = 0 := by
+  decide
+
+/-- Discriminant of -t^4 + t^2 + 1: 16 a e (c^2 - 4 a e)^2 = -400 (nonzero: four fixed points). -/
+theorem ramification_disc : (16 * (-1) * 1 * (1 ^ 2 - 4 * (-1) * 1) ^ 2 : Int) = -400 := by decide
+
+/-- Theorem v10:gr-channels(ii): with K_loc ⊆ {1,2} the sources (-r, 1+r) of the slot (0,2) have
+    1 + r ∈ {6, 5, 4}, so r ∈ {3, 4, 5}; with projective dimension four, r = 1, 2 would open. -/
+theorem channels :
+    (List.range 10).filter (fun r => decide (1 ≤ r ∧ (1 + r = 6 ∨ 1 + r = 6 - 1 ∨ 1 + r = 6 - 2)))
+      = [3, 4, 5] := by decide
+theorem channels_pd4 :
+    (List.range 10).filter (fun r => decide (1 ≤ r ∧ (1 + r = 6 ∨ 1 + r = 5 ∨ 1 + r = 4 ∨
+      1 + r = 3 ∨ 1 + r = 2))) = [1, 2, 3, 4, 5] := by decide
+
+/-- Theorem v10:gr-channels(iii): dim HT^2 = 15 + 36 + 15 = 66, at least 66 - 6 = 60 classes
+    survive the first page, r(gamma) = 7*9 - 6 = 57, excess at least 3. -/
+theorem first_page : 15 + 36 + 15 = 66 ∧ 66 - 6 = 60 ∧ 7 * 9 - 6 = 57 ∧ 60 - 57 = 3 ∧ 60 > 57 := by
+  decide
+
+/-- Ann^2(gamma) has dimension 66 - 57 = 9 and T F_1 ∩ T F_h has dimension 6. -/
+theorem ann_dim : 66 - 57 = 9 ∧ 0 + 2 * 3 = 6 := by decide
+
+/-- Proposition v10:gr-complex(iii): a cyclic product of classes of total degree one has total
+    degree k + (2 - k) + 1 = 3, never 6. -/
+theorem cyclic_degree (k : Int) : k + (2 - k) + 1 = 3 ∧ k + (2 - k) + 1 ≠ 6 := by omega
+
+/-- Proposition v10:gr-complex(i): between positions p and p + g with g ≥ 2 the gluing lives in
+    Ext^(1-g), a negative degree. -/
+theorem negative_ext (g : Int) (h : 2 ≤ g) : 1 - g < 0 := by omega
+
+/-- The twisted-surface count: 5^2 = 25 surfaces, permuted simply transitively by a group of order 25. -/
+theorem surfaces : 5 ^ 2 = 25 := by decide
+
+end GraftSeven
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -6292,3 +6404,26 @@ end HodgeClosure
 #print axioms HodgeClosure.Ranks.twelve_has_two_backward
 #print axioms HodgeClosure.Ranks.eight_has_one_backward
 #print axioms HodgeClosure.Ranks.gamma_i_meets_gamma_one
+
+-- Section 63: Bhattacharjee's [-7] graft, poles and mesh at discriminant -7 over Q(i)
+#print axioms HodgeClosure.GraftSeven.ext1_cover
+#print axioms HodgeClosure.GraftSeven.cover
+#print axioms HodgeClosure.GraftSeven.twist_one
+#print axioms HodgeClosure.GraftSeven.twist_two
+#print axioms HodgeClosure.GraftSeven.isotypic_sum
+#print axioms HodgeClosure.GraftSeven.volume
+#print axioms HodgeClosure.GraftSeven.volume_binom
+#print axioms HodgeClosure.GraftSeven.volume_at_one
+#print axioms HodgeClosure.GraftSeven.not_two_squares
+#print axioms HodgeClosure.GraftSeven.minus_one_nonsquare_mod7
+#print axioms HodgeClosure.GraftSeven.worst_twist
+#print axioms HodgeClosure.GraftSeven.quotient_identity
+#print axioms HodgeClosure.GraftSeven.quartic_invariants
+#print axioms HodgeClosure.GraftSeven.ramification_disc
+#print axioms HodgeClosure.GraftSeven.channels
+#print axioms HodgeClosure.GraftSeven.channels_pd4
+#print axioms HodgeClosure.GraftSeven.first_page
+#print axioms HodgeClosure.GraftSeven.ann_dim
+#print axioms HodgeClosure.GraftSeven.cyclic_degree
+#print axioms HodgeClosure.GraftSeven.negative_ext
+#print axioms HodgeClosure.GraftSeven.surfaces

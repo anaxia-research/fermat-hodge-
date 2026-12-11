@@ -359,3 +359,26 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Ranks.twelve_has_two_backward
 #print axioms HodgeClosure.Ranks.eight_has_one_backward
 #print axioms HodgeClosure.Ranks.gamma_i_meets_gamma_one
+
+-- Section 63: Bhattacharjee's [-7] graft, poles and mesh at discriminant -7 over Q(i)
+#print axioms HodgeClosure.GraftSeven.ext1_cover
+#print axioms HodgeClosure.GraftSeven.cover
+#print axioms HodgeClosure.GraftSeven.twist_one
+#print axioms HodgeClosure.GraftSeven.twist_two
+#print axioms HodgeClosure.GraftSeven.isotypic_sum
+#print axioms HodgeClosure.GraftSeven.volume
+#print axioms HodgeClosure.GraftSeven.volume_binom
+#print axioms HodgeClosure.GraftSeven.volume_at_one
+#print axioms HodgeClosure.GraftSeven.not_two_squares
+#print axioms HodgeClosure.GraftSeven.minus_one_nonsquare_mod7
+#print axioms HodgeClosure.GraftSeven.worst_twist
+#print axioms HodgeClosure.GraftSeven.quotient_identity
+#print axioms HodgeClosure.GraftSeven.quartic_invariants
+#print axioms HodgeClosure.GraftSeven.ramification_disc
+#print axioms HodgeClosure.GraftSeven.channels
+#print axioms HodgeClosure.GraftSeven.channels_pd4
+#print axioms HodgeClosure.GraftSeven.first_page
+#print axioms HodgeClosure.GraftSeven.ann_dim
+#print axioms HodgeClosure.GraftSeven.cyclic_degree
+#print axioms HodgeClosure.GraftSeven.negative_ext
+#print axioms HodgeClosure.GraftSeven.surfaces

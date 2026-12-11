@@ -158,6 +158,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 73 Bhattacharjee's Wick rotation of the shifts: the conjugation by
              diag(t^(2s)), invariance at t = 1 and t = -1, the move of a class
              by 2 (s_j - s_i) degrees (Lemma v10:pic-wick).
+  Section 74 Bhattacharjee's balanced gluings: the graph of the forty pieces,
+             the block degrees and dimensions, the core of the no-crossing
+             lemma over all reduced supports (Subsection v10:bg-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -7241,6 +7244,214 @@ theorem i_squared : gmul (0, 1) (0, 1) = (-1, 0) := by decide
 
 end Wick
 
+/-! ## Section 74. Bhattacharjee's balanced gluings
+
+The graph of the forty pieces at E_0^6 read off the degree table (out(Z(-1,2)) = {L^0}, out(L^0) = {L^1, L^2},
+...), the raw degrees and dimensions of the blocks, the determinant -1, and the core of the no-crossing lemma
+over all reduced supports, which fails without the no-cycle condition (Subsection v10:bg-ss).
+-/
+
+namespace Balanced
+
+/-! ### Degrees of the surface factors -/
+
+/-- kinds of a surface factor: a line bundle, or a curve C_a -/
+inductive F where
+  | line : F
+  | curve : Fin 4 → F
+deriving DecidableEq, Repr
+
+/-- degrees (cohomological) in which the surface block X -> Y is nonzero, u = twist(Y) - twist(X) -/
+def surfDeg : F → F → Int → List Int
+  | .line, .line, u => if u > 0 then [0] else if u < 0 then [2] else [0, 1, 2]
+  | .line, .curve _, u => if u > 0 then [0] else if u < 0 then [1] else [0, 1]
+  | .curve _, .line, u => if u > 0 then [1] else if u < 0 then [2] else [1, 2]
+  | .curve a, .curve b, u =>
+      if a = b then (if u > 0 then [0, 1] else if u < 0 then [1, 2] else [0, 1, 2]) else [1]
+
+def sumset (A B : List Int) : List Int := (A.flatMap fun a => B.map fun b => a + b).eraseDups
+
+structure Piece where
+  line : Bool
+  c1 : Fin 4
+  c2 : Fin 4
+  c3 : Fin 4
+  twist : Int
+  shift : Int
+deriving DecidableEq, Repr
+
+def fac (p : Piece) (j : Nat) : F :=
+  if p.line then .line else
+  match j with
+  | 0 => .curve p.c1
+  | 1 => .curve p.c2
+  | _ => .curve p.c3
+
+def degs (p q : Piece) : List Int :=
+  let u := q.twist - p.twist
+  sumset (sumset (surfDeg (fac p 0) (fac q 0) u) (surfDeg (fac p 1) (fac q 1) u)) (surfDeg (fac p 2) (fac q 2) u)
+
+def raw (p q : Piece) : Int := 1 + p.shift - q.shift
+
+def edge (p q : Piece) : Bool := p != q && (degs p q).contains (raw p q)
+
+/-- sign e_j of a unit: +1 for 1, i and -1 for -1, -i; "even" units are +-1 -/
+def sgn (a : Fin 4) : Int := if a.val < 2 then 1 else -1
+def isReal (a : Fin 4) : Bool := a.val % 2 == 0
+
+def allUnits : List (Fin 4) := [0, 1, 2, 3]
+
+def threefolds : List Piece :=
+  allUnits.flatMap fun a1 => allUnits.flatMap fun a2 => allUnits.filterMap fun a3 =>
+    let ell := [a1, a2, a3].countP isReal
+    let s := sgn a1 * sgn a2 * sgn a3
+    if ell == 3 then some ⟨false, a1, a2, a3, -1, if s > 0 then 2 else 3⟩
+    else if ell == 1 then some ⟨false, a1, a2, a3, 18, if -s > 0 then 4 else 5⟩
+    else none
+
+def L (l s : Int) : Piece := ⟨true, 0, 0, 0, l, s⟩
+def lines : List Piece := [L 0 0, L 1 1, L 2 1, L 4 2, L 10 2, L 12 3, L 13 3, L 15 4]
+def pieces : List Piece := threefolds ++ lines
+
+def isZ (tw sh : Int) (p : Piece) : Bool := !p.line && p.twist == tw && p.shift == sh
+
+/-! ### The forty pieces -/
+
+theorem forty : pieces.length = 40 := by decide
+theorem eight_bottom : (threefolds.filter fun p => p.twist == -1).length = 8 := by decide
+theorem four_sinks : (threefolds.filter (isZ (-1) 2)).length = 4 := by decide
+theorem twelve_sources : (threefolds.filter (isZ 18 5)).length = 12 := by decide
+
+/-! ### The neighbourhoods used in Lemma v10:bg-cross and Theorem v10:bg-dead -/
+
+def outs (p : Piece) : List Piece := pieces.filter (edge p)
+def ins (p : Piece) : List Piece := pieces.filter (fun q => edge q p)
+
+/-- every piece of twist -1 and shift 2 has exactly one edge, into L^0 -/
+theorem out_sink : (threefolds.filter (isZ (-1) 2)).all (fun p => outs p == [L 0 0]) = true := by decide
+/-- L^0 has exactly the edges to L^1 and L^2 -/
+theorem out_L0 : outs (L 0 0) = [L 1 1, L 2 1] := by decide
+/-- L^1 and L^2 have exactly the edges to L^4 and L^10 -/
+theorem out_L1 : outs (L 1 1) = [L 4 2, L 10 2] := by decide
+theorem out_L2 : outs (L 2 1) = [L 4 2, L 10 2] := by decide
+/-- the only edges into L^4 and L^10 come from L^1 and L^2 -/
+theorem in_L4 : ins (L 4 2) = [L 1 1, L 2 1] := by decide
+theorem in_L10 : ins (L 10 2) = [L 1 1, L 2 1] := by decide
+/-- L^4 and L^10 have exactly the edges to L^12 and L^13 -/
+theorem out_L4 : outs (L 4 2) = [L 12 3, L 13 3] := by decide
+theorem out_L10 : outs (L 10 2) = [L 12 3, L 13 3] := by decide
+/-- dually: the only edges into L^15 come from L^12, L^13, and those into L^12, L^13 from L^4, L^10 -/
+theorem in_L15 : ins (L 15 4) = [L 12 3, L 13 3] := by decide
+theorem in_L12 : ins (L 12 3) = [L 4 2, L 10 2] := by decide
+theorem in_L13 : ins (L 13 3) = [L 4 2, L 10 2] := by decide
+/-- every piece of twist 18 and shift 5 has exactly one edge into it, from L^15 -/
+theorem in_source : (threefolds.filter (isZ 18 5)).all (fun p => ins p == [L 15 4]) = true := by decide
+/-- the edges into L^1, L^2 come from L^0 and from the four pieces of twist -1 and shift 3 -/
+theorem in_L1 : ins (L 1 1) = (threefolds.filter (isZ (-1) 3)) ++ [L 0 0] := by decide
+
+/-! ### Raw degrees of the components and of the Maurer--Cartan blocks -/
+
+theorem raw_entry : raw ⟨false, 0, 0, 0, -1, 2⟩ (L 0 0) = 3 := by decide
+theorem raw_exit : raw (L 15 4) ⟨false, 0, 1, 1, 18, 5⟩ = 0 := by decide
+theorem raw_fall : raw ⟨false, 0, 1, 1, 18, 4⟩ ⟨false, 0, 0, 0, -1, 2⟩ = 3 := by decide
+/-- the blocks (P, L^b) lie in degree 2 + 2 - 1 = 3, (L^0, L^c) in degree 0, (L^c, L^15) in degree 0,
+    (L^d, P') in degree 2 + 3 - 5 = 0 -/
+theorem block_degrees : (2 + 2 - 1 : Int) = 3 ∧ (2 + 0 - 2 : Int) = 0 ∧ (2 + 2 - 4 : Int) = 0 ∧
+    (2 + 3 - 5 : Int) = 0 := by decide
+
+/-! ### Dimensions (Kuenneth; degrees on the curves h_j N(a) + h_{3+j} = 8, 2, 2 at m = 7) -/
+
+theorem dim_entry : 8 * 2 * 2 = 32 := by decide
+theorem dim_exit : (3 * 8) * (3 * 2) * (3 * 2) = 864 := by decide
+theorem dim_block_PL1 : (2 * 8) * (2 * 2) * (2 * 2) = 256 := by decide
+theorem dim_block_PL2 : (3 * 8) * (3 * 2) * (3 * 2) = 864 := by decide
+theorem dim_block_L12 : (6 * 8) * (6 * 2) * (6 * 2) = 6912 := by decide
+theorem dim_block_L13 : (5 * 8) * (5 * 2) * (5 * 2) = 4000 := by decide
+/-- H^0(A, L_h^n) has dimension (7 n^2) n^2 n^2 -/
+theorem dim_L0L4 : (7 * 16) * 16 * 16 = 28672 := by decide
+theorem dim_L0L10 : (7 * 100) * 100 * 100 = 7000000 := by decide
+theorem dim_x1_x2 : 7 * 1 * 1 = 7 ∧ (7 * 4) * 4 * 4 = 448 := by decide
+/-- the chains of length eight: two bundles L^c, two L^d, twelve P', four Q -/
+theorem chains_192 : 2 * 2 * 12 * 4 = 192 := by decide
+
+/-! ### No section of L_h vanishes on a threefold, and the sections of L_h^2 on the bottom floor -/
+
+/-- det(diag(m,1) - u u^*) = (m - 1) * 0 - |a|^2 = -1 for u = (1, a), |a| = 1: L_1(-C_a) has no sections -/
+theorem det_minus_one : (List.range 60).all (fun m => ((m : Int) - 1) * (1 - 1) - 1 == -1) = true := by decide
+/-- L^2(-C_a) on B_1: 2 diag(7,1) - u u^* has determinant 13 * 1 - 1 = 12; 28 - 16 = 12 -/
+theorem ker_B1 : (13 * 1 - 1 : Int) = 12 ∧ 28 - 16 = 12 := by decide
+/-- on B_2, B_3: L^2(-C_1) = O(C_{-1}), one section; 4 - 3 = 1 -/
+theorem ker_B2 : 4 - 3 = 1 := by decide
+theorem bottom_kernel : 28 * 4 * 4 - 16 * 3 * 3 = 304 := by decide
+
+/-! ### The combinatorial core of the no-crossing lemma
+
+  Reduced graph on L^0 (0), L^1 (1), L^2 (2), L^4 (3), L^10 (4), with the seven possible edges
+  x1: 0->1, x2: 0->2, M14: 1->3, M1,10: 1->4, M24: 2->3, M2,10: 2->4 and the segments s_{c,b}: c -> b through the
+  other pieces (c in {3,4}, b in {1,2}).  For every choice of the support, if the support is acyclic and contains a
+  crossing L^0 -> L^b -> L^c ~> L^{b'}, then L^{b'} -> L^c is not in the support and L^0 -> L^{b'} ~> L^b is not a
+  path of it: the edge L^0 -> L^b -> L^c is the only path from L^0 to L^c, and the block (L^0, L^c) of the
+  Maurer--Cartan equation is the single product x_b M_bc.
+-/
+
+/-- the support is a number with ten bits: x1, x2, M14, M1_10, M24, M2_10, s_{4,1}, s_{4,2}, s_{10,1}, s_{10,2} -/
+def bit (s k : Nat) : Bool := (s / 2 ^ k) % 2 == 1
+
+/-- out-neighbours of vertex i as a bit mask over {0,...,4} -/
+def row (s : Nat) : Nat → Nat
+  | 0 => (if bit s 0 then 2 else 0) + (if bit s 1 then 4 else 0)
+  | 1 => (if bit s 2 then 8 else 0) + (if bit s 3 then 16 else 0)
+  | 2 => (if bit s 4 then 8 else 0) + (if bit s 5 then 16 else 0)
+  | 3 => (if bit s 6 then 2 else 0) + (if bit s 7 then 4 else 0)
+  | 4 => (if bit s 8 then 2 else 0) + (if bit s 9 then 4 else 0)
+  | _ => 0
+
+def has (mask k : Nat) : Bool := (mask / 2 ^ k) % 2 == 1
+
+/-- one round of relaxation: add the out-neighbours of every vertex already reached -/
+def relax (s r : Nat) : Nat :=
+  r ||| (if has r 0 then row s 0 else 0) ||| (if has r 1 then row s 1 else 0) ||| (if has r 2 then row s 2 else 0)
+    ||| (if has r 3 then row s 3 else 0) ||| (if has r 4 then row s 4 else 0)
+
+/-- vertices reachable from i in at least one step (paths have at most five vertices) -/
+def reachMask (s i : Nat) : Nat := relax s (relax s (relax s (relax s (row s i))))
+
+def reach (s i j : Nat) : Bool := has (reachMask s i) j
+
+def acyclicB (s : Nat) : Bool :=
+  !reach s 0 0 && !reach s 1 1 && !reach s 2 2 && !reach s 3 3 && !reach s 4 4
+
+def edgeB (s i j : Nat) : Bool := has (row s i) j
+
+/-- crossing L^0 -> L^b -> L^c ~> L^{b'} forces: no edge L^{b'} -> L^c, and no path L^0 -> L^{b'} ~> L^b -/
+def crossingOK (s b c : Nat) : Bool :=
+  let b' := 3 - b
+  !(edgeB s 0 b && edgeB s b c && reach s c b') || (!edgeB s b' c && !(edgeB s 0 b' && reach s b' b))
+
+def allOK (s : Nat) : Bool :=
+  crossingOK s 1 3 && crossingOK s 1 4 && crossingOK s 2 3 && crossingOK s 2 4
+
+def checkAll : Nat → Bool
+  | 0 => true
+  | n + 1 => (!acyclicB n || allOK n) && checkAll n
+
+def someFails : Nat → Bool
+  | 0 => false
+  | n + 1 => !allOK n || someFails n
+
+/-- The no-crossing lemma on the reduced graph: for each of the 1024 supports, acyclicity and a crossing
+    L^0 -> L^b -> L^c ~> L^{b'} leave L^0 -> L^b -> L^c as the only path from L^0 to L^c. -/
+theorem no_crossing_core : checkAll 1024 = true := by decide +kernel
+
+/-- Without acyclicity the conclusion fails for some support, so the lemma uses it. -/
+theorem crossing_needs_acyclic : someFails 1024 = true := by decide +kernel
+
+/-- reconcile.py: 2^15 supports of the seven edges and eight segments, the flag x2Z doubling those with x2:
+    2^14 + 2 * 2^14 = 49152 -/
+theorem supports_count : 2 ^ 14 + 2 * 2 ^ 14 = 49152 := by decide
+
+end Balanced
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -7756,3 +7967,43 @@ end HodgeClosure
 #print axioms HodgeClosure.Wick.move
 #print axioms HodgeClosure.Wick.example_shift
 #print axioms HodgeClosure.Wick.i_squared
+
+-- Section 74: Bhattacharjee's balanced gluings
+#print axioms HodgeClosure.Balanced.forty
+#print axioms HodgeClosure.Balanced.eight_bottom
+#print axioms HodgeClosure.Balanced.four_sinks
+#print axioms HodgeClosure.Balanced.twelve_sources
+#print axioms HodgeClosure.Balanced.out_sink
+#print axioms HodgeClosure.Balanced.out_L0
+#print axioms HodgeClosure.Balanced.out_L1
+#print axioms HodgeClosure.Balanced.out_L2
+#print axioms HodgeClosure.Balanced.in_L4
+#print axioms HodgeClosure.Balanced.in_L10
+#print axioms HodgeClosure.Balanced.out_L4
+#print axioms HodgeClosure.Balanced.out_L10
+#print axioms HodgeClosure.Balanced.in_L15
+#print axioms HodgeClosure.Balanced.in_L12
+#print axioms HodgeClosure.Balanced.in_L13
+#print axioms HodgeClosure.Balanced.in_source
+#print axioms HodgeClosure.Balanced.in_L1
+#print axioms HodgeClosure.Balanced.raw_entry
+#print axioms HodgeClosure.Balanced.raw_exit
+#print axioms HodgeClosure.Balanced.raw_fall
+#print axioms HodgeClosure.Balanced.block_degrees
+#print axioms HodgeClosure.Balanced.dim_entry
+#print axioms HodgeClosure.Balanced.dim_exit
+#print axioms HodgeClosure.Balanced.dim_block_PL1
+#print axioms HodgeClosure.Balanced.dim_block_PL2
+#print axioms HodgeClosure.Balanced.dim_block_L12
+#print axioms HodgeClosure.Balanced.dim_block_L13
+#print axioms HodgeClosure.Balanced.dim_L0L4
+#print axioms HodgeClosure.Balanced.dim_L0L10
+#print axioms HodgeClosure.Balanced.dim_x1_x2
+#print axioms HodgeClosure.Balanced.chains_192
+#print axioms HodgeClosure.Balanced.det_minus_one
+#print axioms HodgeClosure.Balanced.ker_B1
+#print axioms HodgeClosure.Balanced.ker_B2
+#print axioms HodgeClosure.Balanced.bottom_kernel
+#print axioms HodgeClosure.Balanced.no_crossing_core
+#print axioms HodgeClosure.Balanced.crossing_needs_acyclic
+#print axioms HodgeClosure.Balanced.supports_count

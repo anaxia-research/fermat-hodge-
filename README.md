@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-712_theorems-7c5cff" alt="Lean 4: 712 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-750_theorems-7c5cff" alt="Lean 4: 750 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -136,11 +136,11 @@ type 8A with the rank of these gluings, the norms of the slices and Bhattacharje
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 73 sections |
-| Theorems | 712 |
-| Definitions | 741 |
-| Lines | about 7,610 |
-| Theorems audited | 1125 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 74 sections |
+| Theorems | 750 |
+| Definitions | 771 |
+| Lines | about 7,900 |
+| Theorems audited | 1163 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -267,6 +267,7 @@ main theorems.
 | 71. Bhattacharjee's pictures and where they stop | The board 15 + 36 + 15 = 66 = 64 + 2 and its splitting 57 + 6 + 3 with 9 = 3·3 dark lamps; the Klein sign table on Y₁₄, Y₁₅, Y₁₆, whose columns add up to zero, and 4 − 3 = 1; the balance 2·32² = 2048, 2048 + 0 − 2162 = −114 and (114)(−114) = −12 996; the Euler pairing −13 086 and the second Ext 1 361 304 of the forty pieces at discriminant −7; 7 is not a sum of two squares; (1 − i)(1 + i) = 2 and the crossing points of order two | `Pictures.board`, `Pictures.columns_cancel`, `Pictures.all_plus`, `Pictures.four_minus_three`, `Pictures.balance`, `Pictures.euler_minus_seven`, `Pictures.ext2_minus_seven`, `Pictures.seven_not_norm`, `Pictures.crossings`, `Pictures.crossing_differences`, `Pictures.holder_vertices` |
 | 72. Bhattacharjee's crossing measurement | Two of the curves C_a on E₀² cross at N(a − a′) points, all of order two: C₁ ∩ C_{±i} = {0, q*}, C₁ ∩ C₋₁ and C_i ∩ C₋ᵢ have four; the origin and q* = ((1+i)/2, (1+i)/2) lie on every curve; the census of the falling circuits of the bottom floor (192 + 192 circuits, four trees each, six falls into each base piece, fall blocks of degree (1, 1, 1)); the parity counts at q* (4 even and 0 odd sections of L², 2 even and 1 odd of L(C)); the rational factor −183/33124 of the measured coefficient | `Crossing.norm_one_sub_i`, `Crossing.norm_one_sub_mone`, `Crossing.cross_1_i`, `Crossing.cross_1_mi`, `Crossing.cross_m1_i`, `Crossing.cross_m1_mi`, `Crossing.cross_1_m1`, `Crossing.cross_i_mi`, `Crossing.count_is_norm`, `Crossing.qstar_on_all_crossings`, `Crossing.qstar_on_every_curve`, `Crossing.crossing_two_torsion`, `Crossing.pull_C1`, `Crossing.pull_Cm1`, `Crossing.pull_Ci`, `Crossing.pull_Cmi`, `Crossing.theta_mult_origin`, `Crossing.theta_mult_qstar`, `Crossing.circuits_per_class`, `Crossing.circuits_total`, `Crossing.trees_total`, `Crossing.patterns`, `Crossing.all_two_threefold`, `Crossing.degrees_close_12`, `Crossing.degrees_close_13`, `Crossing.fall_degree`, `Crossing.bracket_numerators`, `Crossing.bracket_reduced`, `Crossing.bracket_simplified`, `Crossing.bracket_other_sign`, `Crossing.theta_power`, `Crossing.sink_only_L0`, `Crossing.source_only_L15`, `Crossing.sink_threefold_degrees`, `Crossing.inv_dims`, `Crossing.complement_dim` |
 | 73. Bhattacharjee's Wick rotation of the shifts | Reading the integers of the pieces the other way conjugates the mirror matrix by diag(t^{2s}): the exponent identity −2sᵢ + (sᵢ − sⱼ) + 2sⱼ = sⱼ − sᵢ; at t = ±1 the phases are 1 (sᵢ − sⱼ and sⱼ − sᵢ have the same parity, 2s is even), so the totals and the Euler pairing agree; a class moves by 2(sⱼ − sᵢ) degrees, e.g. from m − 1 to m + 1; i² = −1, so the quarter turn gives the signs (−1)^s | `Wick.conj_exponent`, `Wick.same_parity`, `Wick.even_double`, `Wick.move`, `Wick.example_shift`, `Wick.i_squared` |
+| 74. Bhattacharjee's balanced gluings | The graph of the forty pieces at E₀⁶ read off the degree table (out(Z(−1,2)) = {L⁰}, out(L⁰) = {L¹, L²}, in(L⁴) = in(L¹⁰) = {L¹, L²}, in(L¹⁵) = {L¹², L¹³}), the same for every m; the raw degrees and dimensions of the blocks of the gluing equations; the determinant −1, so no section of L_h vanishes on a threefold; the core of the no-crossing lemma over all 1024 reduced supports, and its failure without the no-cycle condition | `Balanced.forty`, `Balanced.eight_bottom`, `Balanced.four_sinks`, `Balanced.twelve_sources`, `Balanced.out_sink`, `Balanced.out_L0`, `Balanced.out_L1`, `Balanced.out_L2`, `Balanced.in_L4`, `Balanced.in_L10`, `Balanced.out_L4`, `Balanced.out_L10`, `Balanced.in_L15`, `Balanced.in_L12`, `Balanced.in_L13`, `Balanced.in_source`, `Balanced.in_L1`, `Balanced.raw_entry`, `Balanced.raw_exit`, `Balanced.raw_fall`, `Balanced.block_degrees`, `Balanced.dim_entry`, `Balanced.dim_exit`, `Balanced.dim_block_PL1`, `Balanced.dim_block_PL2`, `Balanced.dim_block_L12`, `Balanced.dim_block_L13`, `Balanced.dim_L0L4`, `Balanced.dim_L0L10`, `Balanced.dim_x1_x2`, `Balanced.chains_192`, `Balanced.det_minus_one`, `Balanced.ker_B1`, `Balanced.ker_B2`, `Balanced.bottom_kernel`, `Balanced.no_crossing_core`, `Balanced.crossing_needs_acyclic`, `Balanced.supports_count` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

@@ -135,6 +135,9 @@ by their labels in the LaTeX source.  What is checked is
              of the local model of Markman's sheaf (Subsection v10:sq-ss).
   Section 65 Bhattacharjee's panel cannot be rearranged below three: the sum
              of p q is at most 6 (Proposition v10:gr-three).
+  Section 66 Bhattacharjee's lift: (-7)(-7) = 49 is a norm, so the product with
+             the Weil surface is split; the panels 120 = 104 + 6 + 10 and
+             72 = 62 + 7 + 3, the channels d4 to d7 (Subsection v10:lf-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -6287,6 +6290,128 @@ theorem merge : ∀ a b c d : Fin 4, a.val * c.val + b.val * d.val ≤ (a.val + 
 theorem lamps : 66 - 6 = 60 ∧ 60 - 57 = 3 ∧ 57 + 6 + 3 = 66 := by decide
 end PanelThree
 
+/-! ## Section 66. Bhattacharjee's lift
+
+At a pole of discriminant -7 the product with the Weil surface of discriminant -7 is a split eightfold, since
+(-7)(-7) = 49 is a norm from Q(i). The counts of the eightfold panel, 120 = 104 + 6 + 10, and of its symmetric
+part, 72 = 62 + 7 + 3, the channels d4 to d7 into the diagonal, and the margin of the matrix test at m = 7
+(Subsection v10:lf-ss).
+-/
+
+namespace Lift
+
+/-- Binomial coefficient `n choose 2` (core Lean has no `Nat.choose`). -/
+def choose2 (n : Nat) : Nat := n * (n - 1) / 2
+
+/-! ### Discriminants over `Q(i)` -/
+
+/-- `7` is not a sum of two squares, so `7` and `-7` are not norms from `Q(i)` (up to squares). -/
+theorem seven_not_norm : ∀ x y : Fin 3, x.val * x.val + y.val * y.val ≠ 7 := by decide
+
+/-- The product discriminant `(-7) * (-7) = 49 = 7^2 + 0^2` is a norm: the lift `A x S` is split. -/
+theorem lift_split : (-7 : Int) * (-7) = 7 * 7 + 0 * 0 := by decide
+
+/-- With the split sixfold polarisation the product has determinant `(-1) * (-7) = 7`, not a norm: this is the
+    family of discriminant `[7]` of the eightfold graft. -/
+theorem graft8_nonsplit : (-1 : Int) * (-7) = 7 := by decide
+
+/-- Proposition prop:ordering: `b = (-1)^n * delta` with `n = 3`, `delta = -7`. -/
+theorem b_value : (-1 : Int) ^ 3 * (-7) = 7 := by decide
+
+/-! ### Dimensions: the lock and the family -/
+
+theorem ht2_eight : choose2 16 = 120 ∧ 28 + 64 + 28 = 120 := by decide
+theorem ht2_six : choose2 12 = 66 ∧ 15 + 36 + 15 = 66 := by decide
+
+/-- The lock of the lifted graft: `r(gamma) = (4 + 3) n^2 - 2n` at `n = 4`, and `120 - 16`. -/
+theorem lock : (4 + 3) * 4 * 4 - 2 * 4 = 104 ∧ 120 - 16 = 104 ∧ (4 + 3) * 3 * 3 - 2 * 3 = 57 := by decide
+
+/-- Opposite K-types among the eight coordinates: `4 * 4` unordered pairs, one family direction each;
+    split by blocks as `3 * 3` (A), `1 * 1` (S) and `3 * 1 + 3 * 1` (mixed). -/
+theorem family_blocks : 4 * 4 = 16 ∧ 3 * 3 + 1 * 1 + (3 * 1 + 3 * 1) = 16 := by decide
+
+/-- `K`-equivariant part of `H^1(T_Z)`: `2 * 4 * 4 = 32`, and half of it keeps the polarisation. -/
+theorem equivariant_half : 2 * 4 * 4 = 32 ∧ 32 / 2 = 16 := by decide
+
+/-! ### Bhattacharjee's panel in dimension eight -/
+
+/-- The dark directions are `T F_1 ∩ T F_h`, of dimension `2 * 3` (Lemma r:lem-common(iii)). -/
+theorem dark : 2 * 3 = 6 ∧ 9 - 3 = 6 := by decide
+
+/-- Red lamps of the lift: three old ones, one surface lamp, six mixed ones; a formal gluing has
+    at least `114` second self-extensions. -/
+theorem red_split : 16 - 6 = 10 ∧ 3 + 1 + 6 = 10 ∧ 104 + 10 = 114 ∧ 104 + 6 + 10 = 120 := by decide
+
+/-- For comparison, the sixfold panel `66 = 57 + 6 + 3` and the bound `60`. -/
+theorem panel_six : 57 + 6 + 3 = 66 ∧ 57 + 3 = 60 := by decide
+
+/-- With ample curves in place of the elliptic ones the surface lamp goes dark: nine red lamps. -/
+theorem red_ample : 16 - 7 = 9 ∧ 104 + 9 = 113 := by decide
+
+/-! ### The symmetric lift (involution `1 x [-1]` on the surface) -/
+
+/-- `HT^2 = wedge^2 (U ⊕ T)` with an even part of dimension `12` and an odd part of dimension `4`:
+    even `wedge^2 12 + wedge^2 4 = 66 + 6 = 72`, odd `12 * 4 = 48`. -/
+theorem parity_split :
+    choose2 12 + choose2 4 = 72 ∧ 12 * 4 = 48 ∧ 72 + 48 = 120 := by decide
+
+/-- The even family directions are `T F_h ⊕ T F_S`; the six mixed ones are odd. -/
+theorem even_family : 9 + 1 = 10 ∧ 72 - 10 = 62 ∧ 57 + 5 = 62 ∧ 6 - 1 = 5 := by decide
+
+/-- Symmetric panel: `72 = 62 + 6 + 4` with the elliptic curves and `72 = 62 + 7 + 3` with ample curves;
+    symmetric formal gluings have `dim Ext^2_+ ≥ 66`, resp. `≥ 65`. -/
+theorem panel_symmetric :
+    62 + 6 + 4 = 72 ∧ 62 + 7 + 3 = 72 ∧ 62 + 4 = 66 ∧ 62 + 3 = 65 := by decide
+
+/-! ### Slots, channels and the square loops -/
+
+/-- Rising A-degree `a ∈ {0,1}` (projective dimension one), surface degree `b ≤ 2`; Serre duality in
+    dimension eight sends total degree `a + b` to `8 - (a + b)`. -/
+def fallingDeg (a b : Nat) : Nat := 8 - (a + b)
+
+/-- Falling blocks have total degree between `5` and `8`. -/
+theorem falling_range : ∀ a : Fin 2, ∀ b : Fin 3,
+    5 ≤ fallingDeg a.val b.val ∧ fallingDeg a.val b.val ≤ 8 := by decide
+
+/-- The square loops are dead in dimension eight: no falling block of degree four. -/
+theorem squares_dead : ∀ a : Fin 2, ∀ b : Fin 3, fallingDeg a.val b.val ≠ 4 := by decide
+
+/-- The channel `d_r` into the diagonal slot `(0,2)` needs a falling block of degree `1 + r`:
+    exactly `r ∈ {4,5,6,7}`. -/
+theorem channels : ∀ r : Fin 12,
+    (∃ a : Fin 2, ∃ b : Fin 3, fallingDeg a.val b.val = 1 + r.val) ↔
+      (r.val = 4 ∨ r.val = 5 ∨ r.val = 6 ∨ r.val = 7) := by decide
+
+/-- At the sixfold (no surface factor) only `r ∈ {4,5}`. -/
+theorem channels_six : ∀ r : Fin 12,
+    (∃ a : Fin 2, 6 - a.val = 1 + r.val) ↔ (r.val = 4 ∨ r.val = 5) := by decide
+
+/-- Main's local sheaf `Ext^1(B,B) ⊠ N_Γ` has bidegree `(1,1)`: its dual falls in degree `6`, the channel `d_5`. -/
+theorem local_sheaf_channel : fallingDeg 1 1 = 6 ∧ 6 = 1 + 5 := by decide
+
+/-- Surface-degree routing (falling surface degree `2 - b` must equal the lamp's): old lamps `(2,0)` from
+    `b = 2`, mixed `(1,1)` from `b = 1`, surface lamp `(0,2)` from `b = 0`. -/
+theorem routing :
+    (2 - 2 = 0 ∧ fallingDeg 1 2 = 5 ∧ fallingDeg 0 2 = 6) ∧
+    (2 - 1 = 1 ∧ fallingDeg 1 1 = 6 ∧ fallingDeg 0 1 = 7) ∧
+    (2 - 0 = 2 ∧ fallingDeg 1 0 = 7 ∧ fallingDeg 0 0 = 8) := by decide
+
+/-- Closed paths of `n` blocks inside one row of eight positions: `9 - n` of them; `21` rows. -/
+theorem loops_per_row : (9 - 5) * 21 = 84 ∧ (9 - 6) * 21 = 63 ∧ (9 - 7) * 21 = 42 ∧ (9 - 8) * 21 = 21 := by
+  decide
+
+/-! ### Curves on the Weil surface and the matrix test -/
+
+/-- `x + N(a) y` is proportional to `h₁ x + h₂ y` only if `h₂ = N(a) h₁`; then `h₁ h₂ = N(a) h₁^2` with
+    `N(a) = u^2 + w^2` a norm, which is never `7` (checked for small values). -/
+theorem curves_rigid : ∀ u w h : Fin 4, (u.val * u.val + w.val * w.val) * (h.val * h.val) ≠ 7 := by decide
+
+/-- The margin of the matrix test of the lift: Table tab:graft8 at `D = 1`, `m = 7`, `v = 1`. -/
+theorem margin :
+    3 * (395950935 * 1 + 548219520 * 7 + 158380374 * 7 + 158380374 + 463616974) = 17892442623 := by decide
+
+end Lift
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -6603,3 +6728,30 @@ end HodgeClosure
 #print axioms HodgeClosure.PanelThree.two_parts_eq
 #print axioms HodgeClosure.PanelThree.merge
 #print axioms HodgeClosure.PanelThree.lamps
+
+-- Section 66: Bhattacharjee's lift to split eightfolds
+#print axioms HodgeClosure.Lift.seven_not_norm
+#print axioms HodgeClosure.Lift.lift_split
+#print axioms HodgeClosure.Lift.graft8_nonsplit
+#print axioms HodgeClosure.Lift.b_value
+#print axioms HodgeClosure.Lift.ht2_eight
+#print axioms HodgeClosure.Lift.ht2_six
+#print axioms HodgeClosure.Lift.lock
+#print axioms HodgeClosure.Lift.family_blocks
+#print axioms HodgeClosure.Lift.equivariant_half
+#print axioms HodgeClosure.Lift.dark
+#print axioms HodgeClosure.Lift.red_split
+#print axioms HodgeClosure.Lift.panel_six
+#print axioms HodgeClosure.Lift.red_ample
+#print axioms HodgeClosure.Lift.parity_split
+#print axioms HodgeClosure.Lift.even_family
+#print axioms HodgeClosure.Lift.panel_symmetric
+#print axioms HodgeClosure.Lift.falling_range
+#print axioms HodgeClosure.Lift.squares_dead
+#print axioms HodgeClosure.Lift.channels
+#print axioms HodgeClosure.Lift.channels_six
+#print axioms HodgeClosure.Lift.local_sheaf_channel
+#print axioms HodgeClosure.Lift.routing
+#print axioms HodgeClosure.Lift.loops_per_row
+#print axioms HodgeClosure.Lift.curves_rigid
+#print axioms HodgeClosure.Lift.margin

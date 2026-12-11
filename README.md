@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-529_theorems-7c5cff" alt="Lean 4: 529 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-554_theorems-7c5cff" alt="Lean 4: 554 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -136,11 +136,11 @@ type 8A with the rank of these gluings, the norms of the slices and Bhattacharje
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 65 sections |
-| Theorems | 529 |
-| Definitions | 650 |
-| Lines | about 6,430 |
-| Theorems audited | 942 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 66 sections |
+| Theorems | 554 |
+| Definitions | 651 |
+| Lines | about 6,580 |
+| Theorems audited | 967 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -259,6 +259,7 @@ main theorems.
 | 63. Bhattacharjee's [−7] graft | (x + 7y)(x + y)⁵ = Σ C(6,k)(k + 1)x^{6−k}y^k and its value 256 at x = y = 1; the worst rising twist is ample for u > 14v; 3, 7 and 21 are not sums of two squares and −1 is not a square modulo 7; the plane quartic and its quotient s² = x⁴ − y⁴ (I = −12, J = 0, j = 1728, discriminant −400 of the branch quartic); Ext¹(I_Z, I_Z) = 3·5 + 3 = 18 and the isotypic parts 1 + 8 + 16 of (1 + 18t + 18t² + t³)²; the sources of the channels r ∈ {3, 4, 5} (all of 1, …, 5 in projective dimension four); dim HT² = 15 + 36 + 15 = 66, 66 − 6 = 60 > 57 = 7·9 − 6; cyclic products of total degree three and gluings across two or more positions in negative degree; 5² = 25 twisted surfaces | `GraftSeven.ext1_cover`, `GraftSeven.cover`, `GraftSeven.twist_one`, `GraftSeven.twist_two`, `GraftSeven.isotypic_sum`, `GraftSeven.volume`, `GraftSeven.volume_binom`, `GraftSeven.volume_at_one`, `GraftSeven.not_two_squares`, `GraftSeven.minus_one_nonsquare_mod7`, `GraftSeven.worst_twist`, `GraftSeven.quotient_identity`, `GraftSeven.quartic_invariants`, `GraftSeven.ramification_disc`, `GraftSeven.channels`, `GraftSeven.channels_pd4`, `GraftSeven.first_page`, `GraftSeven.ann_dim`, `GraftSeven.cyclic_degree`, `GraftSeven.negative_ext`, `GraftSeven.surfaces` (with `Graft.kunneth_square` and `Graft.graft6_matrix_test` of Section 51 for T₀₀ and the margin 131,131) |
 | 64. Bhattacharjee's square loops | With projective dimension one (Markman's sheaf, Proposition v10:sq-pd) the falling block of every square loop has an empty slot, so the channel d₃ carries nothing and only d₄ (five-block loops) and d₅ (six-block loops) enter the slot (0,2); the twists of the loops, the counts 21, 20, 19 of loops of four, five and six blocks, the shared corner; the ranks 29 + cone of the local model for r = 32 and the Hilbert function 4, 15, 36, 70, 120, 189, 280 of the cone over T_{P³}(−1) | `Squares.channels_K1`, `Squares.square_loop_slot_empty`, `Squares.channels_K2`, `Squares.d4_exact`, `Squares.d5_intermediate`, `Squares.out_of_02`, `Squares.negative_slots`, `Squares.square_twist`, `Squares.five_block_twist`, `Squares.loop_counts`, `Squares.total_degree_one`, `Squares.share_corner`, `Squares.fibre_numbers`, `Squares.curve_numbers`, `Squares.local_model_ranks`, `Squares.hQ_values`, `Squares.koszul_sums`, `Squares.homQQ` |
 | 65. Bhattacharjee's panel cannot be rearranged below three | For signatures (p, q) of at least two eigenspaces summing to (3, 3), Σ pq ≤ 6, with equality only for (1,0) + (2,3) and (0,1) + (3,2); merging eigenspaces never lowers the sum; 66 − 6 = 60 and 60 − 57 = 3 | `PanelThree.two_parts`, `PanelThree.two_parts_eq`, `PanelThree.merge`, `PanelThree.lamps` |
+| 66. Bhattacharjee's lift | 7 is not a sum of two squares, while (−7)(−7) = 49 = 7² + 0² is a norm, so the product of a pole with the Weil surface of discriminant −7 is split and the other polarisation has discriminant 7; dim HT² = 120 on the eightfold and 66 on the sixfold; the lock 104 = 120 − 16 and 57; the family directions 16 = 9 + 1 + 6; the panels 120 = 104 + 6 + 10 and, with an ample curve, 9 red; the symmetric panel 72 = 62 + 7 + 3; on an eightfold the falling blocks of the square loops vanish, and the channels into the diagonal are d₄, d₅, d₆, d₇ (d₄, d₅ on the sixfold); the margin of the matrix test at m = 7 | `Lift.seven_not_norm`, `Lift.lift_split`, `Lift.graft8_nonsplit`, `Lift.b_value`, `Lift.ht2_eight`, `Lift.ht2_six`, `Lift.lock`, `Lift.family_blocks`, `Lift.equivariant_half`, `Lift.dark`, `Lift.red_split`, `Lift.panel_six`, `Lift.red_ample`, `Lift.parity_split`, `Lift.even_family`, `Lift.panel_symmetric`, `Lift.falling_range`, `Lift.squares_dead`, `Lift.channels`, `Lift.channels_six`, `Lift.local_sheaf_channel`, `Lift.routing`, `Lift.loops_per_row`, `Lift.curves_rigid`, `Lift.margin` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

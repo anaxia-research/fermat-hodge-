@@ -408,3 +408,30 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.PanelThree.two_parts_eq
 #print axioms HodgeClosure.PanelThree.merge
 #print axioms HodgeClosure.PanelThree.lamps
+
+-- Section 66: Bhattacharjee's lift to split eightfolds
+#print axioms HodgeClosure.Lift.seven_not_norm
+#print axioms HodgeClosure.Lift.lift_split
+#print axioms HodgeClosure.Lift.graft8_nonsplit
+#print axioms HodgeClosure.Lift.b_value
+#print axioms HodgeClosure.Lift.ht2_eight
+#print axioms HodgeClosure.Lift.ht2_six
+#print axioms HodgeClosure.Lift.lock
+#print axioms HodgeClosure.Lift.family_blocks
+#print axioms HodgeClosure.Lift.equivariant_half
+#print axioms HodgeClosure.Lift.dark
+#print axioms HodgeClosure.Lift.red_split
+#print axioms HodgeClosure.Lift.panel_six
+#print axioms HodgeClosure.Lift.red_ample
+#print axioms HodgeClosure.Lift.parity_split
+#print axioms HodgeClosure.Lift.even_family
+#print axioms HodgeClosure.Lift.panel_symmetric
+#print axioms HodgeClosure.Lift.falling_range
+#print axioms HodgeClosure.Lift.squares_dead
+#print axioms HodgeClosure.Lift.channels
+#print axioms HodgeClosure.Lift.channels_six
+#print axioms HodgeClosure.Lift.local_sheaf_channel
+#print axioms HodgeClosure.Lift.routing
+#print axioms HodgeClosure.Lift.loops_per_row
+#print axioms HodgeClosure.Lift.curves_rigid
+#print axioms HodgeClosure.Lift.margin

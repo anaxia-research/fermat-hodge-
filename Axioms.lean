@@ -449,3 +449,23 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Holder.family_no_invariants
 #print axioms HodgeClosure.Holder.panel
 #print axioms HodgeClosure.Holder.kernel_dims
+
+-- Section 68: Bhattacharjee's three-point surgery
+#print axioms HodgeClosure.Points.one_point_loops
+#print axioms HodgeClosure.Points.loop_degree
+#print axioms HodgeClosure.Points.no_path_one
+#print axioms HodgeClosure.Points.no_path_two
+#print axioms HodgeClosure.Points.no_path_three
+#print axioms HodgeClosure.Points.no_path_four_general
+#print axioms HodgeClosure.Points.pair_cancels
+#print axioms HodgeClosure.Points.panel
+#print axioms HodgeClosure.Points.point_self_ext
+#print axioms HodgeClosure.Points.point_lamps
+#print axioms HodgeClosure.Points.ext_point_markman
+#print axioms HodgeClosure.Points.depth_end
+#print axioms HodgeClosure.Points.end_Q_rank
+#print axioms HodgeClosure.Points.germ_levels
+#print axioms HodgeClosure.Points.support_levels
+#print axioms HodgeClosure.Points.serre_degrees
+#print axioms HodgeClosure.Points.zigzag_six
+#print axioms HodgeClosure.Points.zigzag_five

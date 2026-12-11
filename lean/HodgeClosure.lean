@@ -140,6 +140,9 @@ by their labels in the LaTeX source.  What is checked is
              72 = 62 + 7 + 3, the channels d4 to d7 (Subsection v10:lf-ss).
   Section 67 Bhattacharjee's symmetric holder: the relations of A_4 at E_0^6,
              determinant one, HT^2 = 16 + 1 + 1 + 3 * 16 (Subsection v10:sh-ss).
+  Section 68 Bhattacharjee's three-point surgery: total degrees of the point
+             blocks, the closed paths through a point (m_6, and m_5 through
+             the kink), the lock 57, and 2 + 4 = 6 (Subsection v10:pt-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -6494,6 +6497,138 @@ theorem kernel_dims : ∀ k : Fin 4, 3 * k.val ∈ [0, 3, 6, 9] := by decide
 
 end Holder
 
+/-! ## Section 68. Bhattacharjee's three-point surgery
+
+Pairs of skyscraper sheaves at three points, glued to the mesh of discriminant -7: total degrees of the
+blocks, the closed paths through a point piece (m_6 at a general point, m_5 through the kink of the singular
+surface), the lock kept at 57, and the count 2 + 4 = 6 behind the local criterion (Subsection v10:pt-ss).
+-/
+
+namespace Points
+
+/-! ### Blocks of total degree one and the closed paths through one point piece -/
+
+/-- A block `Ext^m(X,Y)` between pieces at positions `π(X)`, `π(Y)` has total degree `m + π(Y) - π(X)`;
+    a gluing component or a falling class has total degree one. -/
+def totalDegree (m piX piY : Int) : Int := m + piY - piX
+
+/-- A closed path `P_p → ⋯ → P_{p+k} → O_x → P_p` of `k` rising homomorphisms, a leg of degree `a` into the
+    point and a leg of degree `b` out of it closes exactly when `k + (1 - a) + (1 - b) = 0`. -/
+def closes (k a b : Int) : Bool := k + (1 - a) + (1 - b) == 0
+
+/-- With `a ∈ {0, 1}` (homomorphism, or `Ext^1` on the singular surface) and `b ∈ {6, 5}` (`Ext^6`, or `Ext^5`
+    on the singular surface), the closed paths through one point piece have `k = 4, 5, 3, 4` rising steps:
+    five mesh pieces and a general point (the point takes the place of the sixth pole), and three further
+    paths through a point of the singular surface, the shortest of which is a square loop closed through
+    the point. -/
+theorem one_point_loops :
+    ∀ k : Fin 13, ∀ a : Fin 2, ∀ b : Fin 2,
+      closes k.val a.val (6 - b.val) =
+        ((k.val == 4 && a.val == 0 && b.val == 0) || (k.val == 5 && a.val == 1 && b.val == 0) ||
+         (k.val == 3 && a.val == 0 && b.val == 1) || (k.val == 4 && a.val == 1 && b.val == 1)) := by
+  decide
+
+/-- Each such path feeds the product `m_n` with `n = k + 2` blocks, and the degrees of its blocks add up to
+    `n`, so that `m_n` lands in `Ext^2` of the starting piece. -/
+theorem loop_degree (k a b : Int) (h : k + (1 - a) + (1 - b) = 0) : 0 * k + a + b + 2 - (k + 2) = 2 := by
+  omega
+
+/-! ### No path from the mesh through the points back to the mesh -/
+
+/-- One, two or three point pieces at one point, the mesh kept in the order of its positions: a path
+    `P_a → O(π₁) → ⋯ → O(π_m) → P_b` has `π₁ ≤ a + 1`, `π_{i+1} ≤ π_i + 1`, `b ≤ π_m - 4`, so `b < a`;
+    hence it cannot exist, since `P_b` would have to come after `P_a`. -/
+theorem no_path_one (a p1 b : Int) (h1 : p1 ≤ a + 1) (hb : b ≤ p1 - 4) : b < a := by omega
+theorem no_path_two (a p1 p2 b : Int) (h1 : p1 ≤ a + 1) (h2 : p2 ≤ p1 + 1) (hb : b ≤ p2 - 4) :
+    b < a := by omega
+theorem no_path_three (a p1 p2 p3 b : Int) (h1 : p1 ≤ a + 1) (h2 : p2 ≤ p1 + 1) (h3 : p3 ≤ p2 + 1)
+    (hb : b ≤ p3 - 4) : b < a := by omega
+/-- At a general point the last leg is `Ext^6`, so even four point pieces leave no path. -/
+theorem no_path_four_general (a p1 p2 p3 p4 b : Int) (h1 : p1 ≤ a + 1) (h2 : p2 ≤ p1 + 1)
+    (h3 : p3 ≤ p2 + 1) (h4 : p4 ≤ p3 + 1) (hb : b = p4 - 5) : b < a := by omega
+
+/-! ### The pair and the lock -/
+
+/-- The sign of a piece at shift `s`. -/
+def sgn (s : Nat) : Int := if s % 2 = 0 then 1 else -1
+
+/-- The two point pieces `O_x[s]` and `O_x[s+1]` of a pair have opposite signs, so the Chern character, and
+    with it the lock `r(γ) = 57`, does not change. -/
+theorem pair_cancels (s : Nat) : sgn s + sgn (s + 1) = 0 := by
+  unfold sgn
+  have h := Nat.mod_two_eq_zero_or_one s
+  rcases h with h | h
+  · have h' : (s + 1) % 2 = 1 := by omega
+    simp [h, h']
+  · have h' : (s + 1) % 2 = 0 := by omega
+    simp [h, h']
+
+/-- Bhattacharjee's panel: `66 = 15 + 36 + 15` lamps; a stamp keeps `66 - 9 = 57`; the pieces of Markman's
+    sheaf leave `66 - 6 = 60` lit; three are red. -/
+theorem panel : 15 + 36 + 15 = 66 ∧ 66 - 9 = 57 ∧ 66 - 6 = 60 ∧ 60 - 57 = 3 := by decide
+
+/-! ### Point blocks -/
+
+/-- Binomial coefficients (core Lean has no `Nat.choose`). -/
+def binom : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => binom n k + binom n (k + 1)
+
+/-- `Ext^k(O_x, O_x) = ⋀^k ℂ⁶`. -/
+theorem point_self_ext :
+    (List.range 7).map (binom 6) = [1, 6, 15, 20, 15, 6, 1] ∧
+    ((List.range 7).map (binom 6)).foldl (· + ·) 0 = 64 := by decide
+
+/-- The noncommutative lamps: `dim ⋀² ℂ⁶ = 15 = dim H⁰(⋀² T_A)`, so the evaluation map of a point is an
+    isomorphism on the noncommutative directions; the commutative directions `H^{0,2} ⊕ H¹(T_A)` have
+    dimension `15 + 36 = 51` and act by zero on a point. -/
+theorem point_lamps : binom 6 2 = 15 ∧ binom 6 2 + (15 + 36) = 66 := by decide
+
+/-- `Ext^k(O_s, B) = Tor_{6-k}(k, B)^∨`: with `Tor(k, B) = (33, 1, 0, …)` at a point of the singular surface
+    and `(32, 0, …)` at a general point. -/
+def extPointB (tor : List Nat) (k : Nat) : Nat := tor.getD (6 - k) 0
+
+theorem ext_point_markman :
+    (List.range 7).map (extPointB [33, 1, 0, 0, 0, 0, 0]) = [0, 0, 0, 0, 0, 1, 33] ∧
+    (List.range 7).map (extPointB [32, 0, 0, 0, 0, 0, 0]) = [0, 0, 0, 0, 0, 0, 32] := by decide
+
+/-- Depth of `End(B)` at a general point of the singular surface: `6 - pd` for `Q`, `Q^∨`, `End(Q)` with
+    `pd = 1, 2, 2` (local_points.py), and the minimum with the free part. -/
+theorem depth_end :
+    [1, 2, 2].map (fun pd => 6 - pd) = [5, 4, 4] ∧ min 6 (min 5 (min 4 4)) = 4 := by decide
+
+/-- The Betti numbers of `End(Q)` over the transverse slice, `1 + 20` generators, `16` relations, `4`
+    second syzygies, give its rank `9 = 3 · 3`. -/
+theorem end_Q_rank : (1 + 20 : Int) - 16 + 4 = 3 * 3 := by decide
+
+/-! ### Germs and supports -/
+
+/-- The local `Ext^4` sheaf of a gluing lives in the slots `(w, κ)` with `w + κ = 4`, `κ ∈ {0, 1}`:
+    the levels `4` and `3`. -/
+theorem germ_levels (w k : Int) (hk : k = 0 ∨ k = 1) (h : w + k = 4) :
+    (w = 4 ∧ k = 0) ∨ (w = 3 ∧ k = 1) := by omega
+
+/-- Classes of total degree two supported at a point come from local cohomology in degrees `j ∈ {5, 6}`
+    (dual to the local `Ext^1` and `Hom`), so they sit at the levels `-3` and `-4`. -/
+theorem support_levels (w j : Int) (hj : j = 5 ∨ j = 6) (h : j + w = 2) : w = -3 ∨ w = -4 := by omega
+
+/-- Serre duality pairs degree two with degree four on the sixfold. -/
+theorem serre_degrees : (2 : Nat) + 4 = 6 := by decide
+
+/-! ### The identity-glued pair -/
+
+/-- A source at position `π - 1` with its leg `Ext^6` to `P_{π-6}`, and a sink at `π` fed by `P_{π-1}`:
+    Gaussian elimination of the identity leaves a component from `P_{π-1}` to `P_{π-6}`, of degree
+    `1 - Δ = 6`, against the order of positions: the six-block loop is closed inside the gluing. -/
+theorem zigzag_six (pi : Int) : 1 - ((pi - 6) - (pi - 1)) = 6 := by omega
+
+/-- With the leg `Ext^5` (a point of the singular surface) the new component has degree `5`: the five-block
+    loop is closed. -/
+theorem zigzag_five (pi : Int) : 1 - ((pi - 5) - (pi - 1)) = 5 := by omega
+
+end Points
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -6851,3 +6986,23 @@ end HodgeClosure
 #print axioms HodgeClosure.Holder.family_no_invariants
 #print axioms HodgeClosure.Holder.panel
 #print axioms HodgeClosure.Holder.kernel_dims
+
+-- Section 68: Bhattacharjee's three-point surgery
+#print axioms HodgeClosure.Points.one_point_loops
+#print axioms HodgeClosure.Points.loop_degree
+#print axioms HodgeClosure.Points.no_path_one
+#print axioms HodgeClosure.Points.no_path_two
+#print axioms HodgeClosure.Points.no_path_three
+#print axioms HodgeClosure.Points.no_path_four_general
+#print axioms HodgeClosure.Points.pair_cancels
+#print axioms HodgeClosure.Points.panel
+#print axioms HodgeClosure.Points.point_self_ext
+#print axioms HodgeClosure.Points.point_lamps
+#print axioms HodgeClosure.Points.ext_point_markman
+#print axioms HodgeClosure.Points.depth_end
+#print axioms HodgeClosure.Points.end_Q_rank
+#print axioms HodgeClosure.Points.germ_levels
+#print axioms HodgeClosure.Points.support_levels
+#print axioms HodgeClosure.Points.serre_degrees
+#print axioms HodgeClosure.Points.zigzag_six
+#print axioms HodgeClosure.Points.zigzag_five

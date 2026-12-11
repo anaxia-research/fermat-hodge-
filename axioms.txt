@@ -1,4 +1,4 @@
-867 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+918 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -265,3 +265,38 @@
 'HodgeClosure.LampPowers.counts' does not depend on any axioms
 'HodgeClosure.LampPowers.cauchy' does not depend on any axioms
 'HodgeClosure.LampPowers.ks_dims' does not depend on any axioms
+'HodgeClosure.StackedSquares.cube_shifts' does not depend on any axioms
+'HodgeClosure.StackedSquares.stacked_shifts' does not depend on any axioms
+'HodgeClosure.StackedSquares.twelve_steps' does not depend on any axioms
+'HodgeClosure.StackedSquares.four_diagonals' does not depend on any axioms
+'HodgeClosure.StackedSquares.eight_diamonds' does not depend on any axioms
+'HodgeClosure.StackedSquares.signs_anticommute' does not depend on any axioms
+'HodgeClosure.StackedSquares.potentials' does not depend on any axioms
+'HodgeClosure.StackedSquares.threefolds_have_pm_one' does not depend on any axioms
+'HodgeClosure.StackedSquares.character_counts' does not depend on any axioms
+'HodgeClosure.StackedSquares.lock_numbers' does not depend on any axioms
+'HodgeClosure.Maze.kernel_in_two_torsion' does not depend on any axioms
+'HodgeClosure.Maze.meeting_points' does not depend on any axioms
+'HodgeClosure.Maze.intersections' does not depend on any axioms
+'HodgeClosure.Maze.step_degrees' does not depend on any axioms
+'HodgeClosure.Maze.census' does not depend on any axioms
+'HodgeClosure.Maze.tree_count' does not depend on any axioms
+'HodgeClosure.Maze.class_counts' does not depend on any axioms
+'HodgeClosure.SliceNorm.four_square_table' does not depend on any axioms
+'HodgeClosure.SliceNorm.every_norm' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.SliceNorm.theta_h_data' does not depend on any axioms
+'HodgeClosure.SliceNorm.degree_split' does not depend on any axioms
+'HodgeClosure.SliceNorm.degree_ge_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.SliceNorm.lower_bound' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.SliceNorm.integrality' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.SliceNorm.rate_constants' does not depend on any axioms
+'HodgeClosure.SliceNorm.ideal_bound' depends on axioms: [propext]
+'HodgeClosure.Ranks.cover_degrees' does not depend on any axioms
+'HodgeClosure.Ranks.negative_for_all_twists' does not depend on any axioms
+'HodgeClosure.Ranks.source_cone_positive' does not depend on any axioms
+'HodgeClosure.Ranks.node_degrees' does not depend on any axioms
+'HodgeClosure.Ranks.step_splits' does not depend on any axioms
+'HodgeClosure.Ranks.exits_by_twist' does not depend on any axioms
+'HodgeClosure.Ranks.twelve_has_two_backward' does not depend on any axioms
+'HodgeClosure.Ranks.eight_has_one_backward' does not depend on any axioms
+'HodgeClosure.Ranks.gamma_i_meets_gamma_one' does not depend on any axioms

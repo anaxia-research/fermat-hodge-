@@ -138,7 +138,7 @@ type 8A with the rank of these gluings, and the norms of the slices.
 | Theorems | 486 |
 | Definitions | 648 |
 | Lines | about 6,280 |
-| Theorems audited | 867 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 918 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |

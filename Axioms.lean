@@ -328,3 +328,23 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.StackedSquares.threefolds_have_pm_one
 #print axioms HodgeClosure.StackedSquares.character_counts
 #print axioms HodgeClosure.StackedSquares.lock_numbers
+
+-- Section 60: the u^2 trees on the paths of type 8A
+#print axioms HodgeClosure.Maze.kernel_in_two_torsion
+#print axioms HodgeClosure.Maze.meeting_points
+#print axioms HodgeClosure.Maze.intersections
+#print axioms HodgeClosure.Maze.step_degrees
+#print axioms HodgeClosure.Maze.census
+#print axioms HodgeClosure.Maze.tree_count
+#print axioms HodgeClosure.Maze.class_counts
+
+-- Section 61: the norm of a slice and the divisors on it
+#print axioms HodgeClosure.SliceNorm.four_square_table
+#print axioms HodgeClosure.SliceNorm.every_norm
+#print axioms HodgeClosure.SliceNorm.theta_h_data
+#print axioms HodgeClosure.SliceNorm.degree_split
+#print axioms HodgeClosure.SliceNorm.degree_ge_gap
+#print axioms HodgeClosure.SliceNorm.lower_bound
+#print axioms HodgeClosure.SliceNorm.integrality
+#print axioms HodgeClosure.SliceNorm.rate_constants
+#print axioms HodgeClosure.SliceNorm.ideal_bound

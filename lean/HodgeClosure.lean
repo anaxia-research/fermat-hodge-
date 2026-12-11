@@ -111,9 +111,18 @@ by their labels in the LaTeX source.  What is checked is
              switch and u^2 potentials, the thirty-two threefolds, the theta
              characters, and the numbers 57 = 66 - 9 and 119 = 120 - 1 of the
              lock (Propositions v10:prop-cube to v10:prop-u2).
+  Section 60 the u^2 trees on the paths of type 8A: the meeting points
+             of the curves Gamma(+-i) with Gamma(+-1), the degrees of the
+             last step, the census 1664 = 768 + 768 + 128 and the counts
+             19968 = 18304 + 896 + 768, 768 = 704 + 64 (Propositions
+             v10:mt-pattern to v10:prop-mazetwo, Corollary v10:cor-maze).
+  Section 61 the norm of a slice: every n <= 200 is 1 + |a|^2 + |b|^2 with
+             a, b Gaussian integers, the data of theta_h, and the degree
+             bounds 1/42 and 1/6 on a slice (Corollary v10:sl-cor-norm,
+             Proposition v10:sl-prop-rate).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
-Sections 6, 9, 17, 21 and 59 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
+Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
 and integers and the omega tactic; `native_decide` is not
 used.  The block at the end prints the axioms of each one.
 -/
@@ -5733,6 +5742,161 @@ theorem lock_numbers :
 
 end StackedSquares
 
+/-! ## Section 60. The u^2 trees on the paths of type 8A
+
+Propositions v10:mt-pattern, v10:mt-shapes, v10:prop-mazeone, v10:prop-mazetwo and Corollary v10:cor-maze of
+the paper. A Gaussian integer `a + b i` is the pair `(a, b)`, and a point `z = (a + b i)/2` of `E₀[2]` is the pair
+`(a, b)` with `a, b ∈ {0, 1}`. What is checked: the points where the curves `Γ(± i)` meet `Γ(1)` and `Γ(-1)`, the
+intersection numbers, the degrees of the last step, the census of the trees and the class counts on the cover. The
+evaluation of the surface factors is numerical and is not formalised.
+-/
+
+namespace Maze
+
+/-- Products and norms in `Z[i]` on pairs. -/
+def gmul (p q : Int × Int) : Int × Int := (p.1 * q.1 - p.2 * q.2, p.1 * q.2 + p.2 * q.1)
+def gnorm (p : Int × Int) : Int := p.1 * p.1 + p.2 * p.2
+
+/-- `(1 - i)(1 + i) = 2`, so a point killed by `1 + i` or by `1 - i` is killed by `2`. -/
+theorem kernel_in_two_torsion : gmul (1, -1) (1, 1) = (2, 0) ∧ gnorm (1, 1) = 2 ∧ gnorm (1, -1) = 2 := by decide
+
+/-- For `z = (a + b i)/2`, `(1 + i) z = ((a - b) + (a + b) i)/2` and `(1 - i) z = ((a + b) + (b - a) i)/2`; each is
+zero in `E₀` exactly when both coordinates are even. -/
+def killedPlus (a b : Nat) : Bool := (a + 2 - b) % 2 == 0 && (a + b) % 2 == 0
+def killedMinus (a b : Nat) : Bool := (a + b) % 2 == 0 && (b + 2 - a) % 2 == 0
+
+def pointsOfOrderTwo : List (Nat × Nat) := [(0, 0), (0, 1), (1, 0), (1, 1)]
+
+/-- Proposition v10:prop-mazeone(ii): `Γ(1)` and `Γ(-1)` meet in the four points `(z, z)` with `2z = 0`, and
+`Γ(± i)` meets them where `(1 ± i) z = 0`, in the two points `0` and `h = (1 + i)/2`. -/
+theorem meeting_points :
+    pointsOfOrderTwo.length = 4 ∧
+    pointsOfOrderTwo.filter (fun p => killedPlus p.1 p.2) = [(0, 0), (1, 1)] ∧
+    pointsOfOrderTwo.filter (fun p => killedMinus p.1 p.2) = [(0, 0), (1, 1)] := by decide
+
+/-- `Γ(ζ) · Γ(ζ') = |ζ - ζ'|²`: `Γ(1) · Γ(-1) = 4` and `Γ(± i) · Γ(± 1) = 2`, so `Γ(± i)` meets `Γ_Q` in two points. -/
+theorem intersections :
+    gnorm (1 - (-1), 0) = 4 ∧ gnorm (0 - 1, 1) = 2 ∧ gnorm (0 - (-1), 1) = 2 ∧ gnorm (0 - 1, -1) = 2 ∧
+    gnorm (0 - (-1), -1) = 2 := by decide
+
+/-- Proposition v10:mt-pattern: with `h₁, h₂, h₃` occurring `2, 3, 1` times, the root has degrees
+`(1 + 0 + 1 + δ₁ - 2, 1 + 0 + 1 + δ₂ - 3, 1 + 0 + 1 + δ₃ - 1)`; the block `(3,0,3)` reads `(1, 0, 1)`, and among
+the degrees `δ_c ∈ {0, 1, 2}` of `x₈` only `(1, 1, 0)` gives it. -/
+def rootDeg (d : Nat × Nat × Nat) : Int × Int × Int :=
+  ((1 + 0 + 1 + d.1 : Int) - 2, (1 + 0 + 1 + d.2.1 : Int) - 3, (1 + 0 + 1 + d.2.2 : Int) - 1)
+
+theorem step_degrees :
+    ((List.range 3).flatMap fun a => (List.range 3).flatMap fun b =>
+      ((List.range 3).filter fun c => rootDeg (a, b, c) == (1, 0, 1)).map fun c => (a, b, c)) = [(1, 1, 0)] := by
+  decide
+
+/-- Proposition v10:mt-pattern: the census `384 + 384`, `384 + 384` and `64 + 64` of the three shapes, according as
+`Q` differs from `P` on `B₁` or on `B₂`, adds up to the `1 664` trees left by Proposition v10:prop-u2kill. -/
+theorem census :
+    (384 + 384) + (384 + 384) + (64 + 64) = 1664 ∧ 768 + 768 + 128 = 1664 ∧ 19968 - 18304 = 1664 := by decide
+
+/-- Corollary v10:cor-maze: `18 304 + 896 + 768 = 19 968` trees of the block `(3,0,3)` with the root `p'`, with
+`896 = 768 + 128` of the first and third shapes (Proposition v10:mt-shapes); of the `768` of the second shape `704`
+vanish on `B₁` and `64` are left (Proposition v10:prop-mazeone), which vanish on `B₂` (Proposition v10:prop-mazetwo). -/
+theorem tree_count :
+    18304 + 896 + 768 = 19968 ∧ 768 + 128 = 896 ∧ 704 + 64 = 768 := by decide
+
+/-- Proposition v10:prop-mazetwo: on the fourfold cover the counts are four times those on `B`: exit classes
+`4 · (9 - 3) = 24` with `4 · 3 = 12` sections vanishing on `Γ_R`, and `4 · 2 = 8` fall classes, one on `B` for each of
+the two points of `Γ_R ∩ Γ_Q`. -/
+theorem class_counts : 4 * (9 - 3) = 24 ∧ 4 * 3 = 12 ∧ 4 * 9 = 36 ∧ 4 * 2 = 8 := by decide
+
+end Maze
+
+/-! ## Section 61. The norm of a slice and the divisors on it
+
+Subsection v10:sl-ss of the paper: Corollary v10:sl-cor-norm and Proposition v10:sl-prop-rate for the family
+`D_h`, `h = (7,1,1,1,1,1)`, over `K = Q(i)`. The paper uses Lagrange's four-square theorem to write
+`n - 1 = |a|² + |b|²` with `a, b ∈ Z[i]`, so that `v = (0,0,0,1,a,b)` is a primitive vector of norm `n`; here this is
+checked for every `n ≤ 200` from an explicit table. The degree bounds `1/42` and `1/6` are checked as inequalities
+between integers after clearing denominators.
+-/
+
+namespace SliceNorm
+
+/-- For each `m < 200` a quadruple `(a₁, a₂, b₁, b₂)` with `a₁² + a₂² + b₁² + b₂² = m`: `a = a₁ + a₂ i`, `b = b₁ + b₂ i`. -/
+def fourSquares : List (Nat × Nat × Nat × Nat) := [(0, 0, 0, 0), (0, 0, 1, 0), (0, 0, 1, 1), (1, 0, 1, 1), (0, 0, 2, 0), (0, 0, 2, 1), (1, 0, 2, 1), (1, 1, 2, 1), (0, 0, 2, 2), (0, 0, 3, 0), (0, 0, 3, 1), (1, 0, 3, 1), (1, 1, 3, 1), (0, 0, 3, 2), (1, 0, 3, 2), (1, 1, 3, 2), (0, 0, 4, 0), (0, 0, 4, 1), (0, 0, 3, 3), (1, 0, 3, 3), (0, 0, 4, 2), (1, 0, 4, 2), (1, 1, 4, 2), (2, 1, 3, 3), (2, 0, 4, 2), (0, 0, 4, 3), (0, 0, 5, 1), (1, 0, 5, 1), (1, 1, 5, 1), (0, 0, 5, 2), (1, 0, 5, 2), (1, 1, 5, 2), (0, 0, 4, 4), (1, 0, 4, 4), (0, 0, 5, 3), (1, 0, 5, 3), (0, 0, 6, 0), (0, 0, 6, 1), (1, 0, 6, 1), (1, 1, 6, 1), (0, 0, 6, 2), (0, 0, 5, 4), (1, 0, 5, 4), (1, 1, 5, 4), (2, 0, 6, 2), (0, 0, 6, 3), (1, 0, 6, 3), (1, 1, 6, 3), (2, 2, 6, 2), (0, 0, 7, 0), (0, 0, 5, 5), (1, 0, 5, 5), (0, 0, 6, 4), (0, 0, 7, 2), (1, 0, 7, 2), (1, 1, 7, 2), (2, 0, 6, 4), (2, 0, 7, 2), (0, 0, 7, 3), (1, 0, 7, 3), (1, 1, 7, 3), (0, 0, 6, 5), (1, 0, 6, 5), (1, 1, 6, 5), (0, 0, 8, 0), (0, 0, 7, 4), (1, 0, 7, 4), (1, 1, 7, 4), (0, 0, 8, 2), (1, 0, 8, 2), (1, 1, 8, 2), (3, 1, 6, 5), (0, 0, 6, 6), (0, 0, 8, 3), (0, 0, 7, 5), (1, 0, 7, 5), (1, 1, 7, 5), (2, 0, 8, 3), (2, 0, 7, 5), (2, 1, 7, 5), (0, 0, 8, 4), (0, 0, 9, 0), (0, 0, 9, 1), (1, 0, 9, 1), (1, 1, 9, 1), (0, 0, 7, 6), (1, 0, 7, 6), (1, 1, 7, 6), (2, 2, 8, 4), (0, 0, 8, 5), (0, 0, 9, 3), (1, 0, 9, 3), (1, 1, 9, 3), (2, 0, 8, 5), (2, 0, 9, 3), (2, 1, 9, 3), (4, 0, 8, 4), (0, 0, 9, 4), (0, 0, 7, 7), (1, 0, 7, 7), (0, 0, 8, 6), (0, 0, 10, 1), (1, 0, 10, 1), (1, 1, 10, 1), (0, 0, 10, 2), (1, 0, 10, 2), (0, 0, 9, 5), (1, 0, 9, 5), (1, 1, 9, 5), (0, 0, 10, 3), (1, 0, 10, 3), (1, 1, 10, 3), (2, 2, 10, 2), (0, 0, 8, 7), (1, 0, 8, 7), (1, 1, 8, 7), (0, 0, 10, 4), (0, 0, 9, 6), (1, 0, 9, 6), (1, 1, 9, 6), (2, 0, 10, 4), (0, 0, 11, 0), (0, 0, 11, 1), (1, 0, 11, 1), (1, 1, 11, 1), (0, 0, 10, 5), (1, 0, 10, 5), (1, 1, 10, 5), (0, 0, 8, 8), (1, 0, 8, 8), (0, 0, 9, 7), (1, 0, 9, 7), (1, 1, 9, 7), (2, 1, 8, 8), (2, 0, 9, 7), (2, 1, 9, 7), (0, 0, 10, 6), (0, 0, 11, 4), (1, 0, 11, 4), (1, 1, 11, 4), (2, 0, 10, 6), (2, 0, 11, 4), (2, 1, 11, 4), (3, 2, 9, 7), (0, 0, 12, 0), (0, 0, 9, 8), (0, 0, 11, 5), (1, 0, 11, 5), (0, 0, 12, 2), (0, 0, 10, 7), (1, 0, 10, 7), (1, 1, 10, 7), (2, 0, 12, 2), (0, 0, 12, 3), (1, 0, 12, 3), (1, 1, 12, 3), (2, 2, 12, 2), (0, 0, 11, 6), (1, 0, 11, 6), (1, 1, 11, 6), (0, 0, 12, 4), (1, 0, 12, 4), (0, 0, 9, 9), (1, 0, 9, 9), (0, 0, 10, 8), (1, 0, 10, 8), (1, 1, 10, 8), (2, 1, 9, 9), (2, 0, 10, 8), (0, 0, 12, 5), (0, 0, 11, 7), (1, 0, 11, 7), (1, 1, 11, 7), (0, 0, 13, 2), (1, 0, 13, 2), (1, 1, 13, 2), (4, 0, 12, 4), (2, 0, 13, 2), (0, 0, 13, 3), (1, 0, 13, 3), (0, 0, 12, 6), (0, 0, 10, 9), (1, 0, 10, 9), (1, 1, 10, 9), (2, 0, 12, 6), (0, 0, 11, 8), (1, 0, 11, 8), (1, 1, 11, 8), (2, 2, 12, 6), (2, 0, 11, 8), (2, 1, 11, 8), (3, 1, 10, 9), (4, 4, 12, 4), (0, 0, 12, 7), (0, 0, 13, 5), (1, 0, 13, 5), (0, 0, 14, 0), (0, 0, 14, 1), (1, 0, 14, 1), (1, 1, 14, 1)]
+
+def wit (m : Nat) : Nat × Nat × Nat × Nat := fourSquares.getD m (0, 0, 0, 0)
+def sqSum (w : Nat × Nat × Nat × Nat) : Nat := w.1 ^ 2 + w.2.1 ^ 2 + w.2.2.1 ^ 2 + w.2.2.2 ^ 2
+
+/-- The table is correct: `|a|² + |b|² = m` for every `m < 200`. -/
+theorem four_square_table : fourSquares.length = 200 ∧ ∀ m, m < 200 → sqSum (wit m) = m := by decide +kernel
+
+/-- Corollary v10:sl-cor-norm for `n ≤ 200`: every `n` with `1 ≤ n ≤ 200` is `|1|² + |a|² + |b|²` with `a, b ∈ Z[i]`, the
+norm `|v₄|² + |v₅|² + |v₆|²` of the primitive vector `v = (0,0,0,1,a,b)` of `V₋`. -/
+theorem every_norm (n : Nat) (h1 : 1 ≤ n) (h2 : n ≤ 200) :
+    ∃ a₁ a₂ b₁ b₂ : Nat, 1 + (a₁ ^ 2 + a₂ ^ 2) + (b₁ ^ 2 + b₂ ^ 2) = n := by
+  have h := four_square_table.2 (n - 1) (by omega)
+  refine ⟨(wit (n - 1)).1, (wit (n - 1)).2.1, (wit (n - 1)).2.2.1, (wit (n - 1)).2.2.2, ?_⟩
+  unfold sqSum at h
+  omega
+
+/-- For `h = (7,1,1,1,1,1)` and `H = diag(h₁, h₂, h₃, -h₄, -h₅, -h₆)`, the weights on `V₋` are `1`, so
+`|H(v, v)| = |v₄|² + |v₅|² + |v₆|²` there. The form `θ_h = Σ h_j p_j^* θ₀` on `Z[i]⁶ = Z¹²` has the elementary divisors
+`h_j`, each twice: ten equal to `1` and two equal to `7`, so `e = 7`, `Pf(θ_h) = 7` and `∫ θ_h⁶ = 6! · 7 = 5040`. -/
+def h : List Nat := [7, 1, 1, 1, 1, 1]
+def elemDivisors : List Nat := h.flatMap fun x => [x, x]
+
+theorem theta_h_data :
+    h.drop 3 = [1, 1, 1] ∧ (elemDivisors.filter (· == 1)).length = 10 ∧ (elemDivisors.filter (· == 7)).length = 2 ∧
+    elemDivisors.foldl max 0 = 7 ∧ h.foldl (· * ·) 1 = 7 ∧ 720 * 7 = 5040 := by decide
+
+/-- With `θ = θ₁ + θ₂`, `θ₁² = 0` and `θ₂⁶ = 0`, only one term of each binomial expansion survives:
+`θ⁶ = C(6,1) θ₁θ₂⁵ = 6 θ₁θ₂⁵` and `θ₁θ⁵ = C(5,0) θ₁θ₂⁵`. So `∫ θ₁θ⁵ = (1/6) ∫ θ⁶`, `∫ θ₂θ⁵ = (5/6) ∫ θ⁶`, and a divisor of
+class `aθ₁ + bθ₂` has degree `(a + 5b)/6 · ∫ θ⁶`. -/
+def binom : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => binom n k + binom n (k + 1)
+
+theorem degree_split : binom 6 1 = 6 ∧ binom 5 0 = 1 ∧ 6 - 1 = 5 := by decide
+
+/-- The signs step of Proposition v10:sl-prop-rate: for `a, b ≥ 0` the degree `(a + 5b)/6` is at least `|a - b|/6`
+(here for integers, after scaling the classes by a common denominator). -/
+theorem degree_ge_gap (a b : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) : a - b ≤ a + 5 * b ∧ b - a ≤ a + 5 * b := by
+  omega
+
+/-- The lower bound of Proposition v10:sl-prop-rate for `D_h`: if `a, b ≥ 0` and `|a - b| ≥ n/(e N(g_v))` with `e = 7` and
+`N(g_v) = 1`, then the degree `(a + 5b)/6` is at least `n/42`. In integers: `7 |a - b| ≥ n` gives `42 (a + 5b) ≥ 6 n`. -/
+theorem lower_bound (a b n : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : n ≤ 7 * (a - b) ∨ n ≤ 7 * (b - a)) :
+    6 * n ≤ 42 * (a + 5 * b) := by
+  omega
+
+/-- The integrality step: if `(a - b) N(g)/n` lies in `(1/e) Z` and `a ≠ b`, then `|a - b| ≥ n/(e N(g))`. In integers:
+`e N (a - b) = k n` with `k ≠ 0` and `n > 0` gives `e N |a - b| ≥ n`. -/
+theorem integrality (d k n : Int) (hn : 0 < n) (hk : k ≠ 0) (h : d = k * n) : n ≤ d ∨ n ≤ -d := by
+  rcases Int.lt_or_gt_of_ne hk with hk | hk
+  · right
+    have : k * n ≤ -1 * n := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+    omega
+  · left
+    have : 1 * n ≤ k * n := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+    omega
+
+/-- The upper bound: `∫_{B_v} θ⁵ = 5! · n Pf(θ)/N(g_v)` and `∫_A θ⁶ = 6! · Pf(θ)`, so the ratio is `n/(6 N(g_v))`
+(`5! · 6 = 6!`). For `D_h` the two constants are `1/(6 e N) = 1/42` and `1/(6 N) = 1/6`, and `B_v` comes within the
+factor `7` of the lower bound. -/
+theorem rate_constants : 120 * 6 = 720 ∧ 6 * 7 * 1 = 42 ∧ 6 * 1 = 6 ∧ 1 * 42 = 7 * 6 ∧ 6 < 42 := by decide
+
+/-- `N(g_v)` divides `e²`, so `1/(6 e N(g_v)) ≥ 1/(6 e³)`: in integers `6 e N ≤ 6 e³`, which gives the bound
+`ν(Z_v) ≥ c(Z_v) ∫ θ⁶/(6 e³)` for every slice. -/
+theorem ideal_bound (e N : Nat) (hd : N ∣ e ^ 2) : 6 * e * N ≤ 6 * e ^ 3 := by
+  rcases Nat.eq_zero_or_pos e with h0 | h0
+  · subst h0; simp
+  · have hle : N ≤ e ^ 2 := Nat.le_of_dvd (Nat.pow_pos h0) hd
+    have : e * N ≤ e * e ^ 2 := Nat.mul_le_mul_left e hle
+    have h3 : e ^ 3 = e * e ^ 2 := by rw [Nat.pow_succ, Nat.mul_comm]
+    rw [h3, Nat.mul_assoc]
+    exact Nat.mul_le_mul_left 6 this
+
+end SliceNorm
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -5969,3 +6133,23 @@ end HodgeClosure
 #print axioms HodgeClosure.StackedSquares.threefolds_have_pm_one
 #print axioms HodgeClosure.StackedSquares.character_counts
 #print axioms HodgeClosure.StackedSquares.lock_numbers
+
+-- Section 60: the u^2 trees on the paths of type 8A
+#print axioms HodgeClosure.Maze.kernel_in_two_torsion
+#print axioms HodgeClosure.Maze.meeting_points
+#print axioms HodgeClosure.Maze.intersections
+#print axioms HodgeClosure.Maze.step_degrees
+#print axioms HodgeClosure.Maze.census
+#print axioms HodgeClosure.Maze.tree_count
+#print axioms HodgeClosure.Maze.class_counts
+
+-- Section 61: the norm of a slice and the divisors on it
+#print axioms HodgeClosure.SliceNorm.four_square_table
+#print axioms HodgeClosure.SliceNorm.every_norm
+#print axioms HodgeClosure.SliceNorm.theta_h_data
+#print axioms HodgeClosure.SliceNorm.degree_split
+#print axioms HodgeClosure.SliceNorm.degree_ge_gap
+#print axioms HodgeClosure.SliceNorm.lower_bound
+#print axioms HodgeClosure.SliceNorm.integrality
+#print axioms HodgeClosure.SliceNorm.rate_constants
+#print axioms HodgeClosure.SliceNorm.ideal_bound

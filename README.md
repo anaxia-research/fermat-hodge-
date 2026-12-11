@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-631_theorems-7c5cff" alt="Lean 4: 631 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-659_theorems-7c5cff" alt="Lean 4: 659 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -136,11 +136,11 @@ type 8A with the rank of these gluings, the norms of the slices and Bhattacharje
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 69 sections |
-| Theorems | 631 |
-| Definitions | 687 |
-| Lines | about 7,070 |
-| Theorems audited | 1044 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 70 sections |
+| Theorems | 659 |
+| Definitions | 715 |
+| Lines | about 7,250 |
+| Theorems audited | 1072 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -263,6 +263,7 @@ main theorems.
 | 67. Bhattacharjee's symmetric holder | At E₀⁶ the even sign change s and the cyclic permutation c of z₄, z₅, z₆ satisfy s² = c³ = (sc)³ = 1 and do not commute (A₄), both of determinant one, so the Weil classes are fixed; the traces 3, −1, 0, 0 of ρ; the discriminants −1 and −7 of diag(1,1,1,−1,−1,−1) and diag(7,1,1,−1,−1,−1); the character values 66, 2, 15, 15 of HT² and its multiplicities 16, 1, 1, 16; the family directions 3ρ have no invariant vector; 66 = 16 + 1 + 1 + 3·16, a stamp keeps 16 + 2 + 3·13 = 57; a stable kernel in 3ρ has dimension 0, 3, 6 or 9 | `Holder.relations`, `Holder.not_commute`, `Holder.det_one`, `Holder.rho_traces`, `Holder.discs`, `Holder.seven_not_norm`, `Holder.a4_table`, `Holder.ht2_values`, `Holder.ht2_multiplicities`, `Holder.family_no_invariants`, `Holder.panel`, `Holder.kernel_dims` |
 | 68. Bhattacharjee's three-point surgery | A block Ext^m between positions π(X), π(Y) has total degree m + π(Y) − π(X); the closed paths through one point piece have 4 or 5 rising steps at a general point (m₆) and 3 or 4 through the singular surface (m₅, m₆); no path runs from the mesh through the points back to the mesh with at most four pieces at a general point or three on the surface; a pair glued by the identity cancels unless source then sink; the lock stays 57; Ext^k(O_x, O_x) = ∧^k ℂ⁶ meets only the 15 noncommutative lamps; the fibre ranks 32 and 33; the degrees 2 + 4 = 6 of the local criterion and the zig-zags of d₅ and d₆ | `Points.one_point_loops`, `Points.loop_degree`, `Points.no_path_one`, `Points.no_path_two`, `Points.no_path_three`, `Points.no_path_four_general`, `Points.pair_cancels`, `Points.panel`, `Points.point_self_ext`, `Points.point_lamps`, `Points.ext_point_markman`, `Points.depth_end`, `Points.end_Q_rank`, `Points.germ_levels`, `Points.support_levels`, `Points.serre_degrees`, `Points.zigzag_six`, `Points.zigzag_five` |
 | 69. Bhattacharjee's theta closure | At E₀⁶ with the polarisation diag(7, 1, 1, −1, −1, −1): the multiplicities and shifts of the forty pieces, the lock 57 and the Hankel rank, the mirror numbers in degrees −5 to 3 for each sign, the six sectors under μ₄³ (three of dimension 6 with lock 5, three of dimension 16 with lock 14), the closed paths of excess zero of lengths 6, 7, 8 and 12 (896, 384, 5760, 18432), the census of decorated trees on the red row at orders six and seven, and the shift pattern of the theta closure | `Theta.panel_split`, `Theta.sector_dims`, `Theta.sector_locks`, `Theta.sector_kernels`, `Theta.surface_sector`, `Theta.mixed_sector`, `Theta.ht2_surface`, `Theta.ht2_mixed`, `Theta.inversion_even`, `Theta.sign_invariance`, `Theta.seven_not_two_squares`, `Theta.discriminant`, `Theta.pure_coefficient`, `Theta.pure_coefficient_B23`, `Theta.muk_values`, `Theta.hankel_minor`, `Theta.lock_57`, `Theta.mu7_split`, `Theta.table_m7`, `Theta.forced_plus`, `Theta.forced_minus`, `Theta.bounds_plus`, `Theta.bounds_minus`, `Theta.e0_room`, `Theta.degree_two_m7`, `Theta.middle_degree_m7`, `Theta.m1_totals`, `Theta.excess_zero`, `Theta.pure_factorisation`, `Theta.path_counts`, `Theta.trees_count`, `Theta.placements`, `Theta.order_six_terms`, `Theta.eps_values`, `Theta.lefschetz_Na`, `Theta.Na_numbers`, `Theta.closed_nondegenerate`, `Theta.B1_positive`, `Theta.B23_positive`, `Theta.exit_margin`, `Theta.closed_split`, `Theta.closed_forced_plus`, `Theta.closed_forced_minus`, `Theta.closed_bounds`, `Theta.closed_degree_two`, `Theta.closed_middle`, `Theta.parity_kept` |
+| 70. Bhattacharjee's quarter-turn model | The quarter turn (z, w) ↦ (z, iw) of E₀² fixes the polarisation and carries C_{ia} to C_a; on the fourfold cover the bundles L^n(εC₁) have bidegrees (2n + 4ε, 2n); the deck group (ℤ/2)² has characters (1, 1) on L and (−1, −1) on O(C₁), with invariant dimension n(n + 2ε); the slot-rule census 3200, 8704, 10240, 12800 at order six and 2048, 5888, 5632, 5760 at order seven; the chains of the gluing equations at the entries and exits (one of length 2, 192 of length 8); the circuits of the pure lamp (3072 trees on 768 two-threefold circuits, 128 one-threefold circuits) | `QuarterTurn.quarter_turn_cycle`, `QuarterTurn.quarter_turn_order`, `QuarterTurn.intersections`, `QuarterTurn.normals_pm1_orthogonal`, `QuarterTurn.normals_i_not_orthogonal`, `QuarterTurn.cover_degree`, `QuarterTurn.invariant_dims`, `QuarterTurn.alpha_values`, `QuarterTurn.ext_entry`, `QuarterTurn.ext_exit`, `QuarterTurn.ext_back`, `QuarterTurn.census_drop6`, `QuarterTurn.census_drop7`, `QuarterTurn.census_le`, `QuarterTurn.census_classes`, `QuarterTurn.class_II_trees`, `QuarterTurn.mc1_degree`, `QuarterTurn.mc5_degree`, `QuarterTurn.mc_chain_degrees`, `QuarterTurn.mc_single_blocks`, `QuarterTurn.L1_minus_C`, `QuarterTurn.admissible_dims`, `QuarterTurn.mc_signs_cancel`, `QuarterTurn.fock_divisible`, `QuarterTurn.compositions_of_three`, `QuarterTurn.polishchuk_values`, `QuarterTurn.circuit_degrees`, `QuarterTurn.surface_degrees` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

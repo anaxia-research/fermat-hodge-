@@ -518,3 +518,33 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Theta.closed_degree_two
 #print axioms HodgeClosure.Theta.closed_middle
 #print axioms HodgeClosure.Theta.parity_kept
+
+-- Section 70: Bhattacharjee's quarter-turn model
+#print axioms HodgeClosure.QuarterTurn.quarter_turn_cycle
+#print axioms HodgeClosure.QuarterTurn.quarter_turn_order
+#print axioms HodgeClosure.QuarterTurn.intersections
+#print axioms HodgeClosure.QuarterTurn.normals_pm1_orthogonal
+#print axioms HodgeClosure.QuarterTurn.normals_i_not_orthogonal
+#print axioms HodgeClosure.QuarterTurn.cover_degree
+#print axioms HodgeClosure.QuarterTurn.invariant_dims
+#print axioms HodgeClosure.QuarterTurn.alpha_values
+#print axioms HodgeClosure.QuarterTurn.ext_entry
+#print axioms HodgeClosure.QuarterTurn.ext_exit
+#print axioms HodgeClosure.QuarterTurn.ext_back
+#print axioms HodgeClosure.QuarterTurn.census_drop6
+#print axioms HodgeClosure.QuarterTurn.census_drop7
+#print axioms HodgeClosure.QuarterTurn.census_le
+#print axioms HodgeClosure.QuarterTurn.census_classes
+#print axioms HodgeClosure.QuarterTurn.class_II_trees
+#print axioms HodgeClosure.QuarterTurn.mc1_degree
+#print axioms HodgeClosure.QuarterTurn.mc5_degree
+#print axioms HodgeClosure.QuarterTurn.mc_chain_degrees
+#print axioms HodgeClosure.QuarterTurn.mc_single_blocks
+#print axioms HodgeClosure.QuarterTurn.L1_minus_C
+#print axioms HodgeClosure.QuarterTurn.admissible_dims
+#print axioms HodgeClosure.QuarterTurn.mc_signs_cancel
+#print axioms HodgeClosure.QuarterTurn.fock_divisible
+#print axioms HodgeClosure.QuarterTurn.compositions_of_three
+#print axioms HodgeClosure.QuarterTurn.polishchuk_values
+#print axioms HodgeClosure.QuarterTurn.circuit_degrees
+#print axioms HodgeClosure.QuarterTurn.surface_degrees

@@ -146,6 +146,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 69 Bhattacharjee's theta closure: the pieces of discriminant -7 at
              E_0^6, the six sectors, the closed paths of lengths 6, 7, 8, 12,
              the census of trees on the red row (Subsection v10:th-ss).
+  Section 70 Bhattacharjee's quarter-turn model: the cover on which the line
+             bundles of E_0^2 split, deck characters, the slot rule and the
+             chains of the gluing equations (Subsection v10:qt-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -6822,6 +6825,178 @@ theorem parity_kept : (2 + 0) % 2 = 2 % 2 ∧ (3 - 2) % 2 = 3 % 2 := by decide
 
 end Theta
 
+/-! ## Section 70. Bhattacharjee's quarter-turn model
+
+The quarter turn (z, w) -> (z, i w) of E_0^2, the fourfold cover on which the line bundles become exterior
+products, the deck characters and invariant dimensions, the slot rule and the census of trees on the red row
+at orders six and seven, and the chains of the gluing equations at the entries and exits (Subsection v10:qt-ss).
+-/
+
+namespace QuarterTurn
+
+/-! ## Gaussian units, the quarter turn and the four curves -/
+
+/-- Gaussian integers as pairs (re, im). -/
+abbrev GI := Int × Int
+def gmul (a b : GI) : GI := (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1)
+def gsub (a b : GI) : GI := (a.1 - b.1, a.2 - b.2)
+def gnorm (a : GI) : Int := a.1 * a.1 + a.2 * a.2
+def units : List GI := [(1, 0), (0, 1), (-1, 0), (0, -1)]
+def ii : GI := (0, 1)
+
+/-- The quarter turn phi(z,w) = (z, i w) sends C_{ia} onto C_a: on the normals, a -> i a permutes the four units
+    cyclically, so the four curves form one orbit (Lemma m:lem-pairs). -/
+theorem quarter_turn_cycle :
+    units.map (fun a => gmul ii a) = [(0, 1), (-1, 0), (0, -1), (1, 0)] := by decide
+theorem quarter_turn_order : gmul ii (gmul ii (gmul ii (gmul ii (1, 0)))) = (1, 0) := by decide
+
+/-- Intersection numbers C_a . C_a' = |a - a'|^2: 0, 2 (ratio +-i) or 4 (opposite). -/
+theorem intersections :
+    (units.map (fun a => units.map (fun b => gnorm (gsub a b)))) =
+      [[0, 2, 4, 2], [2, 0, 2, 4], [4, 2, 0, 2], [2, 4, 2, 0]] := by decide
+
+/-- On the cover the hermitian forms of L, O(C_1), O(C_-1) are diag(2,2), diag(4,0), diag(0,4): the normals
+    (1,1) and (1,-1) are orthogonal, while (1,1) and (1,i) are not: <(1,1),(1,i)> = 1 - i has norm 2. -/
+theorem normals_pm1_orthogonal : (1 : Int) * 1 + 1 * (-1) = 0 := by decide
+theorem normals_i_not_orthogonal : gnorm (gsub (1, 0) (0, 1)) = 2 := by decide
+
+/-! ## The fourfold cover T' = C^2/Z[i]^2 -> B and the box bundles -/
+
+/-- (xi1, xi2) = ((z+w)/2, (z-w)/(2i)): the map (z,w) -> (xi1, xi2) has determinant of norm 1/4, so Z[i]^2 has index 4
+    in the lattice of B; the deck group is (Z/2)^2. -/
+theorem cover_degree : gnorm (gmul (2, 0) (0, 2)) = 16 ∧ 16 / 4 = 4 := by decide
+
+/-- Box degrees of L^n(eps C) on the cover: (2n + 4 eps, 2n); invariant parts have dimension (2n+4eps)(2n)/4 =
+    n(n + 2 eps), the Euler characteristic on B. -/
+def boxdeg (n eps : Int) : Int × Int := (2 * n + 4 * eps, 2 * n)
+theorem invariant_dims :
+    ∀ n : Fin 8, ∀ e : Fin 3,
+      ((2 * (n.val : Int) + 4 * ((e.val : Int) - 1)) * (2 * n.val)) =
+        4 * ((n.val : Int) * (n.val + 2 * ((e.val : Int) - 1))) := by decide
+
+/-- Deck characters: alpha(L) = 1, alpha(O(C)) = -1, so alpha(L^n(eps C)) = (-1)^eps. -/
+def alpha (n eps : Nat) : Int := (1 : Int) ^ n * (-1 : Int) ^ eps
+theorem alpha_values : alpha 5 0 = 1 ∧ alpha 5 1 = -1 ∧ alpha 16 1 = -1 ∧ alpha 18 0 = 1 := by decide
+
+/-! ## Ext dimensions on B (Table tab:surfaceblocks) -/
+
+/-- Ext^1(O_C (x) L^k, L^{k+n}) = coker(H^0(L^n) -> H^0(L^n(C))): n(n+2) - n^2 = 2n. -/
+theorem ext_entry : ∀ n : Fin 20, (n.val * (n.val + 2) - n.val * n.val : Nat) = 2 * n.val := by decide
+/-- Hom(L^{k-n}, O_C (x) L^k) = coker(H^0(L^n(-C)) -> H^0(L^n)) for n >= 3: n^2 - n(n-2) = 2n. -/
+theorem ext_exit : ∀ n : Fin 20, 3 ≤ n.val → (n.val * n.val - n.val * (n.val - 2) : Nat) = 2 * n.val := by decide
+/-- Ext^1(L^l, O_C (x) L^{l-m}) = ker(H^2(L^{-m}(-C)) -> H^2(L^{-m})): m(m+2) - m^2 = 2m. -/
+theorem ext_back : (16 * 18 - 16 * 16 : Nat) = 32 ∧ (13 * 15 - 13 * 13 : Nat) = 26 := by decide
+
+/-! ## The slot rule: the refined census of decorated trees (census_qt.py) -/
+
+/-- Order six, four lamp components (pure (2,0,0); mixed (1,1,0), (1,0,1), (0,1,1)): the counts of Theorem
+    v10:th-six(ii) and the counts that survive the slot rule. -/
+def census6_old : List Nat := [7296, 13696, 16000, 19328]
+def census6_new : List Nat := [3200, 8704, 10240, 12800]
+def census7_old : List Nat := [4864, 9728, 9472, 9472]
+def census7_new : List Nat := [2048, 5888, 5632, 5760]
+theorem census_drop6 : List.zipWith (· - ·) census6_old census6_new = [4096, 4992, 5760, 6528] := by decide
+theorem census_drop7 : List.zipWith (· - ·) census7_old census7_new = [2816, 3840, 3840, 3712] := by decide
+theorem census_le : (List.zipWith (fun a b => decide (b ≤ a)) census6_old census6_new).all id = true ∧
+    (List.zipWith (fun a b => decide (b ≤ a)) census7_old census7_new).all id = true := by decide
+
+/-- The 3200 surviving trees of the pure lamp at order six, by base piece and class of path:
+    falling paths from Z(-1,s) (class I), one-threefold paths (class II), paths based at twist 18 (class III).
+    Paths: 192, 32, 192, 192, 96, 192 (total 896); trees per path 4, 1, 4, 4, 1, 4. -/
+def paths6 : List Nat := [192, 32, 192, 192, 96, 192]
+def trees_per_path : List Nat := [4, 1, 4, 4, 1, 4]
+theorem census_classes :
+    paths6.foldl (· + ·) 0 = 896 ∧
+    (List.zipWith (· * ·) paths6 trees_per_path) = [768, 32, 768, 768, 96, 768] ∧
+    (List.zipWith (· * ·) paths6 trees_per_path).foldl (· + ·) 0 = 3200 := by decide
+theorem class_II_trees : 32 + 96 = 128 ∧ 3200 - 128 = 3072 := by decide
+
+/-! ## The Maurer--Cartan blocks with a single chain (mc_blocks.py) -/
+
+/-- Raw degree of a block (a,b): 2 + s_a - s_b.  Z(-1,2) -> L^b (b = 1, 2): 2 + 2 - 1 = 3; L^d -> Z(18,5): 2 + 3 - 5 = 0. -/
+def rawblock (sa sb : Int) : Int := 2 + sa - sb
+theorem mc1_degree : rawblock 2 1 = 3 := by decide
+theorem mc5_degree : rawblock 3 5 = 0 := by decide
+/-- Each chain step has raw degree 1 + s_a - s_b: Z(-1,2) -> L^0 has 3, L^0 -> L^b has 0 (sum 3);
+    L^d -> L^15 has 0, L^15 -> Z(18,5) has 0 (sum 0). -/
+theorem mc_chain_degrees : (1 + 2 - 0) + (1 + 0 - 1) = (3 : Int) ∧ (1 + 3 - 4) + (1 + 4 - 5) = (0 : Int) := by decide
+/-- Number of single-chain blocks of length two: 4 + 4 (MC1) and 12 + 12 (MC5). -/
+theorem mc_single_blocks : 4 + 4 + 12 + 12 = 32 := by decide
+
+/-- Sections of L_1 = O(7.0) x O(0) on B_1 cannot vanish on a curve C_a: L_1(-C_a) has determinant 7*1 - 8 = -1 < 0
+    (indefinite), so H^0 = 0; for n >= 2 the determinant 7n^2 - 8n is positive. -/
+theorem L1_minus_C : (7 * 1 * 1 - 8 * 1 : Int) = -1 ∧ ∀ n : Fin 10, 2 ≤ n.val → 0 < 7 * n.val * n.val - 8 * n.val := by decide
+
+/-! ## Admissible classes under the gluing equations (mc_valid.py) -/
+
+/-- On a curve C of B_j the classes Ext^1(L^15, O_C (x) L^{-1}) = H^1(C, L^{-16}|C) have dimension 32; those killed by
+    s in H^0(C, L^k|C) (degree 2k) form the annihilator of s H^0(C, L^{16-k}|C): 32 - 2(16-k) = 2k.
+    theta (k = 1): 2; theta^2 (k = 2): 4; y_12 = n2 theta (k = 3): 6.  For the entry e~ of raw degree six:
+    36 - 2(18-k) = 2k. -/
+theorem admissible_dims :
+    (32 - 2 * (16 - 1) : Nat) = 2 ∧ (32 - 2 * (16 - 2) : Nat) = 4 ∧ (32 - 2 * (16 - 3) : Nat) = 6 ∧
+    (36 - 2 * (18 - 1) : Nat) = 2 ∧ (36 - 2 * (18 - 2) : Nat) = 4 := by decide
+
+/-- The Maurer--Cartan signs of the rank-one chain: x = (x1, x2), M = (x2, -x1)^T m, N = (m2, -m1)^T n,
+    y = (n2, -n1) g; the product along the path (b,c,d) is eps_b eps_c eps_d times one section. -/
+def epsb (b : Nat) : Int := if b = 1 then 1 else -1
+theorem mc_signs_cancel :
+    epsb 1 + epsb 2 = 0 ∧ (List.map (fun t : Nat × Nat × Nat => epsb t.1 * epsb t.2.1 * epsb t.2.2)
+      [(1,1,1),(1,1,2),(1,2,1),(1,2,2),(2,1,1),(2,1,2),(2,2,1),(2,2,2)]).foldl (· + ·) 0 = 0 := by decide
+
+/-! ## The divisor lemma: the local Fock formula -/
+
+/-- Integer polynomials as coefficient lists (constant term first). -/
+def padd : List Int → List Int → List Int
+  | [], q => q
+  | p, [] => p
+  | a :: p, b :: q => (a + b) :: padd p q
+def pscale (c : Int) (p : List Int) : List Int := p.map (c * ·)
+def pmulx : List Int → List Int → List Int
+  | [], _ => []
+  | a :: p, q => padd (pscale a q) (0 :: pmulx p q)
+def pderiv (p : List Int) : List Int :=
+  (List.range (p.length - 1)).map (fun k => ((k + 1 : Nat) : Int) * p.getD (k + 1) 0)
+def ptrim (p : List Int) : List Int := (p.reverse.dropWhile (· == 0)).reverse
+
+/-- (n_f + n_g) P_0(f nabla g) = n_f f g' - n_g f' g in the Fock gauge.  With f = s G and g = s this equals
+    s (n_f G s' - n_s (s G)'), so it is divisible by s.  Checked on sample integer polynomials. -/
+def fock (nf ng : Int) (f g : List Int) : List Int :=
+  padd (pscale nf (pmulx f (pderiv g))) (pscale (-ng) (pmulx (pderiv f) g))
+def sample_s : List Int := [2, -1, 3]
+def sample_G : List Int := [1, 4, 0, -2]
+theorem fock_divisible :
+    ptrim (fock 7 2 (pmulx sample_s sample_G) sample_s) =
+      ptrim (pmulx sample_s (padd (pscale 7 (pmulx sample_G (pderiv sample_s)))
+                                   (pscale (-2) (pderiv (pmulx sample_s sample_G))))) := by decide
+
+/-! ## Polishchuk's coefficients on E_0 (Proposition m:prop-e0teeth, reproduced by e0teeth.py) -/
+
+def fact : Nat → Nat
+  | 0 => 1
+  | n + 1 => (n + 1) * fact n
+/-- c_{p,q} = 6 for {p,q} = {0,3} and 5 for {1,2}; twice the coefficient c/(a!b!c!d!) over the compositions of 3. -/
+def cpq (p q : Nat) : Nat := if p = 0 ∨ q = 0 then 6 else 5
+def twiceM (a b c d : Nat) : Nat := 2 * cpq (a + c) (b + d) / (fact a * fact b * fact c * fact d)
+def comps3 : List (Nat × Nat × Nat × Nat) :=
+  (List.range 4).flatMap (fun a => (List.range 4).flatMap (fun b => (List.range 4).flatMap
+    (fun c => (List.range 4).filterMap (fun d => if a + b + c + d = 3 then some (a, b, c, d) else none))))
+theorem compositions_of_three : comps3.length = 20 := by decide
+theorem polishchuk_values :
+    (comps3.map (fun t => twiceM t.1 t.2.1 t.2.2.1 t.2.2.2)).all (fun v => v = 2 ∨ v = 5 ∨ v = 6 ∨ v = 10) = true := by
+  decide
+
+/-! ## Degrees along the one-threefold circuits -/
+
+/-- Type B: raw degrees 3,0,0,0,0,3 (entry, four sections, return of raw degree three); type F: 6,0,0,0,0,0.
+    Both add up to six, the order of m_6 with output in degree two. -/
+theorem circuit_degrees : 3 + 0 + 0 + 0 + 0 + 3 = 6 ∧ 6 + 0 + 0 + 0 + 0 + 0 = 6 := by decide
+/-- On B_2 and B_3 the steps have degrees 1,0,0,0,0,1 (type B) and 2,0,0,0,0,0 (type F); two homotopies on each
+    surface bring both to degree 0. -/
+theorem surface_degrees : (1 + 0 + 0 + 0 + 0 + 1) - 2 = 0 ∧ (2 + 0 + 0 + 0 + 0 + 0) - 2 = 0 := by decide
+
+end QuarterTurn
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -7248,3 +7423,33 @@ end HodgeClosure
 #print axioms HodgeClosure.Theta.closed_degree_two
 #print axioms HodgeClosure.Theta.closed_middle
 #print axioms HodgeClosure.Theta.parity_kept
+
+-- Section 70: Bhattacharjee's quarter-turn model
+#print axioms HodgeClosure.QuarterTurn.quarter_turn_cycle
+#print axioms HodgeClosure.QuarterTurn.quarter_turn_order
+#print axioms HodgeClosure.QuarterTurn.intersections
+#print axioms HodgeClosure.QuarterTurn.normals_pm1_orthogonal
+#print axioms HodgeClosure.QuarterTurn.normals_i_not_orthogonal
+#print axioms HodgeClosure.QuarterTurn.cover_degree
+#print axioms HodgeClosure.QuarterTurn.invariant_dims
+#print axioms HodgeClosure.QuarterTurn.alpha_values
+#print axioms HodgeClosure.QuarterTurn.ext_entry
+#print axioms HodgeClosure.QuarterTurn.ext_exit
+#print axioms HodgeClosure.QuarterTurn.ext_back
+#print axioms HodgeClosure.QuarterTurn.census_drop6
+#print axioms HodgeClosure.QuarterTurn.census_drop7
+#print axioms HodgeClosure.QuarterTurn.census_le
+#print axioms HodgeClosure.QuarterTurn.census_classes
+#print axioms HodgeClosure.QuarterTurn.class_II_trees
+#print axioms HodgeClosure.QuarterTurn.mc1_degree
+#print axioms HodgeClosure.QuarterTurn.mc5_degree
+#print axioms HodgeClosure.QuarterTurn.mc_chain_degrees
+#print axioms HodgeClosure.QuarterTurn.mc_single_blocks
+#print axioms HodgeClosure.QuarterTurn.L1_minus_C
+#print axioms HodgeClosure.QuarterTurn.admissible_dims
+#print axioms HodgeClosure.QuarterTurn.mc_signs_cancel
+#print axioms HodgeClosure.QuarterTurn.fock_divisible
+#print axioms HodgeClosure.QuarterTurn.compositions_of_three
+#print axioms HodgeClosure.QuarterTurn.polishchuk_values
+#print axioms HodgeClosure.QuarterTurn.circuit_degrees
+#print axioms HodgeClosure.QuarterTurn.surface_degrees

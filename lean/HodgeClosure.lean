@@ -152,6 +152,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 71 Bhattacharjee's pictures: the board 15 + 36 + 15, the Klein sign
              table, the balance -114, the Euler pairing -13086 at discriminant
              -7, and the crossing points of order two (Subsection v10:pic-ss).
+  Section 72 Bhattacharjee's crossing measurement: the crossing points of the
+             curves C_a, the census of the bottom-floor falls, the parity at
+             q*, the factor -183/33124 (Subsection v10:cx-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -7059,6 +7062,146 @@ theorem holder_vertices : gnorm (2, 0) = 4 := by decide
 
 end Pictures
 
+/-! ## Section 72. Bhattacharjee's crossing measurement
+
+The crossing points of the curves C_a on E_0^2 (points of order two, N(a - a') of them), the census of the
+falling circuits of the bottom floor, the parity counts at the point q* = ((1+i)/2, (1+i)/2), and the
+rational factor -183/33124 of the measured coefficient (Subsection v10:cx-ss).
+-/
+
+namespace Crossing
+
+structure GI where
+  re : Int
+  im : Int
+deriving DecidableEq, Repr
+
+def mul (a b : GI) : GI := ⟨a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re⟩
+def add (a b : GI) : GI := ⟨a.re + b.re, a.im + b.im⟩
+def neg (a : GI) : GI := ⟨-a.re, -a.im⟩
+def sub (a b : GI) : GI := add a (neg b)
+def norm (a : GI) : Int := a.re * a.re + a.im * a.im
+
+def one : GI := ⟨1, 0⟩
+def ii : GI := ⟨0, 1⟩
+def mone : GI := ⟨-1, 0⟩
+def mii : GI := ⟨0, -1⟩
+def units : List GI := [one, ii, mone, mii]
+
+/-- the four half-periods (x + i y)/2 with x, y in {0, 1} -/
+def halfPeriods : List GI := [⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩]
+
+/-- (c * w/2) lies in Z[i] iff both coordinates of c * w are even -/
+def integralHalf (c w : GI) : Bool := (mul c w).re % 2 == 0 && (mul c w).im % 2 == 0
+
+/-- the points w of E_0[2] with (a - a') w in Z[i]: the second coordinates of C_a cap C_a' -/
+def crossW (a b : GI) : List GI := halfPeriods.filter (fun w => integralHalf (sub a b) w)
+
+/-! ### Crossing points -/
+
+/-- The quarter-turn ratio: N(1 - i) = 2 and N(1 - (-1)) = 4. -/
+theorem norm_one_sub_i : norm (sub one ii) = 2 := by decide
+theorem norm_one_sub_mone : norm (sub one mone) = 4 := by decide
+
+/-- C_1 and C_i meet in exactly the two half-periods w = 0 and w = (1+i)/2. -/
+theorem cross_1_i : crossW one ii = [⟨0, 0⟩, ⟨1, 1⟩] := by decide
+theorem cross_1_mi : crossW one mii = [⟨0, 0⟩, ⟨1, 1⟩] := by decide
+theorem cross_m1_i : crossW mone ii = [⟨0, 0⟩, ⟨1, 1⟩] := by decide
+theorem cross_m1_mi : crossW mone mii = [⟨0, 0⟩, ⟨1, 1⟩] := by decide
+
+/-- Opposite curves meet in all four half-periods. -/
+theorem cross_1_m1 : crossW one mone = halfPeriods := by decide
+theorem cross_i_mi : crossW ii mii = halfPeriods := by decide
+
+/-- For every ordered pair of distinct units the number of crossing points is N(a - a'). -/
+theorem count_is_norm :
+    (units.all fun a => units.all fun b =>
+      a == b || ((crossW a b).length : Int) == norm (sub a b)) = true := by decide
+
+/-- Every pair of distinct curves passes through the origin and through q* = ((1+i)/2, (1+i)/2):
+    w = (1+i)/2 always solves (a - a') w in Z[i], since (1+i)(1+u)/2 is integral for every unit u. -/
+theorem qstar_on_all_crossings :
+    (units.all fun a => units.all fun b =>
+      a == b || ((crossW a b).contains ⟨0, 0⟩ && (crossW a b).contains ⟨1, 1⟩)) = true := by decide
+
+/-- (1 + a) (1+i)/2 is integral for every unit a: q* = (p, p) lies on every curve C_a. -/
+theorem qstar_on_every_curve : (units.all fun a => integralHalf (add one a) ⟨1, 1⟩) = true := by decide
+
+/-- Every crossing point is a half-period: 2 w is integral (trivially, w = (x+iy)/2). -/
+theorem crossing_two_torsion :
+    (units.all fun a => units.all fun b => (crossW a b).all fun w =>
+      (2 * w.re) % 2 == 0 && (2 * w.im) % 2 == 0) = true := by decide
+
+/-! ### The fourfold cover: z = xi1 + i xi2, w = xi1 - i xi2
+
+  A linear form c1 xi1 + c2 xi2 is recorded by its coefficient pair; z + a w has the coefficients
+  (1 + a, i (1 - a)). -/
+def pull (a : GI) : GI × GI := (add one a, mul ii (sub one a))
+
+theorem pull_C1 : pull one = (⟨2, 0⟩, ⟨0, 0⟩) := by decide            -- z + w = 2 xi1
+theorem pull_Cm1 : pull mone = (⟨0, 0⟩, ⟨0, 2⟩) := by decide          -- z - w = 2i xi2
+theorem pull_Ci : pull ii = (⟨1, 1⟩, ⟨1, 1⟩) := by decide             -- z + iw = (1+i)(xi1 + xi2)
+theorem pull_Cmi : pull mii = (⟨1, -1⟩, ⟨-1, 1⟩) := by decide         -- z - iw = (1-i)(xi1 - xi2)
+
+/-! ### The theta divisor at the two crossing points
+  On B_2, B_3 the divisor of theta is {z = 0} + {w = 0}; at the origin its multiplicity is 2, at q* it is 0. -/
+def thetaMult (z w : GI) : Nat := (if z = ⟨0, 0⟩ then 1 else 0) + (if w = ⟨0, 0⟩ then 1 else 0)
+theorem theta_mult_origin : thetaMult ⟨0, 0⟩ ⟨0, 0⟩ = 2 := by decide
+theorem theta_mult_qstar : thetaMult ⟨1, 1⟩ ⟨1, 1⟩ = 0 := by decide
+
+/-! ### Census of the bottom-floor circuits -/
+
+/-- 4 base pieces of each class, 6 falls into each, 8 line-bundle routes (b, c, d): 192 circuits per class. -/
+theorem circuits_per_class : 4 * 6 * 8 = 192 := by decide
+theorem circuits_total : 192 + 192 = 384 := by decide
+theorem trees_total : 4 * 384 = 1536 := by decide
+/-- three relation patterns (the shared surface), 64 circuits each, per class -/
+theorem patterns : 3 * 64 = 192 := by decide
+/-- the two-threefold circuits of the pure lamp: bottom floor + top floor -/
+theorem all_two_threefold : 2 * 384 = 768 ∧ 4 * 768 = 3072 := by decide
+
+/-! ### Degrees along a circuit (2, 10, d) on a surface (degrees on C are twice the powers of L) -/
+
+def nN (d : Nat) : Nat := 2 * (d - 10)     -- N_{10,d} = m_1 n_d
+def nY (d : Nat) : Nat := 2 * (18 - d)     -- exit
+def nLam (d : Nat) : Nat := 2 * (1 + d)    -- g_1 M N
+theorem degrees_close_12 : nY 12 + nLam 12 = 38 ∧ nN 12 + 22 = 26 := by decide
+theorem degrees_close_13 : nY 13 + nLam 13 = 38 ∧ nN 13 + 22 = 28 := by decide
+/-- the fall class lives on C in degree -38 = -2 * 19 -/
+theorem fall_degree : 2 * (18 - (0 - 1 : Int)) = 38 := by decide
+
+/-! ### The rational factor of the measurement
+  sum over d of EPS_d * [n_N/(n_N+22)] * [n_Y/n_Lam] = (4/26)(12/26) - (6/28)(10/28) = -183/33124. -/
+theorem bracket_numerators : (4 * 12 : Int) * (28 * 28) - (6 * 10) * (26 * 26) = -2928 := by decide
+theorem bracket_reduced : (-2928 : Int) * 33124 = -183 * ((26 * 28) * (26 * 28)) := by decide
+theorem bracket_simplified : (12 : Int) * 196 - 15 * 169 = -183 ∧ (169 : Int) * 196 = 33124 := by decide
+/-- with the opposite sign convention the bracket is 4887/33124, also nonzero -/
+theorem bracket_other_sign : (12 : Int) * 196 + 15 * 169 = 4887 := by decide
+
+/-- the power of theta(q*) in the certified configuration: W_2, W_3, g_2 = theta^6 g', M^{(3)} = theta^8 -/
+theorem theta_power : 8 + 8 + 6 + 8 = 30 := by decide
+
+/-! ### Sinks and sources
+  Raw degree of a component out of a piece at shift 2 into a piece at shift s is 1 + 2 - s; from O_Z the local
+  Ext groups sit in degree 3 only, so a line-bundle target needs raw degree 3, i.e. shift 0 (L^0). -/
+def lbShifts : List Int := [0, 1, 1, 2, 2, 3, 3, 4]       -- L0, L1, L2, L4, L10, L12, L13, L15
+theorem sink_only_L0 : (lbShifts.filter fun s => 1 + 2 - s == 3) = [0] := by decide
+/-- into a piece at shift 5 from a line bundle at shift s the raw degree is 1 + s - 5, which must be 0 (Hom of
+    sections restricted to Z'): only L^15 -/
+theorem source_only_L15 : (lbShifts.filter fun s => 1 + s - 5 == 0) = [4] := by decide
+/-- threefold neighbours of a piece of twist -1 and shift 2 by raw degree: shift 3 gives 0, shift 2 gives 1,
+    shifts 4, 5 give negative degrees; two distinct threefolds of equal shift parity differ on two surfaces, so
+    their Ext starts in degree 2 > 1 -/
+theorem sink_threefold_degrees :
+    ([2, 3, 4, 5].map fun s : Int => 1 + 2 - s) = [1, 0, -1, -2] := by decide
+
+/-! ### Invariant dimensions on the cover (deck group of order 4): (2n + 4 eps)(2n)/4 = n(n + 2 eps) -/
+theorem inv_dims : (List.range 6).all (fun n => ((2 * n + 4) * (2 * n)) / 4 == n * (n + 2)) = true := by decide
+/-- the complements V'_n have dimension 2n: n^2 + 2n - n^2 -/
+theorem complement_dim : (List.range 12).all (fun n => n * (n + 2) - n * n == 2 * n) = true := by decide
+
+end Crossing
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -7528,3 +7671,41 @@ end HodgeClosure
 #print axioms HodgeClosure.Pictures.crossings
 #print axioms HodgeClosure.Pictures.crossing_differences
 #print axioms HodgeClosure.Pictures.holder_vertices
+
+-- Section 72: Bhattacharjee's crossing measurement
+#print axioms HodgeClosure.Crossing.norm_one_sub_i
+#print axioms HodgeClosure.Crossing.norm_one_sub_mone
+#print axioms HodgeClosure.Crossing.cross_1_i
+#print axioms HodgeClosure.Crossing.cross_1_mi
+#print axioms HodgeClosure.Crossing.cross_m1_i
+#print axioms HodgeClosure.Crossing.cross_m1_mi
+#print axioms HodgeClosure.Crossing.cross_1_m1
+#print axioms HodgeClosure.Crossing.cross_i_mi
+#print axioms HodgeClosure.Crossing.count_is_norm
+#print axioms HodgeClosure.Crossing.qstar_on_all_crossings
+#print axioms HodgeClosure.Crossing.qstar_on_every_curve
+#print axioms HodgeClosure.Crossing.crossing_two_torsion
+#print axioms HodgeClosure.Crossing.pull_C1
+#print axioms HodgeClosure.Crossing.pull_Cm1
+#print axioms HodgeClosure.Crossing.pull_Ci
+#print axioms HodgeClosure.Crossing.pull_Cmi
+#print axioms HodgeClosure.Crossing.theta_mult_origin
+#print axioms HodgeClosure.Crossing.theta_mult_qstar
+#print axioms HodgeClosure.Crossing.circuits_per_class
+#print axioms HodgeClosure.Crossing.circuits_total
+#print axioms HodgeClosure.Crossing.trees_total
+#print axioms HodgeClosure.Crossing.patterns
+#print axioms HodgeClosure.Crossing.all_two_threefold
+#print axioms HodgeClosure.Crossing.degrees_close_12
+#print axioms HodgeClosure.Crossing.degrees_close_13
+#print axioms HodgeClosure.Crossing.fall_degree
+#print axioms HodgeClosure.Crossing.bracket_numerators
+#print axioms HodgeClosure.Crossing.bracket_reduced
+#print axioms HodgeClosure.Crossing.bracket_simplified
+#print axioms HodgeClosure.Crossing.bracket_other_sign
+#print axioms HodgeClosure.Crossing.theta_power
+#print axioms HodgeClosure.Crossing.sink_only_L0
+#print axioms HodgeClosure.Crossing.source_only_L15
+#print axioms HodgeClosure.Crossing.sink_threefold_degrees
+#print axioms HodgeClosure.Crossing.inv_dims
+#print axioms HodgeClosure.Crossing.complement_dim

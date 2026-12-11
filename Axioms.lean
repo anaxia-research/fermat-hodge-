@@ -435,3 +435,17 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.Lift.loops_per_row
 #print axioms HodgeClosure.Lift.curves_rigid
 #print axioms HodgeClosure.Lift.margin
+
+-- Section 67: Bhattacharjee's symmetric holder at E_0^6
+#print axioms HodgeClosure.Holder.relations
+#print axioms HodgeClosure.Holder.not_commute
+#print axioms HodgeClosure.Holder.det_one
+#print axioms HodgeClosure.Holder.rho_traces
+#print axioms HodgeClosure.Holder.discs
+#print axioms HodgeClosure.Holder.seven_not_norm
+#print axioms HodgeClosure.Holder.a4_table
+#print axioms HodgeClosure.Holder.ht2_values
+#print axioms HodgeClosure.Holder.ht2_multiplicities
+#print axioms HodgeClosure.Holder.family_no_invariants
+#print axioms HodgeClosure.Holder.panel
+#print axioms HodgeClosure.Holder.kernel_dims

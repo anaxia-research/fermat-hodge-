@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-554_theorems-7c5cff" alt="Lean 4: 554 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-566_theorems-7c5cff" alt="Lean 4: 566 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -136,11 +136,11 @@ type 8A with the rank of these gluings, the norms of the slices and Bhattacharje
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 66 sections |
-| Theorems | 554 |
-| Definitions | 651 |
-| Lines | about 6,580 |
-| Theorems audited | 967 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 67 sections |
+| Theorems | 566 |
+| Definitions | 658 |
+| Lines | about 6,680 |
+| Theorems audited | 979 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -260,6 +260,7 @@ main theorems.
 | 64. Bhattacharjee's square loops | With projective dimension one (Markman's sheaf, Proposition v10:sq-pd) the falling block of every square loop has an empty slot, so the channel d₃ carries nothing and only d₄ (five-block loops) and d₅ (six-block loops) enter the slot (0,2); the twists of the loops, the counts 21, 20, 19 of loops of four, five and six blocks, the shared corner; the ranks 29 + cone of the local model for r = 32 and the Hilbert function 4, 15, 36, 70, 120, 189, 280 of the cone over T_{P³}(−1) | `Squares.channels_K1`, `Squares.square_loop_slot_empty`, `Squares.channels_K2`, `Squares.d4_exact`, `Squares.d5_intermediate`, `Squares.out_of_02`, `Squares.negative_slots`, `Squares.square_twist`, `Squares.five_block_twist`, `Squares.loop_counts`, `Squares.total_degree_one`, `Squares.share_corner`, `Squares.fibre_numbers`, `Squares.curve_numbers`, `Squares.local_model_ranks`, `Squares.hQ_values`, `Squares.koszul_sums`, `Squares.homQQ` |
 | 65. Bhattacharjee's panel cannot be rearranged below three | For signatures (p, q) of at least two eigenspaces summing to (3, 3), Σ pq ≤ 6, with equality only for (1,0) + (2,3) and (0,1) + (3,2); merging eigenspaces never lowers the sum; 66 − 6 = 60 and 60 − 57 = 3 | `PanelThree.two_parts`, `PanelThree.two_parts_eq`, `PanelThree.merge`, `PanelThree.lamps` |
 | 66. Bhattacharjee's lift | 7 is not a sum of two squares, while (−7)(−7) = 49 = 7² + 0² is a norm, so the product of a pole with the Weil surface of discriminant −7 is split and the other polarisation has discriminant 7; dim HT² = 120 on the eightfold and 66 on the sixfold; the lock 104 = 120 − 16 and 57; the family directions 16 = 9 + 1 + 6; the panels 120 = 104 + 6 + 10 and, with an ample curve, 9 red; the symmetric panel 72 = 62 + 7 + 3; on an eightfold the falling blocks of the square loops vanish, and the channels into the diagonal are d₄, d₅, d₆, d₇ (d₄, d₅ on the sixfold); the margin of the matrix test at m = 7 | `Lift.seven_not_norm`, `Lift.lift_split`, `Lift.graft8_nonsplit`, `Lift.b_value`, `Lift.ht2_eight`, `Lift.ht2_six`, `Lift.lock`, `Lift.family_blocks`, `Lift.equivariant_half`, `Lift.dark`, `Lift.red_split`, `Lift.panel_six`, `Lift.red_ample`, `Lift.parity_split`, `Lift.even_family`, `Lift.panel_symmetric`, `Lift.falling_range`, `Lift.squares_dead`, `Lift.channels`, `Lift.channels_six`, `Lift.local_sheaf_channel`, `Lift.routing`, `Lift.loops_per_row`, `Lift.curves_rigid`, `Lift.margin` |
+| 67. Bhattacharjee's symmetric holder | At E₀⁶ the even sign change s and the cyclic permutation c of z₄, z₅, z₆ satisfy s² = c³ = (sc)³ = 1 and do not commute (A₄), both of determinant one, so the Weil classes are fixed; the traces 3, −1, 0, 0 of ρ; the discriminants −1 and −7 of diag(1,1,1,−1,−1,−1) and diag(7,1,1,−1,−1,−1); the character values 66, 2, 15, 15 of HT² and its multiplicities 16, 1, 1, 16; the family directions 3ρ have no invariant vector; 66 = 16 + 1 + 1 + 3·16, a stamp keeps 16 + 2 + 3·13 = 57; a stable kernel in 3ρ has dimension 0, 3, 6 or 9 | `Holder.relations`, `Holder.not_commute`, `Holder.det_one`, `Holder.rho_traces`, `Holder.discs`, `Holder.seven_not_norm`, `Holder.a4_table`, `Holder.ht2_values`, `Holder.ht2_multiplicities`, `Holder.family_no_invariants`, `Holder.panel`, `Holder.kernel_dims` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

@@ -149,6 +149,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 70 Bhattacharjee's quarter-turn model: the cover on which the line
              bundles of E_0^2 split, deck characters, the slot rule and the
              chains of the gluing equations (Subsection v10:qt-ss).
+  Section 71 Bhattacharjee's pictures: the board 15 + 36 + 15, the Klein sign
+             table, the balance -114, the Euler pairing -13086 at discriminant
+             -7, and the crossing points of order two (Subsection v10:pic-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -6997,6 +7000,65 @@ theorem surface_degrees : (1 + 0 + 0 + 0 + 0 + 1) - 2 = 0 ∧ (2 + 0 + 0 + 0 + 0
 
 end QuarterTurn
 
+/-! ## Section 71. Bhattacharjee's pictures and where they stop
+
+The arithmetic behind the remarks of Subsection v10:pic-ss: the board 66 = 15 + 36 + 15 and its splitting at a
+pole, the Klein sign table on the red row, the balance 2048 + 0 - 2162 = -114, the Euler pairing -13086 of the
+target of discriminant -7, the norm obstruction for isogenies, and the crossing points of order two.
+-/
+
+namespace Pictures
+
+/-- The board: 15 + 36 + 15 = 66 = 64 + 2; the lock 57 leaves 9 = 3 * 3 = 6 + 3, and 60 - 57 = 3. -/
+theorem board : 15 + 36 + 15 = 66 ∧ 64 + 2 = 66 ∧ 66 - 57 = 9 ∧ 9 = 3 * 3 ∧ 9 = 6 + 3 ∧
+    57 + 6 + 3 = 66 ∧ 60 - 57 = 3 := by decide
+
+/-- The sign table of 1, s, s', ss' on Y14, Y15, Y16 (rows) as integers. -/
+def table : List (List Int) := [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]]
+
+def colSum (j : Nat) : Int := (table.map (fun r => r.getD j 0)).foldl (· + ·) 0
+
+/-- Every column of the sign table adds up to zero. -/
+theorem columns_cancel : colSum 0 = 0 ∧ colSum 1 = 0 ∧ colSum 2 = 0 := by decide
+
+/-- The all-plus column adds up to four, and it is orthogonal to the three sign columns. -/
+theorem all_plus : (1 + 1 + 1 + 1 : Int) = 4 ∧
+    (table.map (fun r => r.getD 0 0)).foldl (· + ·) 0 = 0 := by decide
+
+/-- 4 - 3 = 1: four characters of the Klein group, three on the red row. -/
+theorem four_minus_three : 4 - 3 = 1 := by decide
+
+/-- The balance of Proposition m:prop-globalmatrix: 2 * 32^2 = 2048 and 2048 + 0 - 2162 = -114. -/
+theorem balance : 2 * 32 ^ 2 = 2048 ∧ (2048 : Int) + 0 - 2162 = -114 ∧ (114 : Int) * (-114) = -12996 := by decide
+
+/-- The Euler pairing of the target of discriminant -7 from its mirror numbers in degrees -5..3
+    (Serre symmetry k <-> 6 - k): 2 * (alternating sum over -5..2) - mu_3 = -13086. -/
+theorem euler_minus_seven :
+    2 * ((-2239488 : Int) + 85433319 - 145893726 + 73623964 - 11275906 + 359606 - 552752 + 1361304)
+      - 1645728 = -13086 := by decide
+
+/-- The second Ext of the direct sum of the forty pieces of discriminant -7: 679752 + 681552. -/
+theorem ext2_minus_seven : 679752 + 681552 = 1361304 := by decide
+
+/-- No isogeny commuting with K carries theta_1 to theta_h: 7 is not a sum of two squares. -/
+theorem seven_not_norm : ∀ a b : Fin 3, a.val * a.val + b.val * b.val ≠ 7 := by decide
+
+/-- Gaussian integers as pairs (re, im). -/
+def gmul (x y : Int × Int) : Int × Int := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
+def gnorm (x : Int × Int) : Int := x.1 * x.1 + x.2 * x.2
+
+/-- (1 - i)(1 + i) = 2, so E_0[1 - i] lies in E_0[2]; the norms 4 and 2 count the crossing points. -/
+theorem crossings : gmul (1, -1) (1, 1) = (2, 0) ∧ gnorm (2, 0) = 4 ∧ gnorm (1, -1) = 2 ∧
+    gmul (0, -1) (gmul (1, 1) (1, 1)) = (2, 0) := by decide
+
+/-- a - a' for a' = -a, ia, -ia with a = 1: 2, 1 - i, 1 + i, of norms 4, 2, 2. -/
+theorem crossing_differences : gnorm (1 - (-1), 0) = 4 ∧ gnorm (1, -1) = 2 ∧ gnorm (1, 1) = 2 := by decide
+
+/-- The holder's vertices: z4 = z5 = z6 a point of order two gives 4 copies of E_0^3. -/
+theorem holder_vertices : gnorm (2, 0) = 4 := by decide
+
+end Pictures
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -7453,3 +7515,16 @@ end HodgeClosure
 #print axioms HodgeClosure.QuarterTurn.polishchuk_values
 #print axioms HodgeClosure.QuarterTurn.circuit_degrees
 #print axioms HodgeClosure.QuarterTurn.surface_degrees
+
+-- Section 71: Bhattacharjee's pictures and where they stop
+#print axioms HodgeClosure.Pictures.board
+#print axioms HodgeClosure.Pictures.columns_cancel
+#print axioms HodgeClosure.Pictures.all_plus
+#print axioms HodgeClosure.Pictures.four_minus_three
+#print axioms HodgeClosure.Pictures.balance
+#print axioms HodgeClosure.Pictures.euler_minus_seven
+#print axioms HodgeClosure.Pictures.ext2_minus_seven
+#print axioms HodgeClosure.Pictures.seven_not_norm
+#print axioms HodgeClosure.Pictures.crossings
+#print axioms HodgeClosure.Pictures.crossing_differences
+#print axioms HodgeClosure.Pictures.holder_vertices

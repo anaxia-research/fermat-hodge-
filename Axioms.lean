@@ -548,3 +548,16 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.QuarterTurn.polishchuk_values
 #print axioms HodgeClosure.QuarterTurn.circuit_degrees
 #print axioms HodgeClosure.QuarterTurn.surface_degrees
+
+-- Section 71: Bhattacharjee's pictures and where they stop
+#print axioms HodgeClosure.Pictures.board
+#print axioms HodgeClosure.Pictures.columns_cancel
+#print axioms HodgeClosure.Pictures.all_plus
+#print axioms HodgeClosure.Pictures.four_minus_three
+#print axioms HodgeClosure.Pictures.balance
+#print axioms HodgeClosure.Pictures.euler_minus_seven
+#print axioms HodgeClosure.Pictures.ext2_minus_seven
+#print axioms HodgeClosure.Pictures.seven_not_norm
+#print axioms HodgeClosure.Pictures.crossings
+#print axioms HodgeClosure.Pictures.crossing_differences
+#print axioms HodgeClosure.Pictures.holder_vertices

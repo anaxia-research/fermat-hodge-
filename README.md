@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-507_theorems-7c5cff" alt="Lean 4: 507 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-529_theorems-7c5cff" alt="Lean 4: 529 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -136,8 +136,8 @@ type 8A with the rank of these gluings, the norms of the slices and Bhattacharje
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 63 sections |
-| Theorems | 507 |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 65 sections |
+| Theorems | 529 |
 | Definitions | 650 |
 | Lines | about 6,430 |
 | Theorems audited | 942 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
@@ -257,6 +257,8 @@ main theorems.
 | 61. The norm of a slice | Every n with 1 ≤ n ≤ 200 is 1 + \|a\|² + \|b\|² with a, b ∈ ℤ[i] (explicit table), the norm of the primitive vector (0,0,0,1,a,b); the elementary divisors of θ_h (ten equal to 1, two equal to 7, e = 7, ∫θ_h⁶ = 5040); θ⁶ = 6θ₁θ₂⁵ and θ₁θ⁵ = θ₁θ₂⁵, so aθ₁ + bθ₂ has degree (a + 5b)/6; the signs, integrality and ideal steps; the constants 1/42 and 1/6 and the bound 1/(6e³) | `SliceNorm.four_square_table`, `SliceNorm.every_norm`, `SliceNorm.theta_h_data`, `SliceNorm.degree_split`, `SliceNorm.degree_ge_gap`, `SliceNorm.lower_bound`, `SliceNorm.integrality`, `SliceNorm.rate_constants`, `SliceNorm.ideal_bound` |
 | 62. The rank of the u² gluings | On the split cover Hom(L^a, P) carries 𝓛_{2k−2a} and 𝓛_{2k−2a−4}, of degrees −26, −32, −38 and −30, −36, −42 at k = −1 and negative for every −20 ≤ k ≤ −1; the slot −1 part of Hom(C_n, 𝓛_{n′}) has degree 4 > 0; the factor met by the projection has degree −1 + deg u ≤ 0; the step splits as (0,1) or (1,0); the exits are holomorphic in the slot 0 exactly for k′ ≥ 18; in the order of Proposition 8.83(iii) the eight paths of length twelve have two backward steps and the paths of type 8A one; on the grid E₀[8], Γ(± i) ∩ Γ(1) = {0, (1 + i)/2}, both on Γ(−1) | `Ranks.cover_degrees`, `Ranks.negative_for_all_twists`, `Ranks.source_cone_positive`, `Ranks.node_degrees`, `Ranks.step_splits`, `Ranks.exits_by_twist`, `Ranks.twelve_has_two_backward`, `Ranks.eight_has_one_backward`, `Ranks.gamma_i_meets_gamma_one` |
 | 63. Bhattacharjee's [−7] graft | (x + 7y)(x + y)⁵ = Σ C(6,k)(k + 1)x^{6−k}y^k and its value 256 at x = y = 1; the worst rising twist is ample for u > 14v; 3, 7 and 21 are not sums of two squares and −1 is not a square modulo 7; the plane quartic and its quotient s² = x⁴ − y⁴ (I = −12, J = 0, j = 1728, discriminant −400 of the branch quartic); Ext¹(I_Z, I_Z) = 3·5 + 3 = 18 and the isotypic parts 1 + 8 + 16 of (1 + 18t + 18t² + t³)²; the sources of the channels r ∈ {3, 4, 5} (all of 1, …, 5 in projective dimension four); dim HT² = 15 + 36 + 15 = 66, 66 − 6 = 60 > 57 = 7·9 − 6; cyclic products of total degree three and gluings across two or more positions in negative degree; 5² = 25 twisted surfaces | `GraftSeven.ext1_cover`, `GraftSeven.cover`, `GraftSeven.twist_one`, `GraftSeven.twist_two`, `GraftSeven.isotypic_sum`, `GraftSeven.volume`, `GraftSeven.volume_binom`, `GraftSeven.volume_at_one`, `GraftSeven.not_two_squares`, `GraftSeven.minus_one_nonsquare_mod7`, `GraftSeven.worst_twist`, `GraftSeven.quotient_identity`, `GraftSeven.quartic_invariants`, `GraftSeven.ramification_disc`, `GraftSeven.channels`, `GraftSeven.channels_pd4`, `GraftSeven.first_page`, `GraftSeven.ann_dim`, `GraftSeven.cyclic_degree`, `GraftSeven.negative_ext`, `GraftSeven.surfaces` (with `Graft.kunneth_square` and `Graft.graft6_matrix_test` of Section 51 for T₀₀ and the margin 131,131) |
+| 64. Bhattacharjee's square loops | With projective dimension one (Markman's sheaf, Proposition v10:sq-pd) the falling block of every square loop has an empty slot, so the channel d₃ carries nothing and only d₄ (five-block loops) and d₅ (six-block loops) enter the slot (0,2); the twists of the loops, the counts 21, 20, 19 of loops of four, five and six blocks, the shared corner; the ranks 29 + cone of the local model for r = 32 and the Hilbert function 4, 15, 36, 70, 120, 189, 280 of the cone over T_{P³}(−1) | `Squares.channels_K1`, `Squares.square_loop_slot_empty`, `Squares.channels_K2`, `Squares.d4_exact`, `Squares.d5_intermediate`, `Squares.out_of_02`, `Squares.negative_slots`, `Squares.square_twist`, `Squares.five_block_twist`, `Squares.loop_counts`, `Squares.total_degree_one`, `Squares.share_corner`, `Squares.fibre_numbers`, `Squares.curve_numbers`, `Squares.local_model_ranks`, `Squares.hQ_values`, `Squares.koszul_sums`, `Squares.homQQ` |
+| 65. Bhattacharjee's panel cannot be rearranged below three | For signatures (p, q) of at least two eigenspaces summing to (3, 3), Σ pq ≤ 6, with equality only for (1,0) + (2,3) and (0,1) + (3,2); merging eigenspaces never lowers the sum; 66 − 6 = 60 and 60 − 57 = 3 | `PanelThree.two_parts`, `PanelThree.two_parts_eq`, `PanelThree.merge`, `PanelThree.lamps` |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

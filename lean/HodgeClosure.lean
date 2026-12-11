@@ -130,6 +130,11 @@ by their labels in the LaTeX source.  What is checked is
              explicit pole, Ext(I_Z, I_Z) = (1, 3n+3, 3n+3, 1), the isotypic
              parts on the cover, the channels, and the second page with at
              least 66 - 6 = 60 > 57 classes in degree two.
+  Section 64 Bhattacharjee's square loops: with projective dimension one the
+             square loops carry nothing; loop counts 21, 20, 19; the numbers
+             of the local model of Markman's sheaf (Subsection v10:sq-ss).
+  Section 65 Bhattacharjee's panel cannot be rearranged below three: the sum
+             of p q is at most 6 (Proposition v10:gr-three).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -6137,6 +6142,151 @@ theorem surfaces : 5 ^ 2 = 25 := by decide
 
 end GraftSeven
 
+/-! ## Section 64. Bhattacharjee's square loops in the mesh of discriminant -7
+
+The slots of the first page and the channels into the slot (0,2) for a sheaf of projective dimension one, so that the
+square loops (four blocks) carry nothing and only the loops of five and six blocks remain; the twists and counts of
+the loops and the shared corner; the numbers behind the local model of Markman's sheaf near its singular surface
+(rank 32 = 29 + 3 + ..., the cone over T_{P^3}(-1) with Hilbert function 4, 15, 36, 70, ...). Nothing here
+formalises Markman's resolution, the local model or the spectral sequence; they are proved in the paper.
+-/
+
+namespace Squares
+
+/-! ### Slots of the first page and the channels into the slot (0,2) -/
+
+/-- A slot `(w, κ)` of the first page is nonzero only if: `w > 0` and `κ = 0` or `κ ∈ Kloc`;
+    `w < 0` and `κ = 6` or `6 - κ ∈ Kloc`; or `w = 0` and `0 ≤ κ ≤ 6`. -/
+def supported (Kloc : List Int) (w k : Int) : Bool :=
+  if k < 0 || k > 6 then false
+  else if w > 0 then k == 0 || Kloc.contains k
+  else if w < 0 then k == 6 || Kloc.contains (6 - k)
+  else true
+
+/-- Projective dimension one (Proposition v10:sq-pd): the only nonzero local Ext sheaf is `Ext^1`. -/
+def K1 : List Int := [1]
+
+/-- With `Kloc = {1}` the channels into `(0,2)` are exactly `d_4` and `d_5`: no square-loop channel `d_3`. -/
+theorem channels_K1 :
+    ∀ r : Fin 24, (supported K1 (-(r.val : Int)) (1 + r.val) && 0 < r.val) = (r.val == 4 || r.val == 5) := by
+  decide
+
+/-- The source slot `(-3,4)` of `d_3`, i.e. the falling blocks of the square loops, is empty. -/
+theorem square_loop_slot_empty : supported K1 (-3) 4 = false := by decide
+
+/-- For comparison: if `Ext^2(B,B)` were nonzero, `d_3` would be a channel. -/
+theorem channels_K2 :
+    ∀ r : Fin 24, (supported [2] (-(r.val : Int)) (1 + r.val) && 0 < r.val) = (r.val == 3 || r.val == 5) := by
+  decide
+
+/-- The intermediate slots of the `d_4` zig-zag, `(-3,4)`, `(-2,3)`, `(-1,2)`, vanish, so `d_4` is exactly the
+    quintic product along the five-block loops; the obstruction slots `(-2,4)`, `(-1,3)` vanish too. -/
+theorem d4_exact :
+    supported K1 (-3) 4 = false ∧ supported K1 (-2) 3 = false ∧ supported K1 (-1) 2 = false ∧
+    supported K1 (-2) 4 = false ∧ supported K1 (-1) 3 = false := by decide
+
+/-- For `d_5` the only nonzero intermediate slot is `(-4,5)`, the local classes of the five-block loops. -/
+theorem d5_intermediate :
+    supported K1 (-4) 5 = true ∧ supported K1 (-3) 4 = false ∧ supported K1 (-2) 3 = false ∧
+    supported K1 (-1) 2 = false := by decide
+
+/-- Differentials out of `(0,2)` with `Kloc = {1}`: only `d_2` (to `(2,1)`) and `d_3` (to `(3,0)`). -/
+theorem out_of_02 :
+    ∀ r : Fin 24, (supported K1 r.val (3 - r.val) && 0 < r.val) = (r.val == 2 || r.val == 3) := by
+  decide
+
+/-- Negative total degree with `Kloc = {1}`: the local strand `κ = 5` starts at level `-6`, and there is
+    no strand `κ = 4`. -/
+theorem negative_slots :
+    supported K1 (-6) 5 = true ∧ (-6 : Int) + 5 < 0 ∧ (-5 : Int) + 5 = 0 ∧
+    (∀ w : Fin 24, 0 < w.val → supported K1 (-(w.val : Int)) 4 = false) := by decide
+
+/-! ### Positions of the mesh and the loops -/
+
+/-- A jump of three positions is always `(Δi, Δj) = (1, 0)`: the falling twist of a square loop is `L_1^u`. -/
+theorem square_twist : ∀ i i' : Fin 8, ∀ j j' : Fin 3,
+    3 * i'.val + j'.val = 3 * i.val + j.val + 3 → i'.val = i.val + 1 ∧ j'.val = j.val := by decide
+
+/-- A jump of four positions is `(1, 1)` or `(2, -2)`. -/
+theorem five_block_twist : ∀ i i' : Fin 8, ∀ j j' : Fin 3,
+    3 * i'.val + j'.val = 3 * i.val + j.val + 4 →
+      (i'.val = i.val + 1 ∧ j'.val = j.val + 1) ∨ (i'.val = i.val + 2 ∧ j'.val + 2 = j.val) := by decide
+
+/-- Numbers of closed paths through consecutive positions among 24: four, five and six blocks. -/
+theorem loop_counts : 24 - 4 + 1 = 21 ∧ 24 - 5 + 1 = 20 ∧ 24 - 6 + 1 = 19 := by decide
+
+/-- Total degree one: three rising blocks of degree 0 and the falling block of degree 4 across three
+    positions; likewise 5 - 4 = 1 and 6 - 5 = 1. -/
+theorem total_degree_one : (4 : Int) - 3 = 1 ∧ (5 : Int) - 4 = 1 ∧ (6 : Int) - 5 = 1 := by decide
+
+/-- Square loops starting at `p` and `p + 3` share exactly the corner `p + 3`. -/
+theorem share_corner : ∀ p : Fin 18, ∀ q : Fin 24,
+    (p.val ≤ q.val ∧ q.val ≤ p.val + 3 ∧ p.val + 3 ≤ q.val ∧ q.val ≤ p.val + 6) ↔ q.val = p.val + 3 := by
+  decide
+
+/-! ### Markman's sheaf near its singular surface (d = 4, r = 32) -/
+
+/-- Fibres: `χ = h^0(2Θ) - 4·(2(d+1)) = 8 - 8(d+1) = -8d`; on the surface `h^2 = 1`, so `h^1 = 8d + 1`. -/
+theorem fibre_numbers (d : Nat) (hd : d = 4) :
+    (8 : Int) - 8 * (d + 1) = -(8 * d) ∧ 8 * d + 1 = 33 ∧ 8 * d = 32 := by subst hd; decide
+
+/-- Two curves of genus 3 meeting in a scheme of length 2: arithmetic genus 7, `deg ω = 12 = 6 + 6`;
+    on one curve `deg K_C(ξ) = 4 + 2 = 6 = deg 2Θ|_C`. -/
+theorem curve_numbers : 3 + 3 + 2 - 1 = 7 ∧ 2 * 7 - 2 = 12 ∧ 6 + 6 = 12 ∧ 2 * 3 - 2 + 2 = 6 ∧ 2 * 3 = 6 := by
+  decide
+
+/-- Local model `B ≅ O^(r-3) ⊕ Q` with `Q = coker(O → O^4)`: rank and number of generators. -/
+theorem local_model_ranks (r : Nat) (hr : r = 32) :
+    (r - 3) + (4 - 1) = r ∧ (r - 3) + 4 = r + 1 ∧ r + 1 = 33 := by subst hr; decide
+
+/-- Binomial coefficients by Pascal's rule. -/
+def binom : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => binom n k + binom n (k + 1)
+
+/-- Hilbert function of `Q = coker(S(-1) → S^4)` over `k[y1,y2,y3,y4]`. -/
+def hQ (n : Nat) : Int := 4 * binom (n + 3) 3 - (if n = 0 then 0 else binom (n + 2) 3)
+
+/-- The values found by the program for `n = 0..6`. -/
+theorem hQ_values : (List.range 7).map hQ = [4, 15, 36, 70, 120, 189, 280] := by decide
+
+/-- Hilbert series `(4 - t)/(1 - t)^4`: the Koszul alternating sums are `4, -1, 0, 0, ...`, i.e.
+    `Tor_0 = k^4` in degree 0 and `Tor_1 = k` in degree 1 (projective dimension one). -/
+def koszulSum (n : Nat) : Int :=
+  (List.range 5).foldl (fun s i =>
+    s + (if i ≤ n then (if i % 2 = 0 then 1 else -1) * (binom 4 i : Int) * hQ (n - i) else 0)) 0
+
+theorem koszul_sums : (List.range 12).map koszulSum = [4, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] := by decide
+
+/-- `Hom(Q,Q)_n = 4 h(n) - h(n+1)` for `n ≥ 0` (the map `Q_n^4 → Q_{n+1}` is onto), matching the program:
+    1, 24, 74, 160; and `Ext^1(Q,Q) = Q_0 = k^4` in degree -1, `Ext^1(Q,S) = k`. -/
+theorem homQQ : (List.range 4).map (fun n => 4 * hQ n - hQ (n + 1)) = [1, 24, 74, 160] ∧ hQ 0 = 4 := by
+  decide
+
+end Squares
+
+/-! ## Section 65. Bhattacharjee's panel cannot be rearranged below three
+
+For an orthogonal eigen-decomposition with signatures (p, q) summing to (3, 3) and at least two parts, the sum of
+p q is at most 6, with equality only for (1,0) + (2,3) and (0,1) + (3,2); merging parts never lowers the sum; so at
+least 66 - 6 = 60 classes and three red lamps remain at every pole.
+-/
+
+namespace PanelThree
+/-- Two eigenspaces with signatures (p, q) and (3 - p, 3 - q), neither zero: the sum is at most 6. -/
+theorem two_parts : ∀ p q : Fin 4, ¬ (p.val = 0 ∧ q.val = 0) → ¬ (p.val = 3 ∧ q.val = 3) →
+    p.val * q.val + (3 - p.val) * (3 - q.val) ≤ 6 := by decide
+/-- Equality 6 only for (0,1), (1,0), (2,3), (3,2). -/
+theorem two_parts_eq : ∀ p q : Fin 4, ¬ (p.val = 0 ∧ q.val = 0) → ¬ (p.val = 3 ∧ q.val = 3) →
+    p.val * q.val + (3 - p.val) * (3 - q.val) = 6 →
+    (p.val = 0 ∧ q.val = 1) ∨ (p.val = 1 ∧ q.val = 0) ∨ (p.val = 2 ∧ q.val = 3) ∨ (p.val = 3 ∧ q.val = 2) := by decide
+/-- Merging two eigenspaces never lowers the sum. -/
+theorem merge : ∀ a b c d : Fin 4, a.val * c.val + b.val * d.val ≤ (a.val + b.val) * (c.val + d.val) := by decide
+/-- 66 - 6 = 60 and 60 - 57 = 3. -/
+theorem lamps : 66 - 6 = 60 ∧ 60 - 57 = 3 ∧ 57 + 6 + 3 = 66 := by decide
+end PanelThree
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -6427,3 +6577,29 @@ end HodgeClosure
 #print axioms HodgeClosure.GraftSeven.cyclic_degree
 #print axioms HodgeClosure.GraftSeven.negative_ext
 #print axioms HodgeClosure.GraftSeven.surfaces
+
+-- Section 64: Bhattacharjee's square loops in the mesh of discriminant -7
+#print axioms HodgeClosure.Squares.channels_K1
+#print axioms HodgeClosure.Squares.square_loop_slot_empty
+#print axioms HodgeClosure.Squares.channels_K2
+#print axioms HodgeClosure.Squares.d4_exact
+#print axioms HodgeClosure.Squares.d5_intermediate
+#print axioms HodgeClosure.Squares.out_of_02
+#print axioms HodgeClosure.Squares.negative_slots
+#print axioms HodgeClosure.Squares.square_twist
+#print axioms HodgeClosure.Squares.five_block_twist
+#print axioms HodgeClosure.Squares.loop_counts
+#print axioms HodgeClosure.Squares.total_degree_one
+#print axioms HodgeClosure.Squares.share_corner
+#print axioms HodgeClosure.Squares.fibre_numbers
+#print axioms HodgeClosure.Squares.curve_numbers
+#print axioms HodgeClosure.Squares.local_model_ranks
+#print axioms HodgeClosure.Squares.hQ_values
+#print axioms HodgeClosure.Squares.koszul_sums
+#print axioms HodgeClosure.Squares.homQQ
+
+-- Section 65: Bhattacharjee's panel cannot be rearranged below three
+#print axioms HodgeClosure.PanelThree.two_parts
+#print axioms HodgeClosure.PanelThree.two_parts_eq
+#print axioms HodgeClosure.PanelThree.merge
+#print axioms HodgeClosure.PanelThree.lamps

@@ -382,3 +382,29 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.GraftSeven.cyclic_degree
 #print axioms HodgeClosure.GraftSeven.negative_ext
 #print axioms HodgeClosure.GraftSeven.surfaces
+
+-- Section 64: Bhattacharjee's square loops in the mesh of discriminant -7
+#print axioms HodgeClosure.Squares.channels_K1
+#print axioms HodgeClosure.Squares.square_loop_slot_empty
+#print axioms HodgeClosure.Squares.channels_K2
+#print axioms HodgeClosure.Squares.d4_exact
+#print axioms HodgeClosure.Squares.d5_intermediate
+#print axioms HodgeClosure.Squares.out_of_02
+#print axioms HodgeClosure.Squares.negative_slots
+#print axioms HodgeClosure.Squares.square_twist
+#print axioms HodgeClosure.Squares.five_block_twist
+#print axioms HodgeClosure.Squares.loop_counts
+#print axioms HodgeClosure.Squares.total_degree_one
+#print axioms HodgeClosure.Squares.share_corner
+#print axioms HodgeClosure.Squares.fibre_numbers
+#print axioms HodgeClosure.Squares.curve_numbers
+#print axioms HodgeClosure.Squares.local_model_ranks
+#print axioms HodgeClosure.Squares.hQ_values
+#print axioms HodgeClosure.Squares.koszul_sums
+#print axioms HodgeClosure.Squares.homQQ
+
+-- Section 65: Bhattacharjee's panel cannot be rearranged below three
+#print axioms HodgeClosure.PanelThree.two_parts
+#print axioms HodgeClosure.PanelThree.two_parts_eq
+#print axioms HodgeClosure.PanelThree.merge
+#print axioms HodgeClosure.PanelThree.lamps

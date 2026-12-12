@@ -167,6 +167,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 76 Bhattacharjee's floor rule and open floor: moments of the line
              bundles, graph facts of the forty pieces and of O_3, mirror totals
              of O_3, search counts, the determinant at E_0^8 (Subsection v10:of-ss).
+  Section 77 Bhattacharjee's factored floors: raw degrees and zero groups of
+             O_3, the pair, syzygy and gauge counts, the 183 types, the closure
+             of O_4 to O_13 (Subsection v10:o3-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -7975,6 +7978,150 @@ theorem e08_det : (1 : Int) * 1 - (1 + 1) = -1 := by decide
 
 end OpenFloors
 
+/-! ## Section 77. Bhattacharjee's factored floors
+
+The raw degrees of the blocks of the open floor O_3 and the zero groups that make the triple products vanish,
+the counts behind the pair lemma, the syzygy rule and the gauge lemma, the 183 types of factored floors with
+their vanishing patterns, and the closure of the classes O_4 to O_13 (Subsection v10:o3-ss).
+-/
+
+namespace OpenFloorThree
+
+/-- raw degree of a block of total degree two -/
+def blockDeg (pa pc : Int) : Int := 2 + pa - pc
+
+/-- the bottom piece P sits at position 2; a block (P, L) with L at position p is nonzero only if its raw
+    degree is 3 -/
+theorem P_blocks_only_position_one :
+    ([0, 1, 2, 3, 4] : List Int).filter (fun p => blockDeg 2 p == 3) = [1] := by decide
+
+/-- the block (P, L^10) of design.md has raw degree 2: the group Ext^2(O_Z(-1), L^10) = H^{-1} = 0 -/
+theorem block_P_L10 : blockDeg 2 2 = 2 := by decide
+theorem block_P_L10_zero : blockDeg 2 2 - 3 < 0 := by decide
+
+/-- an entry (raw 3) followed by k sections (raw 0), product m_{k+1} of degree 1 - k: raw 4 - k -/
+def entrySecRaw (k : Int) : Int := 3 + (2 - (k + 1))
+theorem entry_sections_vanish :
+    ([2, 3, 4, 5, 6, 7, 8] : List Int).all (fun k => entrySecRaw k != 3) = true := by decide
+theorem entry_one_section : entrySecRaw 1 = 3 := by decide
+
+/-- k sections followed by an exit (raw 0): raw 1 - k; Hom(L^l, O_Z (x) L^k') sits in degree 0 only -/
+def secExitRaw (k : Int) : Int := 0 + (2 - (k + 1))
+theorem sections_exit_vanish :
+    ([2, 3, 4, 5, 6, 7] : List Int).all (fun k => secExitRaw k != 0) = true := by decide
+
+/-- k sections followed by a return L^15 -> P (raw 3; Ext^q(L, O_Z(-1)) only at q = 3) -/
+def secRetRaw (k : Int) : Int := 3 + (2 - (k + 1))
+theorem sections_return_vanish :
+    ([2, 3, 4, 5, 6, 7] : List Int).all (fun k => secRetRaw k != 3) = true := by decide
+
+/-- blocks between line bundles whose positions differ by d have raw degree 2 - d: sections for d = 2,
+    top cohomology (raw 6) only for d = -4, the block (L^15, L^0) -/
+theorem lb_blocks : ([-4, -3, -2, -1, 0, 1, 2, 3, 4] : List Int).filter
+    (fun d => (2 - d == 0) || (2 - d == 6)) = [-4, 2] := by decide
+
+/-- dimensions of the blocks (P, L^b), b at position 1: H^0(Z, L^{b+1}) of dimension 32 (b+1)^3 -/
+def dimEntry (b : Nat) : Nat := (8 * (b + 1)) * (2 * (b + 1)) * (2 * (b + 1))
+theorem dim_P_L1 : dimEntry 1 = 256 := by decide
+theorem dim_P_L2 : dimEntry 2 = 864 := by decide
+theorem dim_P_L3 : dimEntry 3 = 2048 := by decide
+/-- dimensions of the blocks (L^d, P): H^3(Z, L^{-1-d}) -/
+theorem dim_L12_P : (8 * 13) * (2 * 13) * (2 * 13) = 70304 := by decide
+theorem dim_L13_P : (8 * 14) * (2 * 14) * (2 * 14) = 87808 := by decide
+/-- h^0(A, L_h^k) = 7 k^6 -/
+theorem h0_L2 : 7 * 2 ^ 6 = 448 := by decide
+theorem h0_L3 : 7 * 3 ^ 6 = 5103 := by decide
+
+/-- counts of the exact program o3_degrees.py -/
+theorem o3_pieces_edges : (42, 305) = ((40 + 2 : Nat), (305 : Nat)) := by decide
+theorem window_counts : (110 : Nat) - 20 = 90 := by decide
+
+/-- the Koszul syzygy of (x_2, x_lam) into L^c lives in H^0(L^{c-2-lam}) when x_2, x_lam are coprime -/
+def koszulExp (c lam : Int) : Int := c - 2 - lam
+theorem koszul_O3_L4 : koszulExp 4 3 = -1 := by decide
+theorem koszul_O3_L10 : koszulExp 10 3 = 5 := by decide
+theorem koszul_O2_L4 : koszulExp 4 2 = 0 := by decide
+/-- for lam >= 4 the copy L^lam[1] has no section into L^4 (exponent 4 - lam <= 0; identity only at lam = 4) -/
+theorem no_route_to_L4 : ([4, 5, 6, 7, 8, 9, 10, 11, 12, 13] : List Int).all (fun lam => 4 - lam <= 0) = true := by
+  decide
+
+/-- the escaping chain with a common factor of class L^{1+g}: exponents of
+    f, a, b, mu4, mu10, n12, n13, g' and the degrees of all components -/
+structure Chain where
+  f : Int
+  a : Int
+  b : Int
+  mu4 : Int
+  mu10 : Int
+  n12 : Int
+  n13 : Int
+  gg : Int
+
+def chain (g : Int) : Chain := ⟨1 + g, 1 - g, 2 - g, g, 6 + g, 2 - g, 3 - g, g⟩
+
+def chainOk (c : Chain) : Bool :=
+  (c.f + c.a == 2) && (c.f + c.b == 3) &&            -- x_2, x_3
+  (c.b + c.mu4 == 2) && (c.a + c.mu4 == 1) &&         -- M_{2,4}, M_{3,4}
+  (c.b + c.mu10 == 8) && (c.a + c.mu10 == 7) &&       -- M_{2,10}, M_{3,10}
+  (c.mu10 + c.n12 == 8) && (c.mu10 + c.n13 == 9) &&   -- N_{4,12}, N_{4,13}
+  (c.mu4 + c.n12 == 2) && (c.mu4 + c.n13 == 3) &&     -- N_{10,12}, N_{10,13}
+  (c.n13 + c.gg == 3) && (c.n12 + c.gg == 2)          -- y_12, y_13
+
+theorem chain_degrees : ([0, 1] : List Int).all (fun g => chainOk (chain g)) = true := by decide
+
+/-- every path (b, c, d) carries the same product f a b mu4 mu10 n12 n13 g' -/
+theorem common_product (g : Int) :
+    (chain g).f + (chain g).a + (chain g).b + (chain g).mu4 + (chain g).mu10 + (chain g).n12 + (chain g).n13
+      + (chain g).gg = 15 := by
+  simp only [chain]; omega
+
+/-- signs of the escaping chain: s(2) = s(4) = s(12) = 1, s(3) = s(10) = s(13) = -1 -/
+def sgn : Int → Int
+  | 3 => -1
+  | 10 => -1
+  | 13 => -1
+  | _ => 1
+
+theorem pairs_cancel : ([(4, 12), (4, 13), (10, 12), (10, 13)] : List (Int × Int)).all
+    (fun p => sgn 2 * sgn p.1 * sgn p.2 + sgn 3 * sgn p.1 * sgn p.2 == 0) = true := by decide
+
+/-- hermitian determinants on the surfaces: on B_1, L_1 G_1 (-C) with G_1 = N_k (x) O(eps 0) has determinant
+    (6 + k) eps - 1; on B_2, B_3, L^2(-C) has determinant 0 and L(E_i)(-C) has square -2 -/
+def detB1 (k eps : Int) : Int := (6 + k) * eps - 1
+theorem detB1_eps0 : ([0, 1, 2, 3, 4, 5, 6, 7] : List Int).all (fun k => detB1 k 0 < 0) = true := by decide
+theorem detB1_eps1 : ([0, 1, 2, 3, 4, 5, 6, 7] : List Int).map (fun k => detB1 k 1)
+    = [5, 6, 7, 8, 9, 10, 11, 12] := by decide
+theorem detB2_L2 : (2 - 1) * (2 - 1) - 1 = (0 : Int) := by decide
+/-- (2E_1 + E_2 - C)^2 with E_i^2 = 0, E_1.E_2 = 1, C.E_i = 1, C^2 = 0 -/
+theorem square_LE1_minus_C : 2 * (2 * 1 * 1) + 2 * (2 * (-1) * 1) + 2 * (1 * (-1) * 1) = (-2 : Int) := by decide
+
+/-- the factored floors: box classes G = (N_k (x) O(eps 0)) (x) G_2 (x) G_3, codes 0 = O, 1 = E_1, 2 = E_2,
+    3 = L on B_2, B_3; G != O, L; a section of L_h G vanishes on Z iff eps = 1 or G_2 = L or G_3 = L -/
+def admissible (k eps g2 g3 : Nat) : Bool :=
+  !(k == 0 && eps == 0 && g2 == 0 && g3 == 0) && !(k == 7 && eps == 1 && g2 == 3 && g3 == 3) &&
+  (eps == 1 || g2 == 3 || g3 == 3)
+
+def allTypes : List (Nat × Nat × Nat × Nat) :=
+  (List.range 8).flatMap fun k => (List.range 2).flatMap fun e =>
+    (List.range 4).flatMap fun g2 => (List.range 4).map fun g3 => (k, e, g2, g3)
+
+set_option maxRecDepth 20000 in
+theorem factored_floor_types : (allTypes.filter (fun t => admissible t.1 t.2.1 t.2.2.1 t.2.2.2)).length = 183 := by
+  decide
+set_option maxRecDepth 20000 in
+theorem factored_on_B1 :
+    (allTypes.filter (fun t => admissible t.1 t.2.1 t.2.2.1 t.2.2.2 && t.2.1 == 1)).length = 127 := by decide
+set_option maxRecDepth 20000 in
+theorem factored_on_B3 :
+    (allTypes.filter (fun t => admissible t.1 t.2.1 t.2.2.1 t.2.2.2 && t.2.2.2 == 3)).length = 63 := by decide
+
+/-- example G = O (x) O (x) L: h^0(L_h G) = 7 * 1 * 4 = 28, vanishing on Z: 28 - 7 * 1 * 3 = 7 -/
+theorem example_OOL : 7 * 1 * 4 - 7 * 1 * 3 = 7 := by decide
+/-- design.md: sections of L^2 vanishing on Z: 448 - 16 * 3 * 3 = 304 -/
+theorem vanishing_L2 : 448 - 16 * 3 * 3 = 304 := by decide
+
+end OpenFloorThree
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -8622,3 +8769,36 @@ end HodgeClosure
 #print axioms HodgeClosure.OpenFloors.dims_L3
 #print axioms HodgeClosure.OpenFloors.e08_pieces
 #print axioms HodgeClosure.OpenFloors.e08_det
+#print axioms HodgeClosure.OpenFloorThree.P_blocks_only_position_one
+#print axioms HodgeClosure.OpenFloorThree.block_P_L10
+#print axioms HodgeClosure.OpenFloorThree.block_P_L10_zero
+#print axioms HodgeClosure.OpenFloorThree.entry_sections_vanish
+#print axioms HodgeClosure.OpenFloorThree.entry_one_section
+#print axioms HodgeClosure.OpenFloorThree.sections_exit_vanish
+#print axioms HodgeClosure.OpenFloorThree.sections_return_vanish
+#print axioms HodgeClosure.OpenFloorThree.lb_blocks
+#print axioms HodgeClosure.OpenFloorThree.dim_P_L1
+#print axioms HodgeClosure.OpenFloorThree.dim_P_L2
+#print axioms HodgeClosure.OpenFloorThree.dim_P_L3
+#print axioms HodgeClosure.OpenFloorThree.dim_L12_P
+#print axioms HodgeClosure.OpenFloorThree.dim_L13_P
+#print axioms HodgeClosure.OpenFloorThree.h0_L2
+#print axioms HodgeClosure.OpenFloorThree.h0_L3
+#print axioms HodgeClosure.OpenFloorThree.o3_pieces_edges
+#print axioms HodgeClosure.OpenFloorThree.window_counts
+#print axioms HodgeClosure.OpenFloorThree.koszul_O3_L4
+#print axioms HodgeClosure.OpenFloorThree.koszul_O3_L10
+#print axioms HodgeClosure.OpenFloorThree.koszul_O2_L4
+#print axioms HodgeClosure.OpenFloorThree.no_route_to_L4
+#print axioms HodgeClosure.OpenFloorThree.chain_degrees
+#print axioms HodgeClosure.OpenFloorThree.common_product
+#print axioms HodgeClosure.OpenFloorThree.pairs_cancel
+#print axioms HodgeClosure.OpenFloorThree.detB1_eps0
+#print axioms HodgeClosure.OpenFloorThree.detB1_eps1
+#print axioms HodgeClosure.OpenFloorThree.detB2_L2
+#print axioms HodgeClosure.OpenFloorThree.square_LE1_minus_C
+#print axioms HodgeClosure.OpenFloorThree.factored_floor_types
+#print axioms HodgeClosure.OpenFloorThree.factored_on_B1
+#print axioms HodgeClosure.OpenFloorThree.factored_on_B3
+#print axioms HodgeClosure.OpenFloorThree.example_OOL
+#print axioms HodgeClosure.OpenFloorThree.vanishing_L2

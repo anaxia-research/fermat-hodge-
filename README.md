@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-877_theorems-7c5cff" alt="Lean 4: 877 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-896_theorems-7c5cff" alt="Lean 4: 896 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -136,11 +136,11 @@ type 8A with the rank of these gluings, the norms of the slices and Bhattacharje
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 77 sections |
-| Theorems | 877 |
-| Definitions | 843 |
-| Lines | about 8,800 |
-| Theorems audited | 1362 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 78 sections |
+| Theorems | 896 |
+| Definitions | 868 |
+| Lines | about 9,000 |
+| Theorems audited | 1406 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -271,6 +271,7 @@ main theorems.
 | 75. Bhattacharjee's split closure at E₀⁸ | The split target at E₀⁸: HT² = 120 = 104 + 16 with the 4 × 4 board of family directions, the ten sectors under μ₄⁴ (four of dimension 6 with lock 5, six of dimension 16 with lock 14) and the twelve mixed red lamps, the Euler pairing 68 524 352, the orders of the circuits that reach the red lamps, and the sink–source bookkeeping of the gluing equations (Subsection I.25) | `SplitEight.ht2_dim`, `SplitEight.lock_104`, `SplitEight.panel_split`, `SplitEight.board`, `SplitEight.sector_dims`, `SplitEight.sector_locks`, `SplitEight.red_lamps`, `SplitEight.ff_acyclic` |
 | 76. Bhattacharjee's floor rule and open floor | The moments 0, 1, 23, 505, 11567, 240241, 4581863 of the line bundles and their invariance under cancelling pairs and moves by two; the Hankel minor −504; the graph facts of the forty pieces and of the open floor O₃ read off the degree rules; the determinants behind the sections vanishing on a threefold; the mirror totals of O₃ with χ = −13 086; the search counts of the rearrangement families; the determinant −1 at E₀⁸ (Subsection I.26) | `OpenFloors` (41 theorems) |
 | 77. Bhattacharjee's factored floors | The raw degrees of the blocks of the open floor O₃ and the zero groups that make the triple products vanish; the counts behind the pair lemma, the syzygy rule and the gauge lemma; the 183 types of factored floors with their vanishing patterns (127 on B₁, 63 on B₂, 63 on B₃); the closure of O₄ to O₁₃ under the hypotheses of the subsection (Subsection I.27) | `OpenFloorThree` (33 theorems) |
+| 78. Tonight's methods on the BB-manifold | The orders 2m, m ∈ {1, 2, 3, 7, 9}, of the complex-multiplication symmetries at the special points of the Mumford curve; the 120 weights on HT² and the multiplicities of the tangent character; the seven copy groups, their closure and det² = 1, and their invariant dimensions 120, 56, 64, 28; the lit tables of the glued keys (Subsection J.11) | `BBTransfer` (19 theorems) |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

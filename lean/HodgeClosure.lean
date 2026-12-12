@@ -170,6 +170,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 77 Bhattacharjee's factored floors: raw degrees and zero groups of
              O_3, the pair, syzygy and gauge counts, the 183 types, the closure
              of O_4 to O_13 (Subsection v10:o3-ss).
+  Section 78 Tonight's methods on the Bhattacharjee--Bhattacharya manifold:
+             CM orders on the Mumford curve, weights and characters on HT^2,
+             copy groups and their invariant dimensions (Subsection bbj:tr-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -8122,6 +8125,106 @@ theorem vanishing_L2 : 448 - 16 * 3 * 3 = 304 := by decide
 
 end OpenFloorThree
 
+/-! ## Section 78. Tonight's methods on the Bhattacharjee--Bhattacharya manifold
+
+The orders of the complex-multiplication symmetries at the special points of the Mumford curve, the 120 weights
+on HT^2 and their character multiplicities, the copy groups (closure, det^2 = 1) and their invariant dimensions,
+and the lit tables of the glued keys (Subsection bbj:tr-ss).
+-/
+
+namespace BBTransfer
+
+/-! ### 1. Orders of the CM part: n even, n ≤ 72, φ(n) ∣ 6 -/
+def totient (n : Nat) : Nat := ((List.range n).filter (fun k => Nat.gcd (k + 1) n == 1)).length
+
+/-- the even n ≤ 72 with φ(n) dividing 6 are 2, 4, 6, 14, 18; so |μ(K)| = 2m with m ∈ {1,2,3,7,9}
+  (φ(n) ≥ √(n/2) shows n ≤ 72 for φ(n) ≤ 6) -/
+theorem cm_orders :
+    ((List.range 73).filter (fun n => n % 2 == 0 && n > 0 && 6 % totient n == 0)) = [2, 4, 6, 14, 18] := by
+  decide
+
+/-! ### 2. Weights of the 120 operators of HT^2 on A_t × A_t -/
+/-- generator g = 8s+4a+2b+w has torus weight (1-2s, 1-2a, 1-2b) -/
+def wt (g : Nat) : Int × Int × Int :=
+  (1 - 2 * ((g / 8) % 2 : Nat), 1 - 2 * ((g / 4) % 2 : Nat), 1 - 2 * ((g / 2) % 2 : Nat))
+def neg3 (x : Int × Int × Int) : Int × Int × Int := (-x.1, -x.2.1, -x.2.2)
+def add3 (x y : Int × Int × Int) : Int × Int × Int := (x.1 + y.1, x.2.1 + y.2.1, x.2.2 + y.2.2)
+def pairs : List (Nat × Nat) := (List.range 8).flatMap (fun x => ((List.range 8).filter (fun y => x < y)).map (fun y => (x, y)))
+def all8 : List (Nat × Nat) := (List.range 8).flatMap (fun x => (List.range 8).map (fun y => (x, y)))
+/-- iota_x iota_y, dzbar_c ∧ iota_x, dzbar_c ∧ dzbar_d -/
+def opWeights : List (Int × Int × Int) :=
+  pairs.map (fun p => add3 (neg3 (wt p.1)) (neg3 (wt p.2))) ++
+  all8.map (fun p => add3 (wt (p.1 + 8)) (neg3 (wt p.2))) ++
+  pairs.map (fun p => add3 (wt (p.1 + 8)) (wt (p.2 + 8)))
+
+theorem op_count : opWeights.length = 120 := by decide
+/-- every operator has weight -2 on the factor V₁: the CM part acts on HT² through χ times a character of V₂ ⊗ V₃ -/
+theorem all_first_minus_two : opWeights.all (fun w => w.1 == -2) = true := by decide
+/-- the locked direction ξ_C = Σ dzbar_x ∧ iota_x has weight (-2,0,0) -/
+theorem xi_weight : (List.range 8).all (fun x => add3 (wt (x + 8)) (neg3 (wt x)) == (-2, 0, 0)) = true := by decide
+
+def mult (k2 k3 : Int) : Nat := (opWeights.filter (fun w => w.2.1 == 2 * k2 && w.2.2 == 2 * k3)).length
+theorem mult_table :
+    [mult (-1) (-1), mult (-1) 0, mult (-1) 1, mult 0 (-1), mult 0 0, mult 0 1, mult 1 (-1), mult 1 0, mult 1 1]
+      = [6, 16, 6, 16, 32, 16, 6, 16, 6] := by decide
+
+/-! ### 3. The powers χ^j of the character on the tangent line, for the four CM orders -/
+/-- χ^j with j = 1 - a₂k₂ - a₃k₃ mod m -/
+def jOf (m : Nat) (a2 a3 : Int) (w : Int × Int × Int) : Nat :=
+  ((1 - a2 * (w.2.1 / 2) - a3 * (w.2.2 / 2)) % (m : Int)).toNat
+def chiTable (m : Nat) (a2 a3 : Int) : List Nat :=
+  (List.range m).map (fun j => (opWeights.filter (fun w => jOf m a2 a3 w == j)).length)
+theorem chi_m2 : chiTable 2 1 1 = [64, 56] := by decide
+theorem chi_m3 : chiTable 3 1 1 = [38, 44, 38] := by decide
+theorem chi_m7 : chiTable 7 2 3 = [6, 32, 6, 22, 16, 16, 22] := by decide
+theorem chi_m9 : chiTable 9 2 4 = [0, 32, 0, 22, 6, 16, 16, 6, 22] := by decide
+/-- the orders n = 1, …, m meet every class j mod m: an obstruction of some order lies in every χ^j-part -/
+theorem orders_cover (m : Nat) (hm : 0 < m) : ∀ j, j < m → ∃ n, 1 ≤ n ∧ n ≤ m ∧ n % m = j := by
+  intro j hj
+  by_cases h : j = 0
+  · exact ⟨m, hm, Nat.le_refl m, by simp [h]⟩
+  · exact ⟨j, Nat.pos_of_ne_zero h, Nat.le_of_lt hj, Nat.mod_eq_of_lt hj⟩
+
+/-! ### 4. Copy symmetries: dimension of (HT²)^H by the trace formula (1/|H|) Σ (32 t² - 4 t₂) -/
+structure M2 where (a b c d : Int) deriving DecidableEq
+def M2.tr (h : M2) : Int := h.a + h.d
+def M2.sq (h : M2) : M2 := ⟨h.a * h.a + h.b * h.c, h.a * h.b + h.b * h.d, h.c * h.a + h.d * h.c, h.c * h.b + h.d * h.d⟩
+def M2.mul (h k : M2) : M2 := ⟨h.a * k.a + h.b * k.c, h.a * k.b + h.b * k.d, h.c * k.a + h.d * k.c, h.c * k.b + h.d * k.d⟩
+def M2.det (h : M2) : Int := h.a * h.d - h.b * h.c
+/-- trace of h on HT² = χ ⊗ (S²N ⊕ 3∧²N), N = (V₂⊗V₃) ⊗ U -/
+def trHT2 (h : M2) : Int := 32 * h.tr * h.tr - 4 * h.sq.tr
+def invDim (G : List M2) : Int := (G.map trHT2).foldl (· + ·) 0 / G.length
+def closed (G : List M2) : Bool := G.all (fun h => G.all (fun k => G.contains (h.mul k)))
+
+def pm1 : List M2 := [⟨-1, 0, 0, -1⟩, ⟨1, 0, 0, 1⟩]
+def swapPm1 : List M2 := [⟨-1, 0, 0, -1⟩, ⟨0, -1, -1, 0⟩, ⟨0, 1, 1, 0⟩, ⟨1, 0, 0, 1⟩]
+def diagPm1 : List M2 := [⟨-1, 0, 0, -1⟩, ⟨-1, 0, 0, 1⟩, ⟨1, 0, 0, -1⟩, ⟨1, 0, 0, 1⟩]
+def c4 : List M2 := [⟨-1, 0, 0, -1⟩, ⟨0, -1, 1, 0⟩, ⟨0, 1, -1, 0⟩, ⟨1, 0, 0, 1⟩]
+def c6 : List M2 := [⟨-1, -1, 1, 0⟩, ⟨-1, 0, 0, -1⟩, ⟨0, -1, 1, 1⟩, ⟨0, 1, -1, -1⟩, ⟨1, 0, 0, 1⟩, ⟨1, 1, -1, 0⟩]
+def d4 : List M2 := [⟨-1, 0, 0, -1⟩, ⟨-1, 0, 0, 1⟩, ⟨0, -1, -1, 0⟩, ⟨0, -1, 1, 0⟩, ⟨0, 1, -1, 0⟩, ⟨0, 1, 1, 0⟩, ⟨1, 0, 0, -1⟩, ⟨1, 0, 0, 1⟩]
+def d6 : List M2 := [⟨-1, -1, 0, 1⟩, ⟨-1, -1, 1, 0⟩, ⟨-1, 0, 0, -1⟩, ⟨-1, 0, 1, 1⟩, ⟨0, -1, -1, 0⟩, ⟨0, -1, 1, 1⟩, ⟨0, 1, -1, -1⟩, ⟨0, 1, 1, 0⟩, ⟨1, 0, -1, -1⟩, ⟨1, 0, 0, 1⟩, ⟨1, 1, -1, 0⟩, ⟨1, 1, 0, -1⟩]
+
+theorem groups_closed : [pm1, swapPm1, diagPm1, c4, c6, d4, d6].all closed = true := by decide
+/-- every element has det ±1, so acts on the exceptional plane E by det² = 1 -/
+theorem det_sq_one : [pm1, swapPm1, diagPm1, c4, c6, d4, d6].all (fun G => G.all (fun h => h.det * h.det == 1)) = true := by
+  decide
+theorem inv_dims :
+    [invDim [⟨1, 0, 0, 1⟩], invDim pm1, invDim swapPm1, invDim diagPm1, invDim c4, invDim c6, invDim d4, invDim d6]
+      = [120, 120, 56, 56, 64, 64, 28, 28] := by decide
+/-- the copy lock: Ω^H = dim (HT²)^H - 1 for the general invariant class (computed rank), here the arithmetic -/
+theorem copy_locks : [invDim pm1 - 1, invDim swapPm1 - 1, invDim c4 - 1, invDim d4 - 1] = [119, 55, 63, 27] := by decide
+
+/-! ### 5. The lit part: HT² minus the locked line ξ_C, which lies in χ¹ -/
+def litTable (m : Nat) (a2 a3 : Int) : List Nat :=
+  (chiTable m a2 a3).zipIdx.map (fun p => if p.2 == 1 then p.1 - 1 else p.1)
+theorem lit_m2 : litTable 2 1 1 = [64, 55] := by decide
+theorem lit_m3 : litTable 3 1 1 = [38, 43, 38] := by decide
+theorem lit_m7 : litTable 7 2 3 = [6, 31, 6, 22, 16, 16, 22] := by decide
+theorem lit_m9 : litTable 9 2 4 = [0, 31, 0, 22, 6, 16, 16, 6, 22] := by decide
+theorem lit_total : (litTable 7 2 3).foldl (· + ·) 0 = 119 := by decide
+
+end BBTransfer
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -8802,3 +8905,22 @@ end HodgeClosure
 #print axioms HodgeClosure.OpenFloorThree.factored_on_B3
 #print axioms HodgeClosure.OpenFloorThree.example_OOL
 #print axioms HodgeClosure.OpenFloorThree.vanishing_L2
+#print axioms HodgeClosure.BBTransfer.cm_orders
+#print axioms HodgeClosure.BBTransfer.op_count
+#print axioms HodgeClosure.BBTransfer.all_first_minus_two
+#print axioms HodgeClosure.BBTransfer.xi_weight
+#print axioms HodgeClosure.BBTransfer.mult_table
+#print axioms HodgeClosure.BBTransfer.chi_m2
+#print axioms HodgeClosure.BBTransfer.chi_m3
+#print axioms HodgeClosure.BBTransfer.chi_m7
+#print axioms HodgeClosure.BBTransfer.chi_m9
+#print axioms HodgeClosure.BBTransfer.orders_cover
+#print axioms HodgeClosure.BBTransfer.groups_closed
+#print axioms HodgeClosure.BBTransfer.det_sq_one
+#print axioms HodgeClosure.BBTransfer.inv_dims
+#print axioms HodgeClosure.BBTransfer.copy_locks
+#print axioms HodgeClosure.BBTransfer.lit_m2
+#print axioms HodgeClosure.BBTransfer.lit_m3
+#print axioms HodgeClosure.BBTransfer.lit_m7
+#print axioms HodgeClosure.BBTransfer.lit_m9
+#print axioms HodgeClosure.BBTransfer.lit_total

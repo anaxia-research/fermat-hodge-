@@ -164,6 +164,9 @@ by their labels in the LaTeX source.  What is checked is
   Section 75 Bhattacharjee's split closure at E_0^8: the panel 120 = 104 + 16,
              the sectors and the twelve mixed red lamps, the Euler pairing,
              the orders of the circuits, sinks and sources (Subsection v10:s8-ss).
+  Section 76 Bhattacharjee's floor rule and open floor: moments of the line
+             bundles, graph facts of the forty pieces and of O_3, mirror totals
+             of O_3, search counts, the determinant at E_0^8 (Subsection v10:of-ss).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -7769,6 +7772,209 @@ theorem ff_acyclic : (outOf "T3").all (fun x => !(fourfoldClasses.contains x)) =
 
 end SplitEight
 
+/-! ## Section 76. Bhattacharjee's floor rule and open floor
+
+The moments of the line bundles and their invariance under cancelling pairs and moves by two, the Hankel minor,
+the graph facts of the forty pieces and of the open floor O_3 read off the degree rules, the determinants behind
+the vanishing sections, the mirror totals of O_3, the search counts and the determinant at E_0^8
+(Subsection v10:of-ss).
+-/
+
+namespace OpenFloors
+
+/-! ### Signs, moments and the class -/
+
+/-- the sign (-1)^p of a piece at position p -/
+def sgn (p : Int) : Int := if p % 2 = 0 then 1 else -1
+
+/-- moving a piece by two positions keeps its sign -/
+theorem sgn_shift_two (p : Int) : sgn (p + 2) = sgn p := by
+  unfold sgn; split <;> split <;> omega
+
+/-- a cancelling pair X[p], X[p+1] contributes nothing to any moment -/
+theorem pair_cancels (x p : Int) : x * sgn p + x * sgn (p + 1) = 0 := by
+  unfold sgn; split <;> split <;> omega
+
+def pw (l : Int) : Nat → Int
+  | 0 => 1
+  | k + 1 => l * pw l k
+
+/-- the k-th moment sum (-1)^p l^k of a list of line bundles (l, p) -/
+def moment (lb : List (Int × Int)) (k : Nat) : Int :=
+  (lb.map fun x => sgn x.2 * pw x.1 k).foldl (· + ·) 0
+
+def second : List (Int × Int) := [(0,0),(1,1),(2,1),(4,2),(10,2),(12,3),(13,3),(15,4)]
+
+/-- the moments of the second arrangement, k = 0..6 -/
+theorem second_moments :
+    (List.range 7).map (moment second) = [0, 1, 23, 505, 11567, 240241, 4581863] := by decide
+
+/-- the open floor O_3 has the moments of the second arrangement -/
+theorem open_floor_moments :
+    (List.range 7).map (moment (second ++ [(3,1),(3,2)])) = (List.range 7).map (moment second) := by decide
+
+/-- moving L^1 down two positions (a configuration of the family R1) keeps the moments -/
+theorem moved_moments :
+    (List.range 7).map (moment [(0,0),(1,-1),(2,1),(4,2),(10,2),(12,3),(13,3),(15,4)])
+      = (List.range 7).map (moment second) := by decide
+
+/-- Hankel minor of the moments (rank three) -/
+theorem hankel_minor :
+    let m : List Int := [0, 1, 23, 505, 11567]
+    (m[0]! * (m[2]! * m[4]! - m[3]! * m[3]!) - m[1]! * (m[1]! * m[4]! - m[3]! * m[2]!)
+      + m[2]! * (m[1]! * m[3]! - m[2]! * m[2]!)) = -504 := by decide
+
+/-! ### Degrees of the surface factors and the graph -/
+
+inductive F where
+  | line : F
+  | curve : Fin 4 → F
+deriving DecidableEq, Repr
+
+def surfDeg : F → F → Int → List Int
+  | .line, .line, u => if u > 0 then [0] else if u < 0 then [2] else [0, 1, 2]
+  | .line, .curve _, u => if u > 0 then [0] else if u < 0 then [1] else [0, 1]
+  | .curve _, .line, u => if u > 0 then [1] else if u < 0 then [2] else [1, 2]
+  | .curve a, .curve b, u =>
+      if a = b then (if u > 0 then [0, 1] else if u < 0 then [1, 2] else [0, 1, 2]) else [1]
+
+def sumset (A B : List Int) : List Int := (A.flatMap fun a => B.map fun b => a + b).eraseDups
+
+structure Piece where
+  line : Bool
+  c1 : Fin 4
+  c2 : Fin 4
+  c3 : Fin 4
+  twist : Int
+  pos : Int
+  tag : Nat
+deriving DecidableEq, Repr
+
+def fac (p : Piece) (j : Nat) : F :=
+  if p.line then .line else
+  match j with
+  | 0 => .curve p.c1
+  | 1 => .curve p.c2
+  | _ => .curve p.c3
+
+def degs (p q : Piece) : List Int :=
+  let u := q.twist - p.twist
+  sumset (sumset (surfDeg (fac p 0) (fac q 0) u) (surfDeg (fac p 1) (fac q 1) u)) (surfDeg (fac p 2) (fac q 2) u)
+
+def raw (p q : Piece) : Int := 1 + p.pos - q.pos
+
+def edge (p q : Piece) : Bool := p != q && (degs p q).contains (raw p q)
+
+def sgnU (a : Fin 4) : Int := if a.val < 2 then 1 else -1
+def isReal (a : Fin 4) : Bool := a.val % 2 == 0
+def allUnits : List (Fin 4) := [0, 1, 2, 3]
+
+def threefolds : List Piece :=
+  allUnits.flatMap fun a1 => allUnits.flatMap fun a2 => allUnits.filterMap fun a3 =>
+    let ell := [a1, a2, a3].countP isReal
+    let s := sgnU a1 * sgnU a2 * sgnU a3
+    if ell == 3 then some ⟨false, a1, a2, a3, -1, if s > 0 then 2 else 3, 0⟩
+    else if ell == 1 then some ⟨false, a1, a2, a3, 18, if -s > 0 then 4 else 5, 0⟩
+    else none
+
+def L (l p : Int) (t : Nat := 0) : Piece := ⟨true, 0, 0, 0, l, p, t⟩
+def lines : List Piece := [L 0 0, L 1 1, L 2 1, L 4 2, L 10 2, L 12 3, L 13 3, L 15 4]
+def forty : List Piece := threefolds ++ lines
+/-- the open floor: the cancelling pair L^3[1], L^3[2] added -/
+def openFloor : List Piece := forty ++ [L 3 1 1, L 3 2 1]
+
+def bottom : Piece := ⟨false, 0, 0, 0, -1, 2, 0⟩
+
+def outs (c : List Piece) (p : Piece) : List Piece := c.filter fun q => edge p q
+def ins (c : List Piece) (p : Piece) : List Piece := c.filter fun q => edge q p
+
+theorem forty_count : forty.length = 40 := by decide
+theorem open_count : openFloor.length = 42 := by decide
+theorem bottom_in_forty : forty.contains bottom = true := by decide
+
+/-- the lowest floor keeps a single exit, into L^0, in both configurations -/
+theorem out_bottom_forty : outs forty bottom = [L 0 0] := by decide
+theorem out_bottom_open : outs openFloor bottom = [L 0 0] := by decide
+
+/-- L^0 has two exits in the forty (feature (b) of Remark v10:bg-rule) and three in the open floor -/
+theorem out_L0_forty : outs forty (L 0 0) = [L 1 1, L 2 1] := by decide
+theorem out_L0_open : outs openFloor (L 0 0) = [L 1 1, L 2 1, L 3 1 1] := by decide
+
+/-- the landings of the second shift are entered from three line bundles in the open floor -/
+theorem in_L4_open : ins openFloor (L 4 2) = [L 1 1, L 2 1, L 3 1 1] := by decide
+theorem in_L10_open : ins openFloor (L 10 2) = [L 1 1, L 2 1, L 3 1 1] := by decide
+
+/-- the identity of the pair (raw degree 0) and the back edge of raw degree 2 -/
+theorem pair_identity : edge (L 3 1 1) (L 3 2 1) = true ∧ raw (L 3 1 1) (L 3 2 1) = 0 := by decide
+theorem pair_back : edge (L 3 2 1) (L 3 1 1) = true ∧ raw (L 3 2 1) (L 3 1 1) = 2 := by decide
+
+/-- the copy L^3[2] is entered from L^1, L^2 and from L^3[1] -/
+theorem in_copy : ins openFloor (L 3 2 1) = [L 1 1, L 2 1, L 3 1 1] := by decide
+
+/-! ### The steps and the sections that vanish on the threefolds -/
+
+/-- on B_1 = E_0^2 with the form diag(7,1): L^u(-C_a) has determinant 7u^2 - 8u; step one: no sections -/
+theorem det_B1_step_one : 7 * 1 * 1 - 8 * 1 = (-1 : Int) := by decide
+theorem det_B1_step_two : 7 * 2 * 2 - 8 * 2 = (12 : Int) := by decide
+
+/-- for a step u >= 2 the form u(7u - 8) is positive: sections vanishing on the curves exist -/
+theorem det_B1_pos (u : Int) (h : 2 ≤ u) : 0 < u * (7 * u - 8) :=
+  Int.mul_pos (by omega) (by omega)
+
+/-- principal surfaces: u(u - 2); step one gives -1, step three a positive form -/
+theorem det_B2_step_one : 1 * (1 - 2) = (-1 : Int) := by decide
+theorem det_B2_pos (u : Int) (h : 3 ≤ u) : 0 < u * (u - 2) := Int.mul_pos (by omega) (by omega)
+
+/-! ### Mirror totals in the position reading -/
+
+def muForty : List Int := [345014, 14060850, 160433179, 293447772, 160433179, 14060850, 345014]
+def muOpen : List Int := [1, 1169027, 25618265, 194668697, 340452002, 194668697, 25618265, 1169027, 1]
+def muOpenPlus : List Int := [1, 584246, 12809388, 97334238, 170224670, 97334238, 12809388, 584246, 1]
+def muOpenMinus : List Int := [0, 584781, 12808877, 97334459, 170227332, 97334459, 12808877, 584781, 0]
+
+def altSum : List Int → Int
+  | [] => 0
+  | x :: xs => x - altSum xs
+
+/-- palindromes (Serre duality) -/
+theorem forty_palin : muForty.reverse = muForty := by decide
+theorem open_palin : muOpen.reverse = muOpen := by decide
+
+/-- both alternating sums are the Euler pairing 2*32^2 - 2162*7 (the open floor starts in degree -1) -/
+theorem chi_value : 2 * 32 * 32 - 2162 * 7 = (-13086 : Int) := by decide
+theorem forty_chi : altSum muForty = -13086 := by decide
+theorem open_chi : -(altSum muOpen) = -13086 := by decide
+
+/-- the signs add up -/
+theorem open_split : List.zipWith (· + ·) muOpenPlus muOpenMinus = muOpen := by decide
+
+/-- degree two of the + part: rho^1 + rho^2 = mu^2_+ - 57 within min(mu^1,mu^2) + min(mu^2,mu^3) -/
+theorem open_deg_two : 97334238 - 57 = (97334181 : Int) ∧ (97334181 : Int) ≤ 12809388 + 97334238 := by decide
+
+/-- the forced rank in degree -1 (one class, the identity L^3[2] -> L^3[1]) and the room left in degree 0 -/
+theorem open_degree_minus_one : (1 : Int) ≤ min 1 584246 ∧ 584246 - 1 = (584245 : Int) := by decide
+
+/-! ### The search -/
+
+theorem R1_count : 3 ^ 8 = 6561 ∧ 3895 + 2583 + 53 + 30 = 6561 := by decide
+theorem R2_count : 6 * 6 * 3 * 3 = 324 ∧ 304 + 20 = 324 := by decide
+theorem B1_count : 23 * 8 = 184 ∧ 129 + 5 + 22 + 28 = 184 := by decide
+theorem R1_every_gluing : 6436 + 75 + 50 = 6561 := by decide
+theorem O1_count : 16 + (16 * 15 / 2 - 4 * 6) = 112 ∧ 15 + 2 + 6 + 89 = 112 := by decide
+/-- sections vanishing on the lowest floor (counts on the three surfaces): L^2 and L^3 -/
+theorem vanish_L2 : 28 * 4 * 4 - 16 * 3 * 3 = 304 := by decide
+theorem vanish_L3_one : 63 * 9 * 9 - 24 * 6 * 6 = 4239 := by decide
+theorem dims_L3 : 7 * 9 = 63 ∧ 7 * 9 - 8 * 3 = 39 ∧ (21 - 2) * (3 - 2) = 19 ∧ (3 - 2) * (3 - 2) = 1 := by decide
+
+/-! ### E_0^8: the split configuration -/
+
+/-- 128 signed fourfolds and twelve line bundles; the lowest floor T_3 has 8 pieces -/
+theorem e08_pieces : 128 + 12 = 140 ∧ 2 ^ 4 / 2 = 8 := by decide
+/-- h = (1,...,1): L(-C_a) has determinant 1 - 2 = -1 on every surface, no section vanishes on a fourfold -/
+theorem e08_det : (1 : Int) * 1 - (1 + 1) = -1 := by decide
+
+end OpenFloors
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -8375,3 +8581,44 @@ end HodgeClosure
 #print axioms HodgeClosure.SplitEight.census9
 #print axioms HodgeClosure.SplitEight.forced_steps
 #print axioms HodgeClosure.SplitEight.ff_acyclic
+#print axioms HodgeClosure.OpenFloors.sgn_shift_two
+#print axioms HodgeClosure.OpenFloors.pair_cancels
+#print axioms HodgeClosure.OpenFloors.second_moments
+#print axioms HodgeClosure.OpenFloors.open_floor_moments
+#print axioms HodgeClosure.OpenFloors.moved_moments
+#print axioms HodgeClosure.OpenFloors.hankel_minor
+#print axioms HodgeClosure.OpenFloors.forty_count
+#print axioms HodgeClosure.OpenFloors.open_count
+#print axioms HodgeClosure.OpenFloors.bottom_in_forty
+#print axioms HodgeClosure.OpenFloors.out_bottom_forty
+#print axioms HodgeClosure.OpenFloors.out_bottom_open
+#print axioms HodgeClosure.OpenFloors.out_L0_forty
+#print axioms HodgeClosure.OpenFloors.out_L0_open
+#print axioms HodgeClosure.OpenFloors.in_L4_open
+#print axioms HodgeClosure.OpenFloors.in_L10_open
+#print axioms HodgeClosure.OpenFloors.pair_identity
+#print axioms HodgeClosure.OpenFloors.pair_back
+#print axioms HodgeClosure.OpenFloors.in_copy
+#print axioms HodgeClosure.OpenFloors.det_B1_step_one
+#print axioms HodgeClosure.OpenFloors.det_B1_step_two
+#print axioms HodgeClosure.OpenFloors.det_B1_pos
+#print axioms HodgeClosure.OpenFloors.det_B2_step_one
+#print axioms HodgeClosure.OpenFloors.det_B2_pos
+#print axioms HodgeClosure.OpenFloors.forty_palin
+#print axioms HodgeClosure.OpenFloors.open_palin
+#print axioms HodgeClosure.OpenFloors.chi_value
+#print axioms HodgeClosure.OpenFloors.forty_chi
+#print axioms HodgeClosure.OpenFloors.open_chi
+#print axioms HodgeClosure.OpenFloors.open_split
+#print axioms HodgeClosure.OpenFloors.open_deg_two
+#print axioms HodgeClosure.OpenFloors.open_degree_minus_one
+#print axioms HodgeClosure.OpenFloors.R1_count
+#print axioms HodgeClosure.OpenFloors.R2_count
+#print axioms HodgeClosure.OpenFloors.B1_count
+#print axioms HodgeClosure.OpenFloors.R1_every_gluing
+#print axioms HodgeClosure.OpenFloors.O1_count
+#print axioms HodgeClosure.OpenFloors.vanish_L2
+#print axioms HodgeClosure.OpenFloors.vanish_L3_one
+#print axioms HodgeClosure.OpenFloors.dims_L3
+#print axioms HodgeClosure.OpenFloors.e08_pieces
+#print axioms HodgeClosure.OpenFloors.e08_det

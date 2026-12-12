@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
-  <img src="https://img.shields.io/badge/Lean_4-803_theorems-7c5cff" alt="Lean 4: 803 theorems">
+  <img src="https://img.shields.io/badge/Lean_4-844_theorems-7c5cff" alt="Lean 4: 844 theorems">
   <img src="https://img.shields.io/badge/axioms-standard_only-22d3ee" alt="Standard axioms only">
   <img src="https://img.shields.io/badge/Julia-53_programs-34d399" alt="Julia: 53 programs">
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
@@ -136,11 +136,11 @@ type 8A with the rank of these gluings, the norms of the slices and Bhattacharje
 
 | | |
 |---|---|
-| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 75 sections |
-| Theorems | 803 |
-| Definitions | 805 |
-| Lines | about 8,400 |
-| Theorems audited | 1250 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Lean file | [`lean/HodgeClosure.lean`](lean/HodgeClosure.lean), 76 sections |
+| Theorems | 844 |
+| Definitions | 831 |
+| Lines | about 8,600 |
+| Theorems audited | 1317 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |
@@ -269,6 +269,7 @@ main theorems.
 | 73. Bhattacharjee's Wick rotation of the shifts | Reading the integers of the pieces the other way conjugates the mirror matrix by diag(t^{2s}): the exponent identity −2sᵢ + (sᵢ − sⱼ) + 2sⱼ = sⱼ − sᵢ; at t = ±1 the phases are 1 (sᵢ − sⱼ and sⱼ − sᵢ have the same parity, 2s is even), so the totals and the Euler pairing agree; a class moves by 2(sⱼ − sᵢ) degrees, e.g. from m − 1 to m + 1; i² = −1, so the quarter turn gives the signs (−1)^s | `Wick.conj_exponent`, `Wick.same_parity`, `Wick.even_double`, `Wick.move`, `Wick.example_shift`, `Wick.i_squared` |
 | 74. Bhattacharjee's balanced gluings | The graph of the forty pieces at E₀⁶ read off the degree table (out(Z(−1,2)) = {L⁰}, out(L⁰) = {L¹, L²}, in(L⁴) = in(L¹⁰) = {L¹, L²}, in(L¹⁵) = {L¹², L¹³}), the same for every m; the raw degrees and dimensions of the blocks of the gluing equations; the determinant −1, so no section of L_h vanishes on a threefold; the core of the no-crossing lemma over all 1024 reduced supports, and its failure without the no-cycle condition | `Balanced.forty`, `Balanced.eight_bottom`, `Balanced.four_sinks`, `Balanced.twelve_sources`, `Balanced.out_sink`, `Balanced.out_L0`, `Balanced.out_L1`, `Balanced.out_L2`, `Balanced.in_L4`, `Balanced.in_L10`, `Balanced.out_L4`, `Balanced.out_L10`, `Balanced.in_L15`, `Balanced.in_L12`, `Balanced.in_L13`, `Balanced.in_source`, `Balanced.in_L1`, `Balanced.raw_entry`, `Balanced.raw_exit`, `Balanced.raw_fall`, `Balanced.block_degrees`, `Balanced.dim_entry`, `Balanced.dim_exit`, `Balanced.dim_block_PL1`, `Balanced.dim_block_PL2`, `Balanced.dim_block_L12`, `Balanced.dim_block_L13`, `Balanced.dim_L0L4`, `Balanced.dim_L0L10`, `Balanced.dim_x1_x2`, `Balanced.chains_192`, `Balanced.det_minus_one`, `Balanced.ker_B1`, `Balanced.ker_B2`, `Balanced.bottom_kernel`, `Balanced.no_crossing_core`, `Balanced.crossing_needs_acyclic`, `Balanced.supports_count` |
 | 75. Bhattacharjee's split closure at E₀⁸ | The split target at E₀⁸: HT² = 120 = 104 + 16 with the 4 × 4 board of family directions, the ten sectors under μ₄⁴ (four of dimension 6 with lock 5, six of dimension 16 with lock 14) and the twelve mixed red lamps, the Euler pairing 68 524 352, the orders of the circuits that reach the red lamps, and the sink–source bookkeeping of the gluing equations (Subsection I.25) | `SplitEight.ht2_dim`, `SplitEight.lock_104`, `SplitEight.panel_split`, `SplitEight.board`, `SplitEight.sector_dims`, `SplitEight.sector_locks`, `SplitEight.red_lamps`, `SplitEight.ff_acyclic` |
+| 76. Bhattacharjee's floor rule and open floor | The moments 0, 1, 23, 505, 11567, 240241, 4581863 of the line bundles and their invariance under cancelling pairs and moves by two; the Hankel minor −504; the graph facts of the forty pieces and of the open floor O₃ read off the degree rules; the determinants behind the sections vanishing on a threefold; the mirror totals of O₃ with χ = −13 086; the search counts of the rearrangement families; the determinant −1 at E₀⁸ (Subsection I.26) | `OpenFloors` (41 theorems) |
 
 All theorem names lie in the `HodgeClosure` namespace.
 

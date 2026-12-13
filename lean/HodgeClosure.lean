@@ -2,7 +2,7 @@
 HodgeClosure.lean
 
 Kernel-checked finite arithmetic and propositional logic behind the paper
-"Proof of the Hodge Conjecture for All Abelian Varieties from Bounded CM Cycles"
+"Proof of the Abelian Hodge Conjecture from Bounded CM Cycles"
 (D. Bhattacharjee, U. Bhattacharya).
 
 Nothing here formalises algebraic geometry.  Results of the paper are named

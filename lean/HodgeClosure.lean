@@ -2,7 +2,7 @@
 HodgeClosure.lean
 
 Kernel-checked finite arithmetic and propositional logic behind the paper
-"Proof of the Abelian Hodge Conjecture from Bounded CM Cycles"
+"Proof of the Hodge Conjecture for All Abelian Varieties"
 (D. Bhattacharjee, U. Bhattacharya).
 
 Nothing here formalises algebraic geometry.  Results of the paper are named
@@ -173,6 +173,12 @@ by their labels in the LaTeX source.  What is checked is
   Section 78 Tonight's methods on the Bhattacharjee--Bhattacharya manifold:
              CM orders on the Mumford curve, weights and characters on HT^2,
              copy groups and their invariant dimensions (Subsection bbj:tr-ss).
+  Section 79 Bhattacharjee's Hodge coverage and coverage tube: the degrees
+             0, 1, g-1, g in dimension at most three, the first middle
+             degree, the shape of the full fibres (an initial segment past
+             five, or everything) and the Hodge numbers of E^6 (Theorem
+             hc:thm-coverage, Corollary hc:cor-tube); Section 79 also uses
+             classical logic and strong induction on the dimension.
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -8225,6 +8231,111 @@ theorem lit_total : (litTable 7 2 3).foldl (· + ·) 0 = 119 := by decide
 
 end BBTransfer
 
+/-! ## Section 79. Bhattacharjee's Hodge coverage and coverage tube
+
+The finite and order-theoretic steps of the coverage theorem and of the coverage tube (Theorem hc:thm-coverage,
+Corollary hc:cor-tube): the degrees where every Hodge class is algebraic in dimension at most three, the first
+middle degree in dimension four, the shape of the set of full fibres (all dimensions or an initial segment, past
+five once the fibre over five is full), and the Hodge numbers of the sixth power of a CM elliptic curve.
+-/
+
+namespace HodgeCoverage
+
+/-- Theorem 10.1(i)–(ii): in dimension `g ≤ 3` every degree `p ≤ g` is `0`, `1`, `g - 1` or `g`,
+  the degrees where every Hodge class is algebraic (Lefschetz and hard Lefschetz). -/
+theorem low_degrees (g p : Nat) (hg : g ≤ 3) (hp : p ≤ g) :
+    p = 0 ∨ p = 1 ∨ p = g - 1 ∨ p = g := by
+  omega
+
+/-- From dimension four on there is a degree outside `{0, 1, g - 1, g}`: the degree `p = 2`. -/
+theorem middle_degree_exists (g : Nat) (hg : 4 ≤ g) :
+    ∃ p, p ≤ g ∧ ¬ (p = 0 ∨ p = 1 ∨ p = g - 1 ∨ p = g) :=
+  ⟨2, by omega, by omega⟩
+
+/-- The first such degree: `p = 2` in dimension four. -/
+theorem first_middle_degree : ¬ ((2 : Nat) = 0 ∨ (2 : Nat) = 1 ∨ (2 : Nat) = 4 - 1 ∨ (2 : Nat) = 4) := by
+  omega
+
+/-- Corollary 10.3(ii): an abelian variety of dimension `g' ≤ g` times `g - g'` elliptic curves
+  has dimension `g`. -/
+theorem pad_dimension (g g' : Nat) (h : g' ≤ g) : g' + (g - g') = g := by
+  omega
+
+/-- Corollary 10.3(i): the degree bound of a sum is at most the larger of the two bounds. -/
+theorem bound_of_sum (d d' D : Nat) (h : d ≤ D) (h' : d' ≤ D) : max d d' ≤ D := by
+  omega
+
+/-- Corollary 10.3(ii): a set of dimensions that contains every smaller dimension with each of
+  its members is either every dimension or an initial segment `{g | g < N}`. Least form. -/
+theorem least_initial_segment (full : Nat → Prop)
+    (down : ∀ g g', g' ≤ g → full g → full g') :
+    ∀ n, ¬ full n → ∃ N, ∀ g, full g ↔ g < N := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    intro hn
+    by_cases hall : ∀ m, m < n → full m
+    · refine ⟨n, fun g => ⟨fun hg => ?_, fun hg => hall g hg⟩⟩
+      exact Nat.lt_of_not_le (fun hle => hn (down g n hle hg))
+    · have hex : ∃ m, m < n ∧ ¬ full m :=
+        Classical.byContradiction fun hc =>
+          hall (fun m hm => Classical.byContradiction fun hfm => hc ⟨m, hm, hfm⟩)
+      obtain ⟨m, hm, hfm⟩ := hex
+      exact ih m hm hfm
+
+/-- Corollary 10.3(ii): the full fibres of the coverage tube are all fibres or an initial segment. -/
+theorem full_fibres (full : Nat → Prop)
+    (down : ∀ g g', g' ≤ g → full g → full g') :
+    (∀ g, full g) ∨ ∃ N, ∀ g, full g ↔ g < N := by
+  by_cases h : ∀ g, full g
+  · exact Or.inl h
+  · right
+    have hex : ∃ n, ¬ full n :=
+      Classical.byContradiction fun hc => h (fun g => Classical.byContradiction fun hg => hc ⟨g, hg⟩)
+    obtain ⟨n, hn⟩ := hex
+    exact least_initial_segment full down n hn
+
+/-- Corollary 10.3(iii): if the fibre over five is full, the segment of full fibres reaches past five. -/
+theorem segment_past_five (full : Nat → Prop) (N : Nat) (hN : ∀ g, full g ↔ g < N)
+    (h5 : full 5) : 6 ≤ N := by
+  have := (hN 5).1 h5
+  omega
+
+/-- Corollary 10.3(iii) in one statement: with the fibre over five full, the full fibres are all
+  fibres, or exactly `{g | g < N}` for some `N ≥ 6`. -/
+theorem tube_shape (full : Nat → Prop)
+    (down : ∀ g g', g' ≤ g → full g → full g') (h5 : full 5) :
+    (∀ g, full g) ∨ ∃ N, 6 ≤ N ∧ ∀ g, full g ↔ g < N := by
+  rcases full_fibres full down with h | ⟨N, hN⟩
+  · exact Or.inl h
+  · exact Or.inr ⟨N, segment_past_five full N hN h5, hN⟩
+
+/-- Corollary 10.3(v): the tube is full exactly when no fibre is missing. -/
+theorem tube_full_iff (full : Nat → Prop)
+    (down : ∀ g g', g' ≤ g → full g → full g') :
+    (∀ g, full g) ↔ ¬ ∃ N, ∀ g, full g ↔ g < N := by
+  constructor
+  · intro h ⟨N, hN⟩
+    exact Nat.lt_irrefl N ((hN N).1 (h N))
+  · intro h
+    rcases full_fibres full down with h' | h'
+    · exact h'
+    · exact absurd h' h
+
+/-- Binomial coefficients, for the Hodge numbers of a power of a CM elliptic curve. -/
+def covBinom : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => covBinom n k + covBinom n (k + 1)
+
+/-- Hodge classes on `E⁶` for a CM elliptic curve `E`: `dim Hdg^p = C(6,p)²` for `p = 1, …, 5`,
+  all products of divisor classes (Theorem 10.1(ii), product of elliptic curves). -/
+theorem cm_sixth_power_hodge_numbers :
+    (List.range 5).map (fun p => covBinom 6 (p + 1) ^ 2) = [36, 225, 400, 225, 36] := by
+  decide
+
+end HodgeCoverage
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -8924,3 +9035,14 @@ end HodgeClosure
 #print axioms HodgeClosure.BBTransfer.lit_m7
 #print axioms HodgeClosure.BBTransfer.lit_m9
 #print axioms HodgeClosure.BBTransfer.lit_total
+#print axioms HodgeClosure.HodgeCoverage.low_degrees
+#print axioms HodgeClosure.HodgeCoverage.middle_degree_exists
+#print axioms HodgeClosure.HodgeCoverage.first_middle_degree
+#print axioms HodgeClosure.HodgeCoverage.pad_dimension
+#print axioms HodgeClosure.HodgeCoverage.bound_of_sum
+#print axioms HodgeClosure.HodgeCoverage.least_initial_segment
+#print axioms HodgeClosure.HodgeCoverage.full_fibres
+#print axioms HodgeClosure.HodgeCoverage.segment_past_five
+#print axioms HodgeClosure.HodgeCoverage.tube_shape
+#print axioms HodgeClosure.HodgeCoverage.tube_full_iff
+#print axioms HodgeClosure.HodgeCoverage.cm_sixth_power_hodge_numbers

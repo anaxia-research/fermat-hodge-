@@ -1,4 +1,4 @@
-942 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+1450 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -323,3 +323,401 @@
 'HodgeClosure.GraftSeven.cyclic_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeClosure.GraftSeven.negative_ext' depends on axioms: [propext, Quot.sound]
 'HodgeClosure.GraftSeven.surfaces' does not depend on any axioms
+'HodgeClosure.Squares.channels_K1' does not depend on any axioms
+'HodgeClosure.Squares.square_loop_slot_empty' does not depend on any axioms
+'HodgeClosure.Squares.channels_K2' does not depend on any axioms
+'HodgeClosure.Squares.d4_exact' does not depend on any axioms
+'HodgeClosure.Squares.d5_intermediate' does not depend on any axioms
+'HodgeClosure.Squares.out_of_02' does not depend on any axioms
+'HodgeClosure.Squares.negative_slots' does not depend on any axioms
+'HodgeClosure.Squares.square_twist' does not depend on any axioms
+'HodgeClosure.Squares.five_block_twist' does not depend on any axioms
+'HodgeClosure.Squares.loop_counts' does not depend on any axioms
+'HodgeClosure.Squares.total_degree_one' does not depend on any axioms
+'HodgeClosure.Squares.share_corner' does not depend on any axioms
+'HodgeClosure.Squares.fibre_numbers' does not depend on any axioms
+'HodgeClosure.Squares.curve_numbers' does not depend on any axioms
+'HodgeClosure.Squares.local_model_ranks' does not depend on any axioms
+'HodgeClosure.Squares.hQ_values' does not depend on any axioms
+'HodgeClosure.Squares.koszul_sums' does not depend on any axioms
+'HodgeClosure.Squares.homQQ' does not depend on any axioms
+'HodgeClosure.PanelThree.two_parts' does not depend on any axioms
+'HodgeClosure.PanelThree.two_parts_eq' does not depend on any axioms
+'HodgeClosure.PanelThree.merge' does not depend on any axioms
+'HodgeClosure.PanelThree.lamps' does not depend on any axioms
+'HodgeClosure.Lift.seven_not_norm' does not depend on any axioms
+'HodgeClosure.Lift.lift_split' does not depend on any axioms
+'HodgeClosure.Lift.graft8_nonsplit' does not depend on any axioms
+'HodgeClosure.Lift.b_value' does not depend on any axioms
+'HodgeClosure.Lift.ht2_eight' does not depend on any axioms
+'HodgeClosure.Lift.ht2_six' does not depend on any axioms
+'HodgeClosure.Lift.lock' does not depend on any axioms
+'HodgeClosure.Lift.family_blocks' does not depend on any axioms
+'HodgeClosure.Lift.equivariant_half' does not depend on any axioms
+'HodgeClosure.Lift.dark' does not depend on any axioms
+'HodgeClosure.Lift.red_split' does not depend on any axioms
+'HodgeClosure.Lift.panel_six' does not depend on any axioms
+'HodgeClosure.Lift.red_ample' does not depend on any axioms
+'HodgeClosure.Lift.parity_split' does not depend on any axioms
+'HodgeClosure.Lift.even_family' does not depend on any axioms
+'HodgeClosure.Lift.panel_symmetric' does not depend on any axioms
+'HodgeClosure.Lift.falling_range' does not depend on any axioms
+'HodgeClosure.Lift.squares_dead' does not depend on any axioms
+'HodgeClosure.Lift.channels' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Lift.channels_six' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Lift.local_sheaf_channel' does not depend on any axioms
+'HodgeClosure.Lift.routing' does not depend on any axioms
+'HodgeClosure.Lift.loops_per_row' does not depend on any axioms
+'HodgeClosure.Lift.curves_rigid' does not depend on any axioms
+'HodgeClosure.Lift.margin' does not depend on any axioms
+'HodgeClosure.Holder.relations' does not depend on any axioms
+'HodgeClosure.Holder.not_commute' does not depend on any axioms
+'HodgeClosure.Holder.det_one' does not depend on any axioms
+'HodgeClosure.Holder.rho_traces' does not depend on any axioms
+'HodgeClosure.Holder.discs' does not depend on any axioms
+'HodgeClosure.Holder.seven_not_norm' does not depend on any axioms
+'HodgeClosure.Holder.a4_table' does not depend on any axioms
+'HodgeClosure.Holder.ht2_values' does not depend on any axioms
+'HodgeClosure.Holder.ht2_multiplicities' does not depend on any axioms
+'HodgeClosure.Holder.family_no_invariants' does not depend on any axioms
+'HodgeClosure.Holder.panel' does not depend on any axioms
+'HodgeClosure.Holder.kernel_dims' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Points.one_point_loops' does not depend on any axioms
+'HodgeClosure.Points.loop_degree' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Points.no_path_one' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Points.no_path_two' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Points.no_path_three' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Points.no_path_four_general' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Points.pair_cancels' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Points.panel' does not depend on any axioms
+'HodgeClosure.Points.point_self_ext' does not depend on any axioms
+'HodgeClosure.Points.point_lamps' does not depend on any axioms
+'HodgeClosure.Points.ext_point_markman' does not depend on any axioms
+'HodgeClosure.Points.depth_end' does not depend on any axioms
+'HodgeClosure.Points.end_Q_rank' does not depend on any axioms
+'HodgeClosure.Points.germ_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Points.support_levels' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Points.serre_degrees' does not depend on any axioms
+'HodgeClosure.Points.zigzag_six' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Points.zigzag_five' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Theta.panel_split' does not depend on any axioms
+'HodgeClosure.Theta.sector_dims' does not depend on any axioms
+'HodgeClosure.Theta.sector_locks' does not depend on any axioms
+'HodgeClosure.Theta.sector_kernels' does not depend on any axioms
+'HodgeClosure.Theta.surface_sector' does not depend on any axioms
+'HodgeClosure.Theta.mixed_sector' does not depend on any axioms
+'HodgeClosure.Theta.ht2_surface' does not depend on any axioms
+'HodgeClosure.Theta.ht2_mixed' does not depend on any axioms
+'HodgeClosure.Theta.inversion_even' does not depend on any axioms
+'HodgeClosure.Theta.sign_invariance' does not depend on any axioms
+'HodgeClosure.Theta.seven_not_two_squares' does not depend on any axioms
+'HodgeClosure.Theta.discriminant' does not depend on any axioms
+'HodgeClosure.Theta.pure_coefficient' does not depend on any axioms
+'HodgeClosure.Theta.pure_coefficient_B23' does not depend on any axioms
+'HodgeClosure.Theta.muk_values' does not depend on any axioms
+'HodgeClosure.Theta.hankel_minor' does not depend on any axioms
+'HodgeClosure.Theta.lock_57' does not depend on any axioms
+'HodgeClosure.Theta.mu7_split' does not depend on any axioms
+'HodgeClosure.Theta.table_m7' does not depend on any axioms
+'HodgeClosure.Theta.mu7_palindromic' does not depend on any axioms
+'HodgeClosure.Theta.mu7_euler' does not depend on any axioms
+'HodgeClosure.Theta.table_m1' does not depend on any axioms
+'HodgeClosure.Theta.m7_admissible' does not depend on any axioms
+'HodgeClosure.Theta.m7_margin' does not depend on any axioms
+'HodgeClosure.Theta.excess_zero' does not depend on any axioms
+'HodgeClosure.Theta.pure_factorisation' does not depend on any axioms
+'HodgeClosure.Theta.path_counts' does not depend on any axioms
+'HodgeClosure.Theta.trees_count' does not depend on any axioms
+'HodgeClosure.Theta.placements' does not depend on any axioms
+'HodgeClosure.Theta.order_six_terms' does not depend on any axioms
+'HodgeClosure.Theta.eps_values' does not depend on any axioms
+'HodgeClosure.Theta.lefschetz_Na' does not depend on any axioms
+'HodgeClosure.Theta.Na_numbers' does not depend on any axioms
+'HodgeClosure.Theta.closed_nondegenerate' does not depend on any axioms
+'HodgeClosure.Theta.B1_positive' does not depend on any axioms
+'HodgeClosure.Theta.B23_positive' does not depend on any axioms
+'HodgeClosure.Theta.exit_margin' does not depend on any axioms
+'HodgeClosure.Theta.closed_split' does not depend on any axioms
+'HodgeClosure.Theta.closed_palindromic' does not depend on any axioms
+'HodgeClosure.Theta.closed_euler' does not depend on any axioms
+'HodgeClosure.Theta.closed_admissible' does not depend on any axioms
+'HodgeClosure.Theta.closed_margin' does not depend on any axioms
+'HodgeClosure.Theta.parity_kept' does not depend on any axioms
+'HodgeClosure.QuarterTurn.quarter_turn_cycle' does not depend on any axioms
+'HodgeClosure.QuarterTurn.quarter_turn_order' does not depend on any axioms
+'HodgeClosure.QuarterTurn.intersections' does not depend on any axioms
+'HodgeClosure.QuarterTurn.normals_pm1_orthogonal' does not depend on any axioms
+'HodgeClosure.QuarterTurn.normals_i_not_orthogonal' does not depend on any axioms
+'HodgeClosure.QuarterTurn.cover_degree' does not depend on any axioms
+'HodgeClosure.QuarterTurn.invariant_dims' does not depend on any axioms
+'HodgeClosure.QuarterTurn.alpha_values' does not depend on any axioms
+'HodgeClosure.QuarterTurn.ext_entry' does not depend on any axioms
+'HodgeClosure.QuarterTurn.ext_exit' does not depend on any axioms
+'HodgeClosure.QuarterTurn.ext_back' does not depend on any axioms
+'HodgeClosure.QuarterTurn.census_drop6' does not depend on any axioms
+'HodgeClosure.QuarterTurn.census_drop7' does not depend on any axioms
+'HodgeClosure.QuarterTurn.census_le' does not depend on any axioms
+'HodgeClosure.QuarterTurn.census_classes' does not depend on any axioms
+'HodgeClosure.QuarterTurn.class_II_trees' does not depend on any axioms
+'HodgeClosure.QuarterTurn.mc1_degree' does not depend on any axioms
+'HodgeClosure.QuarterTurn.mc5_degree' does not depend on any axioms
+'HodgeClosure.QuarterTurn.mc_chain_degrees' does not depend on any axioms
+'HodgeClosure.QuarterTurn.mc_single_blocks' does not depend on any axioms
+'HodgeClosure.QuarterTurn.L1_minus_C' does not depend on any axioms
+'HodgeClosure.QuarterTurn.admissible_dims' does not depend on any axioms
+'HodgeClosure.QuarterTurn.mc_signs_cancel' does not depend on any axioms
+'HodgeClosure.QuarterTurn.fock_divisible' does not depend on any axioms
+'HodgeClosure.QuarterTurn.compositions_of_three' does not depend on any axioms
+'HodgeClosure.QuarterTurn.polishchuk_values' does not depend on any axioms
+'HodgeClosure.QuarterTurn.circuit_degrees' does not depend on any axioms
+'HodgeClosure.QuarterTurn.surface_degrees' does not depend on any axioms
+'HodgeClosure.Pictures.board' does not depend on any axioms
+'HodgeClosure.Pictures.columns_cancel' does not depend on any axioms
+'HodgeClosure.Pictures.all_plus' does not depend on any axioms
+'HodgeClosure.Pictures.four_minus_three' does not depend on any axioms
+'HodgeClosure.Pictures.balance' does not depend on any axioms
+'HodgeClosure.Pictures.euler_minus_seven' does not depend on any axioms
+'HodgeClosure.Pictures.ext2_minus_seven' does not depend on any axioms
+'HodgeClosure.Pictures.seven_not_norm' does not depend on any axioms
+'HodgeClosure.Pictures.crossings' does not depend on any axioms
+'HodgeClosure.Pictures.crossing_differences' does not depend on any axioms
+'HodgeClosure.Pictures.holder_vertices' does not depend on any axioms
+'HodgeClosure.Crossing.norm_one_sub_i' does not depend on any axioms
+'HodgeClosure.Crossing.norm_one_sub_mone' does not depend on any axioms
+'HodgeClosure.Crossing.cross_1_i' does not depend on any axioms
+'HodgeClosure.Crossing.cross_1_mi' does not depend on any axioms
+'HodgeClosure.Crossing.cross_m1_i' does not depend on any axioms
+'HodgeClosure.Crossing.cross_m1_mi' does not depend on any axioms
+'HodgeClosure.Crossing.cross_1_m1' does not depend on any axioms
+'HodgeClosure.Crossing.cross_i_mi' does not depend on any axioms
+'HodgeClosure.Crossing.count_is_norm' does not depend on any axioms
+'HodgeClosure.Crossing.qstar_on_all_crossings' does not depend on any axioms
+'HodgeClosure.Crossing.qstar_on_every_curve' does not depend on any axioms
+'HodgeClosure.Crossing.crossing_two_torsion' does not depend on any axioms
+'HodgeClosure.Crossing.pull_C1' does not depend on any axioms
+'HodgeClosure.Crossing.pull_Cm1' does not depend on any axioms
+'HodgeClosure.Crossing.pull_Ci' does not depend on any axioms
+'HodgeClosure.Crossing.pull_Cmi' does not depend on any axioms
+'HodgeClosure.Crossing.theta_mult_origin' does not depend on any axioms
+'HodgeClosure.Crossing.theta_mult_qstar' does not depend on any axioms
+'HodgeClosure.Crossing.circuits_per_class' does not depend on any axioms
+'HodgeClosure.Crossing.circuits_total' does not depend on any axioms
+'HodgeClosure.Crossing.trees_total' does not depend on any axioms
+'HodgeClosure.Crossing.patterns' does not depend on any axioms
+'HodgeClosure.Crossing.all_two_threefold' does not depend on any axioms
+'HodgeClosure.Crossing.degrees_close_12' does not depend on any axioms
+'HodgeClosure.Crossing.degrees_close_13' does not depend on any axioms
+'HodgeClosure.Crossing.fall_degree' does not depend on any axioms
+'HodgeClosure.Crossing.bracket_numerators' does not depend on any axioms
+'HodgeClosure.Crossing.bracket_reduced' does not depend on any axioms
+'HodgeClosure.Crossing.bracket_simplified' does not depend on any axioms
+'HodgeClosure.Crossing.bracket_other_sign' does not depend on any axioms
+'HodgeClosure.Crossing.theta_power' does not depend on any axioms
+'HodgeClosure.Crossing.sink_only_L0' does not depend on any axioms
+'HodgeClosure.Crossing.source_only_L15' does not depend on any axioms
+'HodgeClosure.Crossing.sink_threefold_degrees' does not depend on any axioms
+'HodgeClosure.Crossing.inv_dims' does not depend on any axioms
+'HodgeClosure.Crossing.complement_dim' does not depend on any axioms
+'HodgeClosure.Wick.conj_exponent' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Wick.same_parity' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Wick.even_double' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Wick.move' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.Wick.example_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.Wick.i_squared' does not depend on any axioms
+'HodgeClosure.Balanced.forty' depends on axioms: [propext]
+'HodgeClosure.Balanced.eight_bottom' depends on axioms: [propext]
+'HodgeClosure.Balanced.four_sinks' depends on axioms: [propext]
+'HodgeClosure.Balanced.twelve_sources' depends on axioms: [propext]
+'HodgeClosure.Balanced.out_sink' depends on axioms: [propext]
+'HodgeClosure.Balanced.out_L0' depends on axioms: [propext]
+'HodgeClosure.Balanced.out_L1' depends on axioms: [propext]
+'HodgeClosure.Balanced.out_L2' depends on axioms: [propext]
+'HodgeClosure.Balanced.in_L4' depends on axioms: [propext]
+'HodgeClosure.Balanced.in_L10' depends on axioms: [propext]
+'HodgeClosure.Balanced.out_L4' depends on axioms: [propext]
+'HodgeClosure.Balanced.out_L10' depends on axioms: [propext]
+'HodgeClosure.Balanced.in_L15' depends on axioms: [propext]
+'HodgeClosure.Balanced.in_L12' depends on axioms: [propext]
+'HodgeClosure.Balanced.in_L13' depends on axioms: [propext]
+'HodgeClosure.Balanced.in_source' depends on axioms: [propext]
+'HodgeClosure.Balanced.in_L1' depends on axioms: [propext]
+'HodgeClosure.Balanced.raw_entry' depends on axioms: [propext]
+'HodgeClosure.Balanced.raw_exit' depends on axioms: [propext]
+'HodgeClosure.Balanced.raw_fall' depends on axioms: [propext]
+'HodgeClosure.Balanced.block_degrees' does not depend on any axioms
+'HodgeClosure.Balanced.dim_entry' does not depend on any axioms
+'HodgeClosure.Balanced.dim_exit' does not depend on any axioms
+'HodgeClosure.Balanced.dim_block_PL1' does not depend on any axioms
+'HodgeClosure.Balanced.dim_block_PL2' does not depend on any axioms
+'HodgeClosure.Balanced.dim_block_L12' does not depend on any axioms
+'HodgeClosure.Balanced.dim_block_L13' does not depend on any axioms
+'HodgeClosure.Balanced.dim_L0L4' does not depend on any axioms
+'HodgeClosure.Balanced.dim_L0L10' does not depend on any axioms
+'HodgeClosure.Balanced.dim_x1_x2' does not depend on any axioms
+'HodgeClosure.Balanced.chains_192' does not depend on any axioms
+'HodgeClosure.Balanced.det_minus_one' does not depend on any axioms
+'HodgeClosure.Balanced.ker_B1' does not depend on any axioms
+'HodgeClosure.Balanced.ker_B2' does not depend on any axioms
+'HodgeClosure.Balanced.bottom_kernel' does not depend on any axioms
+'HodgeClosure.Balanced.no_crossing_core' depends on axioms: [propext]
+'HodgeClosure.Balanced.crossing_needs_acyclic' depends on axioms: [propext]
+'HodgeClosure.Balanced.supports_count' does not depend on any axioms
+'HodgeClosure.SplitEight.ht2_dim' does not depend on any axioms
+'HodgeClosure.SplitEight.lock_104' does not depend on any axioms
+'HodgeClosure.SplitEight.panel_split' does not depend on any axioms
+'HodgeClosure.SplitEight.lock_rank1' does not depend on any axioms
+'HodgeClosure.SplitEight.lock_rank2' does not depend on any axioms
+'HodgeClosure.SplitEight.board' does not depend on any axioms
+'HodgeClosure.SplitEight.sector_dims' does not depend on any axioms
+'HodgeClosure.SplitEight.sector_locks' does not depend on any axioms
+'HodgeClosure.SplitEight.sector_kernels' does not depend on any axioms
+'HodgeClosure.SplitEight.pairs_of_surfaces' does not depend on any axioms
+'HodgeClosure.SplitEight.red_lamps' does not depend on any axioms
+'HodgeClosure.SplitEight.formal_bound' does not depend on any axioms
+'HodgeClosure.SplitEight.red_orbit' does not depend on any axioms
+'HodgeClosure.SplitEight.split_det' does not depend on any axioms
+'HodgeClosure.SplitEight.lift_det' depends on axioms: [propext]
+'HodgeClosure.SplitEight.unit_trivial' does not depend on any axioms
+'HodgeClosure.SplitEight.two_plus_i' does not depend on any axioms
+'HodgeClosure.SplitEight.mult_pattern' does not depend on any axioms
+'HodgeClosure.SplitEight.signed_count' does not depend on any axioms
+'HodgeClosure.SplitEight.T0_count' does not depend on any axioms
+'HodgeClosure.SplitEight.c0_count' does not depend on any axioms
+'HodgeClosure.SplitEight.T0_signs' does not depend on any axioms
+'HodgeClosure.SplitEight.parity_T' does not depend on any axioms
+'HodgeClosure.SplitEight.parity_R' does not depend on any axioms
+'HodgeClosure.SplitEight.positions' does not depend on any axioms
+'HodgeClosure.SplitEight.rank_zero' does not depend on any axioms
+'HodgeClosure.SplitEight.muk_values' does not depend on any axioms
+'HodgeClosure.SplitEight.hankel_minor' does not depend on any axioms
+'HodgeClosure.SplitEight.fourfold_euler' does not depend on any axioms
+'HodgeClosure.SplitEight.lb_euler' does not depend on any axioms
+'HodgeClosure.SplitEight.chi_target' does not depend on any axioms
+'HodgeClosure.SplitEight.mu_split' does not depend on any axioms
+'HodgeClosure.SplitEight.palindromes' does not depend on any axioms
+'HodgeClosure.SplitEight.alternating' does not depend on any axioms
+'HodgeClosure.SplitEight.degree_two' does not depend on any axioms
+'HodgeClosure.SplitEight.degree_two_margin' does not depend on any axioms
+'HodgeClosure.SplitEight.reversed_fails' does not depend on any axioms
+'HodgeClosure.SplitEight.forty_position' does not depend on any axioms
+'HodgeClosure.SplitEight.forty_reversed' does not depend on any axioms
+'HodgeClosure.SplitEight.forty_chi' does not depend on any axioms
+'HodgeClosure.SplitEight.shapes_excess_zero' does not depend on any axioms
+'HodgeClosure.SplitEight.shape_lengths' does not depend on any axioms
+'HodgeClosure.SplitEight.order_bound' does not depend on any axioms
+'HodgeClosure.SplitEight.splitting' does not depend on any axioms
+'HodgeClosure.SplitEight.paths8' does not depend on any axioms
+'HodgeClosure.SplitEight.fall_patterns' does not depend on any axioms
+'HodgeClosure.SplitEight.crossings' does not depend on any axioms
+'HodgeClosure.SplitEight.mc_block_dims' does not depend on any axioms
+'HodgeClosure.SplitEight.T4_R6_dark' does not depend on any axioms
+'HodgeClosure.SplitEight.survivors_no_ff' does not depend on any axioms
+'HodgeClosure.SplitEight.ss_survivors' does not depend on any axioms
+'HodgeClosure.SplitEight.census8' does not depend on any axioms
+'HodgeClosure.SplitEight.census9' does not depend on any axioms
+'HodgeClosure.SplitEight.forced_steps' does not depend on any axioms
+'HodgeClosure.SplitEight.ff_acyclic' does not depend on any axioms
+'HodgeClosure.OpenFloors.sgn_shift_two' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.OpenFloors.pair_cancels' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.OpenFloors.second_moments' does not depend on any axioms
+'HodgeClosure.OpenFloors.open_floor_moments' does not depend on any axioms
+'HodgeClosure.OpenFloors.moved_moments' does not depend on any axioms
+'HodgeClosure.OpenFloors.hankel_minor' does not depend on any axioms
+'HodgeClosure.OpenFloors.forty_count' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.open_count' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.bottom_in_forty' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.out_bottom_forty' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.out_bottom_open' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.out_L0_forty' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.out_L0_open' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.in_L4_open' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.in_L10_open' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.pair_identity' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.pair_back' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.in_copy' depends on axioms: [propext]
+'HodgeClosure.OpenFloors.det_B1_step_one' does not depend on any axioms
+'HodgeClosure.OpenFloors.det_B1_step_two' does not depend on any axioms
+'HodgeClosure.OpenFloors.det_B1_pos' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.OpenFloors.det_B2_step_one' does not depend on any axioms
+'HodgeClosure.OpenFloors.det_B2_pos' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.OpenFloors.forty_palin' does not depend on any axioms
+'HodgeClosure.OpenFloors.open_palin' does not depend on any axioms
+'HodgeClosure.OpenFloors.chi_value' does not depend on any axioms
+'HodgeClosure.OpenFloors.forty_chi' does not depend on any axioms
+'HodgeClosure.OpenFloors.open_chi' does not depend on any axioms
+'HodgeClosure.OpenFloors.open_split' does not depend on any axioms
+'HodgeClosure.OpenFloors.open_deg_two' does not depend on any axioms
+'HodgeClosure.OpenFloors.open_degree_minus_one' does not depend on any axioms
+'HodgeClosure.OpenFloors.R1_count' does not depend on any axioms
+'HodgeClosure.OpenFloors.R2_count' does not depend on any axioms
+'HodgeClosure.OpenFloors.B1_count' does not depend on any axioms
+'HodgeClosure.OpenFloors.R1_every_gluing' does not depend on any axioms
+'HodgeClosure.OpenFloors.O1_count' does not depend on any axioms
+'HodgeClosure.OpenFloors.vanish_L2' does not depend on any axioms
+'HodgeClosure.OpenFloors.vanish_L3_one' does not depend on any axioms
+'HodgeClosure.OpenFloors.dims_L3' does not depend on any axioms
+'HodgeClosure.OpenFloors.e08_pieces' does not depend on any axioms
+'HodgeClosure.OpenFloors.e08_det' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.P_blocks_only_position_one' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.block_P_L10' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.block_P_L10_zero' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.entry_sections_vanish' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.entry_one_section' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.sections_exit_vanish' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.sections_return_vanish' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.lb_blocks' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.dim_P_L1' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.dim_P_L2' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.dim_P_L3' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.dim_L12_P' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.dim_L13_P' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.h0_L2' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.h0_L3' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.o3_pieces_edges' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.window_counts' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.koszul_O3_L4' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.koszul_O3_L10' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.koszul_O2_L4' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.no_route_to_L4' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.chain_degrees' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.common_product' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.OpenFloorThree.pairs_cancel' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.detB1_eps0' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.detB1_eps1' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.detB2_L2' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.square_LE1_minus_C' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.factored_floor_types' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.factored_on_B1' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.factored_on_B3' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.example_OOL' does not depend on any axioms
+'HodgeClosure.OpenFloorThree.vanishing_L2' does not depend on any axioms
+'HodgeClosure.BBTransfer.cm_orders' depends on axioms: [propext]
+'HodgeClosure.BBTransfer.op_count' does not depend on any axioms
+'HodgeClosure.BBTransfer.all_first_minus_two' does not depend on any axioms
+'HodgeClosure.BBTransfer.xi_weight' does not depend on any axioms
+'HodgeClosure.BBTransfer.mult_table' does not depend on any axioms
+'HodgeClosure.BBTransfer.chi_m2' does not depend on any axioms
+'HodgeClosure.BBTransfer.chi_m3' does not depend on any axioms
+'HodgeClosure.BBTransfer.chi_m7' does not depend on any axioms
+'HodgeClosure.BBTransfer.chi_m9' does not depend on any axioms
+'HodgeClosure.BBTransfer.orders_cover' depends on axioms: [propext]
+'HodgeClosure.BBTransfer.groups_closed' does not depend on any axioms
+'HodgeClosure.BBTransfer.det_sq_one' does not depend on any axioms
+'HodgeClosure.BBTransfer.inv_dims' does not depend on any axioms
+'HodgeClosure.BBTransfer.copy_locks' does not depend on any axioms
+'HodgeClosure.BBTransfer.lit_m2' does not depend on any axioms
+'HodgeClosure.BBTransfer.lit_m3' does not depend on any axioms
+'HodgeClosure.BBTransfer.lit_m7' does not depend on any axioms
+'HodgeClosure.BBTransfer.lit_m9' does not depend on any axioms
+'HodgeClosure.BBTransfer.lit_total' does not depend on any axioms
+'HodgeClosure.HodgeCoverage.low_degrees' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.HodgeCoverage.middle_degree_exists' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.HodgeCoverage.first_middle_degree' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.HodgeCoverage.pad_dimension' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.HodgeCoverage.bound_of_sum' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.HodgeCoverage.least_initial_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.HodgeCoverage.full_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.HodgeCoverage.segment_past_five' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.HodgeCoverage.tube_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.HodgeCoverage.tube_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.HodgeCoverage.cm_sixth_power_hodge_numbers' does not depend on any axioms

@@ -793,3 +793,14 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.BBTransfer.lit_m7
 #print axioms HodgeClosure.BBTransfer.lit_m9
 #print axioms HodgeClosure.BBTransfer.lit_total
+#print axioms HodgeClosure.HodgeCoverage.low_degrees
+#print axioms HodgeClosure.HodgeCoverage.middle_degree_exists
+#print axioms HodgeClosure.HodgeCoverage.first_middle_degree
+#print axioms HodgeClosure.HodgeCoverage.pad_dimension
+#print axioms HodgeClosure.HodgeCoverage.bound_of_sum
+#print axioms HodgeClosure.HodgeCoverage.least_initial_segment
+#print axioms HodgeClosure.HodgeCoverage.full_fibres
+#print axioms HodgeClosure.HodgeCoverage.segment_past_five
+#print axioms HodgeClosure.HodgeCoverage.tube_shape
+#print axioms HodgeClosure.HodgeCoverage.tube_full_iff
+#print axioms HodgeClosure.HodgeCoverage.cm_sixth_power_hodge_numbers

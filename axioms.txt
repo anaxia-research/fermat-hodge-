@@ -1,4 +1,4 @@
-1450 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+1477 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -721,3 +721,27 @@
 'HodgeClosure.HodgeCoverage.tube_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeClosure.HodgeCoverage.tube_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeClosure.HodgeCoverage.cm_sixth_power_hodge_numbers' does not depend on any axioms
+'HodgeClosure.HodgeStructure.structure_forward' does not depend on any axioms
+'HodgeClosure.HodgeStructure.structure_backward' does not depend on any axioms
+'HodgeClosure.HodgeStructure.structure_equiv' does not depend on any axioms
+'HodgeClosure.HodgeStructure.stamps_spread' does not depend on any axioms
+'HodgeClosure.HodgeStructure.one_family_decides' does not depend on any axioms
+'HodgeClosure.HodgeStructure.reduction_forward' does not depend on any axioms
+'HodgeClosure.HodgeStructure.lock_57' does not depend on any axioms
+'HodgeClosure.HodgeStructure.lock_104' does not depend on any axioms
+'HodgeClosure.HodgeStructure.panel_66' does not depend on any axioms
+'HodgeClosure.HodgeStructure.nine_operators' does not depend on any axioms
+'HodgeClosure.HodgeStructure.ladder_det' depends on axioms: [propext]
+'HodgeClosure.HodgeStructure.split_products' does not depend on any axioms
+'HodgeClosure.HodgeStructure.forty_nine_norm' does not depend on any axioms
+'HodgeClosure.HodgeStructure.seven_not_sum_two_squares' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.HodgeStructure.eigenline' does not depend on any axioms
+'HodgeClosure.HodgeStructure.split_tangent_six' does not depend on any axioms
+'HodgeClosure.HodgeStructure.no_common_direction' does not depend on any axioms
+'HodgeClosure.HodgeStructure.pairs_share_one_row' does not depend on any axioms
+'HodgeClosure.HodgeStructure.k_rows_lit' does not depend on any axioms
+'HodgeClosure.HodgeStructure.tangent_at_most_six' does not depend on any axioms
+'HodgeClosure.HodgeStructure.merge_never_lowers' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.HodgeStructure.exclusion_counts' does not depend on any axioms
+'HodgeClosure.HodgeStructure.global_family_iff' does not depend on any axioms
+'HodgeClosure.HodgeStructure.global_family_covered' does not depend on any axioms

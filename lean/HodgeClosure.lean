@@ -179,6 +179,14 @@ by their labels in the LaTeX source.  What is checked is
              five, or everything) and the Hodge numbers of E^6 (Theorem
              hc:thm-coverage, Corollary hc:cor-tube); Section 79 also uses
              classical logic and strong induction on the dimension.
+  Section 80 Bhattacharjee's structure theorem for Hypothesis (D): the
+             links assembled into (D) from the remaining link (S_W) and (S_E),
+             and (D) <-> (R_W) and (S_E); the first-face numbers 57, 104, 66
+             and its nine dark directions; the three split polarisations of
+             E_0^6 and their rows; the tangent bound six; the exclusion counts;
+             the global family (Theorem ds:thm-structure, Proposition
+             ds:prop-rows, Theorems ds:thm-excl and ds:thm-global). The
+             remaining link is a hypothesis of the theorems that use it.
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -8336,6 +8344,241 @@ theorem cm_sixth_power_hodge_numbers :
 
 end HodgeCoverage
 
+/-! ## Section 80. Bhattacharjee's structure theorem for Hypothesis (D)
+
+The logical skeleton and the finite steps of the structure of a proof of Hypothesis (D)
+(Theorem ds:thm-structure, Proposition ds:prop-rows, Theorem ds:thm-excl, Theorem ds:thm-global):
+the links (L4), (L5), (L6) and (L8) assembled into Hypothesis (D) from the remaining link
+(S_W) ∧ (S_E), and the equivalence (D) ↔ (R_W) ∧ (S_E); the numbers of the first face
+(57, 104, the panel of 66 and its nine dark directions); the discriminants of the three split
+polarisations of E_0^6; the three rows, of which every split family keeps two and which no
+direction leaves all at once; the tangent count p q + (3 - p)(3 - q) behind the bound six; the
+exclusion counts 60, 114, 66 and 65; and the global family, covered exactly when the Hodge
+conjecture holds for every abelian variety. The remaining link (S_W) ∧ (S_E) is a hypothesis
+of the theorems that use it and is not proved here.
+-/
+
+namespace HodgeStructure
+
+/-! ### 1. The structure theorem (Theorem M.3) -/
+
+/-- Theorem M.3(ii): with (L4) `AB ↔ D`, (L6) `D ↔ R_W ∧ R_E`, `S_W → R_W` and `S_E ↔ R_E`,
+  the remaining link `S_W ∧ S_E` gives Hypothesis (D) and the Hodge conjecture for every
+  abelian variety. -/
+theorem structure_forward (AB D RW RE SW SE : Prop)
+    (L4 : AB ↔ D) (L6 : D ↔ RW ∧ RE) (hSW : SW → RW) (hSE : SE ↔ RE)
+    (sw : SW) (se : SE) : D ∧ AB := by
+  have hD : D := L6.2 ⟨hSW sw, hSE.1 se⟩
+  exact ⟨hD, L4.2 hD⟩
+
+/-- Theorem M.3(iii): Hypothesis (D) gives `R_W` and `S_E`. -/
+theorem structure_backward (D RW RE SE : Prop)
+    (L6 : D ↔ RW ∧ RE) (hSE : SE ↔ RE) (hD : D) : RW ∧ SE :=
+  ⟨(L6.1 hD).1, hSE.2 (L6.1 hD).2⟩
+
+/-- Theorem M.3(iii): Hypothesis (D) is equivalent to `R_W ∧ S_E`. -/
+theorem structure_equiv (D RW RE SE : Prop)
+    (L6 : D ↔ RW ∧ RE) (hSE : SE ↔ RE) : D ↔ RW ∧ SE := by
+  constructor
+  · exact structure_backward D RW RE SE L6 hSE
+  · intro h
+    exact L6.2 ⟨h.1, hSE.1 h.2⟩
+
+/-- Proof of Theorem M.3(ii), first step, with (L5): a stamp at one fibre for each of two flat
+  classes makes both algebraic on every fibre, so the Weil plane they span is algebraic on
+  every member. -/
+theorem stamps_spread {Fibre Cls : Type} (alg stamp : Cls → Fibre → Prop)
+    (L5 : ∀ ξ x, stamp ξ x → ∀ y, alg ξ y) (ξ₁ ξ₂ : Cls) (x₁ x₂ : Fibre)
+    (h₁ : stamp ξ₁ x₁) (h₂ : stamp ξ₂ x₂) : ∀ y, alg ξ₁ y ∧ alg ξ₂ y :=
+  fun y => ⟨L5 ξ₁ x₁ h₁ y, L5 ξ₂ x₂ h₂ y⟩
+
+/-- Proof of Theorem M.3(ii), second step, with (L8): if every abelian variety of the given
+  discriminant is isogenous to a member of one connected family, by an isogeny that carries
+  algebraic Weil classes to algebraic Weil classes, then the family decides the discriminant. -/
+theorem one_family_decides {AV : Type} (inFam sameDisc weilAlg : AV → Prop)
+    (L8 : ∀ B, sameDisc B → ∃ A, inFam A ∧ (weilAlg A → weilAlg B))
+    (h : ∀ A, inFam A → weilAlg A) : ∀ B, sameDisc B → weilAlg B := by
+  intro B hB
+  obtain ⟨A, hA, hAB⟩ := L8 B hB
+  exact hAB (h A hA)
+
+/-- Proof of (L4), forward direction, in the form used in Theorem M.3: if each set `L_D(ξ)` is
+  closed, a closed set containing a dense set is everything, and for every flat class some
+  `L_D(ξ)` contains a dense set, then every flat class lies in some `L_D(ξ)` at every point. -/
+theorem reduction_forward {Pt Cls : Type} (L : Nat → Cls → Pt → Prop)
+    (closed dense : (Pt → Prop) → Prop)
+    (L2 : ∀ D ξ, closed (L D ξ)) (fill : ∀ X, closed X → dense X → ∀ s, X s)
+    (hD : ∀ ξ, ∃ D, dense (L D ξ)) : ∀ ξ s, ∃ D, L D ξ s := by
+  intro ξ s
+  obtain ⟨D, hd⟩ := hD ξ
+  exact ⟨D, fill (L D ξ) (L2 D ξ) hd s⟩
+
+/-! ### 2. The first face: numbers (L9) and the ladder determinant (L7) -/
+
+/-- (L9): `r(γ) = (4 + ρ) n² - 2n` is `57` for `n = 3`, `ρ = 3`, and `104` for `n = 4`, `ρ = 3`. -/
+theorem lock_57 : (4 + 3) * 3 ^ 2 - 2 * 3 = 57 := by decide
+theorem lock_104 : (4 + 3) * 4 ^ 2 - 2 * 4 = 104 := by decide
+
+/-- (L9): the panel `HT²(A) = ∧²T_A ⊕ H¹(A, T_A) ⊕ H²(A, O_A)` of an abelian sixfold has
+  `15 + 36 + 15 = 66 = C(12, 2)` directions, and `66 - 57 = 9` of them are dark. -/
+theorem panel_66 :
+    HodgeCoverage.covBinom 6 2 + 6 * 6 + HodgeCoverage.covBinom 6 2 = 66 ∧
+    HodgeCoverage.covBinom 12 2 = 66 ∧ 66 - 57 = 9 := by decide
+
+/-- (L9): the operators `Y_ac`, `1 ≤ a ≤ 3 < c ≤ 6`, that span `T_A F_h` are nine. -/
+theorem nine_operators :
+    (((List.range 6).flatMap (fun a => (List.range 6).map (fun c => (a + 1, c + 1)))).filter
+      (fun p => decide (p.1 ≤ 3) && decide (3 < p.2))).length = 9 := by decide
+
+/-- (L7): with `b = s δ` for a sign `s`, the determinant `-b δ` of `A₁ × A₂` is `(-s) δ²`, the
+  split class for the next dimension up to the norm `δ²`. -/
+theorem ladder_det (s δ : Int) : -(s * δ) * δ = (-s) * (δ * δ) := by
+  rw [Int.neg_mul, Int.mul_assoc, Int.neg_mul]
+
+/-! ### 3. The three split polarisations of E_0^6 (Proposition M.4) -/
+
+/-- The valuation at a prime `p`, with fuel. -/
+def valAt (p : Nat) : Nat → Nat → Nat
+  | 0, _ => 0
+  | fuel + 1, n => if n ≠ 0 ∧ n % p = 0 then 1 + valAt p fuel (n / p) else 0
+
+def prodList (h : List Nat) : Nat := h.foldl (· * ·) 1
+
+/-- The weights `h = (7,1,1,1,1,1)` and the three split polarisations
+  `(1,1,1,1,1,1)`, `(7,7,1,1,1,1)`, `(7,1,7,1,1,1)`. -/
+def hPole : List Nat := [7, 1, 1, 1, 1, 1]
+def hSplit : List (List Nat) := [[1, 1, 1, 1, 1, 1], [7, 7, 1, 1, 1, 1], [7, 1, 7, 1, 1, 1]]
+
+/-- Proposition M.4(i): the products are `1`, `49`, `49` against `7` for `h`; the only prime
+  `≡ 3 (mod 4)` dividing them is `7`, to the powers `0, 2, 2` against `1`, so the three
+  discriminant classes are `[-1]` and that of `h` is `[-7]`. -/
+theorem split_products :
+    hSplit.map prodList = [1, 49, 49] ∧ prodList hPole = 7 ∧
+    hSplit.map (fun h => valAt 7 10 (prodList h)) = [0, 2, 2] ∧
+    valAt 7 10 (prodList hPole) = 1 ∧
+    hSplit.map (fun h => valAt 7 10 (prodList h) % 2) = [0, 0, 0] := by decide
+
+/-- `49 = 7² + 0²` is a norm from `ℚ(i)`. -/
+theorem forty_nine_norm : 49 = 7 * 7 + 0 * 0 := by decide
+
+/-- `7` is not a sum of two squares of integers. -/
+theorem seven_not_sum_two_squares (a b : Nat) : a * a + b * b ≠ 7 := by
+  intro h
+  have key : ∀ x, x < 3 → ∀ y, y < 3 → x * x + y * y ≠ 7 := by decide
+  have ha : a < 3 := by
+    rcases Nat.lt_or_ge a 3 with h' | h'
+    · exact h'
+    · have : 3 * 3 ≤ a * a := Nat.mul_le_mul h' h'
+      omega
+  have hb : b < 3 := by
+    rcases Nat.lt_or_ge b 3 with h' | h'
+    · exact h'
+    · have : 3 * 3 ≤ b * b := Nat.mul_le_mul h' h'
+      omega
+  exact key a ha b hb h
+
+/-- Proposition M.4(ii): `T_a = H_h⁻¹ H^(a)` is diagonal with exactly two eigenvalues, the
+  eigenline being the coordinate `a`: the weights of `h` and `h^(a)` differ exactly there. -/
+theorem eigenline :
+    (List.range 6).filter (fun i => hPole[i]! != [1, 1, 1, 1, 1, 1][i]!) = [0] ∧
+    (List.range 6).filter (fun i => hPole[i]! != [7, 7, 1, 1, 1, 1][i]!) = [1] ∧
+    (List.range 6).filter (fun i => hPole[i]! != [7, 1, 7, 1, 1, 1][i]!) = [2] := by decide
+
+/-- The nine dark directions `Y_ac` of `T_A F_h`, as pairs (row `a`, column `c`). -/
+def kernelDirs : List (Nat × Nat) :=
+  (List.range 3).flatMap (fun a => (List.range 3).map (fun c => (a, c)))
+
+/-- Proposition M.4(ii): the directions tangent to the split family `F^(a)` are the rows `b ≠ a`. -/
+def tangentTo (a : Nat) : List (Nat × Nat) := kernelDirs.filter (fun d => d.1 != a)
+
+/-- Proposition M.4(ii): each split family keeps two rows, six directions. -/
+theorem split_tangent_six :
+    kernelDirs.length = 9 ∧ (List.range 3).map (fun a => (tangentTo a).length) = [6, 6, 6] := by
+  decide
+
+/-- Proposition M.4(iv): no direction is tangent to all three split families. -/
+theorem no_common_direction :
+    kernelDirs.filter (fun d => (List.range 3).all (fun a => (tangentTo a).contains d)) = [] := by
+  decide
+
+/-- Proposition M.4(iv): two split families share exactly the third row. -/
+theorem pairs_share_one_row :
+    (tangentTo 0).filter (fun d => (tangentTo 1).contains d) = kernelDirs.filter (·.1 == 2) ∧
+    (tangentTo 0).filter (fun d => (tangentTo 2).contains d) = kernelDirs.filter (·.1 == 1) ∧
+    (tangentTo 1).filter (fun d => (tangentTo 2).contains d) = kernelDirs.filter (·.1 == 0) := by
+  decide
+
+/-- The directions left lit by a formal gluing whose pieces follow the split families in `S`. -/
+def litBy (S : List Nat) : List (Nat × Nat) :=
+  kernelDirs.filter (fun d => !(S.all (fun a => (tangentTo a).contains d)))
+
+/-- After Proposition M.4: pieces following `k` of the three split families leave exactly
+  `k` rows (`3k` directions) lit; so every formal gluing of split pieces leaves a row lit. -/
+theorem k_rows_lit :
+    [[0], [1], [2], [0, 1], [0, 2], [1, 2], [0, 1, 2]].map (fun S => (litBy S).length)
+      = [3, 3, 3, 6, 6, 6, 9] := by decide
+
+/-! ### 4. The bound six (Proposition I.57, item (v) of Theorem M.5) -/
+
+/-- The tangent count for two eigenspaces. -/
+def tan2 (p q : Nat) : Nat := p * q + (3 - p) * (3 - q)
+
+/-- The fourteen admissible pairs `(p, q)`: all of `{0,…,3}²` except the scalar cases. -/
+def admissible : List (Nat × Nat) :=
+  ((List.range 4).flatMap (fun p => (List.range 4).map (fun q => (p, q)))).filter
+    (fun x => x != (0, 0) && x != (3, 3))
+
+/-- Proposition I.57: over the fourteen admissible pairs the count is at most six, and it is six
+  exactly at `(0,1), (1,0), (2,3), (3,2)`; the three split polarisations are the case `(1,0)`. -/
+theorem tangent_at_most_six :
+    admissible.length = 14 ∧ admissible.all (fun x => tan2 x.1 x.2 ≤ 6) = true ∧
+    admissible.filter (fun x => tan2 x.1 x.2 == 6) = [(0, 1), (1, 0), (2, 3), (3, 2)] ∧
+    tan2 1 0 = 6 := by decide
+
+/-- Proposition I.57: merging two eigenspaces never lowers the count. -/
+theorem merge_never_lowers (p p' q q' : Nat) : p * q + p' * q' ≤ (p + p') * (q + q') := by
+  rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]
+  omega
+
+/-! ### 5. The exclusion counts (Theorem M.5) -/
+
+/-- Theorem M.5(i), (iv)–(vi): `57 + 3 = 60` at a pole; `104 + 10 = 114 > 104` on the lift to
+  `E_0^8`; `62 + 4 = 66 > 62` and `62 + 3 = 65 > 62` for its symmetric gluings. -/
+theorem exclusion_counts :
+    57 + 3 = 60 ∧ 104 + 10 = 114 ∧ 104 < 114 ∧ 62 + 4 = 66 ∧ 62 < 66 ∧ 62 + 3 = 65 ∧ 62 < 65 := by
+  decide
+
+/-! ### 6. The global family (Theorem M.6) -/
+
+/-- Theorem M.6(iii): if every Hodge class of every abelian variety is the value of a flat class
+  of a member (M.6(i)) and flat values are Hodge classes, then the Hodge conjecture for every
+  abelian variety is equivalent to every member being covered. -/
+theorem global_family_iff {AV Mem Cls : Type}
+    (hodge alg : AV → Cls → Prop) (flat : Mem → AV → Cls → Prop)
+    (every : ∀ A γ, hodge A γ → ∃ M, flat M A γ)
+    (flatHodge : ∀ M A γ, flat M A γ → hodge A γ) :
+    (∀ A γ, hodge A γ → alg A γ) ↔ ∀ M, ∀ A γ, flat M A γ → alg A γ := by
+  constructor
+  · intro hc M A γ hf
+    exact hc A γ (flatHodge M A γ hf)
+  · intro hcov A γ hγ
+    obtain ⟨M, hM⟩ := every A γ hγ
+    exact hcov M A γ hM
+
+/-- Theorem M.6(iv): under the remaining link `S_W ∧ S_E`, with (L4), (L6), `S_W → R_W` and
+  `S_E ↔ R_E`, the global family is covered. -/
+theorem global_family_covered {AV Mem Cls : Type}
+    (hodge alg : AV → Cls → Prop) (flat : Mem → AV → Cls → Prop)
+    (every : ∀ A γ, hodge A γ → ∃ M, flat M A γ)
+    (flatHodge : ∀ M A γ, flat M A γ → hodge A γ)
+    (D RW RE SW SE : Prop)
+    (L4 : (∀ A γ, hodge A γ → alg A γ) ↔ D) (L6 : D ↔ RW ∧ RE) (hSW : SW → RW)
+    (hSE : SE ↔ RE) (sw : SW) (se : SE) : ∀ M, ∀ A γ, flat M A γ → alg A γ :=
+  (global_family_iff hodge alg flat every flatHodge).1
+    (structure_forward _ D RW RE SW SE L4 L6 hSW hSE sw se).2
+
+end HodgeStructure
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -9046,3 +9289,27 @@ end HodgeClosure
 #print axioms HodgeClosure.HodgeCoverage.tube_shape
 #print axioms HodgeClosure.HodgeCoverage.tube_full_iff
 #print axioms HodgeClosure.HodgeCoverage.cm_sixth_power_hodge_numbers
+#print axioms HodgeClosure.HodgeStructure.structure_forward
+#print axioms HodgeClosure.HodgeStructure.structure_backward
+#print axioms HodgeClosure.HodgeStructure.structure_equiv
+#print axioms HodgeClosure.HodgeStructure.stamps_spread
+#print axioms HodgeClosure.HodgeStructure.one_family_decides
+#print axioms HodgeClosure.HodgeStructure.reduction_forward
+#print axioms HodgeClosure.HodgeStructure.lock_57
+#print axioms HodgeClosure.HodgeStructure.lock_104
+#print axioms HodgeClosure.HodgeStructure.panel_66
+#print axioms HodgeClosure.HodgeStructure.nine_operators
+#print axioms HodgeClosure.HodgeStructure.ladder_det
+#print axioms HodgeClosure.HodgeStructure.split_products
+#print axioms HodgeClosure.HodgeStructure.forty_nine_norm
+#print axioms HodgeClosure.HodgeStructure.seven_not_sum_two_squares
+#print axioms HodgeClosure.HodgeStructure.eigenline
+#print axioms HodgeClosure.HodgeStructure.split_tangent_six
+#print axioms HodgeClosure.HodgeStructure.no_common_direction
+#print axioms HodgeClosure.HodgeStructure.pairs_share_one_row
+#print axioms HodgeClosure.HodgeStructure.k_rows_lit
+#print axioms HodgeClosure.HodgeStructure.tangent_at_most_six
+#print axioms HodgeClosure.HodgeStructure.merge_never_lowers
+#print axioms HodgeClosure.HodgeStructure.exclusion_counts
+#print axioms HodgeClosure.HodgeStructure.global_family_iff
+#print axioms HodgeClosure.HodgeStructure.global_family_covered

@@ -1,4 +1,4 @@
-1477 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+1575 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -745,3 +745,25 @@
 'HodgeClosure.HodgeStructure.exclusion_counts' does not depend on any axioms
 'HodgeClosure.HodgeStructure.global_family_iff' does not depend on any axioms
 'HodgeClosure.HodgeStructure.global_family_covered' does not depend on any axioms
+'HodgeClosure.WittOne.nonsquares_mod_five' does not depend on any axioms
+'HodgeClosure.WittOne.descent_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WittOne.descent_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WittOne.aniso_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WittOne.aniso_witt1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WittOne.aniso_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WittOne.lattice_determinants' does not depend on any axioms
+'HodgeClosure.WittOne.t_minus_embedding' does not depend on any axioms
+'HodgeClosure.WittOne.rm_forms' depends on axioms: [propext]
+'HodgeClosure.WittOne.dihedral_identity' does not depend on any axioms
+'HodgeClosure.WittOne.dihedral_five' does not depend on any axioms
+'HodgeClosure.WittOne.multipliers' does not depend on any axioms
+'HodgeClosure.WittOne.five_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WittOne.two_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WittOne.dickson_identities' does not depend on any axioms
+'HodgeClosure.WittOne.hypersurface_table' does not depend on any axioms
+'HodgeClosure.CoverG34.many_reflections' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.CoverG34.branch_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.CoverG34.theorem_C_counts' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.CoverG34.g34_numbers' does not depend on any axioms
+'HodgeClosure.CoverG34.inert_primes' does not depend on any axioms
+'HodgeClosure.CoverG34.theorem_B_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]

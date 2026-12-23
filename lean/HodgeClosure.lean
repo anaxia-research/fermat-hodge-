@@ -187,9 +187,23 @@ by their labels in the LaTeX source.  What is checked is
              the global family (Theorem ds:thm-structure, Proposition
              ds:prop-rows, Theorems ds:thm-excl and ds:thm-global). The
              remaining link is a hypothesis of the theorems that use it.
+  Section 81 Bhattacharjee's Witt-index-one lattices and dihedral multipliers:
+             <1,-2,-5,-10>, <2,-4,-10,-20> and <1,-3,-10,-30> have no nonzero
+             rational zero (descent mod 5); the determinants of T_+, T_-, N_+,
+             N_- and U + <2,-4,-10,-20>; the embedding of T_- in V_12; an
+             isotropic plane of tr(b) over Q(sqrt 5); the group-ring identity
+             of the dihedral double quotients for n <= 12; the multipliers
+             3+r, 2-r, 2 +- sqrt 2, 2 +- sqrt 3 and their norms; 5 and 2 are not
+             rational squares; the Dickson factorisations (Example ex:witt1,
+             Propositions prop:rmloophole, prop:complements, prop:dihedral,
+             Theorem thm:rigid, Corollary cor:multipliers).
+  Section 82 Bhattacharjee's G34 covers: the branch data (1^20) or (1^18,2),
+             the reflection and degree counts, the order and classes of G34,
+             the inert primes and the codimension bounds 5, 14, 25, 38
+             (Theorems thm:B and thm:C, Proposition prop:g34cert).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
-Sections 6, 9, 17, 21, 59 and 61 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
+Sections 6, 9, 17, 21, 59, 61 and 81 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
 and integers and the omega tactic; `native_decide` is not
 used.  The block at the end prints the axioms of each one.
 -/
@@ -8579,6 +8593,545 @@ theorem global_family_covered {AV Mem Cls : Type}
 
 end HodgeStructure
 
+/-! ## Section 81. Bhattacharjee's Witt-index-one lattices and dihedral multipliers
+
+The exact arithmetic behind the K3 lattices of Witt index one and the dihedral double quotients
+(Example ex:witt1, Proposition prop:rmloophole and Example ex:hypersurface of the Picard
+paper; Propositions prop:complements, prop:dihedral, Theorem thm:rigid and Corollary
+cor:multipliers of the determinant-class paper): the quaternary forms <1,-2,-5,-10>,
+<2,-4,-10,-20> and <1,-3,-10,-30> have no nonzero rational zero, by descent modulo 5; the
+discriminants of T_+, T_-, N_+, N_- and of U + <2,-4,-10,-20>, and the explicit embedding
+<-2,-10> in <1,-1,-12>; an explicit isotropic plane of the real-multiplication form tr(b) and the
+determinants of tr((3+w) b); the dihedral identity (1+t) s^-k (1 - t s^j) s^k (1+t) =
+(2 - s^m - s^-m)(1+t) in the group ring of D_n for every n <= 12; the multipliers 3+r, 2-r of norm
+5, 2 +- sqrt 2 of norm 2 and 2 +- sqrt 3 = (1 +- sqrt 3)^2 / 2; 5 and 2 are not squares of
+rationals; the Dickson factorisations; and the table of Example ex:hypersurface. The passage
+from anisotropy of the quaternary part to Witt index one is Witt cancellation and is not
+formalised; nor are the geometric statements.
+-/
+
+namespace WittOne
+
+/-! ### 1. Descent modulo 5 -/
+
+theorem sq_mod (x : Nat) : x * x % 5 = (x % 5) * (x % 5) % 5 := Nat.mul_mod x x 5
+
+theorem k_sq_mod (k x : Nat) : k * (x * x) % 5 = k * ((x % 5) * (x % 5)) % 5 := by
+  rw [Nat.mul_mod k (x * x) 5, sq_mod x, Nat.mul_mod k ((x % 5) * (x % 5)) 5]
+
+/-- 2 and 3 are not squares modulo 5 (so neither are -3 and -2). -/
+theorem nonsquares_mod_five : ∀ x, x < 5 → x * x % 5 ≠ 2 ∧ x * x % 5 ≠ 3 := by decide
+
+/-- x^2 = k y^2 (mod 5) with k = 2 or k = 3 forces 5 | x and 5 | y. -/
+theorem res_eq (k x y : Nat) (hk : k = 2 ∨ k = 3) (h : x * x % 5 = k * (y * y) % 5) :
+    x % 5 = 0 ∧ y % 5 = 0 := by
+  rw [sq_mod, k_sq_mod] at h
+  have hx := Nat.mod_lt x (show 5 > 0 by decide)
+  have hy := Nat.mod_lt y (show 5 > 0 by decide)
+  rcases hk with rfl | rfl
+  · have key : ∀ u, u < 5 → ∀ v, v < 5 → u * u % 5 = 2 * (v * v) % 5 → u = 0 ∧ v = 0 := by
+      decide
+    exact key _ hx _ hy h
+  · have key : ∀ u, u < 5 → ∀ v, v < 5 → u * u % 5 = 3 * (v * v) % 5 → u = 0 ∧ v = 0 := by
+      decide
+    exact key _ hx _ hy h
+
+/-- x^2 + k y^2 = 0 (mod 5) with k = 2 or k = 3 forces 5 | x and 5 | y. -/
+theorem res_sum (k x y : Nat) (hk : k = 2 ∨ k = 3) (h : (x * x + k * (y * y)) % 5 = 0) :
+    x % 5 = 0 ∧ y % 5 = 0 := by
+  rw [Nat.add_mod, sq_mod, k_sq_mod] at h
+  have hx := Nat.mod_lt x (show 5 > 0 by decide)
+  have hy := Nat.mod_lt y (show 5 > 0 by decide)
+  rcases hk with rfl | rfl
+  · have key : ∀ u, u < 5 → ∀ v, v < 5 →
+        (u * u % 5 + 2 * (v * v) % 5) % 5 = 0 → u = 0 ∧ v = 0 := by decide
+    exact key _ hx _ hy h
+  · have key : ∀ u, u < 5 → ∀ v, v < 5 →
+        (u * u % 5 + 3 * (v * v) % 5) % 5 = 0 → u = 0 ∧ v = 0 := by decide
+    exact key _ hx _ hy h
+
+theorem five_mul_sq (x : Nat) : 5 * x * (5 * x) = 25 * (x * x) := by
+  rw [Nat.mul_assoc, Nat.mul_left_comm x 5 x, ← Nat.mul_assoc]
+
+theorem sq_eq_zero (x : Nat) (h : x * x = 0) : x = 0 := by
+  have := Nat.le_mul_self x; omega
+
+/-- The descent for <1,-2,-5,-10>: a^2 = 2b^2 + 5c^2 + 10d^2 has only the zero solution in
+natural numbers. Reduction mod 5 gives 5 | a, b, then 5 | c, d, and (a/5, b/5, c/5, d/5) is a
+smaller solution. -/
+theorem descent_plus (a : Nat) : ∀ b c d : Nat,
+    a * a = 2 * (b * b) + 5 * (c * c) + 10 * (d * d) → a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    intro b c d h
+    have h1 : a * a % 5 = 2 * (b * b) % 5 := by omega
+    obtain ⟨ha, hb⟩ := res_eq 2 a b (Or.inl rfl) h1
+    obtain ⟨a', rfl⟩ : ∃ a', a = 5 * a' := ⟨a / 5, by omega⟩
+    obtain ⟨b', rfl⟩ : ∃ b', b = 5 * b' := ⟨b / 5, by omega⟩
+    rw [five_mul_sq, five_mul_sq] at h
+    have h3 : (c * c + 2 * (d * d)) % 5 = 0 := by omega
+    obtain ⟨hc, hd⟩ := res_sum 2 c d (Or.inl rfl) h3
+    obtain ⟨c', rfl⟩ : ∃ c', c = 5 * c' := ⟨c / 5, by omega⟩
+    obtain ⟨d', rfl⟩ : ∃ d', d = 5 * d' := ⟨d / 5, by omega⟩
+    rw [five_mul_sq, five_mul_sq] at h
+    have h4 : a' * a' = 2 * (b' * b') + 5 * (c' * c') + 10 * (d' * d') := by omega
+    by_cases ha0 : a' = 0
+    · subst ha0
+      have hb0 := sq_eq_zero b' (by omega)
+      have hc0 := sq_eq_zero c' (by omega)
+      have hd0 := sq_eq_zero d' (by omega)
+      omega
+    · have := ih a' (by omega) b' c' d' h4
+      omega
+
+/-- The descent for <1,-3,-10,-30>: a^2 = 3b^2 + 10c^2 + 30d^2 has only the zero solution in
+natural numbers (3 and -3 = 2 are not squares mod 5). -/
+theorem descent_rigid (a : Nat) : ∀ b c d : Nat,
+    a * a = 3 * (b * b) + 10 * (c * c) + 30 * (d * d) → a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    intro b c d h
+    have h1 : a * a % 5 = 3 * (b * b) % 5 := by omega
+    obtain ⟨ha, hb⟩ := res_eq 3 a b (Or.inr rfl) h1
+    obtain ⟨a', rfl⟩ : ∃ a', a = 5 * a' := ⟨a / 5, by omega⟩
+    obtain ⟨b', rfl⟩ : ∃ b', b = 5 * b' := ⟨b / 5, by omega⟩
+    rw [five_mul_sq, five_mul_sq] at h
+    have h3 : (c * c + 3 * (d * d)) % 5 = 0 := by omega
+    obtain ⟨hc, hd⟩ := res_sum 3 c d (Or.inr rfl) h3
+    obtain ⟨c', rfl⟩ : ∃ c', c = 5 * c' := ⟨c / 5, by omega⟩
+    obtain ⟨d', rfl⟩ : ∃ d', d = 5 * d' := ⟨d / 5, by omega⟩
+    rw [five_mul_sq, five_mul_sq] at h
+    have h4 : a' * a' = 3 * (b' * b') + 10 * (c' * c') + 30 * (d' * d') := by omega
+    by_cases ha0 : a' = 0
+    · subst ha0
+      have hb0 := sq_eq_zero b' (by omega)
+      have hc0 := sq_eq_zero c' (by omega)
+      have hd0 := sq_eq_zero d' (by omega)
+      omega
+    · have := ih a' (by omega) b' c' d' h4
+      omega
+
+theorem natAbs_sq (x : Int) : ((x.natAbs * x.natAbs : Nat) : Int) = x * x := by
+  cases x <;> rfl
+
+/-- Proposition prop:complements: the quaternary form <1,-2,-5,-10> of T_+ = U + <1,-2,-5,-10>
+has no nonzero integral zero, hence (clearing denominators) no nonzero rational zero. -/
+theorem aniso_plus (a b c d : Int)
+    (h : a * a - 2 * (b * b) - 5 * (c * c) - 10 * (d * d) = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
+  have hN : a.natAbs * a.natAbs =
+      2 * (b.natAbs * b.natAbs) + 5 * (c.natAbs * c.natAbs) + 10 * (d.natAbs * d.natAbs) := by
+    have fa := natAbs_sq a
+    have fb := natAbs_sq b
+    have fc := natAbs_sq c
+    have fd := natAbs_sq d
+    omega
+  obtain ⟨h1, h2, h3, h4⟩ := descent_plus _ _ _ _ hN
+  exact ⟨Int.natAbs_eq_zero.mp h1, Int.natAbs_eq_zero.mp h2, Int.natAbs_eq_zero.mp h3,
+    Int.natAbs_eq_zero.mp h4⟩
+
+/-- Example ex:witt1: the quaternary part Q_4 = <2,-4,-10,-20> of T = U + <2,-4,-10,-20> has no
+nonzero rational zero (it is 2 <1,-2,-5,-10>). -/
+theorem aniso_witt1 (a b c d : Int)
+    (h : 2 * (a * a) - 4 * (b * b) - 10 * (c * c) - 20 * (d * d) = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 :=
+  aniso_plus a b c d (by omega)
+
+/-- Theorem thm:rigid(iii): the quaternary part <1,-3,-10,-30> of T^rig_- = U + <1,-3,-10,-30>
+has no nonzero rational zero. -/
+theorem aniso_rigid (a b c d : Int)
+    (h : a * a - 3 * (b * b) - 10 * (c * c) - 30 * (d * d) = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
+  have hN : a.natAbs * a.natAbs =
+      3 * (b.natAbs * b.natAbs) + 10 * (c.natAbs * c.natAbs) + 30 * (d.natAbs * d.natAbs) := by
+    have fa := natAbs_sq a
+    have fb := natAbs_sq b
+    have fc := natAbs_sq c
+    have fd := natAbs_sq d
+    omega
+  obtain ⟨h1, h2, h3, h4⟩ := descent_rigid _ _ _ _ hN
+  exact ⟨Int.natAbs_eq_zero.mp h1, Int.natAbs_eq_zero.mp h2, Int.natAbs_eq_zero.mp h3,
+    Int.natAbs_eq_zero.mp h4⟩
+
+/-! ### 2. Discriminants, the embedding of T_- and the real-multiplication form -/
+
+/-- Gram matrices as lists of rows; `bil G v w = v^T G w`. -/
+def bil (G : List (List Int)) (v w : List Int) : Int :=
+  (List.zipWith (fun row x => x * (List.zipWith (· * ·) row w).foldl (· + ·) 0) G v).foldl
+    (· + ·) 0
+
+/-- Proposition prop:complements and Example ex:witt1: the determinants. T_+ = U + <1,-2,-5,-10>
+has determinant 100 = 10^2 and T_- = U^2 + <-2,-10> has 20 = 5 * 2^2, so d(T_+) = 1 and
+d(T_-) = 5 up to squares; with d(N_+) = -100 and d(N_-) = -20, d(N) d(T) is -1 times a square,
+the determinant of U^3 + <-1>^16. L_+ (Gram [[12,-6],[-6,4]]) has determinant 12, the
+determinant of <1/3, 1/4> up to squares. T = U + <2,-4,-10,-20> has determinant 1600 = 40^2, so
+K = Q(sqrt(-1600)) = Q(i), and signature (2,4). -/
+theorem lattice_determinants :
+    (-1 : Int) * (1 * (-2) * (-5) * (-10)) = 10 * 10 ∧
+    (1 : Int) * ((-2) * (-10)) = 5 * (2 * 2) ∧
+    (-100 : Int) * 100 = -1 * (100 * 100) ∧ (-20 : Int) * 20 = -1 * (20 * 20) ∧
+    (12 : Int) * 4 - (-6) * (-6) = 12 ∧ (12 : Int) * (3 * 4) = 12 * 12 ∧
+    (-1 : Int) * (2 * (-4) * (-10) * (-20)) = 40 * 40 ∧ (-1600 : Int) = -1 * (40 * 40) := by
+  decide
+
+/-- Proposition prop:complements: <-2,-10> embeds in <1,-1,-12> via (1/2, 3/2, 0) and
+(3/2, 1/2, 1); after scaling by 2, the vectors (1,3,0) and (3,1,2) have Gram matrix
+4 diag(-2,-10). So T_- = U^2 + <-2,-10> lies in U^3 + <-12> = V_12. -/
+theorem t_minus_embedding :
+    let G : List (List Int) := [[1, 0, 0], [0, -1, 0], [0, 0, -12]]
+    bil G [1, 3, 0] [1, 3, 0] = 4 * (-2) ∧ bil G [3, 1, 2] [3, 1, 2] = 4 * (-10) ∧
+      bil G [1, 3, 0] [3, 1, 2] = 0 := by
+  decide
+
+/-- The trace form of a = p + q w on Q(sqrt 5), w = (1 + sqrt 5)/2, in the basis 1, w:
+Gram [[2p+q, p+3q], [p+3q, 3p+4q]]. -/
+def traceGram (p q : Int) : List (List Int) := [[2 * p + q, p + 3 * q], [p + 3 * q, 3 * p + 4 * q]]
+
+/-- The form tr(mu b), b = <w, w, -1>, on Q^6. -/
+def rmForm (p q : Int) : List (List Int) :=
+  -- mu = p + q w; mu w = q + (p + q) w and -mu = -p - q w
+  let A := traceGram q (p + q)
+  let B := traceGram (-p) (-q)
+  [(A.getD 0 []) ++ [0, 0, 0, 0], (A.getD 1 []) ++ [0, 0, 0, 0],
+   [0, 0] ++ (A.getD 0 []) ++ [0, 0], [0, 0] ++ (A.getD 1 []) ++ [0, 0],
+   [0, 0, 0, 0] ++ (B.getD 0 []), [0, 0, 0, 0] ++ (B.getD 1 [])]
+
+/-- Proposition prop:rmloophole for mu = 1: tr(b) is the sum of two copies of [[1,3],[3,4]]
+(determinant -5, signature (1,1)) and of [[-2,-1],[-1,-3]] (determinant 5, negative definite),
+so it has signature (2,4); and v = (-2,1,2,0,0,0), w = (2,0,-4,1,0,0) span a totally isotropic
+plane (the minor -2 shows they are independent): its Witt index is two, the most a form of
+signature (2,4) allows. For mu = 3 + w the blocks become [[6,13],[13,19]] (determinant -55,
+twice) and [[-7,-6],[-6,-13]] (determinant 55), so the discriminant is multiplied by
+55^3/125 = 11^3, that is by Nm(3 + w) = 11 up to squares. -/
+theorem rm_forms :
+    rmForm 1 0 = [[1, 3, 0, 0, 0, 0], [3, 4, 0, 0, 0, 0], [0, 0, 1, 3, 0, 0],
+      [0, 0, 3, 4, 0, 0], [0, 0, 0, 0, -2, -1], [0, 0, 0, 0, -1, -3]] ∧
+    (1 * 4 - 3 * 3 : Int) = -5 ∧ ((-2) * (-3) - (-1) * (-1) : Int) = 5 ∧
+    bil (rmForm 1 0) [-2, 1, 2, 0, 0, 0] [-2, 1, 2, 0, 0, 0] = 0 ∧
+    bil (rmForm 1 0) [2, 0, -4, 1, 0, 0] [2, 0, -4, 1, 0, 0] = 0 ∧
+    bil (rmForm 1 0) [-2, 1, 2, 0, 0, 0] [2, 0, -4, 1, 0, 0] = 0 ∧
+    ((-2) * 0 - 1 * 2 : Int) = -2 ∧
+    rmForm 3 1 = [[6, 13, 0, 0, 0, 0], [13, 19, 0, 0, 0, 0], [0, 0, 6, 13, 0, 0],
+      [0, 0, 13, 19, 0, 0], [0, 0, 0, 0, -7, -6], [0, 0, 0, 0, -6, -13]] ∧
+    (6 * 19 - 13 * 13 : Int) = -55 ∧ ((-7) * (-13) - (-6) * (-6) : Int) = 55 ∧
+    (3 * 3 + 3 * 1 - 1 * 1 : Int) = 11 ∧ (55 * 55 * 55 : Int) = 125 * (11 * 11 * 11) := by
+  decide
+
+/-! ### 3. Dihedral double quotients -/
+
+/-- The element s^k t^e of D_n as (k, e); the product (s^a t^e)(s^b t^f) = s^(a +- b) t^(e+f). -/
+def dmul (n : Nat) (g h : Nat × Nat) : Nat × Nat :=
+  (if g.2 % 2 = 0 then (g.1 + h.1) % n else (g.1 + (n - h.1 % n)) % n, (g.2 + h.2) % 2)
+
+/-- Elements of the group ring Z[D_n] as lists of terms (coefficient, group element). -/
+def rmulD (n : Nat) (x y : List (Int × (Nat × Nat))) : List (Int × (Nat × Nat)) :=
+  x.foldr (fun a acc => y.foldr (fun b acc2 => (a.1 * b.1, dmul n a.2 b.2) :: acc2) acc) []
+
+/-- The coefficient of g. -/
+def coefD (x : List (Int × (Nat × Nat))) (g : Nat × Nat) : Int :=
+  x.foldl (fun s a => if a.2 = g then s + a.1 else s) 0
+
+/-- Equality in Z[D_n]: equal coefficients at the 2n elements. -/
+def eqD (n : Nat) (x y : List (Int × (Nat × Nat))) : Bool :=
+  (List.range n).all fun k => (List.range 2).all fun e => coefD x (k, e) == coefD y (k, e)
+
+/-- s^m (exponent read mod n), t, 1 + t and 1 - t s^j. -/
+def sg (n m : Nat) : List (Int × (Nat × Nat)) := [(1, (m % n, 0))]
+def onePlusT : List (Int × (Nat × Nat)) := [(1, (0, 0)), (1, (0, 1))]
+def oneMinusTS (n j : Nat) : List (Int × (Nat × Nat)) := [(1, (0, 0)), (-1, dmul n (0, 1) (j, 0))]
+
+/-- The left side (1+t) s^-k (1 - t s^j) s^k (1+t). -/
+def dihLeft (n k j : Nat) : List (Int × (Nat × Nat)) :=
+  rmulD n (rmulD n (rmulD n (rmulD n onePlusT (sg n (n - k % n))) (oneMinusTS n j)) (sg n k))
+    onePlusT
+
+/-- The right side (2 - s^m - s^-m)(1+t), m = 2k + j. -/
+def dihRight (n k j : Nat) : List (Int × (Nat × Nat)) :=
+  rmulD n ((2, (0, 0)) :: (-1, ((2 * k + j) % n, 0)) :: [(-1, ((n - (2 * k + j) % n) % n, 0))])
+    onePlusT
+
+/-- Proposition prop:dihedral(ii), the group-ring identity: in Z[D_n],
+(1+t) s^-k (1 - t s^j) s^k (1+t) = (2 - s^m - s^-m)(1+t) with m = 2k + j, for every n <= 12 and
+all k, j (exponents mod n). -/
+theorem dihedral_identity :
+    ∀ n, n < 13 → 1 ≤ n → ∀ k, k < n → ∀ j, j < n → eqD n (dihLeft n k j) (dihRight n k j) = true := by
+  decide +kernel
+
+/-- Proposition prop:dihedral(iv): for n = 5 and r = s + s^-1, r^2 + r - 1 = 1 + s + s^2 + s^3 + s^4
+in Z[D_5], so r^2 + r - 1 = 0 where the invariants of s vanish; and s^2 + s^-2 = r^2 - 2. -/
+theorem dihedral_five :
+    let r : List (Int × (Nat × Nat)) := sg 5 1 ++ sg 5 4
+    eqD 5 (rmulD 5 r r ++ r ++ [(-1, (0, 0))])
+        (sg 5 0 ++ sg 5 1 ++ sg 5 2 ++ sg 5 3 ++ sg 5 4) = true ∧
+      eqD 5 (sg 5 2 ++ sg 5 3) (rmulD 5 r r ++ [(-2, (0, 0))]) = true := by
+  decide
+
+/-- Z[r] with r^2 = 1 - r (r = rho_1 = 2 cos(2 pi / 5)), elements a + b r as pairs. -/
+def mulR (x y : Int × Int) : Int × Int := (x.1 * y.1 + x.2 * y.2, x.1 * y.2 + x.2 * y.1 - x.2 * y.2)
+/-- The norm of a + b r: a^2 - ab - b^2. -/
+def nmR (x : Int × Int) : Int := x.1 * x.1 - x.1 * x.2 - x.2 * x.2
+
+/-- Proposition prop:dihedral(iv) and Corollary cor:multipliers for n = 5: 2 - rho_2 =
+4 - r^2 = 3 + r, (3 + r)(2 - r) = 5, and Nm(3 + r) = Nm(2 - r) = 5. For n = 8 (Q(sqrt 2),
+pairs a + b sqrt 2): Nm(2 +- sqrt 2) = 2. For n = 12 (Q(sqrt 3)): (1 + sqrt 3)^2 = 2 (2 + sqrt 3),
+(1 - sqrt 3)^2 = 2 (2 - sqrt 3), Nm(2 +- sqrt 3) = 1, so every multiplier 1, 2, 3, 4, 2 +- sqrt 3
+lies in Q^x E^x2. -/
+theorem multipliers :
+    ((4 : Int) - (mulR (0, 1) (0, 1)).1, (0 : Int) - (mulR (0, 1) (0, 1)).2) = (3, 1) ∧
+    mulR (3, 1) (2, -1) = (5, 0) ∧
+    nmR (3, 1) = 5 ∧ nmR (2, -1) = 5 ∧
+    ((2 : Int) * 2 - 2 * (1 * 1) = 2 ∧ (2 : Int) * 2 - 2 * ((-1) * (-1)) = 2) ∧
+    ((1 : Int) * 1 + 3 * (1 * 1) = 2 * 2 ∧ (1 : Int) * 1 + 1 * 1 = 2 * 1) ∧
+    ((1 : Int) * 1 + 3 * ((-1) * (-1)) = 2 * 2 ∧ (1 : Int) * (-1) + (-1) * 1 = 2 * (-1)) ∧
+    ((2 : Int) * 2 - 3 * (1 * 1) = 1) := by
+  decide
+
+/-- 5 is not the square of a rational number: a^2 = 5 b^2 only for a = b = 0. -/
+theorem five_not_square (a : Nat) : ∀ b : Nat, a * a = 5 * (b * b) → a = 0 ∧ b = 0 := by
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    intro b h
+    have key : ∀ u, u < 5 → u * u % 5 = 0 → u = 0 := by decide
+    have h1 : a * a % 5 = 0 := by omega
+    have ha : a % 5 = 0 := by
+      rw [sq_mod] at h1
+      exact key _ (Nat.mod_lt a (show 5 > 0 by decide)) h1
+    obtain ⟨a', rfl⟩ : ∃ a', a = 5 * a' := ⟨a / 5, by omega⟩
+    rw [five_mul_sq] at h
+    have h2 : b * b % 5 = 0 := by omega
+    have hb : b % 5 = 0 := by
+      rw [sq_mod] at h2
+      exact key _ (Nat.mod_lt b (show 5 > 0 by decide)) h2
+    obtain ⟨b', rfl⟩ : ∃ b', b = 5 * b' := ⟨b / 5, by omega⟩
+    rw [five_mul_sq] at h
+    have h3 : a' * a' = 5 * (b' * b') := by omega
+    by_cases ha0 : a' = 0
+    · subst ha0
+      have := sq_eq_zero b' (by omega)
+      omega
+    · have := ih a' (by omega) b' h3
+      omega
+
+/-- 2 is not the square of a rational number: a^2 = 2 b^2 only for a = b = 0. -/
+theorem two_not_square (a : Nat) : ∀ b : Nat, a * a = 2 * (b * b) → a = 0 ∧ b = 0 := by
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    intro b h
+    have ha : a % 2 = 0 := by
+      have e : a * a % 2 = (a % 2) * (a % 2) % 2 := Nat.mul_mod a a 2
+      have hx := Nat.mod_lt a (show 2 > 0 by decide)
+      have key : ∀ u, u < 2 → u * u % 2 = 0 → u = 0 := by decide
+      exact key _ hx (by omega)
+    obtain ⟨a', rfl⟩ : ∃ a', a = 2 * a' := ⟨a / 2, by omega⟩
+    have e1 : 2 * a' * (2 * a') = 4 * (a' * a') := by
+      rw [Nat.mul_assoc, Nat.mul_left_comm a' 2 a', ← Nat.mul_assoc]
+    rw [e1] at h
+    have hb : b % 2 = 0 := by
+      have e : b * b % 2 = (b % 2) * (b % 2) % 2 := Nat.mul_mod b b 2
+      have hy := Nat.mod_lt b (show 2 > 0 by decide)
+      have key : ∀ u, u < 2 → u * u % 2 = 0 → u = 0 := by decide
+      exact key _ hy (by omega)
+    obtain ⟨b', rfl⟩ : ∃ b', b = 2 * b' := ⟨b / 2, by omega⟩
+    have e2 : 2 * b' * (2 * b') = 4 * (b' * b') := by
+      rw [Nat.mul_assoc, Nat.mul_left_comm b' 2 b', ← Nat.mul_assoc]
+    rw [e2] at h
+    have h3 : a' * a' = 2 * (b' * b') := by omega
+    by_cases ha0 : a' = 0
+    · subst ha0
+      have := sq_eq_zero b' (by omega)
+      omega
+    · have := ih a' (by omega) b' h3
+      omega
+
+/-! ### 4. Dickson polynomials and the hypersurface table -/
+
+/-- The Dickson polynomial D(s) = s^5 - 5s^3 + 5s, lowest degree first. -/
+def dickson : List Int := [0, 5, 0, -5, 0, 1]
+
+/-- Section sec:geometry of the determinant-class paper: D(s) - 2 = (s - 2)(s^2 + s - 1)^2,
+D(s) + 2 = (s + 2)(s^2 - s - 1)^2, D'(s) = 5(s^2 + s - 1)(s^2 - s - 1), and
+v^5 D(v + 1/v) = v^10 + 1 (that is, D(v + v^-1) = v^5 + v^-5), as identities of coefficient
+lists; and disc_x(x^3 - 3x + t + 2) = 108 - 27(t + 2)^2 = -27 t (t + 4). -/
+theorem dickson_identities :
+    padd dickson [-2] = pmul [-2, 1] (pmul [-1, 1, 1] [-1, 1, 1]) ∧
+    padd dickson [2] = pmul [2, 1] (pmul [-1, -1, 1] [-1, -1, 1]) ∧
+    [5, 0, -15, 0, 5] = pmul [5] (pmul [-1, 1, 1] [-1, -1, 1]) ∧
+    padd (padd (ppow [1, 0, 1] 5) (pmul [0, 0, -5] (ppow [1, 0, 1] 3)))
+        (pmul [0, 0, 0, 0, 5] [1, 0, 1]) = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] ∧
+    psub [108] (pmul [27] (pmul [2, 1] [2, 1])) = pmul [-27] (pmul [0, 1] [4, 1]) := by
+  decide
+
+/-- Example ex:hypersurface: for d = 4, 5, 6, 7, m = d^3 - 4d^2 + 6d - 3 = 21, 52, 105, 186,
+m(m+1)/2 = 231, 1378, 5565, 17391 and p_g = (d-1)(d-2)(d-3)/6 = 1, 4, 10, 20. -/
+theorem hypersurface_table :
+    [4, 5, 6, 7].map (fun d => d * d * d + 6 * d - 4 * d * d - 3) = [21, 52, 105, 186] ∧
+    [21, 52, 105, 186].map (fun m => m * (m + 1) / 2) = [231, 1378, 5565, 17391] ∧
+    [4, 5, 6, 7].map (fun d => (d - 1) * (d - 2) * (d - 3) / 6) = [1, 4, 10, 20] := by
+  decide
+
+end WittOne
+
+/-! ## Section 82. Bhattacharjee's G34 covers: the counts of Theorems B and C
+
+The counting behind the classification of dominant Hurwitz families of Weil eightfolds
+(Theorem thm:B, Theorem thm:C and Proposition prop:g34cert of the cover paper): with r branch
+points of codimensions c_j >= 1 and sum c_j = 2d + 8 <= 24, dominance (r >= 19) leaves at least
+2r - 24 reflections and forces d >= 6, and for d = 6 the branch data are (1^20) or (1^18, 2);
+the real reflection types give r <= d + 10 <= 18; the ages; the order 39191040 of G34, its 126
+reflections, 756 roots and the class sizes 2835 and 3360; the inert primes and Nm(1 - w) = 3;
+and the codimension bounds 5, 14, 25, 38 of Theorem thm:B. The group theory (Clifford,
+Shephard--Todd, the GAP computation of the classes) and the Hodge theory are not formalised.
+-/
+
+namespace CoverG34
+
+/-! ### 1. Branch data -/
+
+/-- The sum of a list. -/
+def lsum : List Nat → Nat
+  | [] => 0
+  | c :: l => c + lsum l
+
+/-- Every entry is at least one. -/
+def allPos : List Nat → Prop
+  | [] => True
+  | c :: l => 1 ≤ c ∧ allPos l
+
+/-- The number of entries equal to v. -/
+def cnt (v : Nat) : List Nat → Nat
+  | [] => 0
+  | c :: l => (if c = v then 1 else 0) + cnt v l
+
+theorem cnt_le (l : List Nat) : cnt 1 l + cnt 2 l ≤ l.length := by
+  induction l with
+  | nil => exact Nat.le_refl 0
+  | cons c l ih =>
+    show (if c = 1 then 1 else 0) + cnt 1 l + ((if c = 2 then 1 else 0) + cnt 2 l) ≤ l.length + 1
+    by_cases h1 : c = 1
+    · subst h1; simp only [if_pos, if_neg (show ¬ (1 = 2) by decide)]; omega
+    · by_cases h2 : c = 2
+      · subst h2; simp only [if_neg h1, if_pos]; omega
+      · simp only [if_neg h1, if_neg h2]; omega
+
+/-- A list of positive numbers has sum at least (number of ones) + 2 (number of twos) +
+3 (the rest): `3 len <= sum + 2 cnt_1 + cnt_2`. -/
+theorem three_len (l : List Nat) (h : allPos l) : 3 * l.length ≤ lsum l + 2 * cnt 1 l + cnt 2 l := by
+  induction l with
+  | nil => exact Nat.le_refl 0
+  | cons c l ih =>
+    obtain ⟨hc, hl⟩ := h
+    have ih' := ih hl
+    show 3 * (l.length + 1) ≤ c + lsum l + 2 * ((if c = 1 then 1 else 0) + cnt 1 l) +
+      ((if c = 2 then 1 else 0) + cnt 2 l)
+    by_cases h1 : c = 1
+    · subst h1; simp only [if_pos, if_neg (show ¬ (1 = 2) by decide)]; omega
+    · by_cases h2 : c = 2
+      · subst h2; simp only [if_neg h1, if_pos]; omega
+      · simp only [if_neg h1, if_neg h2]; omega
+
+/-- If every entry is 1 or 2, the sum is cnt_1 + 2 cnt_2. -/
+theorem sum_of_ones_twos (l : List Nat) (h : cnt 1 l + cnt 2 l = l.length) :
+    lsum l = cnt 1 l + 2 * cnt 2 l := by
+  induction l with
+  | nil => rfl
+  | cons c l ih =>
+    have hle := cnt_le l
+    change (if c = 1 then 1 else 0) + cnt 1 l + ((if c = 2 then 1 else 0) + cnt 2 l) =
+      l.length + 1 at h
+    show c + lsum l = (if c = 1 then 1 else 0) + cnt 1 l + 2 * ((if c = 2 then 1 else 0) + cnt 2 l)
+    by_cases h1 : c = 1
+    · subst h1
+      simp only [if_pos, if_neg (show ¬ (1 = 2) by decide)] at h ⊢
+      have := ih (by omega); omega
+    · by_cases h2 : c = 2
+      · subst h2
+        simp only [if_neg h1, if_pos] at h ⊢
+        have := ih (by omega); omega
+      · simp only [if_neg h1, if_neg h2] at h
+        omega
+
+/-- Theorem thm:C, first step: if the r = len branch points have codimensions c_j >= 1 with
+sum c_j <= 24, at least 2r - 24 of them have c_j = 1 (are reflections); for r >= 19, at
+least 14. -/
+theorem many_reflections (l : List Nat) (h : allPos l) (hs : lsum l ≤ 24) :
+    2 * l.length ≤ 24 + cnt 1 l := by
+  have h3 := three_len l h
+  have hc := cnt_le l
+  omega
+
+/-- Theorem thm:C: for d = 6, sum c_j = 2d + 8 = 20 and r >= 19 force the branch data (1^20) or
+(1^18, 2). -/
+theorem branch_data (l : List Nat) (h : allPos l) (hr : 19 ≤ l.length) (hs : lsum l = 20) :
+    (l.length = 20 ∧ cnt 1 l = 20) ∨ (l.length = 19 ∧ cnt 1 l = 18 ∧ cnt 2 l = 1) := by
+  have h3 := three_len l h
+  have hc := cnt_le l
+  by_cases hlen : l.length = 20
+  · left; omega
+  · right
+    have hfull : cnt 1 l + cnt 2 l = l.length := by omega
+    have := sum_of_ones_twos l hfull
+    omega
+
+/-- Theorem thm:C, the other counts. (a) sum c_j = 2d + 8 >= r >= 19 gives d >= 6. (b) Two
+points with c_j >= d/2 and the others with c_j >= 1 give r <= d + 10, at most 18 for d <= 8,
+which excludes the real types. (c) The ages: with sum of ages d + 4 = 10, eighteen reflections
+of age 1/2 leave age 1 for the last point (in half-units: 18 + x = 20). -/
+theorem theorem_C_counts :
+    (∀ r d : Nat, 19 ≤ r → r ≤ 2 * d + 8 → 6 ≤ d) ∧
+    (∀ r d ca cb : Nat, 2 ≤ r → (r - 2) + ca + cb ≤ 2 * d + 8 → d ≤ 2 * ca → d ≤ 2 * cb →
+      r ≤ d + 10) ∧
+    (∀ r d : Nat, d ≤ 8 → r ≤ d + 10 → r < 19) ∧
+    (∀ x : Nat, 18 * 1 + x = 2 * (6 + 4) → x = 2) := by
+  refine ⟨fun r d h1 h2 => by omega, fun r d ca cb h0 h1 h2 h3 => by omega,
+    fun r d h1 h2 => by omega, fun x h => by omega⟩
+
+/-! ### 2. The group G34 -/
+
+/-- Proposition prop:g34cert(b): |G34| = 6 * 12 * 18 * 24 * 30 * 42 = 39191040 = 2^9 3^7 5 7 (the
+degrees of the invariants); it has sum (d_i - 1) = 126 reflections, 6 * 126 = 756 roots up to the
+six units and 1512 = 2 * 756 vectors; the classes of sizes 126, 2835 and 3360 divide the order
+(centralisers of orders 311040, 13824, 11664). The ages: a reflection (eigenvalue -1) has age
+3/6, the involutions (-1,-1,1^4) have 3/6 + 3/6 = 1 and the elements (w, w^2, 1^4) have
+2/6 + 4/6 = 1. -/
+theorem g34_numbers :
+    6 * 12 * 18 * 24 * 30 * 42 = 39191040 ∧ 2 ^ 9 * 3 ^ 7 * 5 * 7 = 39191040 ∧
+    (6 - 1) + (12 - 1) + (18 - 1) + (24 - 1) + (30 - 1) + (42 - 1) = 126 ∧
+    6 * 126 = 756 ∧ 2 * 756 = 1512 ∧
+    126 * 311040 = 39191040 ∧ 2835 * 13824 = 39191040 ∧ 3360 * 11664 = 39191040 ∧
+    3 + 3 = 6 ∧ 2 + 4 = 6 := by
+  decide
+
+/-- The norm form of Z[w], w^2 + w + 1 = 0: Nm(a + b w) = a^2 - ab + b^2. -/
+def nmW (a b : Int) : Int := a * a - a * b + b * b
+
+/-- Theorem thm:C, the discriminant: Nm(1 - w) = 3, and the norm form has no nonzero zero modulo
+the inert primes 2, 5 and 11 (p = 2 mod 3), so w acts on F/pF as a scalar different from 1. -/
+theorem inert_primes :
+    nmW 1 (-1) = 3 ∧
+    (∀ a, a < 2 → ∀ b, b < 2 → (a * a + b * b - a * b) % 2 = 0 → a = 0 ∧ b = 0) ∧
+    (∀ a, a < 5 → ∀ b, b < 5 → (a * a + b * b - a * b) % 5 = 0 → a = 0 ∧ b = 0) ∧
+    (∀ a, a < 11 → ∀ b, b < 11 → (a * a + b * b - a * b) % 11 = 0 → a = 0 ∧ b = 0) := by
+  decide
+
+/-! ### 3. Theorem B -/
+
+/-- Theorem thm:B: the hypothesis rho >= 2n + 10, rho >= 3n + 1 holds for a period image of
+codimension c <= n^2 - max(2n + 10, 3n + 1), that is c <= 5, 14, 25, 38 for n = 5, 6, 7, 8 and
+c <= n^2 - 3n - 1 for n >= 9 (where 3n + 1 >= 2n + 10). With rho + 3 <= 2d + 2n it gives
+d >= 7, and part (iii), 3(rho + 3) <= 3r <= 2d + 2n, gives d >= 36 for rho = 24, n = 5 and
+d >= 51 for rho = 35, n = 6 (the status table). -/
+theorem theorem_B_numbers :
+    [5, 6, 7, 8].map (fun n => n * n - (if 2 * n + 10 ≤ 3 * n + 1 then 3 * n + 1 else 2 * n + 10))
+      = [5, 14, 25, 38] ∧
+    (∀ n : Nat, 9 ≤ n → 2 * n + 10 ≤ 3 * n + 1) ∧
+    (∀ rho n d : Nat, 2 * n + 10 ≤ rho → rho + 3 ≤ 2 * d + 2 * n → 7 ≤ d) ∧
+    (∀ r d : Nat, 3 * (24 + 3) ≤ 3 * r → 3 * r ≤ 2 * d + 2 * 5 → 36 ≤ d ∧ 27 ≤ r) ∧
+    (∀ r d : Nat, 3 * (35 + 3) ≤ 3 * r → 3 * r ≤ 2 * d + 2 * 6 → 51 ≤ d ∧ 38 ≤ r) := by
+  refine ⟨by decide, fun n h => by omega, fun rho n d h1 h2 => by omega,
+    fun r d h1 h2 => by omega, fun r d h1 h2 => by omega⟩
+
+end CoverG34
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -9313,3 +9866,29 @@ end HodgeClosure
 #print axioms HodgeClosure.HodgeStructure.exclusion_counts
 #print axioms HodgeClosure.HodgeStructure.global_family_iff
 #print axioms HodgeClosure.HodgeStructure.global_family_covered
+
+-- Section 81: Bhattacharjee's Witt-index-one lattices and dihedral multipliers
+#print axioms HodgeClosure.WittOne.nonsquares_mod_five
+#print axioms HodgeClosure.WittOne.descent_plus
+#print axioms HodgeClosure.WittOne.descent_rigid
+#print axioms HodgeClosure.WittOne.aniso_plus
+#print axioms HodgeClosure.WittOne.aniso_witt1
+#print axioms HodgeClosure.WittOne.aniso_rigid
+#print axioms HodgeClosure.WittOne.lattice_determinants
+#print axioms HodgeClosure.WittOne.t_minus_embedding
+#print axioms HodgeClosure.WittOne.rm_forms
+#print axioms HodgeClosure.WittOne.dihedral_identity
+#print axioms HodgeClosure.WittOne.dihedral_five
+#print axioms HodgeClosure.WittOne.multipliers
+#print axioms HodgeClosure.WittOne.five_not_square
+#print axioms HodgeClosure.WittOne.two_not_square
+#print axioms HodgeClosure.WittOne.dickson_identities
+#print axioms HodgeClosure.WittOne.hypersurface_table
+
+-- Section 82: Bhattacharjee's G34 covers
+#print axioms HodgeClosure.CoverG34.many_reflections
+#print axioms HodgeClosure.CoverG34.branch_data
+#print axioms HodgeClosure.CoverG34.theorem_C_counts
+#print axioms HodgeClosure.CoverG34.g34_numbers
+#print axioms HodgeClosure.CoverG34.inert_primes
+#print axioms HodgeClosure.CoverG34.theorem_B_numbers

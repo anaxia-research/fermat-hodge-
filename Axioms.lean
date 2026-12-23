@@ -828,3 +828,29 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.HodgeStructure.exclusion_counts
 #print axioms HodgeClosure.HodgeStructure.global_family_iff
 #print axioms HodgeClosure.HodgeStructure.global_family_covered
+
+-- Section 81: Bhattacharjee's Witt-index-one lattices and dihedral multipliers
+#print axioms HodgeClosure.WittOne.nonsquares_mod_five
+#print axioms HodgeClosure.WittOne.descent_plus
+#print axioms HodgeClosure.WittOne.descent_rigid
+#print axioms HodgeClosure.WittOne.aniso_plus
+#print axioms HodgeClosure.WittOne.aniso_witt1
+#print axioms HodgeClosure.WittOne.aniso_rigid
+#print axioms HodgeClosure.WittOne.lattice_determinants
+#print axioms HodgeClosure.WittOne.t_minus_embedding
+#print axioms HodgeClosure.WittOne.rm_forms
+#print axioms HodgeClosure.WittOne.dihedral_identity
+#print axioms HodgeClosure.WittOne.dihedral_five
+#print axioms HodgeClosure.WittOne.multipliers
+#print axioms HodgeClosure.WittOne.five_not_square
+#print axioms HodgeClosure.WittOne.two_not_square
+#print axioms HodgeClosure.WittOne.dickson_identities
+#print axioms HodgeClosure.WittOne.hypersurface_table
+
+-- Section 82: Bhattacharjee's G34 covers
+#print axioms HodgeClosure.CoverG34.many_reflections
+#print axioms HodgeClosure.CoverG34.branch_data
+#print axioms HodgeClosure.CoverG34.theorem_C_counts
+#print axioms HodgeClosure.CoverG34.g34_numbers
+#print axioms HodgeClosure.CoverG34.inert_primes
+#print axioms HodgeClosure.CoverG34.theorem_B_numbers

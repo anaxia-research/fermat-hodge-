@@ -753,7 +753,7 @@
 'HodgeClosure.WittOne.aniso_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HodgeClosure.WittOne.lattice_determinants' does not depend on any axioms
 'HodgeClosure.WittOne.t_minus_embedding' does not depend on any axioms
-'HodgeClosure.WittOne.rm_forms' depends on axioms: [propext]
+'HodgeClosure.WittOne.rm_forms' does not depend on any axioms
 'HodgeClosure.WittOne.dihedral_identity' does not depend on any axioms
 'HodgeClosure.WittOne.dihedral_five' does not depend on any axioms
 'HodgeClosure.WittOne.multipliers' does not depend on any axioms

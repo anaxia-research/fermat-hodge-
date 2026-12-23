@@ -26,6 +26,10 @@ Lean 4 formalization and machine checks for the paper
   106319, Taiwan. rai.bhattacharya.in@gmail.com.
   ORCID [0009-0002-2254-3914](https://orcid.org/0009-0002-2254-3914).
 
+## Published versions
+
+Version 9 of the paper, *Proof of the Hodge conjecture for all abelian varieties under the stamp statement*, is published as Preprints 202602.0462.v9: DOI [10.20944/preprints202602.0462.v9](https://doi.org/10.20944/preprints202602.0462.v9), [preprints.org/manuscript/202602.0462/v9](https://www.preprints.org/manuscript/202602.0462/v9). The DOI may take some time to activate.
+
 ## What the paper proves
 
 | Statement | Input | Status |
@@ -121,6 +125,12 @@ The statement (CM) on abelian varieties of CM type, announced in two unrefereed
 manuscripts, enters only as a hypothesis, and the rows that use it say so. "Proved" refers to the paper; the Lean file checks the finite
 arithmetic and the propositional logic of each row, not the algebraic geometry
 (see [Scope](#scope)).
+
+## Closure map
+
+![Closure map of the paper](figures/closure_map_repo.png)
+
+The closure map draws every labelled result of the paper as a vertex and every reference from a statement or proof to another result as a branch, read off the LaTeX source: 927 results, 2354 dependencies, 224 cited works and 27 closure points. The bright trunk runs from the equivalence of the Hodge conjecture for abelian varieties with Statement (D) through Bhattacharjee's Hodge coverage and the first face down to the foundations. Among the closure points are Bhattacharjee's global Hodge covering and its residual, Bhattacharjee's refereed coverage, the Hodge conjecture for every power of every abelian fourfold whose endomorphism algebra is a definite quaternion algebra over Q (type III fourfolds), the rigidity of the Weil datum, the Tate conjecture over number fields for the covered varieties, Bhattacharjee's K3 and Kummer products, Bhattacharjee's Casimir seal and the global coverage. These results are proved in the paper; the Lean file formalises the parts listed under "What the paper proves". The ringed closure points are named at the side, magenta when the statement assumes no named condition and cyan when it assumes one, such as (D) or (CM).
 
 ## Overview
 
@@ -380,6 +390,7 @@ checks/
   covers/*.py               discriminants of Galois covers, local lengths, validations
   covers/gap/               supplier lattice of the G32 datum (GAP through libgap), logs
 assets/banner.svg           banner
+figures/closure_map_repo.png  closure map of the paper
 Axioms.lean                 axiom audit and #print axioms
 axioms.txt                  output of Axioms.lean
 lakefile.toml               Lake project (library HodgeClosure, source in lean/)

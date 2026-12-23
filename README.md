@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="Proof of the Hodge Conjecture for All Abelian Varieties" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="The Hodge Conjecture for Abelian Varieties through Weil Classes" width="100%"></p>
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
@@ -8,11 +8,11 @@
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-# Proof of the Hodge Conjecture for All Abelian Varieties: Lean 4 Formalization
+# The Hodge Conjecture for Abelian Varieties through Weil Classes: Lean 4 Formalization
 
 Lean 4 formalization and machine checks for the paper
 
-**Proof of the Hodge Conjecture for All Abelian Varieties**
+**The Hodge Conjecture for Abelian Varieties through Weil Classes**
 
 ## Authors
 
@@ -28,7 +28,7 @@ Lean 4 formalization and machine checks for the paper
 
 ## Published versions
 
-Version 9 of the paper, *Proof of the Hodge conjecture for all abelian varieties under the stamp statement*, is published as Preprints 202602.0462.v9: DOI [10.20944/preprints202602.0462.v9](https://doi.org/10.20944/preprints202602.0462.v9), [preprints.org/manuscript/202602.0462/v9](https://www.preprints.org/manuscript/202602.0462/v9). The DOI may take some time to activate.
+Version 9 of the paper, *Proof of the Hodge conjecture for all abelian varieties under the stamp statement*, is published as Preprints 202602.0462.v9: DOI [10.20944/preprints202602.0462.v9](https://doi.org/10.20944/preprints202602.0462.v9), [preprints.org/manuscript/202602.0462/v9](https://www.preprints.org/manuscript/202602.0462/v9). The DOI may take some time to activate. The revision that follows version 9 carries the title *The Hodge Conjecture for Abelian Varieties through Weil Classes*.
 
 ## What the paper proves
 
@@ -418,7 +418,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 ```bibtex
 @misc{Bhattacharjee2026Hodge,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi},
-  title        = {Proof of the Hodge Conjecture for All Abelian Varieties},
+  title        = {The {Hodge} Conjecture for Abelian Varieties through {Weil} Classes},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/fermat-hodge-}

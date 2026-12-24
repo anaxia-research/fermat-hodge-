@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="The Hodge Conjecture for Abelian Varieties through Weil Classes" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="The Hodge Conjecture for Abelian Varieties" width="100%"></p>
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
@@ -8,11 +8,11 @@
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-# The Hodge Conjecture for Abelian Varieties through Weil Classes: Lean 4 Formalization
+# The Hodge Conjecture for Abelian Varieties: Lean 4 Formalization
 
 Lean 4 formalization and machine checks for the paper
 
-**The Hodge Conjecture for Abelian Varieties through Weil Classes**
+**The Hodge Conjecture for Abelian Varieties**
 
 ## Authors
 
@@ -28,7 +28,7 @@ Lean 4 formalization and machine checks for the paper
 
 ## Published versions
 
-Version 9 of the paper, *Proof of the Hodge Conjecture for All Abelian Varieties Under the Stamp Statement*, is published as Preprints 202602.0462.v9 (posted 10 December 2026): DOI [10.20944/preprints202602.0462.v9](https://doi.org/10.20944/preprints202602.0462.v9), [preprints.org/manuscript/202602.0462/v9](https://www.preprints.org/manuscript/202602.0462/v9). The resubmission, version 10 of the same record, carries the title *The Hodge Conjecture for Abelian Varieties through Weil Classes* (770 pages); the tables below follow it.
+Version 9 of the paper, *Proof of the Hodge Conjecture for All Abelian Varieties Under the Stamp Statement*, is published as Preprints 202602.0462.v9 (posted 10 December 2026): DOI [10.20944/preprints202602.0462.v9](https://doi.org/10.20944/preprints202602.0462.v9), [preprints.org/manuscript/202602.0462/v9](https://www.preprints.org/manuscript/202602.0462/v9). The resubmission, version 10 of the same record, carries the title *The Hodge Conjecture for Abelian Varieties* (783 pages); the tables below follow it.
 
 ### Companion papers
 

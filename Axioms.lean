@@ -854,3 +854,25 @@ elab "#audit_hodge_closure" : command => do
 #print axioms HodgeClosure.CoverG34.g34_numbers
 #print axioms HodgeClosure.CoverG34.inert_primes
 #print axioms HodgeClosure.CoverG34.theorem_B_numbers
+
+-- Section 83: Bhattacharjee's spoke count and the Weil complexes at discriminant 2
+#print axioms HodgeClosure.WeilTwo.count_identity
+#print axioms HodgeClosure.WeilTwo.ht2_dim
+#print axioms HodgeClosure.WeilTwo.count_plus_annihilator
+#print axioms HodgeClosure.WeilTwo.count_low_rho
+#print axioms HodgeClosure.WeilTwo.class_one
+#print axioms HodgeClosure.WeilTwo.class_two
+#print axioms HodgeClosure.WeilTwo.class_three
+#print axioms HodgeClosure.WeilTwo.rank_one_theta4
+#print axioms HodgeClosure.WeilTwo.ext2_even
+#print axioms HodgeClosure.WeilTwo.kappa_even
+#print axioms HodgeClosure.WeilTwo.kappa_even'
+#print axioms HodgeClosure.WeilTwo.sq_mod_five_zero
+#print axioms HodgeClosure.WeilTwo.norm_two_descent
+#print axioms HodgeClosure.WeilTwo.norm_two_aniso
+#print axioms HodgeClosure.WeilTwo.two_not_norm
+#print axioms HodgeClosure.WeilTwo.legendre_values
+#print axioms HodgeClosure.WeilTwo.hilbert_at_five
+#print axioms HodgeClosure.WeilTwo.hilbert_at_two
+#print axioms HodgeClosure.WeilTwo.hilbert_product
+#print axioms HodgeClosure.WeilTwo.weil_ratio_scale

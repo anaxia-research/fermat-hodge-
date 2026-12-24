@@ -201,6 +201,12 @@ by their labels in the LaTeX source.  What is checked is
              the reflection and degree counts, the order and classes of G34,
              the inert primes and the codimension bounds 5, 14, 25, 38
              (Theorems thm:B and thm:C, Proposition prop:g34cert).
+  Section 83 Bhattacharjee's spoke count and the Weil complexes at
+             discriminant 2: the count 12 + 4 rho - kappa and its complement
+             in dim HT^2 = 28, the classes of Theorem rl:thm-count(iv), the
+             parity kappa in {0, 2}, the quaternion algebra (-5, 2) not split
+             (descent modulo 5), the Hilbert symbols of (2, -5) and the Weil
+             ratio 200 N(x) (Propositions rx:prop-normform, rx:prop-parity).
 
 No Mathlib.  Every theorem is checked by `decide` (by `decide +kernel` in
 Sections 6, 9, 17, 21, 59, 61 and 81 and for witt_count and chi_lattice_min) or by the core lemmas on natural numbers
@@ -9132,6 +9138,187 @@ theorem theorem_B_numbers :
 
 end CoverG34
 
+/-! ## Section 83. Bhattacharjee's spoke count and the Weil complexes at discriminant 2
+
+The exact arithmetic of Theorem rl:thm-count, Corollary rl:cor-euler, Propositions
+rx:prop-normform and rx:prop-parity and Corollary rx:cor-arith. The count
+r = 4 * 1 + 4 rho + (8 - kappa) = 12 + 4 rho - kappa and the annihilator dimension
+4 (4 - rho) + kappa add up to dim HT^2 = 6 + 16 + 6 = 28 of an abelian fourfold, and for
+rho <= 1 the count is the value (4 + rho) n^2 - 2n of Theorem thm:criterion at n = 2. The
+coefficient P of theta^4 in p(-theta) p(theta) and the Hankel determinant Delta of the three
+classes of part (iv) (with coefficients scaled to integers) place the first two on the locus
+nu = 12 P and the third on the hypersurface nu (nu - 12 P)^2 = 4 Delta^2. The parity step: chi
+even forces dim Ext^2 even, and an even count forces kappa in {0, 2}. The quaternion algebra
+(-5, 2) over Q is not split: x^2 + 5 y^2 = 2 z^2 has only the zero integral solution (descent
+modulo 5), so 2 is not a norm from Q(sqrt -5); the Hilbert symbols (2, -5)_5 = (2, -5)_2 = -1 and
+(2, -5)_infinity = 1 from the explicit formulas, as the product formula requires; and the Weil
+ratio nu = 16 d^2 N(x) / det H at d = 5, det H = 2 is 200 N(x) = 2 * 10^2 * N(x). The geometric
+statements (the weight blocks, the annihilator theorem, the Spin action, the Chern character)
+are proved in the paper and are not formalised.
+-/
+
+namespace WeilTwo
+
+/-! ### 1. The count on fourfolds -/
+
+/-- Theorem rl:thm-count: `4 * 1 + 4 rho + (8 - kappa) = 12 + 4 rho - kappa` for `kappa <= 2`. -/
+theorem count_identity : ∀ rho kappa : Nat, kappa ≤ 2 →
+    4 * 1 + 4 * rho + (8 - kappa) = 12 + 4 * rho - kappa := by
+  intro rho kappa h; omega
+
+/-- `dim HT^2 = dim H^2(O) + dim H^1(T) + dim H^0(wedge^2 T) = 6 + 16 + 6 = 28` for `g = 4`. -/
+theorem ht2_dim : 4 * 3 / 2 + 4 * 4 + 4 * 3 / 2 = 28 := by decide
+
+/-- The count and the annihilator dimension `4 (4 - rho) + kappa` add up to `28`. -/
+theorem count_plus_annihilator : ∀ rho kappa : Nat, rho ≤ 4 → kappa ≤ 2 →
+    (12 + 4 * rho - kappa) + (4 * (4 - rho) + kappa) = 28 := by
+  intro rho kappa h1 h2; omega
+
+/-- Part (i): for `rho <= 1` the count is `(4 + rho) n^2 - 2n` at `n = 2`. -/
+theorem count_low_rho : ∀ rho : Nat, rho ≤ 1 → (4 + rho) * (2 * 2) - 2 * 2 = 12 + 4 * rho := by
+  intro rho h; omega
+
+/-- The coefficient `P = 2 c0 c4 - 2 c1 c3 + c2^2` of `theta^4` in `p(-theta) p(theta)`. -/
+def coefP (c : List Int) : Int :=
+  2 * c.getD 0 0 * c.getD 4 0 - 2 * c.getD 1 0 * c.getD 3 0 + c.getD 2 0 * c.getD 2 0
+
+/-- The Hankel determinant
+`Delta = 48 c0 c2 c4 - 36 c0 c3^2 - 24 c1^2 c4 + 24 c1 c2 c3 - 8 c2^3`. -/
+def coefDelta (c : List Int) : Int :=
+  48 * c.getD 0 0 * c.getD 2 0 * c.getD 4 0 - 36 * c.getD 0 0 * (c.getD 3 0 * c.getD 3 0)
+    - 24 * (c.getD 1 0 * c.getD 1 0) * c.getD 4 0 + 24 * c.getD 1 0 * c.getD 2 0 * c.getD 3 0
+    - 8 * (c.getD 2 0 * c.getD 2 0 * c.getD 2 0)
+
+/-- Part (iv), first class: `2 e^theta + 3 e^-theta`, coefficients times `24` are
+`120, -24, 60, -4, 5`; then `576 P = 4608`, so `P = 8 = ab (s - t)^4 / 12` and `nu = 96 = 12 P`. -/
+theorem class_one : coefP [120, -24, 60, -4, 5] = 576 * 8 ∧ (2 * 3 * (1 - (-1)) ^ 4 : Int) = 12 * 8 ∧
+    (96 : Int) = 12 * 8 := by decide
+
+/-- Part (iv), second class: `2 e^theta + 3 theta^4`, coefficients times `12` are
+`24, 24, 12, 4, 37`; then `144 P = 1728`, so `P = 12 = 2ab` and `nu = 144 = 12 P`. -/
+theorem class_two : coefP [24, 24, 12, 4, 37] = 144 * 12 ∧ 2 * 2 * 3 = (12 : Int) ∧
+    (144 : Int) = 12 * 12 := by decide
+
+/-- Part (iv), third class: `3/4 + theta^2/4 + theta^4/8`, coefficients times `8` are
+`6, 0, 2, 0, 1`; then `P = 16/64 = 1/4`, `Delta = 512/512 = 1`, and at `nu = 1`
+`nu (nu - 12 P)^2 = 4 = 4 Delta^2` (multiplied by `64^2`). -/
+theorem class_three : coefP [6, 0, 2, 0, 1] = 16 ∧ coefDelta [6, 0, 2, 0, 1] = 512 ∧
+    ((64 * 1 - 12 * 16) * (64 * 1 - 12 * 16) : Int) = 4 * (64 * 64) := by decide
+
+/-- Hankel rank one gives `P = 0`: for `b theta^4` the only nonzero coefficient is `c4`. -/
+theorem rank_one_theta4 : ∀ b : Int, coefP [0, 0, 0, 0, b] = 0 := by
+  intro b
+  show (2 * 0 * b - 2 * 0 * 0 + 0 * 0 : Int) = 0
+  omega
+
+/-! ### 2. Parity -/
+
+/-- Proposition rx:prop-parity: `chi = 2 - 2 dim Ext^1 + dim Ext^2`, so `chi` even forces
+`dim Ext^2` even. -/
+theorem ext2_even : ∀ e1 e2 chi : Int, chi = 2 - 2 * e1 + e2 → chi % 2 = 0 → e2 % 2 = 0 := by
+  intro e1 e2 chi h1 h2; omega
+
+/-- Proposition rx:prop-parity: the count `12 + 4 rho - kappa` has the parity of `kappa`, so an
+even count with `kappa <= 2` forces `kappa = 0` or `kappa = 2`. -/
+theorem kappa_even : ∀ rho kappa : Nat, kappa ≤ 2 → (12 + 4 * rho - kappa) % 2 = 0 →
+    kappa = 0 ∨ kappa = 2 := by
+  intro rho kappa h1 h2; omega
+
+/-- The annihilator dimension `4 (4 - rho) + kappa` has the parity of `kappa` as well. -/
+theorem kappa_even' : ∀ rho kappa : Nat, kappa ≤ 2 → (4 * (4 - rho) + kappa) % 2 = 0 →
+    kappa = 0 ∨ kappa = 2 := by
+  intro rho kappa h1 h2; omega
+
+/-! ### 3. The quaternion algebra (-5, 2) is not split -/
+
+/-- `x^2 = 0 (mod 5)` forces `x = 0 (mod 5)`. -/
+theorem sq_mod_five_zero (x : Nat) (h : x * x % 5 = 0) : x % 5 = 0 := by
+  rw [WittOne.sq_mod] at h
+  have hx := Nat.mod_lt x (show 5 > 0 by decide)
+  have key : ∀ u, u < 5 → u * u % 5 = 0 → u = 0 := by decide
+  exact key _ hx h
+
+/-- Proposition rx:prop-normform: `x^2 + 5 y^2 = 2 z^2` has only the zero solution in natural
+numbers. Modulo 5, `x^2 = 2 z^2` forces `5 | x, z` (2 is not a square mod 5); then `5 | y`, and
+`(x/5, y/5, z/5)` is a smaller solution. -/
+theorem norm_two_descent (z : Nat) : ∀ x y : Nat,
+    x * x + 5 * (y * y) = 2 * (z * z) → x = 0 ∧ y = 0 ∧ z = 0 := by
+  induction z using Nat.strongRecOn with
+  | ind z ih =>
+    intro x y h
+    have h1 : x * x % 5 = 2 * (z * z) % 5 := by omega
+    obtain ⟨hx, hz⟩ := WittOne.res_eq 2 x z (Or.inl rfl) h1
+    obtain ⟨x', rfl⟩ : ∃ x', x = 5 * x' := ⟨x / 5, by omega⟩
+    obtain ⟨z', rfl⟩ : ∃ z', z = 5 * z' := ⟨z / 5, by omega⟩
+    rw [WittOne.five_mul_sq, WittOne.five_mul_sq] at h
+    have h2 : y * y % 5 = 0 := by omega
+    have hy := sq_mod_five_zero y h2
+    obtain ⟨y', rfl⟩ : ∃ y', y = 5 * y' := ⟨y / 5, by omega⟩
+    rw [WittOne.five_mul_sq] at h
+    have h3 : x' * x' + 5 * (y' * y') = 2 * (z' * z') := by omega
+    by_cases hz0 : z' = 0
+    · subst hz0
+      have hx0 := WittOne.sq_eq_zero x' (by omega)
+      have hy0 := WittOne.sq_eq_zero y' (by omega)
+      omega
+    · have := ih z' (by omega) x' y' h3
+      omega
+
+/-- The same over the integers. -/
+theorem norm_two_aniso (x y z : Int) (h : x * x + 5 * (y * y) = 2 * (z * z)) :
+    x = 0 ∧ y = 0 ∧ z = 0 := by
+  have hN : x.natAbs * x.natAbs + 5 * (y.natAbs * y.natAbs) = 2 * (z.natAbs * z.natAbs) := by
+    have fx := WittOne.natAbs_sq x
+    have fy := WittOne.natAbs_sq y
+    have fz := WittOne.natAbs_sq z
+    omega
+  obtain ⟨h1, h2, h3⟩ := norm_two_descent _ _ _ hN
+  exact ⟨Int.natAbs_eq_zero.mp h1, Int.natAbs_eq_zero.mp h2, Int.natAbs_eq_zero.mp h3⟩
+
+/-- Proposition rx:prop-normform: `2` is not a norm from `Q(sqrt -5)`, i.e. `x^2 + 5 y^2 = 2 z^2`
+has no integral solution with `z ≠ 0`; equivalently the quaternion algebra `(-5, 2)` is not
+split. -/
+theorem two_not_norm : ¬ ∃ x y z : Int, z ≠ 0 ∧ x * x + 5 * (y * y) = 2 * (z * z) := by
+  intro ⟨x, y, z, hz, h⟩
+  exact hz (norm_two_aniso x y z h).2.2
+
+/-! ### 4. The Hilbert symbols of (2, -5) -/
+
+/-- The Legendre symbol by Euler's criterion: `a^((p-1)/2) mod p`, read as `1`, `-1` or `0`. -/
+def legendre (a p : Nat) : Int :=
+  if a ^ ((p - 1) / 2) % p = 1 then 1 else if a ^ ((p - 1) / 2) % p = p - 1 then -1 else 0
+
+/-- `2` is not a square modulo `5`: `(2/5) = -1`, and `(-1/5) = 1`. -/
+theorem legendre_values : legendre 2 5 = -1 ∧ legendre 4 5 = 1 := by decide
+
+/-- At `p = 5`, with `2 = 5^0 * 2` and `-5 = 5^1 * (-1)`, the explicit formula
+`(a,b)_p = (-1)^(alpha beta (p-1)/2) (u/p)^beta (v/p)^alpha` gives
+`(2, -5)_5 = (2/5) = -1` (here `-1 = 4 mod 5`). -/
+theorem hilbert_at_five :
+    (-1 : Int) ^ (0 * 1 * ((5 - 1) / 2)) * legendre 2 5 ^ 1 * legendre 4 5 ^ 0 = -1 := by decide
+
+/-- At `p = 2`, with `2 = 2^1 * 1` and `-5 = 2^0 * (-5)`, the explicit formula
+`(-1)^(eps(u) eps(v) + alpha omega(v) + beta omega(u))`, `eps(w) = (w-1)/2`,
+`omega(w) = (w^2-1)/8` mod 2, gives `(2, -5)_2 = -1`. -/
+theorem hilbert_at_two :
+    ((1 - 1) / 2 : Int) % 2 = 0 ∧ ((-5 - 1) / 2 : Int) % 2 = 1 ∧
+    ((1 * 1 - 1) / 8 : Int) % 2 = 0 ∧ (((-5) * (-5) - 1) / 8 : Int) % 2 = 1 ∧
+    (0 * 1 + 1 * 1 + 0 * 0) % 2 = 1 := by decide
+
+/-- At the real place `(2, -5)_infinity = 1` since `2 > 0`; the product of the local symbols at
+`2`, `5` and infinity is `1`, as the product formula requires (at every other prime both entries
+are units and the symbol is `1`). -/
+theorem hilbert_product : (0 : Int) < 2 ∧ (-1 : Int) * (-1) * 1 = 1 := by decide
+
+/-! ### 5. The Weil ratio at discriminant 2 -/
+
+/-- Proposition rx:prop-normform at `d = 5`, `det H = 2`: `16 d^2 / det H = 200 = 2 * 10^2`, so
+`nu = 200 N(x)` is a norm exactly when `2` is one. -/
+theorem weil_ratio_scale : 16 * 5 ^ 2 / 2 = 200 ∧ 200 = 2 * 10 ^ 2 ∧ 16 * 5 ^ 2 % 2 = 0 := by
+  decide
+
+end WeilTwo
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -9892,3 +10079,25 @@ end HodgeClosure
 #print axioms HodgeClosure.CoverG34.g34_numbers
 #print axioms HodgeClosure.CoverG34.inert_primes
 #print axioms HodgeClosure.CoverG34.theorem_B_numbers
+
+-- Section 83: Bhattacharjee's spoke count and the Weil complexes at discriminant 2
+#print axioms HodgeClosure.WeilTwo.count_identity
+#print axioms HodgeClosure.WeilTwo.ht2_dim
+#print axioms HodgeClosure.WeilTwo.count_plus_annihilator
+#print axioms HodgeClosure.WeilTwo.count_low_rho
+#print axioms HodgeClosure.WeilTwo.class_one
+#print axioms HodgeClosure.WeilTwo.class_two
+#print axioms HodgeClosure.WeilTwo.class_three
+#print axioms HodgeClosure.WeilTwo.rank_one_theta4
+#print axioms HodgeClosure.WeilTwo.ext2_even
+#print axioms HodgeClosure.WeilTwo.kappa_even
+#print axioms HodgeClosure.WeilTwo.kappa_even'
+#print axioms HodgeClosure.WeilTwo.sq_mod_five_zero
+#print axioms HodgeClosure.WeilTwo.norm_two_descent
+#print axioms HodgeClosure.WeilTwo.norm_two_aniso
+#print axioms HodgeClosure.WeilTwo.two_not_norm
+#print axioms HodgeClosure.WeilTwo.legendre_values
+#print axioms HodgeClosure.WeilTwo.hilbert_at_five
+#print axioms HodgeClosure.WeilTwo.hilbert_at_two
+#print axioms HodgeClosure.WeilTwo.hilbert_product
+#print axioms HodgeClosure.WeilTwo.weil_ratio_scale

@@ -1,4 +1,4 @@
-1575 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+1595 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -767,3 +767,23 @@
 'HodgeClosure.CoverG34.g34_numbers' does not depend on any axioms
 'HodgeClosure.CoverG34.inert_primes' does not depend on any axioms
 'HodgeClosure.CoverG34.theorem_B_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WeilTwo.count_identity' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.WeilTwo.ht2_dim' does not depend on any axioms
+'HodgeClosure.WeilTwo.count_plus_annihilator' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.WeilTwo.count_low_rho' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.WeilTwo.class_one' depends on axioms: [propext]
+'HodgeClosure.WeilTwo.class_two' depends on axioms: [propext]
+'HodgeClosure.WeilTwo.class_three' depends on axioms: [propext]
+'HodgeClosure.WeilTwo.rank_one_theta4' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.WeilTwo.ext2_even' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.WeilTwo.kappa_even' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.WeilTwo.kappa_even'' depends on axioms: [propext, Quot.sound]
+'HodgeClosure.WeilTwo.sq_mod_five_zero' depends on axioms: [propext]
+'HodgeClosure.WeilTwo.norm_two_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WeilTwo.norm_two_aniso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WeilTwo.two_not_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HodgeClosure.WeilTwo.legendre_values' does not depend on any axioms
+'HodgeClosure.WeilTwo.hilbert_at_five' does not depend on any axioms
+'HodgeClosure.WeilTwo.hilbert_at_two' does not depend on any axioms
+'HodgeClosure.WeilTwo.hilbert_product' does not depend on any axioms
+'HodgeClosure.WeilTwo.weil_ratio_scale' does not depend on any axioms

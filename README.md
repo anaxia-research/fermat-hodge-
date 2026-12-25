@@ -260,7 +260,7 @@ Witt index one and the counts of the G₃₄ covers.
 | Theorems | 990 |
 | Definitions | 951 |
 | Lines | about 10,200 |
-| Theorems audited | 1601 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
+| Theorems audited | 1620 (all declarations in the `HodgeClosure` namespace, including auxiliary ones) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` only |
 | Toolchain | Lean 4.24.0, no Mathlib |
 | Julia | 53 check programs and a runner in [`julia/`](julia) |

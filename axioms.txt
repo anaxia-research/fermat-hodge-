@@ -1,4 +1,4 @@
-1595 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
+1601 theorems in the HodgeClosure namespace checked: each depends at most on propext, Classical.choice and Quot.sound.
 'HodgeClosure.hc_from_f2_f3p' does not depend on any axioms
 'HodgeClosure.hc_from_f3' does not depend on any axioms
 'HodgeClosure.hc_from_l_m' does not depend on any axioms
@@ -787,3 +787,9 @@
 'HodgeClosure.WeilTwo.hilbert_at_two' does not depend on any axioms
 'HodgeClosure.WeilTwo.hilbert_product' does not depend on any axioms
 'HodgeClosure.WeilTwo.weil_ratio_scale' does not depend on any axioms
+'HodgeClosure.MumfordPowers.e_values' does not depend on any axioms
+'HodgeClosure.MumfordPowers.twelve_dvd' does not depend on any axioms
+'HodgeClosure.MumfordPowers.quotient_dim' does not depend on any axioms
+'HodgeClosure.MumfordPowers.square_dims' does not depend on any axioms
+'HodgeClosure.MumfordPowers.norm_theta_plus_three' does not depend on any axioms
+'HodgeClosure.MumfordPowers.p_signs' does not depend on any axioms

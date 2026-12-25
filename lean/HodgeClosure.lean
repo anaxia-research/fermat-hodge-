@@ -9319,6 +9319,67 @@ theorem weil_ratio_scale : 16 * 5 ^ 2 / 2 = 200 ∧ 200 = 2 * 10 ^ 2 ∧ 16 * 5 
 
 end WeilTwo
 
+
+/-! ## Section 84. Bhattacharjee's counts on the powers of a Mumford fourfold
+
+The exact arithmetic of Theorem mf41:thm-powers and of the example of Corollary
+ha64:cor-mumfordcm. On the k-th power of a Mumford fourfold A, with U = Q^k, the Hodge classes
+of codimension two form Sym^4 U + 3 S_(2,2) U + wedge^4 U and the products of divisor classes
+form Sym^4 U + S_(2,2) U, as representations of GL_k. With dim Sym^4 U = C(k+3, 4),
+dim S_(2,2) U = k^2 (k^2 - 1) / 12 and dim wedge^4 U = C(k, 4), the quotient has dimension
+e(k) = k^2 (k^2 - 1) / 6 + C(k, 4), which is 0, 2, 12, 41, 105 for k = 1, ..., 5; k^2 (k^2 - 1)
+is divisible by 12 for every k checked, so the dimension of S_(2,2) U is an integer, and the
+two descriptions agree. For the cubic field F = Q(theta), theta = 2 cos(2 pi / 7), whose minimal
+polynomial is p(x) = x^3 + x^2 - 2x - 1, the norm of theta + 3 is -p(-3) = 13, and p changes sign
+on (-2, -1), (-1, 0) and (1, 2), so every conjugate of theta exceeds -2 and theta + 3 is totally
+positive. The representation theory, the Cauchy formula and the geometry of the Hecke orbit are
+proved in the paper and are not formalised.
+-/
+
+namespace MumfordPowers
+
+/-- `C(k, 4) = k (k-1) (k-2) (k-3) / 24`. -/
+def c4 (k : Nat) : Nat := k * (k - 1) * (k - 2) * (k - 3) / 24
+
+/-- `dim Sym^4 U = C(k+3, 4)`. -/
+def sym4 (k : Nat) : Nat := (k + 3) * (k + 2) * (k + 1) * k / 24
+
+/-- `dim S_(2,2) U = k^2 (k^2 - 1) / 12`. -/
+def s22 (k : Nat) : Nat := k * k * (k * k - 1) / 12
+
+/-- `dim Hdg^2(A^k) = dim Sym^4 U + 3 dim S_(2,2) U + dim wedge^4 U`. -/
+def hdg2 (k : Nat) : Nat := sym4 k + 3 * s22 k + c4 k
+
+/-- `dim D^4(A^k) = dim Sym^4 U + dim S_(2,2) U`. -/
+def d4 (k : Nat) : Nat := sym4 k + s22 k
+
+/-- `e(k) = k^2 (k^2 - 1) / 6 + C(k, 4)`. -/
+def e (k : Nat) : Nat := k * k * (k * k - 1) / 6 + c4 k
+
+/-- Theorem mf41:thm-powers(i): `e(k) = 0, 2, 12, 41, 105` for `k = 1, ..., 5`. -/
+theorem e_values : e 1 = 0 ∧ e 2 = 2 ∧ e 3 = 12 ∧ e 4 = 41 ∧ e 5 = 105 := by decide
+
+/-- `k^2 (k^2 - 1)` is divisible by `12` for `k <= 40`. -/
+theorem twelve_dvd : ∀ k, k ≤ 40 → k * k * (k * k - 1) % 12 = 0 := by decide
+
+/-- The two descriptions agree: `dim Hdg^2(A^k) - dim D^4(A^k) = e(k)` for `k <= 20`. -/
+theorem quotient_dim : ∀ k, k ≤ 20 → hdg2 k - d4 k = e k := by decide
+
+/-- On the square (`k = 2`): eight Hodge classes of codimension two, six of them products of divisor classes, and two exceptional classes. -/
+theorem square_dims : hdg2 2 = 8 ∧ d4 2 = 6 ∧ e 2 = 2 := by decide
+
+/-- The minimal polynomial `p(x) = x^3 + x^2 - 2x - 1` of `2 cos(2 pi / 7)`. -/
+def p (x : Int) : Int := x * x * x + x * x - 2 * x - 1
+
+/-- Corollary ha64:cor-mumfordcm(iii): the norm of `theta + 3` is `-p(-3) = 13`. -/
+theorem norm_theta_plus_three : p (-3) = -13 ∧ -p (-3) = 13 := by decide
+
+/-- The sign changes of `p` that place its three roots in `(-2, -1)`, `(-1, 0)` and `(1, 2)`:
+`p(-2) = -1`, `p(-1) = 1`, `p(0) = -1`, `p(1) = -1`, `p(2) = 7`. -/
+theorem p_signs : p (-2) = -1 ∧ p (-1) = 1 ∧ p 0 = -1 ∧ p 1 = -1 ∧ p 2 = 7 := by decide
+
+end MumfordPowers
+
 end HodgeClosure
 
 #print axioms HodgeClosure.hc_from_f2_f3p
@@ -10101,3 +10162,11 @@ end HodgeClosure
 #print axioms HodgeClosure.WeilTwo.hilbert_at_two
 #print axioms HodgeClosure.WeilTwo.hilbert_product
 #print axioms HodgeClosure.WeilTwo.weil_ratio_scale
+
+-- Section 84: Bhattacharjee's counts on the powers of a Mumford fourfold
+#print axioms HodgeClosure.MumfordPowers.e_values
+#print axioms HodgeClosure.MumfordPowers.twelve_dvd
+#print axioms HodgeClosure.MumfordPowers.quotient_dim
+#print axioms HodgeClosure.MumfordPowers.square_dims
+#print axioms HodgeClosure.MumfordPowers.norm_theta_plus_three
+#print axioms HodgeClosure.MumfordPowers.p_signs

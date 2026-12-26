@@ -1,7 +1,7 @@
-# Checks for Appendix C: discriminants of Galois covers and supplier lattices
+# Checks for Appendix D: discriminants of Galois covers and supplier lattices
 
 These programs recompute the finite inputs of Lemma `lem:sev-local` and Proposition
-`prop:sev-g32` of the paper (Appendix C, Section "Other branch data"), and the checks
+`prop:sev-g32` of the paper (Appendix D, Section "Other branch data"), and the checks
 that validate them. Everything in `covers/` is Python 3 with `numpy`; arithmetic in the
 imaginary quadratic field K = Q(sqrt(-D)) is exact (`fractions.Fraction`). The supplier
 lattice in `covers/gap/` uses GAP through `libgap`.
@@ -13,7 +13,7 @@ branch datum (g_1, ..., g_r), g_1 ... g_r = 1, the Weil factor A_sigma(C) of the
 C of the projective line has H^1 equal to the parabolic cohomology of the local system of
 sigma. `parabolic.py` computes its Hermitian form h = theta * S exactly from the monodromy
 tuple, with the formula for S quoted in Section "The Hermitian form, dominance and
-spreading" of Appendix C, and returns the dimension, the signature and det h; the class of
+spreading" of Appendix D, and returns the dimension, the signature and det h; the class of
 det h in Q^x / N(K^x) is the discriminant.
 
 | file | purpose |
@@ -28,7 +28,7 @@ det h in Q^x / N(K^x) is the discriminant.
 | `covers/validate_cyclic.py` | Prop. `prop:cycliccovers`(ii) on all 33 cyclic data of order six with eight points |
 | `covers/validate_severn.py` | Severn's datum for W(E8) . mu_4: class [-3], both conjugate data, and the local check at 3 |
 | `covers/export_gap.py` | writes the G32 generators and one datum in GAP syntax (`gap/g32_datum.g`) |
-| `covers/gap/suppliers.g` | the supplier lattice of Appendix C for a datum: Schoen and product suppliers, e_sigma in L |
+| `covers/gap/suppliers.g` | the supplier lattice of Appendix D for a datum: Schoen and product suppliers, e_sigma in L |
 | `covers/gap/run_sup_a.g`, `run_sup_b.g` | the two runs of Proposition `prop:sev-g32`(iii); their output is in `sup_g32_with_step.log` and `sup_g32_without_step.log` |
 | `covers/gap/rungap.py` | runs a GAP file through `libgap` (package `passagemath-gap`) |
 

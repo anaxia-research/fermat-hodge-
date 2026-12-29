@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="The Hodge Conjecture for Abelian Varieties" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Proof of the Hodge Conjecture for All Abelian Varieties from One Degree Bound" width="100%"></p>
 
 <p align="center">
   <a href=".github/workflows/lean.yml"><img src="https://github.com/anaxia-research/fermat-hodge-/actions/workflows/lean.yml/badge.svg" alt="Lean build"></a>
@@ -8,11 +8,11 @@
   <img src="https://img.shields.io/badge/license-MIT-f59e0b" alt="MIT licence">
 </p>
 
-# The Hodge Conjecture for Abelian Varieties: Lean 4 Formalization
+# Proof of the Hodge Conjecture for All Abelian Varieties from One Degree Bound: Lean 4 Formalization
 
 Lean 4 formalization and machine checks for the paper
 
-**The Hodge Conjecture for Abelian Varieties**
+**Proof of the Hodge Conjecture for All Abelian Varieties from One Degree Bound**
 
 ## Authors
 
@@ -20,7 +20,9 @@ Lean 4 formalization and machine checks for the paper
   Formerly, Electro-Gravitational Space Propulsion Laboratory (EGSPL),
   Bhubaneswar, Odisha 751030, India; formerly, University of Calcutta (Heramba
   Chandra College), Kolkata 700029, West Bengal, India.
-  itsdeep@live.com, d.bhattacharjee@erl-forschung.de.
+  deepbhattacharya1210@gmail.com, itsdeep@live.com; for this repository and the other
+  repositories at [github.com/anaxia-research](https://github.com/anaxia-research), egspl@proton.me;
+  d.bhattacharjee@erl-forschung.de.
   ORCID [0000-0003-0466-750X](https://orcid.org/0000-0003-0466-750X).
 - **Ushashi Bhattacharya**. Formerly, National Taiwan University, Taipei
   106319, Taiwan. rai.bhattacharya.in@gmail.com.
@@ -28,7 +30,7 @@ Lean 4 formalization and machine checks for the paper
 
 ## Published versions
 
-Version 9 of the paper, *Proof of the Hodge Conjecture for All Abelian Varieties Under the Stamp Statement*, is published as Preprints 202602.0462.v9 (posted 10 December 2026): DOI [10.20944/preprints202602.0462.v9](https://doi.org/10.20944/preprints202602.0462.v9), [preprints.org/manuscript/202602.0462/v9](https://www.preprints.org/manuscript/202602.0462/v9). The resubmission, version 10 of the same record, carries the title *The Hodge Conjecture for Abelian Varieties*; its author revision has 803 pages, and the tables below follow it.
+Version 9 of the paper, *Proof of the Hodge Conjecture for All Abelian Varieties Under the Stamp Statement*, is published as Preprints 202602.0462.v9 (posted 10 December 2026): DOI [10.20944/preprints202602.0462.v9](https://doi.org/10.20944/preprints202602.0462.v9). Version 10, *The Hodge Conjecture for Abelian Varieties*, is published as Preprints 202602.0462.v10 (posted 28 December 2026, 804 pages): [preprints.org/manuscript/202602.0462/v10](https://www.preprints.org/manuscript/202602.0462/v10). The resubmission, version 11 of the same record, carries the title *Proof of the Hodge Conjecture for All Abelian Varieties from One Degree Bound*; its author revision has 809 pages, and the tables below follow it.
 
 ### Companion papers
 
@@ -205,8 +207,10 @@ Pictures and constructions drawn by Deep Bhattacharjee and credited in the paper
 | The closure in one place (main paper Section 14): the reduction to Weil classes, the fields and discriminants that are done, the stamp, Bhattacharjee's residual theorem, the rim height bounds, the spoke count and the conditions on complexes, and the three named statements that remain, (R_W), (R_E) and Res F3′ | the results of the paper | the listed steps proved; (R_W), (R_E) and Res F3′ remain |
 | The conjecture as posed (main paper, remark *The conjecture as posed* and the Clay table, Section 15): the Hodge conjecture is posed for every smooth complex projective variety, and by the residual theorem it splits into three named conditions: the Weil residual (R_W), which is the closedness (Cl_K) on every spoke of Bhattacharjee's disc, equivalently a bound on the least degree of the Weil classes over all spokes, which is at least the Weil threshold t_W (Corollary B.19), first needed for the Weil fourfolds of discriminant ≠ 1 over the fields other than ℚ(i), ℚ(√−3), ℚ(√−7), ℚ(√−2); the exceptional residual (R_E), whose first faces appear in dimension six (Proposition 10.86); and the residual Res F3′, the step from abelian varieties to all smooth projective varieties; the table lists what the paper proves of each | the residual theorem and the covering theorem of the paper | proved for the classes listed there; the three conditions themselves remain |
 | Bhattacharjee's structure theorem for Statement (D) (main paper Appendix M: Definition M.1, Statement M.2, Theorem M.3, Proposition M.4, Theorem M.5, Theorem M.6, Table 48, Figure 71): eleven links (families with dense CM points, closedness of the bounded-degree loci, spreading, the reduction to (D), stamps, the residuals, the Weil ladder, one family per discriminant, the first face, the three rows, the exclusions) assemble into Statement (D) and the Hodge conjecture for every abelian variety from the remaining link (S_W) ∧ (S_E), and (D) ⟺ (R_W) ∧ (S_E); at E₀⁶ the three split polarisations (1,1,1,1,1,1), (7,7,1,1,1,1), (7,1,7,1,1,1) each keep two of the three rows of the nine dark directions, no direction is kept by all three, and pieces that follow k of them leave k rows lit; every other polarisation keeps at most six directions; the global family is covered exactly when the Hodge conjecture holds for every abelian variety, and it is covered under (S_W) ∧ (S_E) | Markman, Mumford, Deligne, Grothendieck, Landherr, Buchweitz–Flenner, Pridham | proved (Lean Section 80, `HodgeStructure`); the remaining link (S_W) ∧ (S_E) is an assumption there and remains to be established |
-
 | K3 surfaces of Picard number 16 and Witt index one (the dihedral quotients of rStation paper 24, checked and extended): for every c ≠ 0, 1 the double quotients X₊(c), X₋(c) of a common dihedral cover are linked by an algebraic Hodge isomorphism F with F†F = 3 + r, r² + r − 1 = 0, so the Hodge conjecture holds on all powers of X₊(c), whose transcendental space U ⊕ ⟨1,−2,−5,−10⟩ has Witt index one for very general c; it holds on all powers and Hilbert schemes of every K3 surface of the Shimura curve 𝒟_{W₊} and on a dense countable union of curves in the four-dimensional family; a rigid pair over ℚ with T ≅ U ⊕ ⟨1,−3,−10,−30⟩ of Witt index one; the twists of dihedral double quotients are 3 + r for ℚ(√5), 2 ± √2 for ℚ(√2), and never change the Witt index for ℚ(√3) | Floccari's theorem, Buskin's theorem, Shioda–Tate, the Tate conjecture for K3 surfaces over finite fields | proved; the anisotropic kernels, the determinants, the embedding in V₁₂, the group-ring identity for n ≤ 12, the multipliers and their norms and the Dickson factorisations in Lean (Section 81, `WittOne`); the very general Witt-index-one surface with End = ℚ is not reached |
+| One degree bound for each family: the largest degree D(π) needed for the flat Hodge classes of a family is finite exactly when Statement (D) holds for it, is attained at one very general point, and is the degree at a point of complex multiplication times the step constants of any K-deformed ladder; the conjecture for all abelian varieties is D(π) < ∞ for every family | none | proved (Theorem 16.2) |
+| On E × E, with E of complex multiplication by the ring of integers of K, the least degree at which curves span the Néron–Severi group lies between ⌈2√m_K⌉ and ⌈2√(m_K + 1)⌉, where m_K is the least norm of an integer of K outside Z; so the extra classes at points of complex multiplication need unbounded degree while the flat classes do not | none | proved (Proposition 16.3; arithmetic check in the Supplementary Files) |
+| The conjecture for all abelian varieties as one induction over the dimension: base g ≤ 3, first rungs equivalent to W(K, 2, δ) for K outside Q(i), Q(√−3), Q(√−7), Q(√−2) and δ ≠ 1, every rung the finiteness of the step constants in the families of that dimension | none; g ≤ 5 granting Markman's announced theorem | proved (Corollary 16.4) |
 | The determinant class: when the Hodge group of E is SO(E) (very general surfaces in ℙ³ of degree d ≥ 4, K3 surfaces with End = ℚ), every Hodge class on S^n × X, X of abelian type, is a polynomial in abelian classes, the Künneth class c_E and one determinant class ε_E; the Hodge conjecture on all powers and Hilbert schemes of S is equivalent to the algebraicity of ε_E, and holds for S^[n] with n < m(m+1)/2; for K3 surfaces with End = ℚ the Witt index is invariant under Hodge isomorphism, so Witt index one at ρ = 16 is not reached by transport, while with real multiplication it can change | Zarhin, Beauville, André, Nikulin | proved; ⟨2,−4,−10,−20⟩ has no rational zero, the isotropic plane of tr(b) over ℚ(√5) and the table m = 21, 52, 105, 186 in Lean (Section 81, `WittOne`); the algebraicity of ε_E is open |
 | Covers of the line and Weil eightfolds (Theorems B and C of the cover paper): for every K and level n ≥ 5, a Hurwitz family whose Weil-type factor has period rank ρ ≥ max(2n + 10, 3n + 1) comes from a primitive group without reflections or bireflections, with all c_j ≥ 3 and d ≥ (3ρ − 2n + 9)/2; a dominant family of Weil eightfolds from a representation of degree d ≤ 8 has group G₃₄ over ℚ(√−3), branch data (1²⁰) or (1¹⁸, 2), and split discriminant | Shephard–Todd, Clifford, the Hasse norm theorem, an exact GAP certificate | proved; the branch data, the reflection counts, the order and classes of G₃₄, the inert primes and the codimension bounds 5, 14, 25, 38 in Lean (Section 82, `CoverG34`); (R_W) remains to be established for any new pair (K, m) |
 
@@ -227,7 +231,7 @@ arithmetic and the propositional logic of each row, not the algebraic geometry
 [![Closure map of the paper](figures/closure_map_repo.png)](https://github.com/anaxia-research/fermat-hodge-/blob/main/figures/closure_map_hires.png)
 
 The closure map draws every labelled result of the paper as a vertex and every reference from a
-statement or proof to another result as a branch, read off the LaTeX source: 1097 results, 2995 dependencies, 249 cited works and 34 closure points. The full
+statement or proof to another result as a branch, read off the LaTeX source: 1102 results, 3005 dependencies, 252 cited works and 36 closure points. The full
 image is 9600 × 12800 pixels:
 [closure_map_hires.png](https://github.com/anaxia-research/fermat-hodge-/blob/main/figures/closure_map_hires.png)
 (about 40 MB). The image above is a 3000 × 4000 copy.
@@ -237,6 +241,18 @@ whose statement assumes no named statement (ringed); green are the branches of p
 propositions and lemmas; blue are the branches of corollaries and the threads to the cited works
 in the bottom row; silver, with diamond markers, are the results and closure points whose statement
 rests on a named step that remains, such as Statement (D), (CM) or Markman's announced theorem; every result of Section 12 that grants an announced result is silver.
+
+## Joint closure map
+
+[![Joint closure map of the Yang–Mills, Riemann and Hodge papers](figures/joint_closure_map.png)](https://github.com/anaxia-research/fermat-hodge-/blob/main/figures/joint_closure_map.png)
+
+The joint closure map sets the closure maps of the three papers side by side: the Yang–Mills mass gap
+on R⁴ from two finite tori, the Riemann paper with its full closure, and this paper, whose closure runs
+from one degree bound for each family. Each panel draws the results of its paper and the dependencies
+between them, with the trunk as a thick line; the white lines are the citations between the papers,
+and the dashed pink lines join the constructions they share: Bhattacharjee's K-deformed ladder, the
+covering theorems and the tubes. The image is 7200 × 4500 pixels. A copy is in the
+[4Y-M repository](https://github.com/anaxia-research/4Y-M/blob/main/figures/joint_closure_map.png).
 
 ## Overview
 
@@ -500,6 +516,7 @@ checks/
 assets/banner.svg           banner
 figures/closure_map_repo.png  closure map of the paper (3000 × 4000)
 figures/closure_map_hires.png closure map at 9600 × 12800
+figures/joint_closure_map.png joint closure map of the three papers (7200 × 4500)
 figures/riemann_hodge_yang_mills.png, .svg  how the three papers relate
 Axioms.lean                 axiom audit and #print axioms
 axioms.txt                  output of Axioms.lean
@@ -528,7 +545,7 @@ the research workspace of Deep Bhattacharjee, and its construction engine
 ```bibtex
 @misc{Bhattacharjee2026Hodge,
   author       = {Bhattacharjee, Deep and Bhattacharya, Ushashi},
-  title        = {The {Hodge} Conjecture for Abelian Varieties through {Weil} Classes},
+  title        = {Proof of the {Hodge} Conjecture for All Abelian Varieties from One Degree Bound},
   year         = {2026},
   note         = {Preprint},
   url          = {https://github.com/anaxia-research/fermat-hodge-}
